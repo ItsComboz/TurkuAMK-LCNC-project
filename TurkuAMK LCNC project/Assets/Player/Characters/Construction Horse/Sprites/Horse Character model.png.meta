@@ -1,0 +1,2784 @@
+fileFormatVersion: 2
+guid: 7924c1889d186204b9ea941c9d67566d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7467967969078635462
+    second: Horse Character model_0
+  - first:
+      213: 7862522935332708501
+    second: Horse Character model_1
+  - first:
+      213: 4239997370793923612
+    second: Horse Character model_2
+  - first:
+      213: 4200433818751562617
+    second: Horse Character model_3
+  - first:
+      213: -5661633106722869908
+    second: Horse Character model_4
+  - first:
+      213: 4778331861759166328
+    second: Horse Character model_5
+  - first:
+      213: -6485125356621010087
+    second: Horse Character model_6
+  - first:
+      213: -1240123900588063386
+    second: Horse Character model_7
+  - first:
+      213: -3519965863382811642
+    second: Horse Character model_8
+  - first:
+      213: 1846501157739724002
+    second: Horse Character model_9
+  - first:
+      213: -4426107220538354129
+    second: Horse Character model_10
+  - first:
+      213: 5094057997584114363
+    second: Horse Character model_11
+  - first:
+      213: 7922693380486380737
+    second: Horse Character model_12
+  - first:
+      213: 740662414901445070
+    second: Horse Character model_13
+  - first:
+      213: -5344053456413245218
+    second: Horse Character model_14
+  - first:
+      213: 4971194253901374616
+    second: Horse Character model_15
+  - first:
+      213: 1209262512251079463
+    second: Horse Character model_16
+  - first:
+      213: -6126999189000141543
+    second: Horse Character model_17
+  - first:
+      213: -6649762971608068984
+    second: Horse Character model_18
+  - first:
+      213: 5978526386856031945
+    second: Horse Character model_19
+  - first:
+      213: -1800279426444496957
+    second: Horse Character model_20
+  - first:
+      213: 5742445346762868594
+    second: Horse Character model_21
+  - first:
+      213: -8501118358250177168
+    second: Horse Character model_22
+  - first:
+      213: -8008469547592267844
+    second: Horse Character model_23
+  - first:
+      213: -8160407715884017072
+    second: Horse Character model_24
+  - first:
+      213: -5891866917740283935
+    second: Horse Character model_25
+  - first:
+      213: 5496371389025561355
+    second: Horse Character model_26
+  - first:
+      213: -2376568808221380317
+    second: Horse Character model_27
+  - first:
+      213: 7080348815855323364
+    second: Horse Character model_28
+  - first:
+      213: 2109618067650448893
+    second: Horse Character model_29
+  - first:
+      213: -6137150601851085335
+    second: Horse Character model_30
+  - first:
+      213: -2655681651900773050
+    second: Horse Character model_31
+  - first:
+      213: 6218507723944059723
+    second: Horse Character model_32
+  - first:
+      213: -198469590597735782
+    second: Horse Character model_33
+  - first:
+      213: -7928135357004732917
+    second: Horse Character model_34
+  - first:
+      213: 7773408566888422979
+    second: Horse Character model_35
+  - first:
+      213: -7863423352296311606
+    second: Horse Character model_36
+  - first:
+      213: 9016733736269230414
+    second: Horse Character model_37
+  - first:
+      213: -1389857347529910089
+    second: Horse Character model_38
+  - first:
+      213: 4611138854126816817
+    second: Horse Character model_39
+  - first:
+      213: 6204382926253104851
+    second: Horse Character model_40
+  - first:
+      213: 4370130341532846877
+    second: Horse Character model_41
+  - first:
+      213: -7945078828845769796
+    second: Horse Character model_42
+  - first:
+      213: 5740892720106492045
+    second: Horse Character model_43
+  - first:
+      213: -6345021346001261405
+    second: Horse Character model_44
+  - first:
+      213: 5617533203269500462
+    second: Horse Character model_45
+  - first:
+      213: -5630845515219922769
+    second: Horse Character model_46
+  - first:
+      213: -7441592204792451124
+    second: Horse Character model_47
+  - first:
+      213: -2162165493389388711
+    second: Horse Character model_48
+  - first:
+      213: 3727739317248939714
+    second: Horse Character model_49
+  - first:
+      213: 2233217218887653416
+    second: Horse Character model_50
+  - first:
+      213: 1455771415152741430
+    second: Horse Character model_51
+  - first:
+      213: -6006339690706946152
+    second: Horse Character model_52
+  - first:
+      213: -4056733191481069035
+    second: Horse Character model_53
+  - first:
+      213: -2089416281610831535
+    second: Horse Character model_54
+  - first:
+      213: -6420631964021032558
+    second: Horse Character model_55
+  - first:
+      213: -5143038410509127191
+    second: Horse Character model_56
+  - first:
+      213: -3242575109056363619
+    second: Horse Character model_57
+  - first:
+      213: -4623370281476019099
+    second: Horse Character model_58
+  - first:
+      213: 8232651559233631734
+    second: Horse Character model_59
+  - first:
+      213: 3473826362703512320
+    second: Horse Character model_60
+  - first:
+      213: 3155930903350811078
+    second: Horse Character model_61
+  - first:
+      213: 2736772027285150331
+    second: Horse Character model_62
+  - first:
+      213: -7030120358163498832
+    second: Horse Character model_63
+  - first:
+      213: 7737460316992111822
+    second: Horse Character model_64
+  - first:
+      213: -4272454107330023486
+    second: Horse Character model_65
+  - first:
+      213: -7343849793640508396
+    second: Horse Character model_66
+  - first:
+      213: -3781646076158641831
+    second: Horse Character model_67
+  - first:
+      213: -5547301254520062719
+    second: Horse Character model_68
+  - first:
+      213: -1026345803163407086
+    second: Horse Character model_69
+  - first:
+      213: -1645004331679828008
+    second: Horse Character model_70
+  - first:
+      213: -3893362811034356549
+    second: Horse Character model_71
+  - first:
+      213: -2227097937796147444
+    second: Horse Character model_72
+  - first:
+      213: 11496514162725104
+    second: Horse Character model_73
+  - first:
+      213: 1733284480129585038
+    second: Horse Character model_74
+  - first:
+      213: -1377050007311895629
+    second: Horse Character model_75
+  - first:
+      213: -4893689951821781764
+    second: Horse Character model_76
+  - first:
+      213: -2215027610457128296
+    second: Horse Character model_77
+  - first:
+      213: -5536272499988364204
+    second: Horse Character model_78
+  - first:
+      213: -2203164798815949564
+    second: Horse Character model_79
+  - first:
+      213: -1986618125460058687
+    second: Horse Character model_80
+  - first:
+      213: -3685522831639289727
+    second: Horse Character model_81
+  - first:
+      213: -1282213356115229325
+    second: Horse Character model_82
+  - first:
+      213: 8345868888102326706
+    second: Horse Character model_83
+  - first:
+      213: -1357237770663194469
+    second: Horse Character model_84
+  - first:
+      213: -2893238339084313921
+    second: Horse Character model_85
+  - first:
+      213: 2525432501516150426
+    second: Horse Character model_86
+  - first:
+      213: 1877454786304765858
+    second: Horse Character model_87
+  - first:
+      213: 1935128488729132145
+    second: Horse Character model_88
+  - first:
+      213: -6459701537133784718
+    second: Horse Character model_89
+  - first:
+      213: -4843841092853299223
+    second: Horse Character model_90
+  - first:
+      213: 6841743340719809870
+    second: Horse Character model_91
+  - first:
+      213: 6584277532920762436
+    second: Horse Character model_92
+  - first:
+      213: -4145371066617991311
+    second: Horse Character model_93
+  - first:
+      213: -7788464992389285663
+    second: Horse Character model_94
+  - first:
+      213: -1845995527215900812
+    second: Horse Character model_95
+  - first:
+      213: -4265068353682996760
+    second: Horse Character model_96
+  - first:
+      213: 387710695142934021
+    second: Horse Character model_97
+  - first:
+      213: 7501850716845029382
+    second: Horse Character model_98
+  - first:
+      213: 2849033744223759075
+    second: Horse Character model_99
+  - first:
+      213: 685336968714216159
+    second: Horse Character model_100
+  - first:
+      213: -3144618980216271775
+    second: Horse Character model_101
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Horse Character model_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 976
+        width: 274
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a349219f2b27c5890800000000000000
+      internalID: -7467967969078635462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_1
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 689
+        width: 197
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5902ed6c3fa4d1d60800000000000000
+      internalID: 7862522935332708501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_2
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 17
+        width: 567
+        height: 988
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1413cee42f77da30800000000000000
+      internalID: 4239997370793923612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_3
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 975
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9737935ad40fa4a30800000000000000
+      internalID: 4200433818751562617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_4
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 974
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d2131afa6dd61b0800000000000000
+      internalID: -5661633106722869908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_5
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 97
+        width: 403
+        height: 902
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8770617f28b005240800000000000000
+      internalID: 4778331861759166328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_6
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 761
+        width: 191
+        height: 237
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95be9ba09d43006a0800000000000000
+      internalID: -6485125356621010087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 731
+        width: 273
+        height: 232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6650af302e13acee0800000000000000
+      internalID: -1240123900588063386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_8
+      rect:
+        serializedVersion: 2
+        x: 1041
+        y: 820
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60cf09362b1962fc0800000000000000
+      internalID: -3519965863382811642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_9
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 729
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec7c60150710a910800000000000000
+      internalID: 1846501157739724002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_10
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 737
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f261506feee4392c0800000000000000
+      internalID: -4426107220538354129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_11
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 731
+        width: 21
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb22d3362cab1b640800000000000000
+      internalID: 5094057997584114363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_12
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 725
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ccba3047af03fd60800000000000000
+      internalID: 7922693380486380737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_13
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 735
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec10faaca8c574a00800000000000000
+      internalID: 740662414901445070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_14
+      rect:
+        serializedVersion: 2
+        x: 1128
+        y: 727
+        width: 29
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed04ac502bb16d5b0800000000000000
+      internalID: -5344053456413245218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_15
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 691
+        width: 59
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894214dd5da3df440800000000000000
+      internalID: 4971194253901374616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_16
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 711
+        width: 77
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b0ce219d928c010800000000000000
+      internalID: 1209262512251079463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_17
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 479
+        width: 243
+        height: 244
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9154a8823b688faa0800000000000000
+      internalID: -6126999189000141543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_18
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 721
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88c41cc2fcb47b3a0800000000000000
+      internalID: -6649762971608068984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_19
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 677
+        width: 30
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c67ad0c21ef7f250800000000000000
+      internalID: 5978526386856031945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_20
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 703
+        width: 43
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cfe452666f1407e0800000000000000
+      internalID: -1800279426444496957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_21
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 627
+        width: 75
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27745eb3e9341bf40800000000000000
+      internalID: 5742445346762868594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_22
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 694
+        width: 77
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d32fed4e5f50a80800000000000000
+      internalID: -8501118358250177168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_23
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 687
+        width: 11
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb7ca3d80633cd090800000000000000
+      internalID: -8008469547592267844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_24
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 703
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05a50680b6860ce80800000000000000
+      internalID: -8160407715884017072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_25
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 709
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e7f6383142eb3ea0800000000000000
+      internalID: -5891866917740283935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_26
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 703
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b2d7448a8074c40800000000000000
+      internalID: 5496371389025561355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_27
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 707
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321f0b1b24bb40fd0800000000000000
+      internalID: -2376568808221380317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_28
+      rect:
+        serializedVersion: 2
+        x: 1276
+        y: 686
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e80ae61cb3724260800000000000000
+      internalID: 7080348815855323364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_29
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 665
+        width: 51
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd0d0e847ed64d10800000000000000
+      internalID: 2109618067650448893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_30
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 11
+        width: 134
+        height: 685
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ed579b2b0674daa0800000000000000
+      internalID: -6137150601851085335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_31
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 673
+        width: 11
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64d8ee5ab9f152bd0800000000000000
+      internalID: -2655681651900773050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_32
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 686
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4365bee3d39c4650800000000000000
+      internalID: 6218507723944059723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_33
+      rect:
+        serializedVersion: 2
+        x: 1416
+        y: 693
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9a64b975f4ee3df0800000000000000
+      internalID: -198469590597735782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_34
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 671
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06a48ad5ea99f190800000000000000
+      internalID: -7928135357004732917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_35
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 673
+        width: 37
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34edc5308e1b0eb60800000000000000
+      internalID: 7773408566888422979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_36
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 695
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac4fddf8f128fd290800000000000000
+      internalID: -7863423352296311606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_37
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 589
+        width: 84
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41bb987f8fd12d70800000000000000
+      internalID: 9016733736269230414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_38
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 632
+        width: 35
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b853003b1c36bce0800000000000000
+      internalID: -1389857347529910089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_39
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 561
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13e0b326b5e0eff30800000000000000
+      internalID: 4611138854126816817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_40
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 317
+        width: 209
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de90d136656a1650800000000000000
+      internalID: 6204382926253104851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_41
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 597
+        width: 23
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1bc8354462d5ac30800000000000000
+      internalID: 4370130341532846877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_42
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 601
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbbdb2666e86db190800000000000000
+      internalID: -7945078828845769796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_43
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 591
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80d29b238fbbaf40800000000000000
+      internalID: 5740892720106492045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_44
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 660
+        width: 25
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ace25304b4f1f7a0800000000000000
+      internalID: -6345021346001261405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_45
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 605
+        width: 65
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2e37d67fac75fd40800000000000000
+      internalID: 5617533203269500462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_46
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 655
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa0173066d73bd1b0800000000000000
+      internalID: -5630845515219922769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_47
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 607
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccfa70621572ab890800000000000000
+      internalID: -7441592204792451124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_48
+      rect:
+        serializedVersion: 2
+        x: 1042
+        y: 613
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9541bec70f17ef1e0800000000000000
+      internalID: -2162165493389388711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_49
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 631
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c651eb98279bb330800000000000000
+      internalID: 3727739317248939714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_50
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 671
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828951e7a3bfdfe10800000000000000
+      internalID: 2233217218887653416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_51
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 645
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63cc85a9360f33410800000000000000
+      internalID: 1455771415152741430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_52
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 619
+        width: 17
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897351fcfd135aca0800000000000000
+      internalID: -6006339690706946152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_53
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 627
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512fb35e7a693b7c0800000000000000
+      internalID: -4056733191481069035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_54
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 604
+        width: 67
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1593baa46f6e003e0800000000000000
+      internalID: -2089416281610831535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_55
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 663
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299f1072f3555e6a0800000000000000
+      internalID: -6420631964021032558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_56
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 601
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e1f96b80d140a8b0800000000000000
+      internalID: -5143038410509127191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_57
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 625
+        width: 23
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d930c234e1f0003d0800000000000000
+      internalID: -3242575109056363619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_58
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 633
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c2683893d76dfb0800000000000000
+      internalID: -4623370281476019099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_59
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 583
+        width: 15
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f5bfa389f0404270800000000000000
+      internalID: 8232651559233631734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_60
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 529
+        width: 17
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0038458fba2853030800000000000000
+      internalID: 3473826362703512320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_61
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 529
+        width: 43
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c917ed8f6e1ccb20800000000000000
+      internalID: 3155930903350811078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_62
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 559
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7a9e85a8a7faf520800000000000000
+      internalID: 2736772027285150331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_63
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 489
+        width: 35
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b83c6b08ceff6e90800000000000000
+      internalID: -7030120358163498832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_64
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 535
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec40ff9d92bf06b60800000000000000
+      internalID: 7737460316992111822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_65
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 364
+        width: 134
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf6f6530a135b4c0800000000000000
+      internalID: -4272454107330023486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_66
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 398
+        width: 99
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4145b36a587651a90800000000000000
+      internalID: -7343849793640508396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_67
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 502
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95970540ee4e48bc0800000000000000
+      internalID: -3781646076158641831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_68
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 485
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10db04e56e60403b0800000000000000
+      internalID: -5547301254520062719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_69
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 478
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d6bb90eefa1c1f0800000000000000
+      internalID: -1026345803163407086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_70
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 443
+        width: 24
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d7be34a645cb29e0800000000000000
+      internalID: -1645004331679828008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_71
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 397
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb4b49ab62ff7f9c0800000000000000
+      internalID: -3893362811034356549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_72
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 415
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c07d7a9a932c711e0800000000000000
+      internalID: -2227097937796147444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_73
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 271
+        width: 5
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f013dac408d82000800000000000000
+      internalID: 11496514162725104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_74
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 79
+        width: 50
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f42d42d0ddd0810800000000000000
+      internalID: 1733284480129585038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_75
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 281
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3b934705cb3ece0800000000000000
+      internalID: -1377050007311895629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_76
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 303
+        width: 19
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4a3ccaaee161cb0800000000000000
+      internalID: -4893689951821781764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_77
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 243
+        width: 55
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 892450fbf14a241e0800000000000000
+      internalID: -2215027610457128296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_78
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 207
+        width: 37
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4540e626e753b23b0800000000000000
+      internalID: -5536272499988364204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_79
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 165
+        width: 113
+        height: 246
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40d2ee0d949cc61e0800000000000000
+      internalID: -2203164798815949564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_80
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 366
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cdc997275d1e64e0800000000000000
+      internalID: -1986618125460058687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_81
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 333
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1806c88e2846adcc0800000000000000
+      internalID: -3685522831639289727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_82
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 141
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3758d7efeb9a43ee0800000000000000
+      internalID: -1282213356115229325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_83
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 12
+        width: 187
+        height: 347
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1d251198b72d370800000000000000
+      internalID: 8345868888102326706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_84
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 265
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9090e3407f1a2de0800000000000000
+      internalID: -1357237770663194469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_85
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 11
+        width: 119
+        height: 348
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fba96544f0729d7d0800000000000000
+      internalID: -2893238339084313921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_86
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 318
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a96a815da732c0320800000000000000
+      internalID: 2525432501516150426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_87
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 327
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af6d835e2f0e0a10800000000000000
+      internalID: 1877454786304765858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_88
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 319
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17c30759b15fada10800000000000000
+      internalID: 1935128488729132145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_89
+      rect:
+        serializedVersion: 2
+        x: 814
+        y: 157
+        width: 17
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 271981c4da78a56a0800000000000000
+      internalID: -6459701537133784718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_90
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 134
+        width: 23
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e70a08903837ccb0800000000000000
+      internalID: -4843841092853299223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_91
+      rect:
+        serializedVersion: 2
+        x: 846
+        y: 351
+        width: 19
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45affbb151c2fe50800000000000000
+      internalID: 6841743340719809870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_92
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 293
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 440d35cf78d006b50800000000000000
+      internalID: 6584277532920762436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_93
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 254
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17f6d006afea876c0800000000000000
+      internalID: -4145371066617991311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_94
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 279
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e8321fba50d9e390800000000000000
+      internalID: -7788464992389285663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_95
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 271
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477165739d4b166e0800000000000000
+      internalID: -1845995527215900812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_96
+      rect:
+        serializedVersion: 2
+        x: 880
+        y: 157
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e107fbfdee6fc4c0800000000000000
+      internalID: -4265068353682996760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_97
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 0
+        width: 101
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5064d93b2dc616500800000000000000
+      internalID: 387710695142934021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_98
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 141
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 608be8ffa7deb1860800000000000000
+      internalID: 7501850716845029382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_99
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 135
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eaee85781dc98720800000000000000
+      internalID: 2849033744223759075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_100
+      rect:
+        serializedVersion: 2
+        x: 894
+        y: 61
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd267ab875ec28900800000000000000
+      internalID: 685336968714216159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse Character model_101
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 47
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16c024ac2b11c54d0800000000000000
+      internalID: -3144618980216271775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Horse Character model_0: -7467967969078635462
+      Horse Character model_1: 7862522935332708501
+      Horse Character model_10: -4426107220538354129
+      Horse Character model_100: 685336968714216159
+      Horse Character model_101: -3144618980216271775
+      Horse Character model_11: 5094057997584114363
+      Horse Character model_12: 7922693380486380737
+      Horse Character model_13: 740662414901445070
+      Horse Character model_14: -5344053456413245218
+      Horse Character model_15: 4971194253901374616
+      Horse Character model_16: 1209262512251079463
+      Horse Character model_17: -6126999189000141543
+      Horse Character model_18: -6649762971608068984
+      Horse Character model_19: 5978526386856031945
+      Horse Character model_2: 4239997370793923612
+      Horse Character model_20: -1800279426444496957
+      Horse Character model_21: 5742445346762868594
+      Horse Character model_22: -8501118358250177168
+      Horse Character model_23: -8008469547592267844
+      Horse Character model_24: -8160407715884017072
+      Horse Character model_25: -5891866917740283935
+      Horse Character model_26: 5496371389025561355
+      Horse Character model_27: -2376568808221380317
+      Horse Character model_28: 7080348815855323364
+      Horse Character model_29: 2109618067650448893
+      Horse Character model_3: 4200433818751562617
+      Horse Character model_30: -6137150601851085335
+      Horse Character model_31: -2655681651900773050
+      Horse Character model_32: 6218507723944059723
+      Horse Character model_33: -198469590597735782
+      Horse Character model_34: -7928135357004732917
+      Horse Character model_35: 7773408566888422979
+      Horse Character model_36: -7863423352296311606
+      Horse Character model_37: 9016733736269230414
+      Horse Character model_38: -1389857347529910089
+      Horse Character model_39: 4611138854126816817
+      Horse Character model_4: -5661633106722869908
+      Horse Character model_40: 6204382926253104851
+      Horse Character model_41: 4370130341532846877
+      Horse Character model_42: -7945078828845769796
+      Horse Character model_43: 5740892720106492045
+      Horse Character model_44: -6345021346001261405
+      Horse Character model_45: 5617533203269500462
+      Horse Character model_46: -5630845515219922769
+      Horse Character model_47: -7441592204792451124
+      Horse Character model_48: -2162165493389388711
+      Horse Character model_49: 3727739317248939714
+      Horse Character model_5: 4778331861759166328
+      Horse Character model_50: 2233217218887653416
+      Horse Character model_51: 1455771415152741430
+      Horse Character model_52: -6006339690706946152
+      Horse Character model_53: -4056733191481069035
+      Horse Character model_54: -2089416281610831535
+      Horse Character model_55: -6420631964021032558
+      Horse Character model_56: -5143038410509127191
+      Horse Character model_57: -3242575109056363619
+      Horse Character model_58: -4623370281476019099
+      Horse Character model_59: 8232651559233631734
+      Horse Character model_6: -6485125356621010087
+      Horse Character model_60: 3473826362703512320
+      Horse Character model_61: 3155930903350811078
+      Horse Character model_62: 2736772027285150331
+      Horse Character model_63: -7030120358163498832
+      Horse Character model_64: 7737460316992111822
+      Horse Character model_65: -4272454107330023486
+      Horse Character model_66: -7343849793640508396
+      Horse Character model_67: -3781646076158641831
+      Horse Character model_68: -5547301254520062719
+      Horse Character model_69: -1026345803163407086
+      Horse Character model_7: -1240123900588063386
+      Horse Character model_70: -1645004331679828008
+      Horse Character model_71: -3893362811034356549
+      Horse Character model_72: -2227097937796147444
+      Horse Character model_73: 11496514162725104
+      Horse Character model_74: 1733284480129585038
+      Horse Character model_75: -1377050007311895629
+      Horse Character model_76: -4893689951821781764
+      Horse Character model_77: -2215027610457128296
+      Horse Character model_78: -5536272499988364204
+      Horse Character model_79: -2203164798815949564
+      Horse Character model_8: -3519965863382811642
+      Horse Character model_80: -1986618125460058687
+      Horse Character model_81: -3685522831639289727
+      Horse Character model_82: -1282213356115229325
+      Horse Character model_83: 8345868888102326706
+      Horse Character model_84: -1357237770663194469
+      Horse Character model_85: -2893238339084313921
+      Horse Character model_86: 2525432501516150426
+      Horse Character model_87: 1877454786304765858
+      Horse Character model_88: 1935128488729132145
+      Horse Character model_89: -6459701537133784718
+      Horse Character model_9: 1846501157739724002
+      Horse Character model_90: -4843841092853299223
+      Horse Character model_91: 6841743340719809870
+      Horse Character model_92: 6584277532920762436
+      Horse Character model_93: -4145371066617991311
+      Horse Character model_94: -7788464992389285663
+      Horse Character model_95: -1845995527215900812
+      Horse Character model_96: -4265068353682996760
+      Horse Character model_97: 387710695142934021
+      Horse Character model_98: 7501850716845029382
+      Horse Character model_99: 2849033744223759075
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1458 @@
+fileFormatVersion: 2
+guid: 94f1fca51d9876f44b505c311bc3f5b7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -969879308745480391
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_0
+  - first:
+      213: 4997609250991835398
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_1
+  - first:
+      213: 8145187638631001844
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_2
+  - first:
+      213: -136710132960148549
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_3
+  - first:
+      213: -1998500082628206988
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_4
+  - first:
+      213: -3580431760729450425
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_5
+  - first:
+      213: 3291709505247430981
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_6
+  - first:
+      213: 5117405638109172251
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_7
+  - first:
+      213: 3523545157265900663
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_8
+  - first:
+      213: 6360522362388647038
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_9
+  - first:
+      213: 5186999968216924387
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_10
+  - first:
+      213: -8542852383588401011
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_11
+  - first:
+      213: 1816814994728311591
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_12
+  - first:
+      213: -3118895788171353736
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_13
+  - first:
+      213: 2760613022640215591
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_14
+  - first:
+      213: -1019020923617461764
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_15
+  - first:
+      213: 4467721305791545356
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_16
+  - first:
+      213: -6169930384254670875
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_17
+  - first:
+      213: -1018255745912453392
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_18
+  - first:
+      213: 7958246595589512182
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_19
+  - first:
+      213: -1887079222723150116
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_20
+  - first:
+      213: -1983956745690080699
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_21
+  - first:
+      213: -5400057321804130061
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_22
+  - first:
+      213: 2205787733808654217
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_23
+  - first:
+      213: 8380384935097555644
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_24
+  - first:
+      213: -5108060851159015905
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_25
+  - first:
+      213: -3420052212394460614
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_26
+  - first:
+      213: 6747357559684973331
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_27
+  - first:
+      213: -1086078832771983452
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_28
+  - first:
+      213: 3600641539925924559
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_29
+  - first:
+      213: 507270825138209943
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_30
+  - first:
+      213: 6762647221862247851
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_31
+  - first:
+      213: 577300911416446382
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_32
+  - first:
+      213: -6770410594748025714
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_33
+  - first:
+      213: -9050411080834729608
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_34
+  - first:
+      213: -3065592964426612140
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_35
+  - first:
+      213: 6588014707577902650
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_36
+  - first:
+      213: -6992221309370162249
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_37
+  - first:
+      213: 2955063945120610284
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_38
+  - first:
+      213: 6773192400711529447
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_39
+  - first:
+      213: 7843792941151600498
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_40
+  - first:
+      213: 2532174464890238167
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_41
+  - first:
+      213: 6478339430994413957
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_42
+  - first:
+      213: -6285896946844264392
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_43
+  - first:
+      213: -6011250600287782441
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_44
+  - first:
+      213: 5281605299440858714
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_45
+  - first:
+      213: 8862610007939703642
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_46
+  - first:
+      213: 3015868240420436048
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_47
+  - first:
+      213: 4005630716410182304
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_48
+  - first:
+      213: 2977829792766959082
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_49
+  - first:
+      213: -4288732841599182387
+    second: Pixel-art_karhunhakkaajan_idle-animaatio_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 24
+        width: 469
+        height: 515
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937693748eb4a82f0800000000000000
+      internalID: -969879308745480391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_1
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 557
+        width: 80
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6090393a2231b5540800000000000000
+      internalID: 4997609250991835398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_2
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 660
+        width: 32
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fee0859005890170800000000000000
+      internalID: 8145187638631001844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_3
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 590
+        width: 188
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb3c6bfbbde4a1ef0800000000000000
+      internalID: -136710132960148549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_4
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 547
+        width: 40
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47e5b5b63c6e344e0800000000000000
+      internalID: -1998500082628206988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_5
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 535
+        width: 238
+        height: 210
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 748d1379840cf4ec0800000000000000
+      internalID: -3580431760729450425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_6
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 543
+        width: 31
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549cc04da508ead20800000000000000
+      internalID: 3291709505247430981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_7
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 23
+        width: 710
+        height: 519
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b12141f805da40740800000000000000
+      internalID: 5117405638109172251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_8
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 541
+        width: 243
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 774c1e8e6a526e030800000000000000
+      internalID: 3523545157265900663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_9
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 549
+        width: 25
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c8a1c936d154850800000000000000
+      internalID: 6360522362388647038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_10
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 549
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e0488b3dfcebf740800000000000000
+      internalID: 5186999968216924387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_11
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 539
+        width: 503
+        height: 238
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d804d93e401b17980800000000000000
+      internalID: -8542852383588401011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_12
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 539
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b526f9c9f963910800000000000000
+      internalID: 1816814994728311591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_13
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 549
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 871a5962ec477b4d0800000000000000
+      internalID: -3118895788171353736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_14
+      rect:
+        serializedVersion: 2
+        x: 1054
+        y: 561
+        width: 41
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72699c0faeaaf4620800000000000000
+      internalID: 2760613022640215591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_15
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 547
+        width: 36
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf937157ed5bbd1f0800000000000000
+      internalID: -1019020923617461764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_16
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 592
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00462b4bd8800e30800000000000000
+      internalID: 4467721305791545356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_17
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 575
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e76c955101006aa0800000000000000
+      internalID: -6169930384254670875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_18
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 589
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f643664bcd6ed1f0800000000000000
+      internalID: -1018255745912453392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_19
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 549
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb13153d1f517e60800000000000000
+      internalID: 7958246595589512182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_20
+      rect:
+        serializedVersion: 2
+        x: 1435
+        y: 610
+        width: 142
+        height: 163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdef092f17fbfc5e0800000000000000
+      internalID: -1887079222723150116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_21
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 535
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54a176be9d19774e0800000000000000
+      internalID: -1983956745690080699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_22
+      rect:
+        serializedVersion: 2
+        x: 1517
+        y: 654
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f81e1ff9742f05b0800000000000000
+      internalID: -5400057321804130061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_23
+      rect:
+        serializedVersion: 2
+        x: 1529
+        y: 654
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9872493d1488c9e10800000000000000
+      internalID: 2205787733808654217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_24
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 517
+        width: 100
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba568182bb1d4470800000000000000
+      internalID: 8380384935097555644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_25
+      rect:
+        serializedVersion: 2
+        x: 1610
+        y: 606
+        width: 100
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e569338b58c19b0800000000000000
+      internalID: -5108060851159015905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_26
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 545
+        width: 22
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a70fe02a88980d0800000000000000
+      internalID: -3420052212394460614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_27
+      rect:
+        serializedVersion: 2
+        x: 1707
+        y: 549
+        width: 253
+        height: 226
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 313c19593fd63ad50800000000000000
+      internalID: 6747357559684973331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_28
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 272
+        width: 24
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a71e8e4e097de0f0800000000000000
+      internalID: -1086078832771983452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_29
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 266
+        width: 199
+        height: 254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcadcce476c08f130800000000000000
+      internalID: 3600641539925924559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_30
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 271
+        width: 37
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7944849b0203a0700800000000000000
+      internalID: 507270825138209943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_31
+      rect:
+        serializedVersion: 2
+        x: 1184
+        y: 252
+        width: 206
+        height: 274
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bada16871dfb9dd50800000000000000
+      internalID: 6762647221862247851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_32
+      rect:
+        serializedVersion: 2
+        x: 1384
+        y: 274
+        width: 199
+        height: 244
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead8c79ce1cf20800800000000000000
+      internalID: 577300911416446382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_33
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 304
+        width: 203
+        height: 202
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84b08c6f6baa02a0800000000000000
+      internalID: -6770410594748025714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_34
+      rect:
+        serializedVersion: 2
+        x: 1660
+        y: 272
+        width: 23
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8793697b21b766280800000000000000
+      internalID: -9050411080834729608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_35
+      rect:
+        serializedVersion: 2
+        x: 1669
+        y: 33
+        width: 314
+        height: 500
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4524a69e073d475d0800000000000000
+      internalID: -3065592964426612140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_36
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 201
+        width: 14
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a36da34c8745d6b50800000000000000
+      internalID: 6588014707577902650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_37
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 220
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b32318f3c3a6fe90800000000000000
+      internalID: -6992221309370162249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_38
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 211
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce77a71600f720920800000000000000
+      internalID: 2955063945120610284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_39
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 225
+        width: 20
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e339cf3a963ffd50800000000000000
+      internalID: 6773192400711529447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_40
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 225
+        width: 17
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27fbe0d2f10cadc60800000000000000
+      internalID: 7843792941151600498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_41
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 153
+        width: 77
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4f8118247142320800000000000000
+      internalID: 2532174464890238167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_42
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 213
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58904d6836fa7e950800000000000000
+      internalID: 6478339430994413957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_43
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 195
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83892ace70204c8a0800000000000000
+      internalID: -6285896946844264392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_44
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 179
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d93ef19d6fb39ca0800000000000000
+      internalID: -6011250600287782441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_45
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 177
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a563ef469080c4940800000000000000
+      internalID: 5281605299440858714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_46
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 177
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a53611a98d05efa70800000000000000
+      internalID: 8862610007939703642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_47
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 176
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05874a79f248ad920800000000000000
+      internalID: 3015868240420436048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_48
+      rect:
+        serializedVersion: 2
+        x: 1302
+        y: 60
+        width: 94
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aab501f9ebd69730800000000000000
+      internalID: 4005630716410182304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_49
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 141
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed13775b60635920800000000000000
+      internalID: 2977829792766959082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel-art_karhunhakkaajan_idle-animaatio_50
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 88
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9dde7043c5b74c0800000000000000
+      internalID: -4288732841599182387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pixel-art_karhunhakkaajan_idle-animaatio_0: -969879308745480391
+      Pixel-art_karhunhakkaajan_idle-animaatio_1: 4997609250991835398
+      Pixel-art_karhunhakkaajan_idle-animaatio_10: 5186999968216924387
+      Pixel-art_karhunhakkaajan_idle-animaatio_11: -8542852383588401011
+      Pixel-art_karhunhakkaajan_idle-animaatio_12: 1816814994728311591
+      Pixel-art_karhunhakkaajan_idle-animaatio_13: -3118895788171353736
+      Pixel-art_karhunhakkaajan_idle-animaatio_14: 2760613022640215591
+      Pixel-art_karhunhakkaajan_idle-animaatio_15: -1019020923617461764
+      Pixel-art_karhunhakkaajan_idle-animaatio_16: 4467721305791545356
+      Pixel-art_karhunhakkaajan_idle-animaatio_17: -6169930384254670875
+      Pixel-art_karhunhakkaajan_idle-animaatio_18: -1018255745912453392
+      Pixel-art_karhunhakkaajan_idle-animaatio_19: 7958246595589512182
+      Pixel-art_karhunhakkaajan_idle-animaatio_2: 8145187638631001844
+      Pixel-art_karhunhakkaajan_idle-animaatio_20: -1887079222723150116
+      Pixel-art_karhunhakkaajan_idle-animaatio_21: -1983956745690080699
+      Pixel-art_karhunhakkaajan_idle-animaatio_22: -5400057321804130061
+      Pixel-art_karhunhakkaajan_idle-animaatio_23: 2205787733808654217
+      Pixel-art_karhunhakkaajan_idle-animaatio_24: 8380384935097555644
+      Pixel-art_karhunhakkaajan_idle-animaatio_25: -5108060851159015905
+      Pixel-art_karhunhakkaajan_idle-animaatio_26: -3420052212394460614
+      Pixel-art_karhunhakkaajan_idle-animaatio_27: 6747357559684973331
+      Pixel-art_karhunhakkaajan_idle-animaatio_28: -1086078832771983452
+      Pixel-art_karhunhakkaajan_idle-animaatio_29: 3600641539925924559
+      Pixel-art_karhunhakkaajan_idle-animaatio_3: -136710132960148549
+      Pixel-art_karhunhakkaajan_idle-animaatio_30: 507270825138209943
+      Pixel-art_karhunhakkaajan_idle-animaatio_31: 6762647221862247851
+      Pixel-art_karhunhakkaajan_idle-animaatio_32: 577300911416446382
+      Pixel-art_karhunhakkaajan_idle-animaatio_33: -6770410594748025714
+      Pixel-art_karhunhakkaajan_idle-animaatio_34: -9050411080834729608
+      Pixel-art_karhunhakkaajan_idle-animaatio_35: -3065592964426612140
+      Pixel-art_karhunhakkaajan_idle-animaatio_36: 6588014707577902650
+      Pixel-art_karhunhakkaajan_idle-animaatio_37: -6992221309370162249
+      Pixel-art_karhunhakkaajan_idle-animaatio_38: 2955063945120610284
+      Pixel-art_karhunhakkaajan_idle-animaatio_39: 6773192400711529447
+      Pixel-art_karhunhakkaajan_idle-animaatio_4: -1998500082628206988
+      Pixel-art_karhunhakkaajan_idle-animaatio_40: 7843792941151600498
+      Pixel-art_karhunhakkaajan_idle-animaatio_41: 2532174464890238167
+      Pixel-art_karhunhakkaajan_idle-animaatio_42: 6478339430994413957
+      Pixel-art_karhunhakkaajan_idle-animaatio_43: -6285896946844264392
+      Pixel-art_karhunhakkaajan_idle-animaatio_44: -6011250600287782441
+      Pixel-art_karhunhakkaajan_idle-animaatio_45: 5281605299440858714
+      Pixel-art_karhunhakkaajan_idle-animaatio_46: 8862610007939703642
+      Pixel-art_karhunhakkaajan_idle-animaatio_47: 3015868240420436048
+      Pixel-art_karhunhakkaajan_idle-animaatio_48: 4005630716410182304
+      Pixel-art_karhunhakkaajan_idle-animaatio_49: 2977829792766959082
+      Pixel-art_karhunhakkaajan_idle-animaatio_5: -3580431760729450425
+      Pixel-art_karhunhakkaajan_idle-animaatio_50: -4288732841599182387
+      Pixel-art_karhunhakkaajan_idle-animaatio_6: 3291709505247430981
+      Pixel-art_karhunhakkaajan_idle-animaatio_7: 5117405638109172251
+      Pixel-art_karhunhakkaajan_idle-animaatio_8: 3523545157265900663
+      Pixel-art_karhunhakkaajan_idle-animaatio_9: 6360522362388647038
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
