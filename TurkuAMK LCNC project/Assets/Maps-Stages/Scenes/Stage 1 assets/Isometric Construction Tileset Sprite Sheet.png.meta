@@ -1,0 +1,1016 @@
+fileFormatVersion: 2
+guid: 9d8de501f9f37d54cbd36a9e7c540f72
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2463778775651063466
+    second: Isometric Construction Tileset Sprite Sheet_0
+  - first:
+      213: -6274338217534516979
+    second: Isometric Construction Tileset Sprite Sheet_1
+  - first:
+      213: 4803785546363317985
+    second: Isometric Construction Tileset Sprite Sheet_2
+  - first:
+      213: 406979906589394909
+    second: Isometric Construction Tileset Sprite Sheet_3
+  - first:
+      213: 160975688423764784
+    second: Isometric Construction Tileset Sprite Sheet_4
+  - first:
+      213: -4642296775213933876
+    second: Isometric Construction Tileset Sprite Sheet_5
+  - first:
+      213: -3000728975379256379
+    second: Isometric Construction Tileset Sprite Sheet_6
+  - first:
+      213: 235267242407854005
+    second: Isometric Construction Tileset Sprite Sheet_7
+  - first:
+      213: -8777242047802845059
+    second: Isometric Construction Tileset Sprite Sheet_8
+  - first:
+      213: 9041612798282725395
+    second: Isometric Construction Tileset Sprite Sheet_9
+  - first:
+      213: 1760573074441026287
+    second: Isometric Construction Tileset Sprite Sheet_10
+  - first:
+      213: 9029929253603853330
+    second: Isometric Construction Tileset Sprite Sheet_11
+  - first:
+      213: -705450806679506689
+    second: Isometric Construction Tileset Sprite Sheet_12
+  - first:
+      213: 8853388868107105095
+    second: Isometric Construction Tileset Sprite Sheet_13
+  - first:
+      213: 2183852932919334485
+    second: Isometric Construction Tileset Sprite Sheet_14
+  - first:
+      213: -7291155582446870978
+    second: Isometric Construction Tileset Sprite Sheet_15
+  - first:
+      213: -150127448130945567
+    second: Isometric Construction Tileset Sprite Sheet_16
+  - first:
+      213: -6303489616016799844
+    second: Isometric Construction Tileset Sprite Sheet_17
+  - first:
+      213: -1890693306207850301
+    second: Isometric Construction Tileset Sprite Sheet_18
+  - first:
+      213: -3590491931102114417
+    second: Isometric Construction Tileset Sprite Sheet_19
+  - first:
+      213: -7916470590675821307
+    second: Isometric Construction Tileset Sprite Sheet_20
+  - first:
+      213: -6904783780024069650
+    second: Isometric Construction Tileset Sprite Sheet_21
+  - first:
+      213: -7921379243878262565
+    second: Isometric Construction Tileset Sprite Sheet_22
+  - first:
+      213: 6903397387833014583
+    second: Isometric Construction Tileset Sprite Sheet_23
+  - first:
+      213: -3010342835706980619
+    second: Isometric Construction Tileset Sprite Sheet_24
+  - first:
+      213: -2375658404287108647
+    second: Isometric Construction Tileset Sprite Sheet_25
+  - first:
+      213: -2295359373254414991
+    second: Isometric Construction Tileset Sprite Sheet_26
+  - first:
+      213: -605491716423809157
+    second: Isometric Construction Tileset Sprite Sheet_27
+  - first:
+      213: -7642311358875855085
+    second: Isometric Construction Tileset Sprite Sheet_28
+  - first:
+      213: -5544568398350723269
+    second: Isometric Construction Tileset Sprite Sheet_29
+  - first:
+      213: -1761133952113303577
+    second: Isometric Construction Tileset Sprite Sheet_30
+  - first:
+      213: 2309446076929830331
+    second: Isometric Construction Tileset Sprite Sheet_31
+  - first:
+      213: 74514654270447309
+    second: Isometric Construction Tileset Sprite Sheet_32
+  - first:
+      213: -8505970044965606437
+    second: Isometric Construction Tileset Sprite Sheet_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 519
+        width: 303
+        height: 469
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa614d72eb9113220800000000000000
+      internalID: 2463778775651063466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 953
+        width: 77
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01923f42a21de8a0800000000000000
+      internalID: -6274338217534516979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 993
+        width: 23
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee242cb0897aa240800000000000000
+      internalID: 4803785546363317985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 859
+        width: 131
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd78bfa9112e5a500800000000000000
+      internalID: 406979906589394909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 1009
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033f8f52986eb3200800000000000000
+      internalID: 160975688423764784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 1001
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca9e6bcdaf339fb0800000000000000
+      internalID: -4642296775213933876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 1005
+        width: 39
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb2c4b35e44b56d0800000000000000
+      internalID: -3000728975379256379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 1001
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf710b7f46d34300800000000000000
+      internalID: 235267242407854005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 977
+        width: 127
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78d6118cd8f03680800000000000000
+      internalID: -8777242047802845059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 849
+        width: 209
+        height: 167
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318744e7fe24a7d70800000000000000
+      internalID: 9041612798282725395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 879
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feabc2f12efce6810800000000000000
+      internalID: 1760573074441026287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 717
+        y: 879
+        width: 22
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21447f340d0c05d70800000000000000
+      internalID: 9029929253603853330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 904
+        width: 15
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0fa5d9a3cb536f0800000000000000
+      internalID: -705450806679506689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 877
+        width: 11
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 743fbeda44e8dda70800000000000000
+      internalID: 8853388868107105095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 847
+        width: 601
+        height: 175
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5561a540caa9e4e10800000000000000
+      internalID: 2183852932919334485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 39
+        width: 306
+        height: 463
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ed522c0ac90da90800000000000000
+      internalID: -7291155582446870978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 473
+        width: 290
+        height: 351
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ed7e1f91e3aaedf0800000000000000
+      internalID: -150127448130945567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 382
+        y: 487
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9784ff67918588a0800000000000000
+      internalID: -6303489616016799844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 0
+        width: 303
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c0b5409478e2c5e0800000000000000
+      internalID: -1890693306207850301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 485
+        width: 300
+        height: 351
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d80c5ac920c2ec0800000000000000
+      internalID: -3590491931102114417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 494
+        width: 299
+        height: 342
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50dd0f7e0fb032290800000000000000
+      internalID: -7916470590675821307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 0
+        width: 599
+        height: 498
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee159c43cb74d20a0800000000000000
+      internalID: -6904783780024069650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 471
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd8db750c8b911290800000000000000
+      internalID: -7921379243878262565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 538
+        width: 295
+        height: 296
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7397525395bcdcf50800000000000000
+      internalID: 6903397387833014583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 487
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f61b81f32d1936d0800000000000000
+      internalID: -3010342835706980619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 79
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d9abc0a447f70fd0800000000000000
+      internalID: -2375658404287108647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 77
+        width: 307
+        height: 391
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17dae45bfce3520e0800000000000000
+      internalID: -2295359373254414991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 1270
+        y: 81
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b770e10fd7cd897f0800000000000000
+      internalID: -605491716423809157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 85
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 317954f4f4e01f590800000000000000
+      internalID: -7642311358875855085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 1422
+        y: 97
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b37d2770b6cbd03b0800000000000000
+      internalID: -5544568398350723269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 97
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef186e50023f87e0800000000000000
+      internalID: -1761133952113303577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 63
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbd625398fccc0020800000000000000
+      internalID: 2309446076929830331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 15
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dced95aeeaab80100800000000000000
+      internalID: 74514654270447309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Isometric Construction Tileset Sprite Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 21
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdb26b78f49b4f980800000000000000
+      internalID: -8505970044965606437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Isometric Construction Tileset Sprite Sheet_0: 2463778775651063466
+      Isometric Construction Tileset Sprite Sheet_1: -6274338217534516979
+      Isometric Construction Tileset Sprite Sheet_10: 1760573074441026287
+      Isometric Construction Tileset Sprite Sheet_11: 9029929253603853330
+      Isometric Construction Tileset Sprite Sheet_12: -705450806679506689
+      Isometric Construction Tileset Sprite Sheet_13: 8853388868107105095
+      Isometric Construction Tileset Sprite Sheet_14: 2183852932919334485
+      Isometric Construction Tileset Sprite Sheet_15: -7291155582446870978
+      Isometric Construction Tileset Sprite Sheet_16: -150127448130945567
+      Isometric Construction Tileset Sprite Sheet_17: -6303489616016799844
+      Isometric Construction Tileset Sprite Sheet_18: -1890693306207850301
+      Isometric Construction Tileset Sprite Sheet_19: -3590491931102114417
+      Isometric Construction Tileset Sprite Sheet_2: 4803785546363317985
+      Isometric Construction Tileset Sprite Sheet_20: -7916470590675821307
+      Isometric Construction Tileset Sprite Sheet_21: -6904783780024069650
+      Isometric Construction Tileset Sprite Sheet_22: -7921379243878262565
+      Isometric Construction Tileset Sprite Sheet_23: 6903397387833014583
+      Isometric Construction Tileset Sprite Sheet_24: -3010342835706980619
+      Isometric Construction Tileset Sprite Sheet_25: -2375658404287108647
+      Isometric Construction Tileset Sprite Sheet_26: -2295359373254414991
+      Isometric Construction Tileset Sprite Sheet_27: -605491716423809157
+      Isometric Construction Tileset Sprite Sheet_28: -7642311358875855085
+      Isometric Construction Tileset Sprite Sheet_29: -5544568398350723269
+      Isometric Construction Tileset Sprite Sheet_3: 406979906589394909
+      Isometric Construction Tileset Sprite Sheet_30: -1761133952113303577
+      Isometric Construction Tileset Sprite Sheet_31: 2309446076929830331
+      Isometric Construction Tileset Sprite Sheet_32: 74514654270447309
+      Isometric Construction Tileset Sprite Sheet_33: -8505970044965606437
+      Isometric Construction Tileset Sprite Sheet_4: 160975688423764784
+      Isometric Construction Tileset Sprite Sheet_5: -4642296775213933876
+      Isometric Construction Tileset Sprite Sheet_6: -3000728975379256379
+      Isometric Construction Tileset Sprite Sheet_7: 235267242407854005
+      Isometric Construction Tileset Sprite Sheet_8: -8777242047802845059
+      Isometric Construction Tileset Sprite Sheet_9: 9041612798282725395
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
