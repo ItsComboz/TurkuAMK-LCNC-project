@@ -1,0 +1,613 @@
+fileFormatVersion: 2
+guid: 7074a25cd148c1d458d2636ba8607512
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6667400357551157122
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_0
+  - first:
+      213: 3901494558835897431
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_1
+  - first:
+      213: -742791323055090578
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_2
+  - first:
+      213: 1175392854802152830
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_3
+  - first:
+      213: -4035771313673879044
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_4
+  - first:
+      213: 1833040350158645558
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_5
+  - first:
+      213: -5590970961348334185
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_6
+  - first:
+      213: 7640930952822174070
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_7
+  - first:
+      213: -8026579943614382966
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_8
+  - first:
+      213: -3116269095880539062
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_9
+  - first:
+      213: 2373552596395821984
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_10
+  - first:
+      213: 1202151850084989893
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_11
+  - first:
+      213: 6500672508060737693
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_12
+  - first:
+      213: -4896324978908807783
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_13
+  - first:
+      213: -1466084956121041788
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_14
+  - first:
+      213: 6138635664167401915
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_15
+  - first:
+      213: -5663485564814567923
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_16
+  - first:
+      213: -2130601404454103484
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_17
+  - first:
+      213: 7537171549858352561
+    second: Pikselitaiteen_maa-_ja_aita-tilesetti_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 393
+        width: 1972
+        height: 387
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e70d9d043b2a873a0800000000000000
+      internalID: -6667400357551157122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_1
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 365
+        width: 1165
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754788851a4e42630800000000000000
+      internalID: 3901494558835897431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_2
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 466
+        width: 35
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e641f072a3311b5f0800000000000000
+      internalID: -742791323055090578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 466
+        width: 37
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7db30ee295df4010800000000000000
+      internalID: 1175392854802152830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_4
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 466
+        width: 40
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1c1c56f5f0ef7c0800000000000000
+      internalID: -4035771313673879044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_5
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 428
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 639e9229c74407910800000000000000
+      internalID: 1833040350158645558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_6
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 438
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79dee4b6881e862b0800000000000000
+      internalID: -5590970961348334185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_7
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 428
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671b04cd73a0a0a60800000000000000
+      internalID: 7640930952822174070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_8
+      rect:
+        serializedVersion: 2
+        x: 1247
+        y: 422
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8cf693611cdb9090800000000000000
+      internalID: -8026579943614382966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_9
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 418
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44438b94c9c0c4d0800000000000000
+      internalID: -3116269095880539062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_10
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 467
+        width: 27
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab01e3c28d80f020800000000000000
+      internalID: 2373552596395821984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_11
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 0
+        width: 1188
+        height: 364
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cbf4660db6eea010800000000000000
+      internalID: 1202151850084989893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_12
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 45
+        width: 132
+        height: 329
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90ab1c3437073a50800000000000000
+      internalID: 6500672508060737693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_13
+      rect:
+        serializedVersion: 2
+        x: 1421
+        y: 46
+        width: 128
+        height: 327
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99db44f9f52cc0cb0800000000000000
+      internalID: -4896324978908807783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_14
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 35
+        width: 202
+        height: 337
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4847cd3008b67abe0800000000000000
+      internalID: -1466084956121041788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_15
+      rect:
+        serializedVersion: 2
+        x: 1779
+        y: 46
+        width: 189
+        height: 313
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb9fd38dc90d03550800000000000000
+      internalID: 6138635664167401915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_16
+      rect:
+        serializedVersion: 2
+        x: 1779
+        y: 164
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06dcae92e14761b0800000000000000
+      internalID: -5663485564814567923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_17
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 41
+        width: 160
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4469091af459e62e0800000000000000
+      internalID: -2130601404454103484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pikselitaiteen_maa-_ja_aita-tilesetti_18
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 23
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bdcc784799699860800000000000000
+      internalID: 7537171549858352561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Pikselitaiteen_maa-_ja_aita-tilesetti_0: -6667400357551157122
+      Pikselitaiteen_maa-_ja_aita-tilesetti_1: 3901494558835897431
+      Pikselitaiteen_maa-_ja_aita-tilesetti_10: 2373552596395821984
+      Pikselitaiteen_maa-_ja_aita-tilesetti_11: 1202151850084989893
+      Pikselitaiteen_maa-_ja_aita-tilesetti_12: 6500672508060737693
+      Pikselitaiteen_maa-_ja_aita-tilesetti_13: -4896324978908807783
+      Pikselitaiteen_maa-_ja_aita-tilesetti_14: -1466084956121041788
+      Pikselitaiteen_maa-_ja_aita-tilesetti_15: 6138635664167401915
+      Pikselitaiteen_maa-_ja_aita-tilesetti_16: -5663485564814567923
+      Pikselitaiteen_maa-_ja_aita-tilesetti_17: -2130601404454103484
+      Pikselitaiteen_maa-_ja_aita-tilesetti_18: 7537171549858352561
+      Pikselitaiteen_maa-_ja_aita-tilesetti_2: -742791323055090578
+      Pikselitaiteen_maa-_ja_aita-tilesetti_3: 1175392854802152830
+      Pikselitaiteen_maa-_ja_aita-tilesetti_4: -4035771313673879044
+      Pikselitaiteen_maa-_ja_aita-tilesetti_5: 1833040350158645558
+      Pikselitaiteen_maa-_ja_aita-tilesetti_6: -5590970961348334185
+      Pikselitaiteen_maa-_ja_aita-tilesetti_7: 7640930952822174070
+      Pikselitaiteen_maa-_ja_aita-tilesetti_8: -8026579943614382966
+      Pikselitaiteen_maa-_ja_aita-tilesetti_9: -3116269095880539062
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
