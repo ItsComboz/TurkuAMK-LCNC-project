@@ -7,13 +7,17 @@ using Unity.WebRTC;
 public class P2P : MonoBehaviour
 {
     private RTCPeerConnection connection;
+<<<<<<< HEAD
     private RTCDataChannel channel;
 
     public event Action<byte[]> Message;
+=======
+>>>>>>> 1563aac1371d6a83dd3bef084f2a0bf305e6d20c
 
     void Start()
     {
         connection = new RTCPeerConnection();
+<<<<<<< HEAD
 
         connection.OnDataChannel = dataChannel =>
         {
@@ -42,6 +46,14 @@ public class P2P : MonoBehaviour
             throw new Exception(setLocalOperation.Error.message);
 
         return JsonUtility.ToJson(offer);
+=======
+    }
+
+    void OnDestroy()
+    {
+        connection?.Close();
+        connection?.Dispose();
+>>>>>>> 1563aac1371d6a83dd3bef084f2a0bf305e6d20c
     }
 
     public async Task<string> AcceptOffer(string serializedOffer)
