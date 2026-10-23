@@ -1,16 +1,18 @@
 using UnityEngine;
+using Unity.WebRTC;
 
 public class p2p : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private RTCPeerConnection connection;
+
     void Start()
     {
-        
+        connection = new RTCPeerConnection();
     }
 
-    // Update is called once per frame
-    void Update()
+    void OnDestroy()
     {
-        
+        connection?.Close();
+        connection?.Dispose();
     }
 }
