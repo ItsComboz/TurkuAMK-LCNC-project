@@ -279,8 +279,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1906794898}
   - component: {fileID: 1906794897}
+  - component: {fileID: 1906794899}
   m_Layer: 0
-  m_Name: P2PObject
+  m_Name: MainGameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -313,6 +314,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1906794899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906794896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1581c287318275240aadccd71d8f1d61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::main
+  createOfferButton: {fileID: 0}
+  acceptOfferButton: {fileID: 0}
+  acceptAnswerButton: {fileID: 0}
+  sendButton: {fileID: 0}
+  offerInput: {fileID: 0}
+  answerInput: {fileID: 0}
+  messageInput: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
