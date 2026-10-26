@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4119024896749216474}
   - component: {fileID: 3464294789336467373}
-  - component: {fileID: 8017736336265378679}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -27,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 7500441716368160721}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.11, y: -0.16068, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -46,20 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0145d17d6a6c2f4468c41bbd630a4c5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 100
---- !u!114 &8017736336265378679
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7500441716368160721}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ba2ddc704255e1458f74c0c4ad89314, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerConfig
-  MovementSpeed: 50
+  moveSpeed: 20
 --- !u!1 &8954969299904860011
 GameObject:
   m_ObjectHideFlags: 0
@@ -86,7 +72,7 @@ Transform:
   m_GameObject: {fileID: 8954969299904860011}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.49955, y: 0.43065, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
