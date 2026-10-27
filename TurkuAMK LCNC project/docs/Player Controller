@@ -1,0 +1,6 @@
+
+Asked AI to generate "Simple player controller"
+    - Outcome was "Functional" but needed litle bit of tweaking to work as intended. Mainly had to make the script easyly adjustable
+
+Asked AI to generate: "I have a moving player character in 2D, I want camera to follow the player with a slight delay. How?"
+    Resultedly came out a funcitonal camera follow script that's follow speed can be adjusted
