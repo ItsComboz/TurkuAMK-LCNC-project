@@ -1,21 +1,13 @@
 using UnityEngine;
 
-public class EnemyAI : MonoBehaviour
+public class EnemyMovement : MonoBehaviour
 {
     [Header("Movement")]
     public float moveSpeed = 2f;
     public float stoppingDistance = 0.8f;
 
-    [Header("Attack")]
-    public int attackDamage = 10;
-    public float attackRange = 1f;
-    public float attackCooldown = 1.5f;
-
     private Transform player;
-    private PlayerHealth playerHealth;
     private Rigidbody2D rb;
-
-    private float nextAttackTime;
 
     void Start()
     {
@@ -27,9 +19,6 @@ public class EnemyAI : MonoBehaviour
         if (playerObject != null)
         {
             player = playerObject.transform;
-
-            playerHealth =
-                playerObject.GetComponent<PlayerHealth>();
         }
     }
 
@@ -46,7 +35,6 @@ public class EnemyAI : MonoBehaviour
         Vector2 direction =
             ((Vector2)player.position - rb.position).normalized;
 
-        // Chase the player
         if (distance > stoppingDistance)
         {
             Vector2 newPosition =
@@ -54,27 +42,6 @@ public class EnemyAI : MonoBehaviour
                 direction * moveSpeed * Time.fixedDeltaTime;
 
             rb.MovePosition(newPosition);
-        }
-
-        // Attack the player
-        if (distance <= attackRange)
-        {
-            Attack();
-        }
-    }
-
-    void Attack()
-    {
-        if (Time.time < nextAttackTime)
-            return;
-
-        nextAttackTime = Time.time + attackCooldown;
-
-        if (playerHealth != null)
-        {
-            playerHealth.TakeDamage(attackDamage);
-
-            Debug.Log("Enemy attacked player!");
         }
     }
 }
