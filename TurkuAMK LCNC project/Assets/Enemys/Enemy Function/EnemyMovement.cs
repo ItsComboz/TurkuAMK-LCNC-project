@@ -8,6 +8,12 @@ public class EnemyMovement : MonoBehaviour
 
     private Transform player;
     private Rigidbody2D rb;
+    [Header("Knockback")]
+    public float knockbackDuration = 0.2f;
+    public float knockbackSpeed = 8f;
+
+    private Vector2 knockbackDirection;
+    private float knockbackTimer;
 
     void Start()
     {
@@ -24,6 +30,16 @@ public class EnemyMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (knockbackTimer > 0f)
+        {
+            rb.MovePosition(
+                rb.position +
+                knockbackDirection * knockbackSpeed * Time.fixedDeltaTime
+            );
+
+            knockbackTimer -= Time.fixedDeltaTime;
+            return;
+        }
         if (player == null || !player.gameObject.activeInHierarchy)
             return;
 
@@ -43,5 +59,10 @@ public class EnemyMovement : MonoBehaviour
 
             rb.MovePosition(newPosition);
         }
+    }
+    public void Knockback(Vector2 direction)
+    {
+        knockbackDirection = direction.normalized;
+        knockbackTimer = knockbackDuration;
     }
 }

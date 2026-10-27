@@ -22,6 +22,20 @@ public class EnemyHealth : MonoBehaviour
         {
             Die();
         }
+        EnemyMovement movement = GetComponent<EnemyMovement>();
+
+        if (movement != null)
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+            if (player != null)
+            {
+                Vector2 direction =
+                    (transform.position - player.transform.position).normalized;
+
+                movement.Knockback(direction);
+            }
+        }
     }
 
     void Die()
