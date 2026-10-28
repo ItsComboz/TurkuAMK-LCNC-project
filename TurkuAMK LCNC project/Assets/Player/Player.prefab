@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4119024896749216474}
   - component: {fileID: 3464294789336467373}
+  - component: {fileID: 1423529570945606139}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -46,6 +47,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 20
+--- !u!114 &1423529570945606139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7500441716368160721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5459ac2d40ef8f848a6317fb1c726c49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  hitboxPrefab: {fileID: 774623642914296536, guid: f60474ecd748857419ef193c0f5b3384, type: 3}
+  hitboxDistance: 1
+  hitboxLifetime: 0.2
+  attackCooldown: 1
+  attackDamage: 10
 --- !u!1 &8954969299904860011
 GameObject:
   m_ObjectHideFlags: 0

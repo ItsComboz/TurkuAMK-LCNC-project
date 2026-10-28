@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
   moveSpeed: 2
-  stoppingDistance: 0.8
+  stoppingDistance: 2
   knockbackDuration: 0.2
   knockbackSpeed: 8
 --- !u!1 &4860901447195091146

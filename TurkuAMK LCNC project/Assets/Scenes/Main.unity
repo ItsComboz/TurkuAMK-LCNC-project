@@ -191,8 +191,68 @@ PrefabInstance:
     - {fileID: 8017736336265378679, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7500441716368160721, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2031578329}
   m_SourcePrefab: {fileID: 100100000, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+--- !u!1001 &259876560
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.35866
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.49648
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_Name
+      value: "Enemy_R\xF6iukko"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
 --- !u!1 &1684385783
 GameObject:
   m_ObjectHideFlags: 0
@@ -413,7 +473,7 @@ SpriteRenderer:
   m_SortingOrder: -1
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.18965417, g: 0.7106918, b: 0.13632755, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -502,6 +562,28 @@ MonoBehaviour:
   offerInput: {fileID: 0}
   answerInput: {fileID: 0}
   messageInput: {fileID: 0}
+--- !u!1 &2031578326 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7500441716368160721, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+  m_PrefabInstance: {fileID: 116538850}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2031578329
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2031578326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5459ac2d40ef8f848a6317fb1c726c49, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  hitboxPrefab: {fileID: 774623642914296536, guid: f60474ecd748857419ef193c0f5b3384, type: 3}
+  hitboxDistance: 1
+  hitboxLifetime: 0.2
+  attackCooldown: 1
+  attackDamage: 25
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -510,3 +592,4 @@ SceneRoots:
   - {fileID: 116538850}
   - {fileID: 1684385787}
   - {fileID: 1888542783}
+  - {fileID: 259876560}

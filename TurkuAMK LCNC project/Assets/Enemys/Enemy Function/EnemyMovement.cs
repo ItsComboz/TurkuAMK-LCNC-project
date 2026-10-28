@@ -4,7 +4,7 @@ public class EnemyMovement : MonoBehaviour
 {
     [Header("Movement")]
     public float moveSpeed = 2f;
-    public float stoppingDistance = 0.8f;
+    public float stoppingDistance = 2f;
 
     private Transform player;
     private Rigidbody2D rb;

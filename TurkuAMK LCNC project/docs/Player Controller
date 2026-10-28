@@ -10,3 +10,9 @@ Asked AI to: "I need Local client camera's Target function to be set as Local cl
 
 Asked AI how to implement a distance cap of how far a camera can be from player
     Output was functional addition to scipt that was automaticly added to a script. This output can be adjusted manually from Unity inspector
+
+Asked AI to generate simple directional attack script
+    AI's output was funcional, but needs added features. It already includes prefab slot for attack box that checks if something hits. It dosen't include Attackspeed function currently.
+
+Asked AI to add features: Attackspeed, Detect and damage enemy in HitBox, Attack button hold down
+    Functionalities where automaticly implemented, and function as wanted. These functions variable's can be changed in Unity Editor.
