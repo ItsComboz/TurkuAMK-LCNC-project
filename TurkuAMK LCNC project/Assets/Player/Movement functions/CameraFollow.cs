@@ -6,6 +6,7 @@ public class CameraFollow : MonoBehaviour
     // variable "smoothTime" determines how close or far the camera follows. Bigger number farther, smaller number closer
     [SerializeField] private Transform target;
     [SerializeField] private float smoothTime = 0.3f;
+    [SerializeField] private float maxDistance = 5f;
 
     private Vector3 velocity = Vector3.zero;
 
@@ -26,11 +27,26 @@ public class CameraFollow : MonoBehaviour
             target.position.y,
             transform.position.z); // Keep camera's Z
 
-        transform.position = Vector3.SmoothDamp(
+        Vector3 smoothedPosition = Vector3.SmoothDamp(
             transform.position,
             targetPosition,
             ref velocity,
             smoothTime);
+
+        Vector2 offset = new Vector2(
+            smoothedPosition.x - target.position.x,
+            smoothedPosition.y - target.position.y);
+
+        float distanceLimit = Mathf.Max(0f, maxDistance);
+
+        if (offset.sqrMagnitude > distanceLimit * distanceLimit)
+        {
+            Vector2 cappedOffset = offset.normalized * distanceLimit;
+            smoothedPosition.x = target.position.x + cappedOffset.x;
+            smoothedPosition.y = target.position.y + cappedOffset.y;
+        }
+
+        transform.position = smoothedPosition;
     }
 
     private bool TryAssignLocalPlayer()
