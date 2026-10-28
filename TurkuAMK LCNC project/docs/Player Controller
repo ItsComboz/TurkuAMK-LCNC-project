@@ -4,3 +4,6 @@ Asked AI to generate "Simple player controller"
 
 Asked AI to generate: "I have a moving player character in 2D, I want camera to follow the player with a slight delay. How?"
     Resultedly came out a funcitonal camera follow script that's follow speed can be adjusted
+
+Asked AI to: "I need Local client camera's Target function to be set as Local clients players character when game starts. This is for multiplayer so it needs to work with local camera to local player"
+    AI implemented a solution that sets the camera's target to the local player's character when the game starts. AI implemented the whole feature by itself and it is functional. Yet to be seen if it will work with multiplayer as intended, but the implementation is solid and should work with minor adjustments if needed.   

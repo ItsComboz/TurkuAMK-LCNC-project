@@ -9,8 +9,18 @@ public class CameraFollow : MonoBehaviour
 
     private Vector3 velocity = Vector3.zero;
 
+    private void Start()
+    {
+        TryAssignLocalPlayer();
+    }
+
     private void LateUpdate()
     {
+        if (target == null && !TryAssignLocalPlayer())
+        {
+            return;
+        }
+
         Vector3 targetPosition = new Vector3(
             target.position.x,
             target.position.y,
@@ -23,8 +33,17 @@ public class CameraFollow : MonoBehaviour
             smoothTime);
     }
 
-        // Part of asigning Camera to correct player (Affects both single and multiplayer)
-    public Transform target;
+    private bool TryAssignLocalPlayer()
+    {
+        GameObject localPlayer = GameObject.FindGameObjectWithTag("Player");
+        if (localPlayer == null)
+        {
+            return false;
+        }
+
+        SetTarget(localPlayer.transform);
+        return true;
+    }
 
     public void SetTarget(Transform newTarget)
     {
