@@ -52,6 +52,15 @@ public static class StagePresentationValidation
                         Require(music && music.clip && music.loop && !music.playOnAwake && music.spatialBlend == 0, "Stage music loop");
                         Require(intro != music && intro.clip != music.clip, "Stage intro/music must use separate sources");
                         Require(presentation.GetComponent<CanvasScaler>().referenceResolution == new Vector2(1920, 1080), "Stage UI reference size");
+                        var quit = presentation.GetComponent<StageQuitButton>();
+                        Require(quit, "Stage Quit control missing");
+                        var button = quit.GetComponentsInChildren<Button>().Single();
+                        var quitImage = button.targetGraphic as Image;
+                        Require(quitImage && quitImage.sprite && quitImage.sprite.texture.filterMode == FilterMode.Point,
+                            "Quit sprite/pixel filtering missing");
+                        Require(button.GetComponent<MainMenuButtonHover>() &&
+                            button.GetComponentInParent<Canvas>().sortingOrder == short.MaxValue - 1,
+                            "Quit hover or foreground sorting missing");
                     }
                 }
                 finally { EditorSceneManager.ClosePreviewScene(scene); }

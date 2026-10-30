@@ -406,6 +406,7 @@ GameObject:
   - component: {fileID: 900100002}
   - component: {fileID: 900100003}
   - component: {fileID: 900100004}
+  - component: {fileID: 900100005}
   m_Layer: 5
   m_Name: Stage Presentation
   m_TagString: Untagged
@@ -489,6 +490,26 @@ MonoBehaviour:
   dropDuration: 0.45
   titleFadeDuration: 0.4
   musicFadeDuration: 0.9
+--- !u!114 &900100005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900100000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: e0398a06896c4a12b297f051443ed234, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  quitSprite: {fileID: 4304446102398311253, guid: e84d53e0a0304ec468cc68de07ef9f8f, type: 3}
+  transitionBlurShader: {fileID: 4800000, guid: 845285a1e26c4d138458a0642b5f9e8c, type: 3}
+  pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}
+  clickSound: {fileID: 8300000, guid: 1373c78d658f47c398d411f363a20330, type: 3}
+  clickVolume: 0.55
+  buttonWidth: 240
+  edgePadding: 32
+  entranceDuration: 0.5
+  pixelSize: 2
 --- !u!1 &900101000
 GameObject:
   m_ObjectHideFlags: 0
