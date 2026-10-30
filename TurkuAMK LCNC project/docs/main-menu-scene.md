@@ -66,4 +66,9 @@ MainMenu (Scene)
 
 ![alt text](../Assets/UI/MainMenu/P2PSetupAssets/dialog_paper.png)
 
-- Use Codex to integrate a construction site larp contract dialog for peer to peer signaling.
+- Use Codex to integrate a construction site "larp" contract dialog for peer to peer signaling.
+
+
+- Use ChatGPT to find paper sounds.
+
+- Use Codex to integrate them to the p2p signaling dialog.
