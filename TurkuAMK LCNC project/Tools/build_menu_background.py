@@ -203,7 +203,8 @@ for name, box in cloud_boxes:
     save(name, cloud, sprite_box, 1)
 
 # Original foreground pixels cover drifting clouds, including the crane's
-# open framework. Only saturated blue sky (and the original clouds) is clear.
+# open framework. Dark blue/black outlines can have the same hue as the sky;
+# only bright sky is transparent, so clouds cannot cut through those outlines.
 foreground = source.crop((0, 0, W, 108))
 foreground_mask = Image.new("L", foreground.size)
 for y in range(foreground.height):
@@ -211,10 +212,15 @@ for y in range(foreground.height):
         r, g, b, _ = source.getpixel((x, y))
         in_cloud = any(box[0] <= x < box[2] and box[1] <= y < box[3]
                        for _, box in cloud_boxes)
-        if not in_cloud and not (b > r * 1.5 and b > g * 1.3):
+        is_sky = b > 205 and g > 112 and r > 30 and b > r * 1.5 and b > g * 1.3
+        if not in_cloud and not is_sky:
             foreground_mask.putpixel((x, y), 255)
 # Keep sky transparent right up to each silhouette, including framework holes.
 foreground.putalpha(foreground_mask)
+# Regression samples on the crane and rebar's dark outlines, previously
+# mistaken for blue sky. Their original edge pixels must fully cover clouds.
+for point in [(463, 0), (567, 26), (623, 65), (1378, 65), (1416, 107)]:
+    assert foreground.getpixel(point) == source.getpixel(point), "Structure outline clipped as sky"
 foreground.save(OUT / "cloud-foreground.png")
 meta(OUT / "cloud-foreground.png", texture=True, smooth=True)
 
