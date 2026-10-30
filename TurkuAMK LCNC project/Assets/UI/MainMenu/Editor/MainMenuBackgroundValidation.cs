@@ -42,6 +42,12 @@ public static class MainMenuBackgroundValidation
             Require(controller.GetComponentsInChildren<Image>().All(image => !image.raycastTarget), "Raycast target");
             Require(controller.GetComponentsInChildren<Image>().All(image => image.sprite || image.transform == controller.transform.GetChild(0)), "Missing sprite reference");
             Require(controller.GetComponentsInChildren<RectMask2D>().Length == 1, "Cloud clipping mask");
+            Require(!controller.GetComponentsInChildren<Image>().Any(image => image.name.StartsWith("foliage-")), "Wind layers remain active");
+            var logoIntro = controller.GetComponentInChildren<MainMenuLogoIntro>();
+            Require(logoIntro, "Logo intro missing");
+            var logoImage = logoIntro.GetComponent<Image>();
+            Require(logoImage.sprite && logoImage.preserveAspect, "Logo sprite/aspect ratio missing");
+            Require(logoImage.sprite.texture.width == 2172 && logoImage.sprite.texture.height == 724, "Logo texture was resized on import");
             var stage = controller.transform.GetChild(0).GetChild(0) as RectTransform;
             Require(stage != null && stage.sizeDelta == new Vector2(1672, 941), "Source-pixel stage");
 
@@ -58,7 +64,14 @@ public static class MainMenuBackgroundValidation
                 Require(fitted.x <= size.x + .01f && fitted.y <= size.y + .01f, "Artwork cropped at " + size);
                 Require(Mathf.Abs(stage.localScale.x - stage.localScale.y) < .00001f, "Artwork stretched");
                 Require(Mathf.Abs(fitted.x-size.x) < .01f || Mathf.Abs(fitted.y-size.y) < .01f, "Artwork not fitted");
+                Require(logoImage.rectTransform.anchorMin == new Vector2(.5f, 1) &&
+                    logoImage.rectTransform.anchorMax == new Vector2(.5f, 1), "Logo not anchored top-center");
+                Require(logoImage.rectTransform.rect.width <= size.x * .8f + .01f, "Logo overflows narrow viewport");
+                Require(Mathf.Abs(logoImage.rectTransform.rect.width / logoImage.rectTransform.rect.height -
+                    logoImage.sprite.rect.width / logoImage.sprite.rect.height) < .001f, "Logo stretched");
             }
+
+            ValidateLogoIntro(logoIntro);
 
             controller.Tick(0);
             var images = controller.GetComponentsInChildren<Image>();
@@ -146,10 +159,11 @@ public static class MainMenuBackgroundValidation
         {
             // Warm up the camera-backed canvas after changing its render mode.
             camera.Render();
-            foreach (double time in new[] { 0d, 0.016666667d, 1.4d, 1.416666667d, 20d })
+            foreach (double time in new[] { 0d, .15d, .4d, .725d, 1.3d, 1.4d, 2d })
             {
                 Canvas.ForceUpdateCanvases();
                 controller.Tick(time);
+                controller.GetComponentInChildren<MainMenuLogoIntro>().SetElapsedTime(time);
                 Canvas.ForceUpdateCanvases();
                 camera.Render();
                 RenderTexture previous = RenderTexture.active;
@@ -176,6 +190,29 @@ public static class MainMenuBackgroundValidation
     private static void Require(bool condition, string message)
     {
         if (!condition) throw new InvalidOperationException(message);
+    }
+
+    private static void ValidateLogoIntro(MainMenuLogoIntro intro)
+    {
+        var opacity = intro.GetComponent<CanvasGroup>();
+        var rect = (RectTransform)intro.transform;
+        intro.SetElapsedTime(0);
+        Vector2 start = rect.anchoredPosition;
+        Require(opacity.alpha == 0, "Logo visible before entrance");
+        intro.SetElapsedTime(.725);
+        Require(opacity.alpha > .4f && opacity.alpha < .6f, "Logo does not fade gradually");
+        Require(rect.anchoredPosition.y < start.y, "Logo does not slide down");
+        Vector2 midway = rect.anchoredPosition;
+        intro.SetTargetPosition(new Vector2(0, -12));
+        Require(Mathf.Abs(opacity.alpha - .5f) < .01f && rect.anchoredPosition.y < midway.y,
+            "Layout update restarted the intro");
+        intro.SetTargetPosition(Vector2.zero);
+        intro.SetElapsedTime(2);
+        Vector2 settled = rect.anchoredPosition;
+        Require(opacity.alpha == 1 && start.y > settled.y + 20, "Logo did not settle");
+        intro.SetElapsedTime(100);
+        Require(opacity.alpha == 1 && rect.anchoredPosition == settled, "Logo intro loops");
+        Require(!opacity.blocksRaycasts && !opacity.interactable, "Logo intercepts input");
     }
 
     private static void ValidateFaceRendering(MainMenuBackground controller, Camera camera, Texture2D frame)

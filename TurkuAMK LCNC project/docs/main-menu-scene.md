@@ -20,6 +20,11 @@ MainMenu (Scene)
 ````
 
 - Ask AI to generate a Main Menu background over multiple prompt rounds.
-![alt text](initial_main_menu_scene.png)
+![alt text](../Assets/UI/MainMenu/background.jpg)
 
 - Prompt Codex to integrate it into the main menu scene responsively and add animations desinged on animations desinged on chatGPT.
+
+- Ask ChatGPT to generate a logo text image "Horsing Around" with goody yellow text with dark yellow borders.
+![alt text](../Assets/UI/MainMenu/horsing_around_logo.png)
+
+- Prompt codex to slide it in to a top center position with a smooth fade.

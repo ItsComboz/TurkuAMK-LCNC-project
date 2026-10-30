@@ -123,7 +123,7 @@ def cutout(name, points, kind):
     mask = mask.filter(ImageFilter.MaxFilter(5))
     silhouette = mask.copy()
     box = mask.getbbox()
-    # Feather local body/foliage patches into the untouched original. Held
+    # Feather local body patches into the untouched original. Held
     # objects below get an opaque core and their own narrow restoration plate.
     mask = mask.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(2))
     if kind == 2:
@@ -208,13 +208,6 @@ cutout("generator", [(552,859),(551,797),(560,786),(577,782),(579,775),
     (640,774),(648,780),(663,782),(674,790),(679,854),(670,866),(557,866)],
     3)
 
-# Small internal foliage patches: all borders remain fixed during deformation.
-for name, points in [
-    ("foliage-left", [(110,157),(129,138),(148,139),(165,157),(158,182),(129,186),(114,177)]),
-    ("foliage-center", [(695,160),(708,139),(732,133),(751,153),(762,183),(735,207),(706,192)]),
-    ("foliage-right", [(962,181),(974,161),(996,164),(1010,181),(1002,204),(976,210)])]:
-    cutout(name, points, 4)
-
 plate.save(OUT / "restoration.png")
 meta(OUT / "restoration.png", texture=True)
 meta(OUT, folder=True)
@@ -267,9 +260,9 @@ for layer in layers:
             svg.append(picture(OUT / (name + ".png"), layer["x"]+shift, layer["y"], layer["width"], layer["height"]))
         svg.append('</g>')
         continue
-    if layer["kind"] in (2, 3, 4):
+    if layer["kind"] in (2, 3):
         # Feathered cutouts; the face and boots remain in the original still.
-        dx, dy, period = {2: (.375, -1, 3.6), 3: (.45, -.3375, .24), 4: (.3, -.1, 11)}[layer["kind"]]
+        dx, dy, period = {2: (.375, -1, 3.6), 3: (.45, -.3375, .24)}[layer["kind"]]
         animation = f'<animateTransform attributeName="transform" type="translate" values="0 0;{dx} {dy};0 0;{-dx} {-dy};0 0" dur="{period}s" repeatCount="indefinite"/>'
     svg.append(picture(OUT / (name + ".png"), layer["x"], layer["y"], layer["width"], layer["height"], animation=animation))
 

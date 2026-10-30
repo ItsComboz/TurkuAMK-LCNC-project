@@ -464,11 +464,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 8ef9ca23fb0156ab962d023fd5f5bbb1, type: 3}
   - {fileID: 21300000, guid: 76698bd1efea548b8d8e579baf684dcd, type: 3}
   - {fileID: 21300000, guid: 18c1e3767a325d8c8d5e98c818ba60bd, type: 3}
-  - {fileID: 21300000, guid: 1f3a9ae73c6b52e08144ea11ae8b9d61, type: 3}
-  - {fileID: 21300000, guid: 91b3d3b34b5c5a92875154e13b4ce761, type: 3}
-  - {fileID: 21300000, guid: 16a28816f81a5b8ba59436ba1d898133, type: 3}
   smoke: {fileID: 21300000, guid: c896970cfa14521db0f51e973436fca1, type: 3}
   glow: {fileID: 21300000, guid: aa9d0e78e8b4553f922ad74337df1426, type: 3}
+  logo: {fileID: 21300000, guid: e8c2dff93818c4f419e1c0770a23372e, type: 3}
+  logoWidth: 920
+  logoTopMargin: 0
   motionStrength: 1
   previewInEditor: 0
 --- !u!1660057539 &9223372036854775807

@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Local, border-pinned deformation: no head scaling or whole-tree rotation.</summary>
+/// <summary>Local deformation for the horse and generator, with the face kept rigid.</summary>
 public sealed class MainMenuLayerImage : Image
 {
     private int kind;
@@ -18,8 +18,8 @@ public sealed class MainMenuLayerImage : Image
 
     public void SetMotion(double time, float strength)
     {
-        if (kind != 2 && kind != 3 && kind != 4) return;
-        phase = (float)Math.Sin(time * Math.PI * 2 / (kind == 2 ? 3.6 : 11)) * strength;
+        if (kind != 2 && kind != 3) return;
+        phase = (float)Math.Sin(time * Math.PI * 2 / 3.6) * strength;
         if (kind == 3)
         {
             vibrationX = .45f * (float)Math.Sin(time * Math.PI * 2 / .24) * strength;
@@ -34,7 +34,7 @@ public sealed class MainMenuLayerImage : Image
         // with GetOuterUV. Subdivide that quad rather than stretching its UVs
         // over the full RectTransform (which enlarges a trimmed chest patch).
         base.OnPopulateMesh(mesh);
-        if ((kind != 2 && kind != 3 && kind != 4) || !sprite)
+        if ((kind != 2 && kind != 3) || !sprite)
             return;
         if (mesh.currentVertCount != 4) return;
         UIVertex bottomLeft = default;
@@ -77,8 +77,8 @@ public sealed class MainMenuLayerImage : Image
                     // Zero displacement and slope at the boundary prevent patch-edge seams.
                     float weight = Mathf.Sin(u * Mathf.PI) * Mathf.Sin(v * Mathf.PI);
                     weight *= weight;
-                    dx = (kind == 3 ? vibrationX : .38f * phase) * weight;
-                    dy = (kind == 3 ? vibrationY : .12f * phase) * weight;
+                    dx = vibrationX * weight;
+                    dy = vibrationY * weight;
                 }
                 mesh.AddVert(new Vector3(x + dx, y + dy, 0), bottomLeft.color,
                     new Vector2(Mathf.Lerp(bottomLeft.uv0.x, topRight.uv0.x, u),

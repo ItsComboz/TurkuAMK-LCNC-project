@@ -1,0 +1,1497 @@
+fileFormatVersion: 2
+guid: e8c2dff93818c4f419e1c0770a23372e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3399510657908215520
+    second: horsing_around_logo_0
+  - first:
+      213: 651094680295301522
+    second: horsing_around_logo_1
+  - first:
+      213: 3392671351686638069
+    second: horsing_around_logo_2
+  - first:
+      213: -6416488507355614451
+    second: horsing_around_logo_3
+  - first:
+      213: 5131946844838982312
+    second: horsing_around_logo_4
+  - first:
+      213: -1789192256407201346
+    second: horsing_around_logo_5
+  - first:
+      213: 3413785245718498049
+    second: horsing_around_logo_6
+  - first:
+      213: 2267392827569105658
+    second: horsing_around_logo_7
+  - first:
+      213: 6521551815378040725
+    second: horsing_around_logo_8
+  - first:
+      213: 4614776914015031727
+    second: horsing_around_logo_9
+  - first:
+      213: 5011256766828877723
+    second: horsing_around_logo_10
+  - first:
+      213: -3875820113765936157
+    second: horsing_around_logo_11
+  - first:
+      213: -867128869525235727
+    second: horsing_around_logo_12
+  - first:
+      213: -7310394225776012741
+    second: horsing_around_logo_13
+  - first:
+      213: 7977206176852343448
+    second: horsing_around_logo_14
+  - first:
+      213: -4038049633045363251
+    second: horsing_around_logo_15
+  - first:
+      213: 712268836843360803
+    second: horsing_around_logo_16
+  - first:
+      213: -7106860057427033662
+    second: horsing_around_logo_17
+  - first:
+      213: 1388462364584428704
+    second: horsing_around_logo_18
+  - first:
+      213: -702533826579447750
+    second: horsing_around_logo_19
+  - first:
+      213: 2089933366297062157
+    second: horsing_around_logo_20
+  - first:
+      213: -1618087801510196857
+    second: horsing_around_logo_21
+  - first:
+      213: 4485591369896586177
+    second: horsing_around_logo_22
+  - first:
+      213: 4055538336042426442
+    second: horsing_around_logo_23
+  - first:
+      213: -1653986316088212881
+    second: horsing_around_logo_24
+  - first:
+      213: 523991465795155465
+    second: horsing_around_logo_25
+  - first:
+      213: 2129454572943347487
+    second: horsing_around_logo_26
+  - first:
+      213: -5573547351353375703
+    second: horsing_around_logo_27
+  - first:
+      213: -3017238359996561460
+    second: horsing_around_logo_28
+  - first:
+      213: -6917176053523637064
+    second: horsing_around_logo_29
+  - first:
+      213: -4140001934948081965
+    second: horsing_around_logo_30
+  - first:
+      213: 6768001630562397381
+    second: horsing_around_logo_31
+  - first:
+      213: -4094961967046091860
+    second: horsing_around_logo_32
+  - first:
+      213: -8768088368301903970
+    second: horsing_around_logo_33
+  - first:
+      213: 7491857470690328508
+    second: horsing_around_logo_34
+  - first:
+      213: 2853741707972532947
+    second: horsing_around_logo_35
+  - first:
+      213: 4470827359348687651
+    second: horsing_around_logo_36
+  - first:
+      213: 3424016015964403928
+    second: horsing_around_logo_37
+  - first:
+      213: -1901916190447939984
+    second: horsing_around_logo_38
+  - first:
+      213: 2066750347421813781
+    second: horsing_around_logo_39
+  - first:
+      213: 4971149739626672481
+    second: horsing_around_logo_40
+  - first:
+      213: -3878195573007252014
+    second: horsing_around_logo_41
+  - first:
+      213: -7874271645668606411
+    second: horsing_around_logo_42
+  - first:
+      213: -2771547583210782374
+    second: horsing_around_logo_43
+  - first:
+      213: -8837436844562683850
+    second: horsing_around_logo_44
+  - first:
+      213: -6467106072411732777
+    second: horsing_around_logo_45
+  - first:
+      213: -3778073366580444277
+    second: horsing_around_logo_46
+  - first:
+      213: -1569948693806585252
+    second: horsing_around_logo_47
+  - first:
+      213: 7153517942473642993
+    second: horsing_around_logo_48
+  - first:
+      213: 8093116439637666396
+    second: horsing_around_logo_49
+  - first:
+      213: 2515078057021017304
+    second: horsing_around_logo_50
+  - first:
+      213: -59377114739432189
+    second: horsing_around_logo_51
+  - first:
+      213: -6449276074777773709
+    second: horsing_around_logo_52
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: horsing_around_logo_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 0
+        width: 2160
+        height: 704
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 021f939611382d0d0800000000000000
+      internalID: -3399510657908215520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 697
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291e52e7927290900800000000000000
+      internalID: 651094680295301522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_2
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 703
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f92de48e90351f20800000000000000
+      internalID: 3392671351686638069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_3
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 699
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0331b5d2bd04f6a0800000000000000
+      internalID: -6416488507355614451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_4
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 632
+        width: 19
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a270d41776583740800000000000000
+      internalID: 5131946844838982312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_5
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 693
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb918f15f138b27e0800000000000000
+      internalID: -1789192256407201346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 690
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b458e0893306f20800000000000000
+      internalID: 3413785245718498049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_7
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 681
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afa668573c5677f10800000000000000
+      internalID: 2267392827569105658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_8
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 673
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59779ebc2d4318a50800000000000000
+      internalID: 6521551815378040725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_9
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 628
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa11a85372bfa0040800000000000000
+      internalID: 4614776914015031727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_10
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 624
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b979b198a7f8b8540800000000000000
+      internalID: 5011256766828877723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_11
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 618
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e3daa93422563ac0800000000000000
+      internalID: -3875820113765936157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_12
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 65
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f7567d23e657f3f0800000000000000
+      internalID: -867128869525235727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_13
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 80
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32dd8c0f234c8a90800000000000000
+      internalID: -7310394225776012741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_14
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 84
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89af557b0cab4be60800000000000000
+      internalID: 7977206176852343448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_15
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 87
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc54fe4d047f5f7c0800000000000000
+      internalID: -4038049633045363251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_16
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 87
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32211acbbbc72e900800000000000000
+      internalID: 712268836843360803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_17
+      rect:
+        serializedVersion: 2
+        x: 722
+        y: 81
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c146a87e6c5f5d90800000000000000
+      internalID: -7106860057427033662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_18
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 81
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4cd090a2fc44310800000000000000
+      internalID: 1388462364584428704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_19
+      rect:
+        serializedVersion: 2
+        x: 1607
+        y: 87
+        width: 9
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a304908f4391046f0800000000000000
+      internalID: -702533826579447750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_20
+      rect:
+        serializedVersion: 2
+        x: 1820
+        y: 79
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b6f5ed25fe00d10800000000000000
+      internalID: 2089933366297062157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_21
+      rect:
+        serializedVersion: 2
+        x: 459
+        y: 77
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789879fa7b56b89e0800000000000000
+      internalID: -1618087801510196857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_22
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 63
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb6e32d595004e30800000000000000
+      internalID: 4485591369896586177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_23
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40a9c421aa284830800000000000000
+      internalID: 4055538336042426442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_24
+      rect:
+        serializedVersion: 2
+        x: 1345
+        y: 73
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f62843e653cdb09e0800000000000000
+      internalID: -1653986316088212881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_25
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 61
+        width: 32
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9067e004677954700800000000000000
+      internalID: 523991465795155465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_26
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 45
+        width: 24
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f8e99d6a75d8d10800000000000000
+      internalID: 2129454572943347487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_27
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 65
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92443cfb638c6a2b0800000000000000
+      internalID: -5573547351353375703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_28
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 67
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc709b592bd9026d0800000000000000
+      internalID: -3017238359996561460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_29
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 54
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc92e037014100a0800000000000000
+      internalID: -6917176053523637064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_30
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 61
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3de5df1cc22cb86c0800000000000000
+      internalID: -4140001934948081965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_31
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 55
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ccafe4ef95cced50800000000000000
+      internalID: 6768001630562397381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_32
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 53
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cab9b7979c5cb27c0800000000000000
+      internalID: -4094961967046091860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_33
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 49
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f6128951e715680800000000000000
+      internalID: -8768088368301903970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_34
+      rect:
+        serializedVersion: 2
+        x: 625
+        y: 46
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbf7a501dac68f760800000000000000
+      internalID: 7491857470690328508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_35
+      rect:
+        serializedVersion: 2
+        x: 883
+        y: 46
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da5b60b6f68a9720800000000000000
+      internalID: 2853741707972532947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_36
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 41
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323831ebbc19b0e30800000000000000
+      internalID: 4470827359348687651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_37
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 45
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d87ec0ec6c848f20800000000000000
+      internalID: 3424016015964403928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_38
+      rect:
+        serializedVersion: 2
+        x: 1699
+        y: 50
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e49c33d490b95e0800000000000000
+      internalID: -1901916190447939984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_39
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 49
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51c0e79ad729eac10800000000000000
+      internalID: 2066750347421813781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_40
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 37
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16139b399521df440800000000000000
+      internalID: 4971149739626672481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_41
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 40
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d509658ca1ed2ac0800000000000000
+      internalID: -3878195573007252014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_42
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 39
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53efdfe68a7f8b290800000000000000
+      internalID: -7874271645668606411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_43
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 31
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5101a8482c7989d0800000000000000
+      internalID: -2771547583210782374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_44
+      rect:
+        serializedVersion: 2
+        x: 2057
+        y: 39
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63864ea330e1b5580800000000000000
+      internalID: -8837436844562683850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_45
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 23
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d480259a493046a0800000000000000
+      internalID: -6467106072411732777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_46
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 20
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b83cb994a46919bc0800000000000000
+      internalID: -3778073366580444277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_47
+      rect:
+        serializedVersion: 2
+        x: 1331
+        y: 23
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ae11e1bfb663ae0800000000000000
+      internalID: -1569948693806585252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_48
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 19
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f3568feaa6664360800000000000000
+      internalID: 7153517942473642993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_49
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 14
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a2a7ec586805070800000000000000
+      internalID: 8093116439637666396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_50
+      rect:
+        serializedVersion: 2
+        x: 1990
+        y: 0
+        width: 38
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc0e1bda2a57e220800000000000000
+      internalID: 2515078057021017304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_51
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 15
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3052b2824dc0d2ff0800000000000000
+      internalID: -59377114739432189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: horsing_around_logo_52
+      rect:
+        serializedVersion: 2
+        x: 1880
+        y: 9
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379f17864919f76a0800000000000000
+      internalID: -6449276074777773709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      horsing_around_logo_0: -3399510657908215520
+      horsing_around_logo_1: 651094680295301522
+      horsing_around_logo_10: 5011256766828877723
+      horsing_around_logo_11: -3875820113765936157
+      horsing_around_logo_12: -867128869525235727
+      horsing_around_logo_13: -7310394225776012741
+      horsing_around_logo_14: 7977206176852343448
+      horsing_around_logo_15: -4038049633045363251
+      horsing_around_logo_16: 712268836843360803
+      horsing_around_logo_17: -7106860057427033662
+      horsing_around_logo_18: 1388462364584428704
+      horsing_around_logo_19: -702533826579447750
+      horsing_around_logo_2: 3392671351686638069
+      horsing_around_logo_20: 2089933366297062157
+      horsing_around_logo_21: -1618087801510196857
+      horsing_around_logo_22: 4485591369896586177
+      horsing_around_logo_23: 4055538336042426442
+      horsing_around_logo_24: -1653986316088212881
+      horsing_around_logo_25: 523991465795155465
+      horsing_around_logo_26: 2129454572943347487
+      horsing_around_logo_27: -5573547351353375703
+      horsing_around_logo_28: -3017238359996561460
+      horsing_around_logo_29: -6917176053523637064
+      horsing_around_logo_3: -6416488507355614451
+      horsing_around_logo_30: -4140001934948081965
+      horsing_around_logo_31: 6768001630562397381
+      horsing_around_logo_32: -4094961967046091860
+      horsing_around_logo_33: -8768088368301903970
+      horsing_around_logo_34: 7491857470690328508
+      horsing_around_logo_35: 2853741707972532947
+      horsing_around_logo_36: 4470827359348687651
+      horsing_around_logo_37: 3424016015964403928
+      horsing_around_logo_38: -1901916190447939984
+      horsing_around_logo_39: 2066750347421813781
+      horsing_around_logo_4: 5131946844838982312
+      horsing_around_logo_40: 4971149739626672481
+      horsing_around_logo_41: -3878195573007252014
+      horsing_around_logo_42: -7874271645668606411
+      horsing_around_logo_43: -2771547583210782374
+      horsing_around_logo_44: -8837436844562683850
+      horsing_around_logo_45: -6467106072411732777
+      horsing_around_logo_46: -3778073366580444277
+      horsing_around_logo_47: -1569948693806585252
+      horsing_around_logo_48: 7153517942473642993
+      horsing_around_logo_49: 8093116439637666396
+      horsing_around_logo_5: -1789192256407201346
+      horsing_around_logo_50: 2515078057021017304
+      horsing_around_logo_51: -59377114739432189
+      horsing_around_logo_52: -6449276074777773709
+      horsing_around_logo_6: 3413785245718498049
+      horsing_around_logo_7: 2267392827569105658
+      horsing_around_logo_8: 6521551815378040725
+      horsing_around_logo_9: 4614776914015031727
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -13,6 +13,9 @@ public sealed class MainMenuBackground : MonoBehaviour
     [SerializeField] private Sprite[] layerSprites;
     [SerializeField] private Sprite smoke;
     [SerializeField] private Sprite glow;
+    [SerializeField] private Sprite logo;
+    [SerializeField, Min(1)] private float logoWidth = 920;
+    [SerializeField, Min(0)] private float logoTopMargin;
     [SerializeField, Range(0f, 1f)] private float motionStrength = 1f;
     [SerializeField] private bool previewInEditor;
 
@@ -47,6 +50,8 @@ public sealed class MainMenuBackground : MonoBehaviour
     }
 
     private RectTransform generatedRoot, artwork;
+    private Image logoImage;
+    private MainMenuLogoIntro logoIntro;
     private Layout definition;
     private readonly List<MovingLayer> moving = new List<MovingLayer>();
     private readonly List<Particle> particles = new List<Particle>();
@@ -119,6 +124,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         AddSmoke(new Vector2(656, 783), 3, 5.5f, new Vector2(12, -38), 8, .22f);
         AddLight("Cabin door light", new Vector2(1048, 436), 70);
         AddLight("Cabin roof light", new Vector2(1142, 321), 76);
+        AddLogo();
         Tick(0);
     }
 
@@ -154,6 +160,19 @@ public sealed class MainMenuBackground : MonoBehaviour
         if (glow) lights.Add(AddImage(lightName, glow, center.x - size / 2, center.y - size / 2, size, size));
     }
 
+    private void AddLogo()
+    {
+        if (!logo) return;
+        // The title follows the viewport, including portrait letterboxing.
+        RectTransform rect = Rect("Horsing Around Logo", generatedRoot);
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1);
+        logoImage = rect.gameObject.AddComponent<Image>();
+        logoImage.sprite = logo;
+        logoImage.preserveAspect = true;
+        logoImage.raycastTarget = false;
+        logoIntro = rect.gameObject.AddComponent<MainMenuLogoIntro>();
+    }
+
     private Image AddImage(string imageName, Sprite sprite, float x, float y, float width, float height,
         bool deformable = false)
     {
@@ -187,6 +206,16 @@ public sealed class MainMenuBackground : MonoBehaviour
         Vector2 available = ((RectTransform)transform).rect.size;
         float scale = Mathf.Min(available.x / definition.width, available.y / definition.height);
         artwork.localScale = Vector3.one * Mathf.Max(0, scale);
+        if (logoImage && logoIntro)
+        {
+            Rect safe = Screen.safeArea;
+            float safeWidth = Screen.width > 0 ? safe.width / Screen.width : 1;
+            float safeCenter = Screen.width > 0 ? safe.center.x / Screen.width - .5f : 0;
+            float safeTop = Screen.height > 0 ? (Screen.height - safe.yMax) / Screen.height : 0;
+            float width = Mathf.Max(1, Mathf.Min(logoWidth, Mathf.Min(available.x * safeWidth * .8f, available.y * .9f)));
+            logoImage.rectTransform.sizeDelta = new Vector2(width, width * logo.rect.height / logo.rect.width);
+            logoIntro.SetTargetPosition(new Vector2(available.x * safeCenter, -logoTopMargin - available.y * safeTop));
+        }
     }
 
     /// <summary>Absolute time makes wrapping and particle lifetimes independent of frame rate.</summary>
@@ -232,5 +261,7 @@ public sealed class MainMenuBackground : MonoBehaviour
             else DestroyImmediate(generatedRoot.gameObject);
         }
         generatedRoot = artwork = null;
+        logoImage = null;
+        logoIntro = null;
     }
 }

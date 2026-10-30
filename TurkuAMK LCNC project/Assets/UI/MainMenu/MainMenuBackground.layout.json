@@ -33,30 +33,6 @@
       "width": 133,
       "height": 97,
       "kind": 3
-    },
-    {
-      "name": "foliage-left",
-      "x": 108,
-      "y": 136,
-      "width": 60,
-      "height": 53,
-      "kind": 4
-    },
-    {
-      "name": "foliage-center",
-      "x": 693,
-      "y": 131,
-      "width": 72,
-      "height": 79,
-      "kind": 4
-    },
-    {
-      "name": "foliage-right",
-      "x": 960,
-      "y": 159,
-      "width": 53,
-      "height": 54,
-      "kind": 4
     }
   ]
 }
