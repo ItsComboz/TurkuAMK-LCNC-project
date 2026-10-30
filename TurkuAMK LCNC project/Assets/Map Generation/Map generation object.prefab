@@ -46,11 +46,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mapgenerationlogic
   mapSize: 10
-  tileSpacing: 3.8
+  tileSpacing: 11.25
   playerToCenter: {fileID: 8736225219036638407}
   centerTiles:
-  - {fileID: 8671534057787695652, guid: e5aadb39df5905b49829988b450f30d0, type: 3}
-  - {fileID: 2610999257743841010, guid: 279924ad482ba16449974f27806ad670, type: 3}
+  - {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
+  - {fileID: 3998684440839811598, guid: 7294d7daee1f4804aa8c41de6632ce21, type: 3}
   northTiles:
   - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
   eastTiles:
