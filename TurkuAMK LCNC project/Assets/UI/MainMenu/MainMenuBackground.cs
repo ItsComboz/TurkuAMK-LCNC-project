@@ -39,6 +39,9 @@ public sealed class MainMenuBackground : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float motionStrength = 1f;
     [SerializeField] private bool previewInEditor;
 
+    [Header("Generator audio (saved outside generated layers)")]
+    [SerializeField] private AudioSource generatorAudio;
+
     [Serializable]
     private sealed class Layout
     {
@@ -72,6 +75,7 @@ public sealed class MainMenuBackground : MonoBehaviour
     }
 
     private RectTransform generatedRoot, artwork;
+    private RectTransform generatorVisual;
     private Image logoImage;
     private MainMenuLogoIntro logoIntro;
     private Button singlePlayerButton, coOpButton;
@@ -127,6 +131,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         if (pixelArtMaterial)
             runtimePixelMaterial = new Material(pixelArtMaterial) { hideFlags = HideFlags.HideAndDontSave };
         generatedRoot = Rect("Background layers (generated)", transform);
+        generatedRoot.SetAsFirstSibling();
         generatedRoot.gameObject.hideFlags = HideFlags.DontSave;
         generatedRoot.anchorMin = Vector2.zero;
         generatedRoot.anchorMax = Vector2.one;
@@ -163,6 +168,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         var image = AddImage(layer.name + (copyOffset == 0 ? "" : " wrap"), sprite,
             layer.x + copyOffset, layer.y, layer.width, layer.height, true) as MainMenuLayerImage;
         image.Configure(layer.kind, layer.x, layer.y);
+        if (layer.kind == 3) generatorVisual = image.rectTransform;
         moving.Add(new MovingLayer
         {
             rect = image.rectTransform,
@@ -303,6 +309,10 @@ public sealed class MainMenuBackground : MonoBehaviour
         Vector2 available = ((RectTransform)transform).rect.size;
         float scale = Mathf.Min(available.x / definition.width, available.y / definition.height);
         artwork.localScale = Vector3.one * Mathf.Max(0, scale);
+        // Audio lives on a saved scene object, so rebuilding visuals never deletes
+        // its component/settings or restarts the running loop.
+        if (generatorAudio && generatorVisual)
+            generatorAudio.transform.position = generatorVisual.position;
         if (runtimePixelMaterial)
             runtimePixelMaterial.SetFloat(PixelSizeId, Mathf.Max(1, Mathf.Round(pixelSize * GetComponent<Canvas>().scaleFactor)));
         if (logoImage && logoIntro)
@@ -390,6 +400,7 @@ public sealed class MainMenuBackground : MonoBehaviour
             else DestroyImmediate(generatedRoot.gameObject);
         }
         generatedRoot = artwork = null;
+        generatorVisual = null;
         if (runtimePixelMaterial)
         {
             if (Application.isPlaying) Destroy(runtimePixelMaterial);

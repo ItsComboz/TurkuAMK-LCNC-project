@@ -47,6 +47,7 @@ public static class MainMenuBackgroundValidation
             Require(AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene) == GameFlow.MainMenuScenePath,
                 "Editor Play does not start in MainMenu");
             controller.Rebuild();
+            ValidateGeneratorAudio(controller);
             var canvas = controller.GetComponent<Canvas>();
             var scaler = controller.GetComponent<CanvasScaler>();
             Require(scaler.referenceResolution == new Vector2(1920, 1080), "Reference resolution");
@@ -160,6 +161,31 @@ public static class MainMenuBackgroundValidation
             RenderPreview(controller, canvas);
         }
         finally { EditorSceneManager.ClosePreviewScene(scene); }
+    }
+
+    private static void ValidateGeneratorAudio(MainMenuBackground controller)
+    {
+        var audio = new SerializedObject(controller).FindProperty("generatorAudio").objectReferenceValue as AudioSource;
+        Require(audio && audio.clip && audio.loop && audio.playOnAwake, "Generator loop audio missing");
+        Require(audio.spatialBlend == 0, "Menu generator audio should be audible in 2D");
+        Require(AssetDatabase.GetAssetPath(audio.clip) ==
+            "Assets/Audio/agregate/freesound_community-diesel-power-generator-33638.mp3", "Wrong generator clip");
+        for (Transform parent = audio.transform; parent; parent = parent.parent)
+            Require((parent.gameObject.hideFlags & HideFlags.DontSave) == 0, "Generator audio is on an unsaved generated object");
+
+        float volume = audio.volume;
+        audio.volume = .27f;
+        controller.Rebuild();
+        controller.enabled = false;
+        Require(audio, "Disabling background deleted generator audio");
+        controller.enabled = true;
+        Require(controller.GetComponentsInChildren<AudioSource>().Single() == audio &&
+            Mathf.Approximately(audio.volume, .27f), "Rebuilding background replaced generator audio/settings");
+        audio.volume = volume;
+        controller.Tick(0);
+        var visual = controller.GetComponentsInChildren<MainMenuLayerImage>().Single(image => image.name == "generator");
+        Require(Vector3.Distance(audio.transform.position, visual.transform.position) < .01f,
+            "Audio object does not follow generator position");
     }
 
     private static void RenderPreview(MainMenuBackground controller, Canvas canvas)
