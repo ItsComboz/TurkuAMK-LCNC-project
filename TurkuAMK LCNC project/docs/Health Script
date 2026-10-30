@@ -6,3 +6,6 @@ Asked AI to: EnemyAttack script needs a way to deal DMG. Create check in front o
 
 Asked AI to fix this problem of getting stuck in Enemy Attacks 
     Outout was AI fixing this problem without any problems
+
+Asked AI to make it that player can only be hit once per 1s (adjustable) and flashing a red shader when hit. 
+    Output was completly functioning features I asked for that I can adjust basicly everything straight in Unity Editor
