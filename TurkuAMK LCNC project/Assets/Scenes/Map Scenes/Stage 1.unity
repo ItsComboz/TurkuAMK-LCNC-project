@@ -337,7 +337,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
---- !u!1001 &1613209381
+--- !u!1001 &1724465480
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -347,11 +347,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 319370258011229237, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -3.34689
       objectReference: {fileID: 0}
     - target: {fileID: 319370258011229237, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -1.37967
       objectReference: {fileID: 0}
     - target: {fileID: 319370258011229237, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_LocalPosition.z
@@ -385,10 +385,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 769592979390928912, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: enemiesPerTileGroup
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6150925509833667813, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_Name
       value: Map generation object
@@ -404,4 +400,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 1242132411}
   - {fileID: 959568730}
-  - {fileID: 1613209381}
+  - {fileID: 1724465480}
