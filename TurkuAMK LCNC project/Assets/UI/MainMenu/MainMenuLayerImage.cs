@@ -19,11 +19,11 @@ public sealed class MainMenuLayerImage : Image
     public void SetMotion(double time, float strength)
     {
         if (kind != 2 && kind != 3 && kind != 4) return;
-        phase = (float)Math.Sin(time * Math.PI * 2 / (kind == 2 ? 5.6 : 11)) * strength;
+        phase = (float)Math.Sin(time * Math.PI * 2 / (kind == 2 ? 3.6 : 11)) * strength;
         if (kind == 3)
         {
-            vibrationX = .16f * (float)Math.Sin(time * Math.PI * 2 / .18) * strength;
-            vibrationY = .18f * (float)Math.Sin(time * Math.PI * 2 / .09) * strength;
+            vibrationX = .45f * (float)Math.Sin(time * Math.PI * 2 / .24) * strength;
+            vibrationY = .3375f * (float)Math.Sin(time * Math.PI * 2 / .16) * strength;
         }
         SetVerticesDirty();
     }
@@ -55,12 +55,22 @@ public sealed class MainMenuLayerImage : Image
                 float dx = 0, dy = 0;
                 if (kind == 2)
                 {
-                    // Only the chest/vest moves. Head, hands, tool and boots are rigid.
+                    // The chest, forearms and held tool share the breathing phase.
+                    // Head and boots stay fixed; the hammer head translates rigidly.
                     float sx = sourceX + (x - rect.xMin) / rect.width * sprite.rect.width;
                     float sy = sourceY + (rect.yMax - y) / rect.height * sprite.rect.height;
-                    float chest = Window(sx, 1167, 1253) * Window(sy, 724, 787);
-                    dx = .65f * phase * chest * (sx - 1210) / 43;
-                    dy = .5f * phase * chest;
+                    // Carry the vest's seams and hem with the chest, rather than
+                    // moving only the flat orange center of the texture.
+                    float chest = Window(sx, 1162, 1261, 16) * Window(sy, 720, 790, 14);
+                    float leftArm = Window(sx, 1145, 1220, 12) * Window(sy, 712, 793, 16);
+                    float rightArm = Window(sx, 1236, 1296, 12) * Window(sy, 720, 790, 12);
+                    float shaft = Mathf.SmoothStep(0, 1, (sx - 1188) / 16) * Window(sy, 724, 796, 8);
+                    float hammerHead = Mathf.SmoothStep(0, 1, (sx - 1290) / 16);
+                    float tool = Mathf.Max(shaft, hammerHead);
+                    float held = Mathf.Max(tool, Mathf.Max(leftArm, rightArm));
+                    float weight = Mathf.Max(chest, held);
+                    dx = phase * (.375f * weight + .2f * chest * (sx - 1210) / 49 * (1 - held));
+                    dy = phase * weight;
                 }
                 else
                 {
@@ -81,10 +91,9 @@ public sealed class MainMenuLayerImage : Image
         }
     }
 
-    private static float Window(float value, float min, float max)
+    private static float Window(float value, float min, float max, float feather)
     {
         if (value <= min || value >= max) return 0;
-        float weight = Mathf.Sin((value - min) / (max - min) * Mathf.PI);
-        return weight * weight;
+        return Mathf.SmoothStep(0, 1, Mathf.Min((value - min) / feather, (max - value) / feather));
     }
 }

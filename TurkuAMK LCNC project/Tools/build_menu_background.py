@@ -11,6 +11,7 @@ import json
 import math
 import uuid
 import argparse
+from collections import deque
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--svg", type=Path, help="Optionally export an SVG preview to this explicit path")
@@ -92,23 +93,69 @@ def save(name, image, box, kind):
     layers.append(dict(name=name, x=x, y=y, width=right-x, height=bottom-y, kind=kind))
 
 
+def restore_behind(core):
+    """Extend nearest unobstructed edge colors beneath subpixel moving cutouts."""
+    box = core.getbbox()
+    queue = deque()
+    neighbors = ((-1, 0), (1, 0), (0, -1), (0, 1))
+    for y in range(box[1], box[3]):
+        for x in range(box[0], box[2]):
+            if not core.getpixel((x, y)):
+                continue
+            for dx, dy in neighbors:
+                if not core.getpixel((x + dx, y + dy)):
+                    plate.putpixel((x, y), source.getpixel((x + dx, y + dy)))
+                    queue.append((x, y))
+                    break
+    while queue:
+        x, y = queue.popleft()
+        for dx, dy in neighbors:
+            point = (x + dx, y + dy)
+            if core.getpixel(point) and not plate.getpixel(point)[3]:
+                plate.putpixel(point, plate.getpixel((x, y)))
+                queue.append(point)
+
+
 def cutout(name, points, kind):
     mask = Image.new("L", source.size)
     ImageDraw.Draw(mask).polygon(points, fill=255)
     # Keep the JPEG edge pixels, rather than generating new character artwork.
     mask = mask.filter(ImageFilter.MaxFilter(5))
+    silhouette = mask.copy()
     box = mask.getbbox()
-    # Local animation blends into the untouched original, instead of exposing
-    # a cloned ground plate at the horse/machine silhouette.
+    # Feather local body/foliage patches into the untouched original. Held
+    # objects below get an opaque core and their own narrow restoration plate.
     mask = mask.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(2))
     if kind == 2:
         chest = Image.new("L", source.size)
-        for y in range(725, 787):
-            for x in range(1168, 1253):
-                wx = math.sin((x - 1167) / 86 * math.pi) ** 2
-                wy = math.sin((y - 724) / 63 * math.pi) ** 2
+        for y in range(721, 790):
+            for x in range(1163, 1261):
+                # An opaque torso core makes breathing visible; feather only
+                # its edges rather than attenuating the whole moving patch.
+                wx = min(1, (x - 1162) / 12, (1261 - x) / 12)
+                wy = min(1, (y - 720) / 12, (790 - y) / 12)
+                wx = wx * wx * (3 - 2 * wx)
+                wy = wy * wy * (3 - 2 * wy)
                 chest.putpixel((x, y), round(255 * wx * wy))
         mask = ImageChops.multiply(mask, chest)
+        # Restore only the moving forearms, fingers and hammer. Their opaque
+        # cutouts cover this plate exactly at rest, while the face stays original.
+        held = Image.new("L", source.size)
+        draw = ImageDraw.Draw(held)
+        draw.polygon([(1153,732),(1170,728),(1187,734),(1189,744),
+            (1198,750),(1206,756),(1206,773),(1200,779),(1180,779),
+            (1174,770),(1160,768),(1151,757),(1149,746)], fill=255)
+        draw.polygon([(1247,730),(1259,730),(1262,736),(1274,739),
+            (1283,743),(1287,758),(1282,769),(1272,773),(1258,766),
+            (1249,754)], fill=255)
+        draw.polygon([(1200,756),(1255,746),(1284,745),(1317,736),
+            (1314,718),(1323,713),(1348,710),(1355,737),(1362,746),
+            (1362,769),(1350,777),(1327,774),(1321,760),(1283,767),
+            (1260,768),(1200,778)], fill=255)
+        held = ImageChops.multiply(held.filter(ImageFilter.MaxFilter(5)), silhouette)
+        restore_behind(held)
+        fringe = held.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(1))
+        mask = ImageChops.lighter(mask, ImageChops.lighter(held, fringe))
     sprite = source.copy()
     sprite.putalpha(mask)
     save(name, sprite.crop(box), box, kind)
@@ -221,8 +268,8 @@ for layer in layers:
         svg.append('</g>')
         continue
     if layer["kind"] in (2, 3, 4):
-        # Feathered interior patches; never move a character/machine silhouette.
-        dx, dy, period = {2: (.18, -.25, 5.6), 3: (.16, -.18, .18), 4: (.3, -.1, 11)}[layer["kind"]]
+        # Feathered cutouts; the face and boots remain in the original still.
+        dx, dy, period = {2: (.375, -1, 3.6), 3: (.45, -.3375, .24), 4: (.3, -.1, 11)}[layer["kind"]]
         animation = f'<animateTransform attributeName="transform" type="translate" values="0 0;{dx} {dy};0 0;{-dx} {-dy};0 0" dur="{period}s" repeatCount="indefinite"/>'
     svg.append(picture(OUT / (name + ".png"), layer["x"], layer["y"], layer["width"], layer["height"], animation=animation))
 
