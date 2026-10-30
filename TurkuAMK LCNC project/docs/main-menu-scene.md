@@ -33,3 +33,5 @@ MainMenu (Scene)
 
 ![alt text](../Assets/UI/MainMenu/single_player_button.png)
 ![alt text](../Assets/UI/MainMenu/two-player_co-op_button.png)
+
+- Ask Codex to mint "single player" button click event to switch main  menu to merged stage 1 scene using scene manager.
