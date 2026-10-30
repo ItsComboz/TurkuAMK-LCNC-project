@@ -77,8 +77,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
   attackDamage: 10
-  attackRange: 1
+  attackRange: 2
   attackCooldown: 1.5
+  attackHitboxPrefab: {fileID: 774623642914296536, guid: f60474ecd748857419ef193c0f5b3384, type: 3}
+  hitboxDistance: 0.75
+  hitboxLifetime: 0.2
 --- !u!114 &7770774180894717688
 MonoBehaviour:
   m_ObjectHideFlags: 0

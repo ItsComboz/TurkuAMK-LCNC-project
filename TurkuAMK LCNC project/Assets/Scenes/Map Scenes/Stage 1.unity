@@ -167,6 +167,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 769592979390928912, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: tilesPerEnemyGroup
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 769592979390928912, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: enemiesPerTileGroup
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6150925509833667813, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_Name
       value: Map generation object
@@ -344,6 +352,10 @@ PrefabInstance:
     - target: {fileID: 3464294789336467373, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: moveSpeed
       value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3585119870529619516, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: maxHealth
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_LocalPosition.x
