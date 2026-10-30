@@ -31,9 +31,15 @@ def guid(name):
     return uuid.uuid5(uuid.NAMESPACE_URL, "lcnc/main-menu/" + name).hex
 
 
-def meta(path, texture=False, folder=False):
+def meta(path, texture=False, folder=False, smooth=False):
     target = Path(str(path) + ".meta")
     if target.exists():
+        if texture and smooth:
+            # Keep GUIDs, and preserve the original RGB in transparent texels.
+            text = target.read_text()
+            text = text.replace("filterMode: 0", "filterMode: 1")
+            text = text.replace("alphaIsTransparency: 1", "alphaIsTransparency: 0")
+            target.write_text(text, encoding="utf-8")
         return
     text = "fileFormatVersion: 2\nguid: " + guid(path.name) + "\n"
     if folder:
@@ -72,31 +78,40 @@ def meta(path, texture=False, folder=False):
 """
     else:
         text += "DefaultImporter:\n  externalObjects: {}\n"
+    if texture and smooth:
+        text = text.replace("filterMode: 0", "filterMode: 1")
+        text = text.replace("alphaIsTransparency: 1", "alphaIsTransparency: 0")
     target.write_text(text, encoding="utf-8")
 
 
 def save(name, image, box, kind):
     path = OUT / (name + ".png")
     image.save(path)
-    meta(path, texture=True)
+    meta(path, texture=True, smooth=True)
     x, y, right, bottom = box
     layers.append(dict(name=name, x=x, y=y, width=right-x, height=bottom-y, kind=kind))
 
 
-def cutout(name, points, kind, fill=None):
+def cutout(name, points, kind):
     mask = Image.new("L", source.size)
     ImageDraw.Draw(mask).polygon(points, fill=255)
     # Keep the JPEG edge pixels, rather than generating new character artwork.
     mask = mask.filter(ImageFilter.MaxFilter(5))
     box = mask.getbbox()
+    # Local animation blends into the untouched original, instead of exposing
+    # a cloned ground plate at the horse/machine silhouette.
+    mask = mask.filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(2))
+    if kind == 2:
+        chest = Image.new("L", source.size)
+        for y in range(725, 787):
+            for x in range(1168, 1253):
+                wx = math.sin((x - 1167) / 86 * math.pi) ** 2
+                wy = math.sin((y - 724) / 63 * math.pi) ** 2
+                chest.putpixel((x, y), round(255 * wx * wy))
+        mask = ImageChops.multiply(mask, chest)
     sprite = source.copy()
     sprite.putalpha(mask)
     save(name, sprite.crop(box), box, kind)
-    if fill:
-        for y in range(box[1], box[3]):
-            for x in range(box[0], box[2]):
-                if mask.getpixel((x, y)):
-                    plate.putpixel((x, y), fill(x, y))
 
 
 # Clouds are the only silhouettes that travel far enough to require a sky plate.
@@ -112,7 +127,10 @@ for name, box, sample_x in [("cloud-left", (0, 30, 255, 100), 290),
                 px[x, y] = 255
     mask = mask.filter(ImageFilter.MaxFilter(5))
     crop = source.copy()
-    crop.putalpha(mask)
+    # Keep the original opaque core over its sky restoration; soften only the
+    # outer sky fringe so drifting clouds do not carry a hard cutout boundary.
+    fringe = mask.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1))
+    crop.putalpha(ImageChops.lighter(mask, fringe))
     cloud = crop.crop(box)
     sprite_box = box
     if name == "cloud-left":
@@ -138,10 +156,10 @@ cutout("horse", [(1148,835),(1148,810),(1159,790),(1156,775),(1149,759),
     (1362,750),(1362,773),(1344,779),(1326,770),(1324,759),(1286,767),
     (1270,777),(1258,775),(1256,794),(1266,808),(1270,831),(1262,838),
     (1231,836),(1226,830),(1223,813),(1216,799),(1207,790),(1197,807),
-    (1196,831),(1190,838)], 2, lambda x,y: source.getpixel((x-132, y)))
+    (1196,831),(1190,838)], 2)
 cutout("generator", [(552,859),(551,797),(560,786),(577,782),(579,775),
     (640,774),(648,780),(663,782),(674,790),(679,854),(670,866),(557,866)],
-    3, lambda x,y: source.getpixel((x+145, y-25)))
+    3)
 
 # Small internal foliage patches: all borders remain fixed during deformation.
 for name, points in [
@@ -164,10 +182,7 @@ draw.rectangle((4, 0, 10, 15), fill=(171, 165, 151, 140))
 draw.rectangle((0, 4, 15, 10), fill=(171, 165, 151, 140))
 draw.rectangle((3, 3, 12, 12), fill=(171, 165, 151, 180))
 smoke.save(OUT / "smoke.png")
-meta(OUT / "smoke.png", texture=True)
-pixel = Image.new("RGBA", (2, 2), (221, 187, 130, 255))
-pixel.save(OUT / "dust.png")
-meta(OUT / "dust.png", texture=True)
+meta(OUT / "smoke.png", texture=True, smooth=True)
 glow = Image.new("RGBA", (32, 32))
 for y in range(32):
     for x in range(32):
@@ -205,25 +220,20 @@ for layer in layers:
             svg.append(picture(OUT / (name + ".png"), layer["x"]+shift, layer["y"], layer["width"], layer["height"]))
         svg.append('</g>')
         continue
-    if layer["kind"] == 2:
-        animation = '<animateTransform attributeName="transform" type="translate" values="0 0;.18 -.4;0 0;-.18 .15;0 0" dur="5.6s" repeatCount="indefinite"/>'
-    elif layer["kind"] == 3:
-        animation = '<animateTransform attributeName="transform" type="translate" values="0 0;.18 -.22;0 0;-.18 .18;0 0" dur=".18s" repeatCount="indefinite"/>'
-    elif layer["kind"] == 4:
-        animation = '<animateTransform attributeName="transform" type="translate" values="0 0;.3 -.1;0 0;-.3 .1;0 0" dur="11s" repeatCount="indefinite"/>'
+    if layer["kind"] in (2, 3, 4):
+        # Feathered interior patches; never move a character/machine silhouette.
+        dx, dy, period = {2: (.18, -.25, 5.6), 3: (.16, -.18, .18), 4: (.3, -.1, 11)}[layer["kind"]]
+        animation = f'<animateTransform attributeName="transform" type="translate" values="0 0;{dx} {dy};0 0;{-dx} {-dy};0 0" dur="{period}s" repeatCount="indefinite"/>'
     svg.append(picture(OUT / (name + ".png"), layer["x"], layer["y"], layer["width"], layer["height"], animation=animation))
 
-for x, y, period, rise, count in [(125,516,9,54,4), (665,805,7,30,3)]:
+for x, y, period, rise, count in [(125,516,9,54,4), (656,783,5.5,38,3)]:
     for i in range(count):
+        opacity = .22 if x == 656 else .11
         animation = (f'<animateTransform attributeName="transform" type="translate" values="0 0;12 -{rise}" dur="{period}s" begin="-{i*period/count}s" repeatCount="indefinite"/>'
-                     f'<animate attributeName="opacity" values="0;.11;.08;0" keyTimes="0;.15;.55;1" dur="{period}s" begin="-{i*period/count}s" repeatCount="indefinite"/>')
+                     f'<animate attributeName="opacity" values="0;{opacity};{opacity*.7};0" keyTimes="0;.15;.55;1" dur="{period}s" begin="-{i*period/count}s" repeatCount="indefinite"/>')
         svg.append(picture(OUT / "smoke.png", x-5, y-10, 10, 10, 'opacity="0"', animation))
 for x,y,w,h in [(1121,297,42,48),(1018,414,60,44)]:
     svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffb94c" opacity="0"><animate attributeName="opacity" values="0;.025;0" dur="9.4s" repeatCount="indefinite"/></rect>')
-for i in range(16):
-    x, y = 44 + i*97 % 1570, 530 + i*67 % 330
-    period = 22 + i % 7
-    svg.append(f'<rect x="{x}" y="{y}" width="2" height="2" fill="#ddbb82" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;35 -18" dur="{period}s" begin="-{i*1.7}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.14;.14;0" keyTimes="0;.2;.8;1" dur="{period}s" begin="-{i*1.7}s" repeatCount="indefinite"/></rect>')
 svg.append('</g></g></svg>')
 if options.svg:
     options.svg.parent.mkdir(parents=True, exist_ok=True)

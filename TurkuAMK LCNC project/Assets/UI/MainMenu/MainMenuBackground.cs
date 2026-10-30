@@ -12,7 +12,6 @@ public sealed class MainMenuBackground : MonoBehaviour
     [SerializeField] private TextAsset layout;
     [SerializeField] private Sprite[] layerSprites;
     [SerializeField] private Sprite smoke;
-    [SerializeField] private Sprite dust;
     [SerializeField] private Sprite glow;
     [SerializeField, Range(0f, 1f)] private float motionStrength = 1f;
     [SerializeField] private bool previewInEditor;
@@ -45,7 +44,6 @@ public sealed class MainMenuBackground : MonoBehaviour
         public Image image;
         public Vector2 origin, travel;
         public float life, phase, opacity;
-        public bool isSmoke;
     }
 
     private RectTransform generatedRoot, artwork;
@@ -118,10 +116,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         }
 
         AddSmoke(new Vector2(125, 516), 4, 9f, new Vector2(12, -54), 10, .11f);
-        AddSmoke(new Vector2(665, 805), 3, 7f, new Vector2(9, -30), 6, .09f);
-        for (int i = 0; i < 16; i++)
-            AddParticle("Dust " + i, dust, new Vector2(44 + i * 97 % 1570, 530 + i * 67 % 330),
-                new Vector2(35, -18), 22 + i % 7, i * 1.7f, 2, .14f, false);
+        AddSmoke(new Vector2(656, 783), 3, 5.5f, new Vector2(12, -38), 8, .22f);
         AddLight("Cabin door light", new Vector2(1048, 436), 70);
         AddLight("Cabin roof light", new Vector2(1142, 321), 76);
         Tick(0);
@@ -141,17 +136,17 @@ public sealed class MainMenuBackground : MonoBehaviour
     {
         for (int i = 0; i < count; i++)
             AddParticle("Exhaust " + origin.x + " " + i, smoke, origin, travel,
-                life, i * life / count, size, opacity, true);
+                life, i * life / count, size, opacity);
     }
 
     private void AddParticle(string particleName, Sprite sprite, Vector2 origin, Vector2 travel,
-        float life, float phase, float size, float opacity, bool isSmoke)
+        float life, float phase, float size, float opacity)
     {
         if (!sprite) return;
         var image = AddImage(particleName, sprite, origin.x - size / 2, origin.y - size / 2, size, size);
         particles.Add(new Particle { image = image, origin = image.rectTransform.anchoredPosition,
             travel = new Vector2(travel.x, -travel.y), life = life, phase = phase,
-            opacity = opacity, isSmoke = isSmoke });
+            opacity = opacity });
     }
 
     private void AddLight(string lightName, Vector2 center, float size)
@@ -205,10 +200,7 @@ public sealed class MainMenuBackground : MonoBehaviour
             Vector2 offset = Vector2.zero;
             if (layer.kind == 1)
                 offset.x = (float)(((t * motionStrength) % layer.period) / layer.period) * definition.width;
-            else if (layer.kind == 2)
-                offset = new Vector2(.18f * Wave(t, 5.6), .25f * Wave(t, 5.6)) * motionStrength;
-            else if (layer.kind == 3)
-                offset = new Vector2(.18f * Wave(t, .18), .22f * Wave(t, .09)) * motionStrength;
+            // Local mesh motion keeps character/machine silhouettes on their original pixels.
             layer.rect.anchoredPosition = layer.origin + offset;
             layer.image.SetMotion(t, motionStrength);
         }
@@ -220,7 +212,7 @@ public sealed class MainMenuBackground : MonoBehaviour
             color.a = fade * particle.opacity * motionStrength;
             particle.image.color = color;
             particle.image.rectTransform.anchoredPosition = particle.origin + particle.travel * age;
-            float scale = particle.isSmoke ? 1 + Mathf.Floor(age * 4) * .25f : 1;
+            float scale = 1 + age;
             particle.image.rectTransform.localScale = new Vector3(scale, scale, 1);
         }
         for (int i = 0; i < lights.Count; i++)

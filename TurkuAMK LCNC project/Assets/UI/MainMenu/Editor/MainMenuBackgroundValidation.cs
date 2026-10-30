@@ -62,9 +62,18 @@ public static class MainMenuBackgroundValidation
 
             controller.Tick(0);
             var images = controller.GetComponentsInChildren<Image>();
+            Require(!images.Any(image => image.name.StartsWith("Dust ")), "Dust particles still present");
+            Require(images.Count(image => image.name.StartsWith("Exhaust 656 ")) == 3, "Generator exhaust missing");
+            Require(images.Where(image => image is MainMenuLayerImage)
+                .All(image => image.mainTexture.filterMode == FilterMode.Bilinear), "Animated texture can shimmer under subpixel motion");
             var initial = images.Select(image => image.rectTransform.anchoredPosition).ToArray();
             controller.Tick(1.4);
             Require(images.Where((image, index) => Vector2.Distance(initial[index], image.rectTransform.anchoredPosition) > .01f).Any(), "No animated layers");
+            for (int i = 0; i < images.Length; i++)
+                if (images[i].name == "horse" || images[i].name == "generator")
+                    Require(images[i].rectTransform.anchoredPosition == initial[i], "Silhouette moved off the original background");
+            Require(images.Where(image => image.name.StartsWith("Exhaust 656 "))
+                .Any(image => image.color.a > .15f), "Generator exhaust is too faint");
             // At a cloud wrap, the second copy must take over at the same position.
             foreach (double seam in new[] { 1800d, 2400d })
             {
@@ -94,11 +103,12 @@ public static class MainMenuBackgroundValidation
             settings.FindProperty("motionStrength").floatValue = 0;
             settings.ApplyModifiedPropertiesWithoutUndo();
             controller.Tick(123);
+            ValidateSpritePlacement(controller);
             for (int i = 0; i < images.Length; i++)
             {
                 if (images[i] is MainMenuLayerImage)
                     Require(images[i].rectTransform.anchoredPosition == initial[i], "Static mode moved artwork");
-                if (images[i].name.StartsWith("Dust ") || images[i].name.StartsWith("Exhaust "))
+                if (images[i].name.StartsWith("Exhaust "))
                     Require(images[i].color.a == 0, "Static mode retained particles");
             }
             settings.FindProperty("motionStrength").floatValue = 1;
@@ -136,7 +146,7 @@ public static class MainMenuBackgroundValidation
         {
             // Warm up the camera-backed canvas after changing its render mode.
             camera.Render();
-            foreach (double time in new[] { 0d, 1.4d, 20d })
+            foreach (double time in new[] { 0d, 0.016666667d, 1.4d, 1.416666667d, 20d })
             {
                 Canvas.ForceUpdateCanvases();
                 controller.Tick(time);
@@ -147,7 +157,9 @@ public static class MainMenuBackgroundValidation
                 var texture = new Texture2D(1920,1080,TextureFormat.RGB24,false);
                 texture.ReadPixels(new Rect(0,0,1920,1080),0,0);
                 texture.Apply();
-                File.WriteAllBytes(Path.Combine(output, "background-" + time.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + ".png"), texture.EncodeToPNG());
+                File.WriteAllBytes(Path.Combine(output, "background-" + time.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture) + ".png"), texture.EncodeToPNG());
+                if (time == 0 || time == 1.4)
+                    ValidateFaceRendering(controller, camera, texture);
                 UnityEngine.Object.DestroyImmediate(texture);
                 RenderTexture.active = previous;
             }
@@ -164,5 +176,63 @@ public static class MainMenuBackgroundValidation
     private static void Require(bool condition, string message)
     {
         if (!condition) throw new InvalidOperationException(message);
+    }
+
+    private static void ValidateFaceRendering(MainMenuBackground controller, Camera camera, Texture2D frame)
+    {
+        var horse = controller.GetComponentsInChildren<MainMenuLayerImage>()
+            .Single(image => image.name == "horse");
+        Color32[] withLayer = frame.GetPixels32();
+        try
+        {
+            horse.enabled = false;
+            Canvas.ForceUpdateCanvases();
+            camera.Render();
+            frame.ReadPixels(new Rect(0, 0, frame.width, frame.height), 0, 0);
+            frame.Apply();
+            Color32[] withoutLayer = frame.GetPixels32();
+            float scale = Mathf.Min(frame.width / 1672f, frame.height / 941f);
+            Vector2 origin = new Vector2((frame.width - 1672 * scale) / 2,
+                (frame.height - 941 * scale) / 2);
+            int minX = Mathf.CeilToInt(origin.x + 1172 * scale);
+            int maxX = Mathf.FloorToInt(origin.x + 1283 * scale);
+            int minY = Mathf.CeilToInt(origin.y + (941 - 719) * scale);
+            int maxY = Mathf.FloorToInt(origin.y + (941 - 632) * scale);
+            for (int y = minY; y <= maxY; y++)
+                for (int x = minX; x <= maxX; x++)
+                {
+                    int index = y * frame.width + x;
+                    Color32 a = withLayer[index], b = withoutLayer[index];
+                    Require(Math.Abs(a.r - b.r) <= 1 && Math.Abs(a.g - b.g) <= 1 &&
+                        Math.Abs(a.b - b.b) <= 1, "Horse animation paints over the face");
+                }
+        }
+        finally
+        {
+            horse.enabled = true;
+            Canvas.ForceUpdateCanvases();
+        }
+    }
+
+    private static void ValidateSpritePlacement(MainMenuBackground controller)
+    {
+        foreach (var image in controller.GetComponentsInChildren<MainMenuLayerImage>())
+        {
+            image.canvasRenderer.cull = false;
+            image.SetVerticesDirty();
+            image.Rebuild(CanvasUpdate.PreRender);
+            Mesh mesh = image.canvasRenderer.GetMesh();
+            Require(mesh && mesh.vertexCount > 0, "Missing layer mesh: " + image.name);
+            Rect rect = image.GetPixelAdjustedRect();
+            Vector4 padding = UnityEngine.Sprites.DataUtility.GetPadding(image.sprite);
+            Vector2 size = image.sprite.rect.size;
+            Vector2 expectedMin = rect.min + Vector2.Scale(rect.size,
+                new Vector2(padding.x / size.x, padding.y / size.y));
+            Vector2 expectedMax = rect.max - Vector2.Scale(rect.size,
+                new Vector2(padding.z / size.x, padding.w / size.y));
+            Require(Vector2.Distance(mesh.bounds.min, expectedMin) < .01f &&
+                Vector2.Distance(mesh.bounds.max, expectedMax) < .01f,
+                "Trimmed sprite stretched outside its original position: " + image.name);
+        }
     }
 }

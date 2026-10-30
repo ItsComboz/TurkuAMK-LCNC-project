@@ -468,7 +468,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 91b3d3b34b5c5a92875154e13b4ce761, type: 3}
   - {fileID: 21300000, guid: 16a28816f81a5b8ba59436ba1d898133, type: 3}
   smoke: {fileID: 21300000, guid: c896970cfa14521db0f51e973436fca1, type: 3}
-  dust: {fileID: 21300000, guid: 8cf42457cc995378bcc0e883b90cd0cc, type: 3}
   glow: {fileID: 21300000, guid: aa9d0e78e8b4553f922ad74337df1426, type: 3}
   motionStrength: 1
   previewInEditor: 0
