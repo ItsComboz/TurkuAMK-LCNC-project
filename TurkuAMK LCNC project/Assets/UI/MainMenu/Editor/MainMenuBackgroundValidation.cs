@@ -35,6 +35,17 @@ public static class MainMenuBackgroundValidation
         {
             var controller = scene.GetRootGameObjects()
                 .SelectMany(root => root.GetComponentsInChildren<MainMenuBackground>()).Single();
+            var flow = controller.GetComponent<GameFlow>();
+            Require(flow, "Main menu GameFlow missing");
+            Require(controller.SinglePlayerClicked.GetPersistentEventCount() == 1 &&
+                controller.SinglePlayerClicked.GetPersistentTarget(0) == flow &&
+                controller.SinglePlayerClicked.GetPersistentMethodName(0) == nameof(GameFlow.StartSinglePlayer),
+                "Single Player is not wired to GameFlow.StartSinglePlayer");
+            var buildScenes = EditorBuildSettings.scenes.Where(entry => entry.enabled).ToArray();
+            Require(buildScenes.Length >= 2 && buildScenes[0].path == GameFlow.MainMenuScenePath &&
+                buildScenes.Any(entry => entry.path == GameFlow.FirstStageScenePath), "Menu/stage build scene setup");
+            Require(AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene) == GameFlow.MainMenuScenePath,
+                "Editor Play does not start in MainMenu");
             controller.Rebuild();
             var canvas = controller.GetComponent<Canvas>();
             var scaler = controller.GetComponent<CanvasScaler>();
@@ -68,7 +79,7 @@ public static class MainMenuBackgroundValidation
                 Vector2 fitted = Vector2.Scale(stage.sizeDelta, stage.localScale);
                 Require(fitted.x <= size.x + .01f && fitted.y <= size.y + .01f, "Artwork cropped at " + size);
                 Require(Mathf.Abs(stage.localScale.x - stage.localScale.y) < .00001f, "Artwork stretched");
-                Require(Mathf.Abs(fitted.x-size.x) < .01f || Mathf.Abs(fitted.y-size.y) < .01f, "Artwork not fitted");
+                Require(Mathf.Abs(fitted.x - size.x) < .01f || Mathf.Abs(fitted.y - size.y) < .01f, "Artwork not fitted");
                 Require(logoImage.rectTransform.anchorMin == new Vector2(.5f, 1) &&
                     logoImage.rectTransform.anchorMax == new Vector2(.5f, 1), "Logo not anchored top-center");
                 Require(logoImage.rectTransform.rect.width <= size.x * .8f + .01f, "Logo overflows narrow viewport");
@@ -113,7 +124,7 @@ public static class MainMenuBackgroundValidation
                 for (int i = 0; i < before.Length; i++)
                 {
                     float dx = Mathf.Abs(before[i].rectTransform.anchoredPosition.x - positions[i].x);
-                    Require(dx < .01f || Mathf.Abs(dx-1672) < .01f, "Cloud seam discontinuity");
+                    Require(dx < .01f || Mathf.Abs(dx - 1672) < .01f, "Cloud seam discontinuity");
                 }
             }
             for (int i = 0; i <= 360; i++)
@@ -185,8 +196,8 @@ public static class MainMenuBackgroundValidation
                 if (time == 0 || time == 1.4) ValidateButtonRaycasts(controller, camera, time > 1.3);
                 RenderTexture previous = RenderTexture.active;
                 RenderTexture.active = target;
-                var texture = new Texture2D(1920,1080,TextureFormat.RGB24,false);
-                texture.ReadPixels(new Rect(0,0,1920,1080),0,0);
+                var texture = new Texture2D(1920, 1080, TextureFormat.RGB24, false);
+                texture.ReadPixels(new Rect(0, 0, 1920, 1080), 0, 0);
                 texture.Apply();
                 File.WriteAllBytes(Path.Combine(output, "background-" + time.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture) + ".png"), texture.EncodeToPNG());
                 if (time == 0 || time == 1.4)
@@ -293,8 +304,10 @@ public static class MainMenuBackgroundValidation
             .SelectMany(root => root.GetComponentsInChildren<EventSystem>()).Single();
         foreach (Button button in controller.GetComponentsInChildren<Button>())
         {
-            var pointer = new PointerEventData(events) {
-                position = RectTransformUtility.WorldToScreenPoint(camera, button.transform.position) };
+            var pointer = new PointerEventData(events)
+            {
+                position = RectTransformUtility.WorldToScreenPoint(camera, button.transform.position)
+            };
             var hits = new System.Collections.Generic.List<RaycastResult>();
             controller.GetComponent<GraphicRaycaster>().Raycast(pointer, hits);
             Require(hits.Any(hit => hit.gameObject.GetComponentInParent<Button>() == button) == visible,

@@ -29,7 +29,7 @@ public class PlayerMovement : MonoBehaviour
 
         var movement = new Vector2(
             (keyboard.dKey.isPressed ? 1f : 0f)
-                - (keyboard.aKey.isPressed  ? 1f : 0f),
+                - (keyboard.aKey.isPressed ? 1f : 0f),
             (keyboard.wKey.isPressed ? 1f : 0f)
                 - (keyboard.sKey.isPressed ? 1f : 0f));
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
-{   
+{
     // Camera follows player smoothly wtih delay.
     // variable "smoothTime" determines how close or far the camera follows. Bigger number farther, smaller number closer
     [SerializeField] private Transform target;

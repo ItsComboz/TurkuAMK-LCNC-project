@@ -39,14 +39,16 @@ public sealed class MainMenuBackground : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float motionStrength = 1f;
     [SerializeField] private bool previewInEditor;
 
-    [Serializable] private sealed class Layout
+    [Serializable]
+    private sealed class Layout
     {
         public float width;
         public float height;
         public Layer[] layers;
     }
 
-    [Serializable] private sealed class Layer
+    [Serializable]
+    private sealed class Layer
     {
         public string name;
         public float x, y, width, height;
@@ -161,9 +163,14 @@ public sealed class MainMenuBackground : MonoBehaviour
         var image = AddImage(layer.name + (copyOffset == 0 ? "" : " wrap"), sprite,
             layer.x + copyOffset, layer.y, layer.width, layer.height, true) as MainMenuLayerImage;
         image.Configure(layer.kind, layer.x, layer.y);
-        moving.Add(new MovingLayer { rect = image.rectTransform, image = image,
-            origin = image.rectTransform.anchoredPosition, kind = layer.kind,
-            period = layer.name == "cloud-left" ? 1800 : 2400 });
+        moving.Add(new MovingLayer
+        {
+            rect = image.rectTransform,
+            image = image,
+            origin = image.rectTransform.anchoredPosition,
+            kind = layer.kind,
+            period = layer.name == "cloud-left" ? 1800 : 2400
+        });
     }
 
     private void AddSmoke(Vector2 origin, int count, float life, Vector2 travel, float size, float opacity)
@@ -178,9 +185,15 @@ public sealed class MainMenuBackground : MonoBehaviour
     {
         if (!sprite) return;
         var image = AddImage(particleName, sprite, origin.x - size / 2, origin.y - size / 2, size, size);
-        particles.Add(new Particle { image = image, origin = image.rectTransform.anchoredPosition,
-            travel = new Vector2(travel.x, -travel.y), life = life, phase = phase,
-            opacity = opacity });
+        particles.Add(new Particle
+        {
+            image = image,
+            origin = image.rectTransform.anchoredPosition,
+            travel = new Vector2(travel.x, -travel.y),
+            life = life,
+            phase = phase,
+            opacity = opacity
+        });
     }
 
     private void AddLight(string lightName, Vector2 center, float size)
@@ -210,10 +223,18 @@ public sealed class MainMenuBackground : MonoBehaviour
             onCoOpClicked.Invoke, out coOpIntro);
         if (singlePlayerButton && coOpButton)
         {
-            singlePlayerButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                selectOnDown = coOpButton, selectOnUp = coOpButton };
-            coOpButton.navigation = new Navigation { mode = Navigation.Mode.Explicit,
-                selectOnDown = singlePlayerButton, selectOnUp = singlePlayerButton };
+            singlePlayerButton.navigation = new Navigation
+            {
+                mode = Navigation.Mode.Explicit,
+                selectOnDown = coOpButton,
+                selectOnUp = coOpButton
+            };
+            coOpButton.navigation = new Navigation
+            {
+                mode = Navigation.Mode.Explicit,
+                selectOnDown = singlePlayerButton,
+                selectOnUp = singlePlayerButton
+            };
         }
         if (Application.isPlaying && eventSystem && singlePlayerButton)
         {

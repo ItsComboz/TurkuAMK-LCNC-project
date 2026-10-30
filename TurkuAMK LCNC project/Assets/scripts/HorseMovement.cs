@@ -34,8 +34,8 @@ public class HorseMovement : MonoBehaviour
         movement = movement.normalized;
 
         transform.position += (Vector3)movement * moveSpeed * Time.deltaTime;
-animator.SetFloat("MoveX", movement.x);
-animator.SetFloat("MoveY", movement.y);
+        animator.SetFloat("MoveX", movement.x);
+        animator.SetFloat("MoveY", movement.y);
         animator.SetBool("IsMoving", movement.sqrMagnitude > 0.01f);
     }
 }
