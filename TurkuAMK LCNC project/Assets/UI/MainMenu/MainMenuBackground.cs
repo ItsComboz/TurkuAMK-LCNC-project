@@ -21,17 +21,25 @@ public sealed class MainMenuBackground : MonoBehaviour
     [Header("Menu buttons")]
     [SerializeField] private Sprite singlePlayerButtonSprite;
     [SerializeField] private Sprite coOpButtonSprite;
+    [Header("P2P setup artwork")]
+    [SerializeField] private Sprite p2pTitle;
+    [SerializeField] private Sprite createOfferSprite;
+    [SerializeField] private Sprite acceptOfferSprite;
+    [SerializeField] private Sprite returnButtonSprite;
     [SerializeField] private EventSystem eventSystem;
     [SerializeField, Min(1)] private float buttonWidth = 560;
     [SerializeField, Min(0)] private float buttonGap = 28;
     [SerializeField] private AudioClip buttonClickSound;
-    [SerializeField, Range(0, 1)] private float buttonClickVolume = .1f;
+    [SerializeField] private AudioClip woodButtonClickSound;
+    [SerializeField, Range(0, 1)] private float buttonClickVolume = .4f;
+    [SerializeField, Range(0, 1)] private float woodButtonClickVolume = .55f;
     [Header("Click events")]
     [SerializeField] private UnityEvent onSinglePlayerClicked = new UnityEvent();
     [SerializeField] private UnityEvent onCoOpClicked = new UnityEvent();
 
     public UnityEvent SinglePlayerClicked => onSinglePlayerClicked;
     public UnityEvent CoOpClicked => onCoOpClicked;
+    public bool IsP2PVisible { get; private set; }
 
     [Header("Pixel-art rendering")]
     [SerializeField] private Material pixelArtMaterial;
@@ -76,12 +84,14 @@ public sealed class MainMenuBackground : MonoBehaviour
         public float life, phase, opacity;
     }
 
-    private RectTransform generatedRoot, artwork;
+    private RectTransform generatedRoot, artwork, contentRoot;
     private RectTransform generatorVisual;
     private Image logoImage;
     private MainMenuLogoIntro logoIntro;
     private Button singlePlayerButton, coOpButton;
     private MainMenuLogoIntro singlePlayerIntro, coOpIntro;
+    private Button returnButton;
+    private MainMenuLogoIntro returnIntro;
     private Layout definition;
     private Material runtimePixelMaterial;
     private static readonly int PixelSizeId = Shader.PropertyToID("_PixelSize");
@@ -160,9 +170,29 @@ public sealed class MainMenuBackground : MonoBehaviour
         AddSmoke(new Vector2(656, 783), 3, 5.5f, new Vector2(12, -38), 8, .22f);
         AddLight("Cabin door light", new Vector2(1048, 436), 70);
         AddLight("Cabin roof light", new Vector2(1142, 321), 76);
+        BuildMenuContent(false);
+        Tick(0);
+    }
+
+    public void SetP2PVisible(bool visible)
+    {
+        IsP2PVisible = visible;
+        if (!generatedRoot) return;
+        ClearMenuContent();
+        BuildMenuContent(true);
+        Fit();
+    }
+
+    private void BuildMenuContent(bool settled)
+    {
+        contentRoot = Rect(IsP2PVisible ? "P2PSetupMenu" : "Main menu content", generatedRoot);
+        contentRoot.anchorMin = Vector2.zero;
+        contentRoot.anchorMax = Vector2.one;
+        contentRoot.sizeDelta = Vector2.zero;
         AddLogo();
         AddButtons();
-        Tick(0);
+        if (settled)
+            foreach (var intro in contentRoot.GetComponentsInChildren<MainMenuLogoIntro>()) intro.SetElapsedTime(2);
     }
 
     private void AddLayer(Layer layer, Sprite sprite, float copyOffset)
@@ -211,12 +241,13 @@ public sealed class MainMenuBackground : MonoBehaviour
 
     private void AddLogo()
     {
-        if (!logo) return;
+        Sprite titleSprite = IsP2PVisible ? p2pTitle : logo;
+        if (!titleSprite) return;
         // The title follows the viewport, including portrait letterboxing.
-        RectTransform rect = Rect("Horsing Around Logo", generatedRoot);
+        RectTransform rect = Rect(IsP2PVisible ? "P2P Setup Title" : "Horsing Around Logo", contentRoot);
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1);
         logoImage = rect.gameObject.AddComponent<Image>();
-        logoImage.sprite = logo;
+        logoImage.sprite = titleSprite;
         logoImage.preserveAspect = true;
         logoImage.raycastTarget = false;
         logoImage.material = runtimePixelMaterial;
@@ -225,24 +256,42 @@ public sealed class MainMenuBackground : MonoBehaviour
 
     private void AddButtons()
     {
-        singlePlayerButton = AddButton("Single Player Button", singlePlayerButtonSprite,
-            onSinglePlayerClicked.Invoke, out singlePlayerIntro);
-        coOpButton = AddButton("Co-op Button", coOpButtonSprite,
-            onCoOpClicked.Invoke, out coOpIntro);
+        if (IsP2PVisible)
+        {
+            var setup = GetComponent<P2PSetupMenu>();
+            singlePlayerButton = AddButton("Create Offer Button", createOfferSprite, setup.CreateOffer, out singlePlayerIntro);
+            coOpButton = AddButton("Accept Offer Button", acceptOfferSprite, setup.AcceptOffer, out coOpIntro);
+            returnButton = AddButton("Return Button", returnButtonSprite, setup.Back, out returnIntro,
+                woodButtonClickSound, woodButtonClickVolume);
+        }
+        else
+        {
+            singlePlayerButton = AddButton("Single Player Button", singlePlayerButtonSprite,
+                onSinglePlayerClicked.Invoke, out singlePlayerIntro);
+            coOpButton = AddButton("Co-op Button", coOpButtonSprite,
+                onCoOpClicked.Invoke, out coOpIntro);
+        }
         if (singlePlayerButton && coOpButton)
         {
             singlePlayerButton.navigation = new Navigation
             {
                 mode = Navigation.Mode.Explicit,
                 selectOnDown = coOpButton,
-                selectOnUp = coOpButton
+                selectOnUp = returnButton ? returnButton : coOpButton
             };
             coOpButton.navigation = new Navigation
             {
                 mode = Navigation.Mode.Explicit,
-                selectOnDown = singlePlayerButton,
+                selectOnDown = returnButton ? returnButton : singlePlayerButton,
                 selectOnUp = singlePlayerButton
             };
+            if (returnButton)
+                returnButton.navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnDown = singlePlayerButton,
+                    selectOnUp = coOpButton
+                };
         }
         if (Application.isPlaying && eventSystem && singlePlayerButton)
         {
@@ -252,11 +301,12 @@ public sealed class MainMenuBackground : MonoBehaviour
         }
     }
 
-    private Button AddButton(string buttonName, Sprite sprite, UnityAction clicked, out MainMenuLogoIntro intro)
+    private Button AddButton(string buttonName, Sprite sprite, UnityAction clicked, out MainMenuLogoIntro intro,
+        AudioClip clickSound = null, float clickVolume = -1)
     {
         intro = null;
         if (!sprite) return null;
-        RectTransform root = Rect(buttonName, generatedRoot);
+        RectTransform root = Rect(buttonName, contentRoot);
         var button = root.gameObject.AddComponent<Button>();
         button.transition = Selectable.Transition.None;
         RectTransform visual = Rect("Artwork", root);
@@ -272,7 +322,8 @@ public sealed class MainMenuBackground : MonoBehaviour
         button.onClick.AddListener(() =>
         {
             if (Application.isPlaying && SceneTransition.IsTransitioning) return;
-            MenuButtonClickSound.Play(buttonClickSound, buttonClickVolume);
+            MenuButtonClickSound.Play(clickSound ? clickSound : buttonClickSound,
+                clickVolume >= 0 ? clickVolume : buttonClickVolume);
             clicked.Invoke();
         });
         root.gameObject.AddComponent<MainMenuButtonHover>().Configure(visual);
@@ -329,7 +380,7 @@ public sealed class MainMenuBackground : MonoBehaviour
             float safeCenter = Screen.width > 0 ? safe.center.x / Screen.width - .5f : 0;
             float safeTop = Screen.height > 0 ? (Screen.height - safe.yMax) / Screen.height : 0;
             float width = Mathf.Max(1, Mathf.Min(logoWidth, Mathf.Min(available.x * safeWidth * .8f, available.y * .9f)));
-            logoImage.rectTransform.sizeDelta = new Vector2(width, width * logo.rect.height / logo.rect.width);
+            logoImage.rectTransform.sizeDelta = new Vector2(width, width * logoImage.sprite.rect.height / logoImage.sprite.rect.width);
             logoIntro.SetTargetPosition(new Vector2(available.x * safeCenter, -logoTopMargin - available.y * safeTop));
         }
         FitButtons(available);
@@ -345,16 +396,28 @@ public sealed class MainMenuBackground : MonoBehaviour
             Screen.width > 0 ? available.x * (safe.center.x / Screen.width - .5f) : 0,
             Screen.height > 0 ? available.y * (safe.center.y / Screen.height - .5f) : 0);
         float width = Mathf.Min(buttonWidth, available.x * safeWidth * .72f);
-        float firstRatio = singlePlayerButtonSprite.rect.height / singlePlayerButtonSprite.rect.width;
-        float secondRatio = coOpButtonSprite.rect.height / coOpButtonSprite.rect.width;
+        Sprite firstSprite = IsP2PVisible ? createOfferSprite : singlePlayerButtonSprite;
+        Sprite secondSprite = IsP2PVisible ? acceptOfferSprite : coOpButtonSprite;
+        float firstRatio = firstSprite.rect.height / firstSprite.rect.width;
+        float secondRatio = secondSprite.rect.height / secondSprite.rect.width;
+        float returnRatio = returnButton ? returnButtonSprite.rect.height / returnButtonSprite.rect.width : 0;
         float gap = Mathf.Min(buttonGap, available.y * safeHeight * .035f);
-        width = Mathf.Max(1, Mathf.Min(width, (available.y * safeHeight * .4f - gap) / (firstRatio + secondRatio)));
+        float gaps = returnButton ? gap * 2 : gap;
+        width = Mathf.Max(1, Mathf.Min(width, (available.y * safeHeight * (returnButton ? .55f : .4f) - gaps) /
+            (firstRatio + secondRatio + returnRatio)));
         float firstHeight = width * firstRatio;
         float secondHeight = width * secondRatio;
         ((RectTransform)singlePlayerButton.transform).sizeDelta = new Vector2(width, firstHeight);
         ((RectTransform)coOpButton.transform).sizeDelta = new Vector2(width, secondHeight);
-        singlePlayerIntro.SetTargetPosition(center + Vector2.up * ((secondHeight + gap) / 2));
-        coOpIntro.SetTargetPosition(center - Vector2.up * ((firstHeight + gap) / 2));
+        float returnHeight = width * returnRatio;
+        float top = (firstHeight + secondHeight + returnHeight + gaps) / 2;
+        singlePlayerIntro.SetTargetPosition(center + Vector2.up * (top - firstHeight / 2));
+        coOpIntro.SetTargetPosition(center + Vector2.up * (top - firstHeight - gap - secondHeight / 2));
+        if (returnButton)
+        {
+            ((RectTransform)returnButton.transform).sizeDelta = new Vector2(width, returnHeight);
+            returnIntro.SetTargetPosition(center - Vector2.up * (top - returnHeight / 2));
+        }
     }
 
     /// <summary>Absolute time makes wrapping and particle lifetimes independent of frame rate.</summary>
@@ -392,6 +455,7 @@ public sealed class MainMenuBackground : MonoBehaviour
 
     private void Clear()
     {
+        ClearMenuContent();
         moving.Clear(); particles.Clear(); lights.Clear();
         if (generatedRoot)
         {
@@ -418,5 +482,27 @@ public sealed class MainMenuBackground : MonoBehaviour
         logoIntro = null;
         singlePlayerButton = coOpButton = null;
         singlePlayerIntro = coOpIntro = null;
+    }
+
+    private void ClearMenuContent()
+    {
+        if (contentRoot)
+        {
+            if (eventSystem)
+            {
+                if (eventSystem.currentSelectedGameObject && eventSystem.currentSelectedGameObject.transform.IsChildOf(contentRoot))
+                    eventSystem.SetSelectedGameObject(null);
+                if (eventSystem.firstSelectedGameObject && eventSystem.firstSelectedGameObject.transform.IsChildOf(contentRoot))
+                    eventSystem.firstSelectedGameObject = null;
+            }
+            contentRoot.gameObject.SetActive(false);
+            if (Application.isPlaying) Destroy(contentRoot.gameObject);
+            else DestroyImmediate(contentRoot.gameObject);
+        }
+        contentRoot = null;
+        logoImage = null;
+        logoIntro = null;
+        singlePlayerButton = coOpButton = returnButton = null;
+        singlePlayerIntro = coOpIntro = returnIntro = null;
     }
 }

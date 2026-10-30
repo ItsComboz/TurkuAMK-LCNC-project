@@ -37,6 +37,9 @@ public static class MainMenuBackgroundValidation
                 .SelectMany(root => root.GetComponentsInChildren<MainMenuBackground>()).Single();
             var flow = controller.GetComponent<GameFlow>();
             Require(flow, "Main menu GameFlow missing");
+            var setup = controller.GetComponent<P2PSetupMenu>();
+            Require(setup && controller.CoOpClicked.GetPersistentTarget(0) == setup &&
+                controller.CoOpClicked.GetPersistentMethodName(0) == nameof(P2PSetupMenu.Open), "Co-op does not open the same-scene setup menu");
             var flowSettings = new SerializedObject(flow);
             var blurShader = flowSettings.FindProperty("transitionBlurShader").objectReferenceValue as Shader;
             Require(blurShader && blurShader.isSupported && !UnityEditor.ShaderUtil.ShaderHasError(blurShader),
@@ -162,9 +165,59 @@ public static class MainMenuBackgroundValidation
             // Verify disabling/rebuilding doesn't leave duplicate layers.
             controller.Rebuild();
             Require(controller.GetComponentsInChildren<Image>().Length == images.Length, "Duplicate generated layers");
+            ValidateP2PPanel(controller);
             RenderPreview(controller, canvas);
         }
         finally { EditorSceneManager.ClosePreviewScene(scene); }
+    }
+
+    private static void ValidateP2PPanel(MainMenuBackground controller)
+    {
+        var setup = controller.GetComponent<P2PSetupMenu>();
+        var background = controller.GetComponentsInChildren<Image>().Single(image => image.name == "Original background");
+        var sounds = controller.GetComponentsInChildren<AudioSource>();
+        int create = 0, accept = 0;
+        UnityEngine.Events.UnityAction created = () => create++;
+        UnityEngine.Events.UnityAction accepted = () => accept++;
+        setup.CreateOfferClicked.AddListener(created);
+        setup.AcceptOfferClicked.AddListener(accepted);
+        try
+        {
+            controller.SetP2PVisible(true);
+            var buttons = controller.GetComponentsInChildren<Button>();
+            Require(buttons.Length == 3, "Setup needs Create Offer, Accept Offer and Return");
+            var first = buttons.Single(button => button.name == "Create Offer Button");
+            var second = buttons.Single(button => button.name == "Accept Offer Button");
+            var back = buttons.Single(button => button.name == "Return Button");
+            first.onClick.Invoke();
+            second.onClick.Invoke();
+            Require(create == 1 && accept == 1, "Setup click events do not route independently");
+            Require(first.navigation.selectOnUp == back && second.navigation.selectOnDown == back &&
+                back.navigation.selectOnDown == first, "Three-button navigation");
+            foreach (Vector2 size in new[] { new Vector2(1920, 1080), new Vector2(1024, 768), new Vector2(2560, 1080), new Vector2(1080, 1920) })
+            {
+                ((RectTransform)controller.transform).sizeDelta = size;
+                controller.Tick(0);
+                var a = (RectTransform)first.transform;
+                var b = (RectTransform)second.transform;
+                var c = (RectTransform)back.transform;
+                Require(a.anchoredPosition.y - a.rect.height / 2 > b.anchoredPosition.y + b.rect.height / 2 &&
+                    b.anchoredPosition.y - b.rect.height / 2 > c.anchoredPosition.y + c.rect.height / 2, "Setup buttons overlap");
+                Require(buttons.All(button => ((RectTransform)button.transform).rect.width * 1.06f <= size.x), "Setup hover overflows");
+            }
+            Require(controller.GetComponentsInChildren<Image>().Single(image => image.name == "P2P Setup Title").sprite.texture.filterMode == FilterMode.Point,
+                "Setup title pixel style");
+            controller.SetP2PVisible(false);
+            Require(controller.GetComponentsInChildren<Button>().Length == 2 &&
+                controller.GetComponentsInChildren<Image>().Contains(background) &&
+                controller.GetComponentsInChildren<AudioSource>().SequenceEqual(sounds), "Menu swap recreated background or sounds");
+        }
+        finally
+        {
+            setup.CreateOfferClicked.RemoveListener(created);
+            setup.AcceptOfferClicked.RemoveListener(accepted);
+            if (controller.IsP2PVisible) controller.SetP2PVisible(false);
+        }
     }
 
     private static void ValidateGeneratorAudio(MainMenuBackground controller)

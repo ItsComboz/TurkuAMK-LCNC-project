@@ -49,3 +49,15 @@ MainMenu (Scene)
 ![alt text](../Assets/UI/MainMenu/P2PSetupAssets/title.png)
 ![alt text](../Assets/UI/MainMenu/P2PSetupAssets/create_offer_button.png)
 ![alt text](../Assets/UI/MainMenu/P2PSetupAssets/accept_offer_button.png)
+
+- Use ChatGPT to generate a plank style "return" button.
+
+![alt text](../Assets/Art/return_button.png)
+
+- Add co-op setup view with Codex.
+
+- Use ChatGPT to generate a Quit button.
+
+![alt text](../Assets/UI/QuitButton.png)
+
+- Integrate the button returning to main menu from stages with Codex.<>

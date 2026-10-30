@@ -57,32 +57,7 @@ public sealed class SceneTransition : MonoBehaviour
             load.allowSceneActivation = false;
             yield return new WaitForEndOfFrame();
 
-            snapshot = new RenderTexture(Mathf.Max(1, Screen.width), Mathf.Max(1, Screen.height), 0,
-                RenderTextureFormat.ARGB32)
-            {
-                name = "Scene transition snapshot",
-                filterMode = FilterMode.Bilinear,
-                wrapMode = TextureWrapMode.Clamp
-            };
-            snapshot.Create();
-            ScreenCapture.CaptureScreenshotIntoRenderTexture(snapshot);
-            blurMaterial = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
-            var canvas = gameObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = short.MaxValue;
-            gameObject.AddComponent<GraphicRaycaster>();
-            var group = gameObject.AddComponent<CanvasGroup>();
-            group.interactable = false;
-            var frame = new GameObject("Blurred outgoing frame", typeof(RectTransform), typeof(RawImage));
-            frame.transform.SetParent(transform, false);
-            var rect = (RectTransform)frame.transform;
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
-            var image = frame.GetComponent<RawImage>();
-            image.texture = snapshot;
-            if (SystemInfo.graphicsUVStartsAtTop) image.uvRect = new Rect(0, 1, 1, -1);
-            image.material = blurMaterial;
+            var group = CaptureOverlay(shader);
             float radius = 6 * Screen.height / 1080f;
 
             // Keep a few eased frames even when scene activation stalls an editor frame.
@@ -122,6 +97,86 @@ public sealed class SceneTransition : MonoBehaviour
             ReleaseResources();
             Destroy(gameObject);
         }
+    }
+
+    public static bool ChangeMenu(System.Action change, Shader shader, float blurDuration = .16f, float dissolveDuration = .22f)
+    {
+        if (!Application.isPlaying || active || change == null) return false;
+        if (!shader || !shader.isSupported)
+        {
+            Debug.LogError("Menu transition blur shader is missing or unsupported.");
+            return false;
+        }
+        active = new GameObject("Menu Transition", typeof(RectTransform)).AddComponent<SceneTransition>();
+        DontDestroyOnLoad(active.gameObject);
+        active.StartCoroutine(active.ChangeMenuRoutine(change, shader, Mathf.Max(.01f, blurDuration), Mathf.Max(.01f, dissolveDuration)));
+        return true;
+    }
+
+    private IEnumerator ChangeMenuRoutine(System.Action change, Shader shader, float blurDuration, float dissolveDuration)
+    {
+        var events = EventSystem.current;
+        bool enabledBefore = events && events.enabled;
+        if (events) events.enabled = false;
+        try
+        {
+            yield return new WaitForEndOfFrame();
+            var group = CaptureOverlay(shader);
+            float radius = 6 * Screen.height / 1080f;
+            for (float elapsed = 0; elapsed < blurDuration; elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 30))
+            {
+                blurMaterial.SetFloat("_Blur", radius * Mathf.SmoothStep(0, 1, elapsed / blurDuration));
+                yield return null;
+            }
+            change();
+            yield return new WaitForEndOfFrame();
+            for (float elapsed = 0; elapsed < dissolveDuration; elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 30))
+            {
+                float eased = Mathf.SmoothStep(0, 1, elapsed / dissolveDuration);
+                group.alpha = 1 - eased;
+                blurMaterial.SetFloat("_Blur", radius * (1 + eased));
+                yield return null;
+            }
+            group.alpha = 0;
+        }
+        finally
+        {
+            if (events) events.enabled = enabledBefore;
+            ReleaseResources();
+            Destroy(gameObject);
+        }
+    }
+
+    private CanvasGroup CaptureOverlay(Shader shader)
+    {
+        snapshot = new RenderTexture(Mathf.Max(1, Screen.width), Mathf.Max(1, Screen.height), 0,
+            RenderTextureFormat.ARGB32)
+        {
+            name = "Scene transition snapshot",
+            filterMode = FilterMode.Bilinear,
+            wrapMode = TextureWrapMode.Clamp
+        };
+        snapshot.Create();
+        ScreenCapture.CaptureScreenshotIntoRenderTexture(snapshot);
+        blurMaterial = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+        var canvas = gameObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = short.MaxValue;
+        gameObject.AddComponent<GraphicRaycaster>();
+        var group = gameObject.AddComponent<CanvasGroup>();
+        group.interactable = false;
+        var frame = new GameObject("Blurred outgoing frame", typeof(RectTransform), typeof(RawImage));
+        frame.transform.SetParent(transform, false);
+        var rect = (RectTransform)frame.transform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        var image = frame.GetComponent<RawImage>();
+        image.texture = snapshot;
+        if (SystemInfo.graphicsUVStartsAtTop) image.uvRect = new Rect(0, 1, 1, -1);
+        image.material = blurMaterial;
+
+        return group;
     }
 
     private static float Smooth(float value)
