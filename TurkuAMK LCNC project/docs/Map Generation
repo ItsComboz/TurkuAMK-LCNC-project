@@ -1,0 +1,19 @@
+Big start prompt for Map geneartion attempt 1:
+    "Asset list = Folder in the project. 
+    If this is a possible solution to use, do this. 
+
+    I need an Map generation logic that takes a list of asset prefab tiles that it will generate next to each other to generate a map. I would like it to multiple categories of assets with different rules. Each category should take a list of assets. Center of the map, border areas of the map (North, East, South, West, North-East (Corner piece), South-East (Corner piece), South-West (Corner piece), North-West (Corner piece)), special tiles (These tiles are bigger than normal tiles (2x2) and are only generated limited number of times on the map. I want a variable that allows me to define how many times it can generate)
+
+    Map should generate as even sided square shape with variable defines how many asset tiles each side is. For example, if I set this variable to 10 it generates map as 10x10, if I put 5 it generates it as 5x5. Border Area of map tiles should only generate on the edge of map in 1 layer on the Border area. 
+
+    I need a variable that lets me define how far apart each tile will be. Map needs to generate when game starts. We want it to be randomised from the tiles we have set as prefabs for the script.
+
+    I also want a way to generate Enemy units on the map automatically at random locations. And amount is based of Map size. I want a variable that allows me to define how many enemies should randomly spawn based of how many tiles have been generated. For example, I could set 2 enemies to spawn randomly for each 2 tiles generated. Both of these should be its own variable that can be changed in the editor. 5x5 area has 25 tiles. That would mean 24 enemies are spawned on the map. If area was 10x10 instead there would be 100 tiles and 100 enemies. 
+
+    Random enemies spawned should take a list of Enemy assets that it takes and spawns randomly. Player character will be made to spawn at Middle of the play area. So 3x3 are of tiles in the center of map shouldn’t be able to spawn enemies."
+
+        This prompt generated a "working" randomised map generation framework. It needs alitle bit of tweaking since its not randomly choosing all tiles from a list, but only choosing the asset set as number 1 on a list its supous to choose from.
+
+Asked AI to fix previously mensioned tile choosing mistake.
+    Output was a few lines of change that fixed the functionality
+    Currently settings need to be tweaked manually for different size of tiles, but it works when settings are correct
