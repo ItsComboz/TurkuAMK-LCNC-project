@@ -161,24 +161,36 @@ def cutout(name, points, kind):
     save(name, sprite.crop(box), box, kind)
 
 
-# Clouds are the only silhouettes that travel far enough to require a sky plate.
-for name, box, sample_x in [("cloud-left", (0, 30, 255, 100), 290),
-                             ("cloud-right", (844, 29, 1162, 101), 1195)]:
-    mask = Image.new("L", source.size)
-    px = mask.load()
+# Clouds need clean sky underneath and no blue matte in their moving edges.
+cloud_boxes = [("cloud-left", (0, 24, 264, 108)),
+               ("cloud-right", (836, 24, 1170, 108))]
+for name, box in cloud_boxes:
+    cloud = Image.new("RGBA", (box[2] - box[0], box[3] - box[1]))
+    sample_columns = (range(270, 302) if name == "cloud-left" else
+                      list(range(810, 834)) + list(range(1174, 1198)))
+    sky_rows = []
+    for y in range(box[1] - 3, box[3] + 3):
+        samples = [source.getpixel((x, y)) for x in sample_columns]
+        sky_rows.append(tuple(sum(p[c] for p in samples) / len(samples) for c in range(3)))
     for y in range(box[1], box[3]):
+        row = y - box[1]
+        sky = tuple(round(sum(p[c] for p in sky_rows[row:row + 7]) / 7) for c in range(3))
         for x in range(box[0], box[2]):
-            r, g, b, _ = source.getpixel((x, y))
-            # Sky is saturated blue; cloud pixels (including JPEG fringe) are grey.
-            if r > 75 and r > b * .46 and g > 105:
-                px[x, y] = 255
-    mask = mask.filter(ImageFilter.MaxFilter(5))
-    crop = source.copy()
-    # Keep the original opaque core over its sky restoration; soften only the
-    # outer sky fringe so drifting clouds do not carry a hard cutout boundary.
-    fringe = mask.filter(ImageFilter.MaxFilter(7)).filter(ImageFilter.GaussianBlur(1))
-    crop.putalpha(ImageChops.lighter(mask, fringe))
-    cloud = crop.crop(box)
+            original = source.getpixel((x, y))[:3]
+            delta = max(abs(original[c] - sky[c]) for c in range(3))
+            # Ignore only JPEG noise. Keep the original opaque cloud interior;
+            # unmatte the narrow antialiased edge against its estimated sky.
+            alpha = min(255, round(max(0, delta - 4) / 45 * 255))
+            if alpha:
+                # Enough coverage to represent every channel without clipping.
+                minimum = max((original[c] - sky[c]) / (255 - sky[c])
+                              if original[c] >= sky[c] else
+                              (sky[c] - original[c]) / sky[c] for c in range(3))
+                alpha = max(alpha, math.ceil(minimum * 255))
+                rgb = tuple(max(0, min(255, round(sky[c] +
+                            (original[c] - sky[c]) * 255 / alpha))) for c in range(3))
+                cloud.putpixel((x - box[0], row), (*rgb, alpha))
+            plate.putpixel((x, y), (*sky, 255))
     sprite_box = box
     if name == "cloud-left":
         # The source clips this cloud at the left edge. Continue its original
@@ -189,10 +201,22 @@ for name, box, sample_x in [("cloud-left", (0, 30, 255, 100), 290),
         sprite_box = (-cloud.width, box[1], box[2], box[3])
         cloud = extended
     save(name, cloud, sprite_box, 1)
-    for y in range(box[1], box[3]):
-        for x in range(box[0], box[2]):
-            if mask.getpixel((x, y)):
-                plate.putpixel((x, y), source.getpixel((sample_x, y)))
+
+# Original foreground pixels cover drifting clouds, including the crane's
+# open framework. Only saturated blue sky (and the original clouds) is clear.
+foreground = source.crop((0, 0, W, 108))
+foreground_mask = Image.new("L", foreground.size)
+for y in range(foreground.height):
+    for x in range(W):
+        r, g, b, _ = source.getpixel((x, y))
+        in_cloud = any(box[0] <= x < box[2] and box[1] <= y < box[3]
+                       for _, box in cloud_boxes)
+        if not in_cloud and not (b > r * 1.5 and b > g * 1.3):
+            foreground_mask.putpixel((x, y), 255)
+# Keep sky transparent right up to each silhouette, including framework holes.
+foreground.putalpha(foreground_mask)
+foreground.save(OUT / "cloud-foreground.png")
+meta(OUT / "cloud-foreground.png", texture=True, smooth=True)
 
 cutout("horse", [(1148,835),(1148,810),(1159,790),(1156,775),(1149,759),
     (1152,739),(1166,712),(1179,699),(1174,688),(1182,678),(1190,674),
@@ -266,6 +290,7 @@ for layer in layers:
         animation = f'<animateTransform attributeName="transform" type="translate" values="0 0;{dx} {dy};0 0;{-dx} {-dy};0 0" dur="{period}s" repeatCount="indefinite"/>'
     svg.append(picture(OUT / (name + ".png"), layer["x"], layer["y"], layer["width"], layer["height"], animation=animation))
 
+svg.append(picture(OUT / "cloud-foreground.png", 0, 0, W, foreground.height))
 for x, y, period, rise, count in [(125,516,9,54,4), (656,783,5.5,38,3)]:
     for i in range(count):
         opacity = .22 if x == 656 else .11
@@ -279,11 +304,16 @@ if options.svg:
     options.svg.parent.mkdir(parents=True, exist_ok=True)
     options.svg.write_text("\n".join(svg), encoding="utf-8")
 
-# At rest, extraction + restoration must reconstruct every original pixel.
+# Unmatting preserves cloud interiors; only low-level JPEG sky noise is removed.
 composite = Image.alpha_composite(source, plate)
 for layer in layers:
     sprite = Image.open(OUT / (layer["name"] + ".png"))
     composite.alpha_composite(sprite, (layer["x"], layer["y"]))
-assert not ImageChops.difference(composite.convert("RGB"), source.convert("RGB")).getbbox(), "Resting composition changed"
+composite.alpha_composite(foreground, (0, 0))
+difference = ImageChops.difference(composite.convert("RGB"), source.convert("RGB"))
+for _, box in cloud_boxes:
+    assert max(channel[1] for channel in difference.crop(box).getextrema()) <= 4, "Cloud unmatting changed the artwork"
+    ImageDraw.Draw(difference).rectangle((box[0], box[1], box[2]-1, box[3]-1), fill=(0, 0, 0))
+assert not difference.getbbox(), "Resting composition outside cloud cutouts changed"
 print(f"Generated {len(layers)} original-pixel layers and restoration plate.")
 print("Original JPEG SHA256:", hashlib.sha256((ART / "background.jpg").read_bytes()).hexdigest())

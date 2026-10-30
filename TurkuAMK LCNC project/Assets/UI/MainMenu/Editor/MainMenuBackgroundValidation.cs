@@ -108,6 +108,13 @@ public static class MainMenuBackgroundValidation
 
             controller.Tick(0);
             var images = controller.GetComponentsInChildren<Image>();
+            var cloudForeground = images.Single(image => image.name == "Foreground above clouds");
+            Require(cloudForeground.sprite.rect.size == new Vector2(1672, 108) &&
+                !cloudForeground.raycastTarget, "Cloud foreground artwork or size missing");
+            Require(images.Where(image => image.name.StartsWith("cloud-"))
+                .All(image => image.transform.parent == cloudForeground.transform.parent &&
+                    image.transform.GetSiblingIndex() < cloudForeground.transform.GetSiblingIndex()),
+                "Clouds must render behind the original foreground silhouettes");
             Require(!images.Any(image => image.name.StartsWith("Dust ")), "Dust particles still present");
             Require(images.Count(image => image.name.StartsWith("Exhaust 656 ")) == 3, "Generator exhaust missing");
             Require(images.All(image => image.material && image.material.shader.name == "UI/MainMenuPixelArt"),
@@ -269,7 +276,7 @@ public static class MainMenuBackgroundValidation
         {
             // Warm up the camera-backed canvas after changing its render mode.
             camera.Render();
-            foreach (double time in new[] { 0d, .15d, .4d, .725d, 1.3d, 1.4d, 2d })
+            foreach (double time in new[] { 0d, .15d, .4d, .725d, 1.3d, 1.4d, 2d, 600d, 1200d, 1799d })
             {
                 Canvas.ForceUpdateCanvases();
                 controller.Tick(time);

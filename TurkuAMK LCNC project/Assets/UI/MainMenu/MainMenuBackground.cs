@@ -11,6 +11,7 @@ public sealed class MainMenuBackground : MonoBehaviour
 {
     [SerializeField] private Sprite background;
     [SerializeField] private Sprite restoration;
+    [SerializeField] private Sprite cloudForeground;
     [SerializeField] private TextAsset layout;
     [SerializeField] private Sprite[] layerSprites;
     [SerializeField] private Sprite smoke;
@@ -173,6 +174,11 @@ public sealed class MainMenuBackground : MonoBehaviour
             AddLayer(layer, layerSprites[i], 0);
             if (layer.kind == 1) AddLayer(layer, layerSprites[i], -definition.width);
         }
+
+        // The original treetops, rebar and crane always stay in front of clouds.
+        if (cloudForeground)
+            AddImage("Foreground above clouds", cloudForeground, 0, 0,
+                definition.width, cloudForeground.rect.height);
 
         AddSmoke(new Vector2(125, 516), 4, 9f, new Vector2(12, -54), 10, .11f);
         AddSmoke(new Vector2(656, 783), 3, 5.5f, new Vector2(12, -38), 8, .22f);

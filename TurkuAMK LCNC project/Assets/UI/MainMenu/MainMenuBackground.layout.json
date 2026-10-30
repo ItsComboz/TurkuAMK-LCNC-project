@@ -4,18 +4,18 @@
   "layers": [
     {
       "name": "cloud-left",
-      "x": -255,
-      "y": 30,
-      "width": 510,
-      "height": 70,
+      "x": -264,
+      "y": 24,
+      "width": 528,
+      "height": 84,
       "kind": 1
     },
     {
       "name": "cloud-right",
-      "x": 844,
-      "y": 29,
-      "width": 318,
-      "height": 72,
+      "x": 836,
+      "y": 24,
+      "width": 334,
+      "height": 84,
       "kind": 1
     },
     {

@@ -599,6 +599,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   background: {fileID: -7443756053782179069, guid: fd81b89ad2d104f4e8a770438eb057cd, type: 3}
   restoration: {fileID: 21300000, guid: e42af0bfd9df5e8699457415257d2ef7, type: 3}
+  cloudForeground: {fileID: 21300000, guid: a1cb7537ae755a8db1dc65c3527f79bc, type: 3}
   layout: {fileID: 4900000, guid: cad4958d78af52a1a16330a7aa4a4ab6, type: 3}
   layerSprites:
   - {fileID: 21300000, guid: 0495e662331a5b49afe780ac9e769f54, type: 3}
