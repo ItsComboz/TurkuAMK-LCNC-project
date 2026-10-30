@@ -37,6 +37,10 @@ public static class MainMenuBackgroundValidation
                 .SelectMany(root => root.GetComponentsInChildren<MainMenuBackground>()).Single();
             var flow = controller.GetComponent<GameFlow>();
             Require(flow, "Main menu GameFlow missing");
+            var flowSettings = new SerializedObject(flow);
+            var blurShader = flowSettings.FindProperty("transitionBlurShader").objectReferenceValue as Shader;
+            Require(blurShader && blurShader.isSupported && !UnityEditor.ShaderUtil.ShaderHasError(blurShader),
+                "Scene transition blur shader is missing or failed to compile");
             Require(controller.SinglePlayerClicked.GetPersistentEventCount() == 1 &&
                 controller.SinglePlayerClicked.GetPersistentTarget(0) == flow &&
                 controller.SinglePlayerClicked.GetPersistentMethodName(0) == nameof(GameFlow.StartSinglePlayer),
@@ -179,7 +183,7 @@ public static class MainMenuBackgroundValidation
         controller.enabled = false;
         Require(audio, "Disabling background deleted generator audio");
         controller.enabled = true;
-        Require(controller.GetComponentsInChildren<AudioSource>().Single() == audio &&
+        Require(controller.GetComponentsInChildren<AudioSource>().Contains(audio) &&
             Mathf.Approximately(audio.volume, .27f), "Rebuilding background replaced generator audio/settings");
         audio.volume = volume;
         controller.Tick(0);

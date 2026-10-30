@@ -35,3 +35,9 @@ MainMenu (Scene)
 ![alt text](../Assets/UI/MainMenu/two-player_co-op_button.png)
 
 - Ask Codex to mint "single player" button click event to switch main  menu to merged stage 1 scene using scene manager.
+
+- Use ChatGPT to find sounds.
+
+- Use ChatGPT to generate "stage 1" image
+
+![alt text](../Assets/Art/StageIntros/stage_1_text.png)

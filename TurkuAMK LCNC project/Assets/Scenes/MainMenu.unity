@@ -665,6 +665,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   singlePlayerScene: Assets/Scenes/Map Scenes/Stage 1.unity
+  transitionBlurShader: {fileID: 4800000, guid: 845285a1e26c4d138458a0642b5f9e8c, type: 3}
+  blurDuration: 0.16
+  dissolveDuration: 0.22
 --- !u!1 &900001000
 GameObject:
   m_ObjectHideFlags: 0
