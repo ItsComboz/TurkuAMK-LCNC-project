@@ -43,3 +43,9 @@ MainMenu (Scene)
 ![alt text](../Assets/Art/StageIntros/stage_1_text.png)
 
 - Use Codex to add stage entry animation and sounds.
+
+- Generate 3 buttons for co-op setup using ChatGPT
+
+![alt text](../Assets/UI/MainMenu/P2PSetupAssets/title.png)
+![alt text](../Assets/UI/MainMenu/P2PSetupAssets/create_offer_button.png)
+![alt text](../Assets/UI/MainMenu/P2PSetupAssets/accept_offer_button.png)
