@@ -612,6 +612,8 @@ MonoBehaviour:
   eventSystem: {fileID: 900001002}
   buttonWidth: 560
   buttonGap: 28
+  buttonClickSound: {fileID: 8300000, guid: 08e2fd86444e6854ba758253a791f74d, type: 3}
+  buttonClickVolume: 0.1
   onSinglePlayerClicked:
     m_PersistentCalls:
       m_Calls:

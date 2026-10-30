@@ -24,6 +24,8 @@ public sealed class MainMenuBackground : MonoBehaviour
     [SerializeField] private EventSystem eventSystem;
     [SerializeField, Min(1)] private float buttonWidth = 560;
     [SerializeField, Min(0)] private float buttonGap = 28;
+    [SerializeField] private AudioClip buttonClickSound;
+    [SerializeField, Range(0, 1)] private float buttonClickVolume = .1f;
     [Header("Click events")]
     [SerializeField] private UnityEvent onSinglePlayerClicked = new UnityEvent();
     [SerializeField] private UnityEvent onCoOpClicked = new UnityEvent();
@@ -267,7 +269,12 @@ public sealed class MainMenuBackground : MonoBehaviour
         image.raycastTarget = true;
         image.material = runtimePixelMaterial;
         button.targetGraphic = image;
-        button.onClick.AddListener(clicked);
+        button.onClick.AddListener(() =>
+        {
+            if (Application.isPlaying && SceneTransition.IsTransitioning) return;
+            MenuButtonClickSound.Play(buttonClickSound, buttonClickVolume);
+            clicked.Invoke();
+        });
         root.gameObject.AddComponent<MainMenuButtonHover>().Configure(visual);
         intro = root.gameObject.AddComponent<MainMenuLogoIntro>();
         intro.SetInteractiveOnComplete(true);

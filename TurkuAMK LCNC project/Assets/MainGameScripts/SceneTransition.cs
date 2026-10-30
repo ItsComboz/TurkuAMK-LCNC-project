@@ -42,7 +42,8 @@ public sealed class SceneTransition : MonoBehaviour
         EventSystem previousEvents = EventSystem.current;
         bool eventsWereEnabled = previousEvents && previousEvents.enabled;
         foreach (var stage in FindObjectsByType<StagePresentation>()) stage.PrepareForSceneExit();
-        var sounds = FindObjectsByType<AudioSource>();
+        // Let the quiet click finish independently of the outgoing scene's ambient fade.
+        var sounds = System.Array.FindAll(FindObjectsByType<AudioSource>(), source => !source.GetComponent<MenuButtonClickSound>());
         var volumes = new float[sounds.Length];
         for (int i = 0; i < sounds.Length; i++) volumes[i] = sounds[i].volume;
         AsyncOperation load = null;

@@ -41,3 +41,5 @@ MainMenu (Scene)
 - Use ChatGPT to generate "stage 1" image
 
 ![alt text](../Assets/Art/StageIntros/stage_1_text.png)
+
+- Use Codex to add stage entry animation and sounds.
