@@ -3,6 +3,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 using UnityEngine.TextCore.LowLevel;
 using UnityEngine.UI;
 
@@ -15,8 +16,12 @@ public sealed class P2PContractDialog : MonoBehaviour
     [SerializeField] private Font signatureFont;
     [SerializeField] private Shader textShader;
     [SerializeField] private Shader blurShader;
-    [SerializeField] private AudioClip woodClick;
+    [FormerlySerializedAs("woodClick")]
+    [SerializeField] private AudioClip paperClick;
     [SerializeField, Range(0, 1)] private float clickVolume = .55f;
+    [SerializeField] private AudioClip paperSwoosh;
+    [SerializeField, Range(0, 1)] private float swooshVolume = .4f;
+    [SerializeField, Min(0)] private float swooshStartTime = .95f;
 
     private static readonly Color Ink = new Color32(67, 45, 30, 255);
     private static readonly Color Muted = new Color32(118, 88, 62, 255);
@@ -92,6 +97,7 @@ public sealed class P2PContractDialog : MonoBehaviour
         if (host && string.IsNullOrEmpty(peer.LocalSignature)) GenerateOffer();
         else Refresh();
 
+        MenuButtonClickSound.PlayMotion(paperSwoosh, swooshVolume, .75f, swooshStartTime);
         for (float t = 0; t < .65f; t += Mathf.Min(Time.unscaledDeltaTime, 1f / 30))
         {
             flightProgress = Mathf.Clamp01(t / .65f);
@@ -269,7 +275,7 @@ public sealed class P2PContractDialog : MonoBehaviour
             primary ? new Color32(248, 236, 214, 255) : Ink, bodyFont);
         Stretch(caption.rectTransform);
         caption.alignment = TextAlignmentOptions.Center;
-        button.onClick.AddListener(() => { MenuButtonClickSound.Play(woodClick, clickVolume); clicked(); });
+        button.onClick.AddListener(() => { MenuButtonClickSound.Play(paperClick, clickVolume); clicked(); });
         root.gameObject.AddComponent<MainMenuButtonHover>().Configure(visual);
         return button;
     }
@@ -483,6 +489,7 @@ public sealed class P2PContractDialog : MonoBehaviour
     {
         if (paper)
         {
+            MenuButtonClickSound.PlayMotion(paperSwoosh, swooshVolume, .35f, swooshStartTime);
             paperOpacity.interactable = false;
             for (float t = 0; t < .25f; t += Mathf.Min(Time.unscaledDeltaTime, 1f / 30))
             {

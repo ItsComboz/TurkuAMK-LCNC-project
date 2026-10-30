@@ -739,8 +739,11 @@ MonoBehaviour:
   signatureFont: {fileID: 12800000, guid: cd6d9b84f5e244f59badbc7964a0fb2d, type: 3}
   textShader: {fileID: 4800000, guid: fe393ace9b354375a9cb14cdbbc28be4, type: 3}
   blurShader: {fileID: 4800000, guid: 0ae2924891bf47149cdff0f3774c562f, type: 3}
-  woodClick: {fileID: 8300000, guid: 1373c78d658f47c398d411f363a20330, type: 3}
+  paperClick: {fileID: 8300000, guid: 63f5a399dfd2c6549bd02392ec6f6c28, type: 3}
   clickVolume: 0.55
+  paperSwoosh: {fileID: 8300000, guid: bead4599a6b3731478a01c1b49d698d9, type: 3}
+  swooshVolume: 0.4
+  swooshStartTime: 0.95
 --- !u!1 &900001000
 GameObject:
   m_ObjectHideFlags: 0

@@ -32,7 +32,8 @@ public static class P2PContractValidation
                     var shader = settings.FindProperty(name).objectReferenceValue as Shader;
                     Require(shader && shader.isSupported && !ShaderUtil.ShaderHasError(shader), "Contract shader missing/failed: " + name);
                 }
-                Require(settings.FindProperty("woodClick").objectReferenceValue, "Paper click sound missing");
+                Require(settings.FindProperty("paperClick").objectReferenceValue &&
+                    settings.FindProperty("paperSwoosh").objectReferenceValue, "Paper click/motion sounds missing");
             }
             finally { EditorSceneManager.ClosePreviewScene(scene); }
 
