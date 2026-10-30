@@ -28,3 +28,8 @@ MainMenu (Scene)
 ![alt text](../Assets/UI/MainMenu/horsing_around_logo.png)
 
 - Prompt codex to slide it in to a top center position with a smooth fade.
+
+- Ask ChatGPT to generate a container blue "single player button" and a trash bucket red "two-player co-op" button.
+
+![alt text](../Assets/UI/MainMenu/single_player_button.png)
+![alt text](../Assets/UI/MainMenu/two-player_co-op_button.png)
