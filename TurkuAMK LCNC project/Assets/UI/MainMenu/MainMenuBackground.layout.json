@@ -1,0 +1,62 @@
+{
+  "width": 1672,
+  "height": 941,
+  "layers": [
+    {
+      "name": "cloud-left",
+      "x": -255,
+      "y": 30,
+      "width": 510,
+      "height": 70,
+      "kind": 1
+    },
+    {
+      "name": "cloud-right",
+      "x": 844,
+      "y": 29,
+      "width": 318,
+      "height": 72,
+      "kind": 1
+    },
+    {
+      "name": "horse",
+      "x": 1146,
+      "y": 632,
+      "width": 219,
+      "height": 209,
+      "kind": 2
+    },
+    {
+      "name": "generator",
+      "x": 549,
+      "y": 772,
+      "width": 133,
+      "height": 97,
+      "kind": 3
+    },
+    {
+      "name": "foliage-left",
+      "x": 108,
+      "y": 136,
+      "width": 60,
+      "height": 53,
+      "kind": 4
+    },
+    {
+      "name": "foliage-center",
+      "x": 693,
+      "y": 131,
+      "width": 72,
+      "height": 79,
+      "kind": 4
+    },
+    {
+      "name": "foliage-right",
+      "x": 960,
+      "y": 159,
+      "width": 53,
+      "height": 54,
+      "kind": 4
+    }
+  ]
+}

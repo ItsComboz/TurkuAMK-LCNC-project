@@ -1,0 +1,239 @@
+"""Extract original pixels; never resize or overwrite background.jpg.
+
+Requires Pillow. Run from any directory with Python 3.
+The SVG is a portable SMIL preview; Unity animates the same layers in C#.
+"""
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageOps
+import base64
+import hashlib
+import json
+import math
+import uuid
+import argparse
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--svg", type=Path, help="Optionally export an SVG preview to this explicit path")
+options = parser.parse_args()
+
+ROOT = Path(__file__).resolve().parents[1]
+ART = ROOT / "Assets/UI/MainMenu"
+OUT = ART / "Layers"
+OUT.mkdir(exist_ok=True)
+source = Image.open(ART / "background.jpg").convert("RGBA")
+W, H = source.size
+assert (W, H) == (1672, 941), "Update source coordinates before using different artwork."
+plate = Image.new("RGBA", source.size)
+layers = []
+
+
+def guid(name):
+    return uuid.uuid5(uuid.NAMESPACE_URL, "lcnc/main-menu/" + name).hex
+
+
+def meta(path, texture=False, folder=False):
+    target = Path(str(path) + ".meta")
+    if target.exists():
+        return
+    text = "fileFormatVersion: 2\nguid: " + guid(path.name) + "\n"
+    if folder:
+        text += "folderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n"
+    elif texture:
+        text += """TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  isReadable: 0
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  maxTextureSize: 2048
+  textureType: 8
+  textureShape: 1
+  spriteMode: 1
+  spriteMeshType: 1
+  spritePixelsToUnits: 100
+  spritePivot: {x: 0.5, y: 0.5}
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+"""
+    else:
+        text += "DefaultImporter:\n  externalObjects: {}\n"
+    target.write_text(text, encoding="utf-8")
+
+
+def save(name, image, box, kind):
+    path = OUT / (name + ".png")
+    image.save(path)
+    meta(path, texture=True)
+    x, y, right, bottom = box
+    layers.append(dict(name=name, x=x, y=y, width=right-x, height=bottom-y, kind=kind))
+
+
+def cutout(name, points, kind, fill=None):
+    mask = Image.new("L", source.size)
+    ImageDraw.Draw(mask).polygon(points, fill=255)
+    # Keep the JPEG edge pixels, rather than generating new character artwork.
+    mask = mask.filter(ImageFilter.MaxFilter(5))
+    box = mask.getbbox()
+    sprite = source.copy()
+    sprite.putalpha(mask)
+    save(name, sprite.crop(box), box, kind)
+    if fill:
+        for y in range(box[1], box[3]):
+            for x in range(box[0], box[2]):
+                if mask.getpixel((x, y)):
+                    plate.putpixel((x, y), fill(x, y))
+
+
+# Clouds are the only silhouettes that travel far enough to require a sky plate.
+for name, box, sample_x in [("cloud-left", (0, 30, 255, 100), 290),
+                             ("cloud-right", (844, 29, 1162, 101), 1195)]:
+    mask = Image.new("L", source.size)
+    px = mask.load()
+    for y in range(box[1], box[3]):
+        for x in range(box[0], box[2]):
+            r, g, b, _ = source.getpixel((x, y))
+            # Sky is saturated blue; cloud pixels (including JPEG fringe) are grey.
+            if r > 75 and r > b * .46 and g > 105:
+                px[x, y] = 255
+    mask = mask.filter(ImageFilter.MaxFilter(5))
+    crop = source.copy()
+    crop.putalpha(mask)
+    cloud = crop.crop(box)
+    sprite_box = box
+    if name == "cloud-left":
+        # The source clips this cloud at the left edge. Continue its original
+        # pixels off-canvas so a straight crop edge never drifts into view.
+        extended = Image.new("RGBA", (cloud.width * 2, cloud.height))
+        extended.paste(ImageOps.mirror(cloud), (0, 0))
+        extended.paste(cloud, (cloud.width, 0))
+        sprite_box = (-cloud.width, box[1], box[2], box[3])
+        cloud = extended
+    save(name, cloud, sprite_box, 1)
+    for y in range(box[1], box[3]):
+        for x in range(box[0], box[2]):
+            if mask.getpixel((x, y)):
+                plate.putpixel((x, y), source.getpixel((sample_x, y)))
+
+cutout("horse", [(1148,835),(1148,810),(1159,790),(1156,775),(1149,759),
+    (1152,739),(1166,712),(1179,699),(1174,688),(1182,678),(1190,674),
+    (1191,663),(1204,657),(1210,642),(1227,634),(1242,637),(1247,651),
+    (1257,656),(1260,669),(1251,675),(1255,683),(1268,688),(1278,691),
+    (1279,702),(1269,708),(1258,708),(1258,728),(1265,738),(1277,742),
+    (1285,750),(1314,744),(1314,718),(1330,711),(1350,712),(1356,737),
+    (1362,750),(1362,773),(1344,779),(1326,770),(1324,759),(1286,767),
+    (1270,777),(1258,775),(1256,794),(1266,808),(1270,831),(1262,838),
+    (1231,836),(1226,830),(1223,813),(1216,799),(1207,790),(1197,807),
+    (1196,831),(1190,838)], 2, lambda x,y: source.getpixel((x-132, y)))
+cutout("generator", [(552,859),(551,797),(560,786),(577,782),(579,775),
+    (640,774),(648,780),(663,782),(674,790),(679,854),(670,866),(557,866)],
+    3, lambda x,y: source.getpixel((x+145, y-25)))
+
+# Small internal foliage patches: all borders remain fixed during deformation.
+for name, points in [
+    ("foliage-left", [(110,157),(129,138),(148,139),(165,157),(158,182),(129,186),(114,177)]),
+    ("foliage-center", [(695,160),(708,139),(732,133),(751,153),(762,183),(735,207),(706,192)]),
+    ("foliage-right", [(962,181),(974,161),(996,164),(1010,181),(1002,204),(976,210)])]:
+    cutout(name, points, 4)
+
+plate.save(OUT / "restoration.png")
+meta(OUT / "restoration.png", texture=True)
+meta(OUT, folder=True)
+layout = ART / "MainMenuBackground.layout.json"
+layout.write_text(json.dumps(dict(width=W, height=H, layers=layers), indent=2) + "\n")
+meta(layout)
+
+# Small separate pixel sprites, shared by both emitters and the SVG.
+smoke = Image.new("RGBA", (16, 16))
+draw = ImageDraw.Draw(smoke)
+draw.rectangle((4, 0, 10, 15), fill=(171, 165, 151, 140))
+draw.rectangle((0, 4, 15, 10), fill=(171, 165, 151, 140))
+draw.rectangle((3, 3, 12, 12), fill=(171, 165, 151, 180))
+smoke.save(OUT / "smoke.png")
+meta(OUT / "smoke.png", texture=True)
+pixel = Image.new("RGBA", (2, 2), (221, 187, 130, 255))
+pixel.save(OUT / "dust.png")
+meta(OUT / "dust.png", texture=True)
+glow = Image.new("RGBA", (32, 32))
+for y in range(32):
+    for x in range(32):
+        radius = math.hypot((x // 2 * 2 - 15) / 16, (y // 2 * 2 - 15) / 16)
+        glow.putpixel((x, y), (255, 255, 255, round(255 * max(0, 1-radius) ** 2)))
+glow.save(OUT / "glow.png")
+meta(OUT / "glow.png", texture=True)
+
+
+def uri(path):
+    mime = "image/jpeg" if path.suffix == ".jpg" else "image/png"
+    return "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode()
+
+
+def picture(path, x, y, width, height, extra="", animation=""):
+    return (f'<image x="{x}" y="{y}" width="{width}" height="{height}" '
+            f'href="{uri(path)}" {extra}>{animation}</image>')
+
+
+svg = [f'''<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+ width="1920" height="1080" viewBox="0 0 {W} {H}" preserveAspectRatio="xMidYMid meet" style="width:100%;height:100%;background:#18212b">
+<title>Työmaan hillitty animoitu päävalikkotausta</title>
+<style>image {{image-rendering:pixelated}} @media(prefers-reduced-motion:reduce) {{ .ambient {{display:none}} }}</style>
+<defs><clipPath id="frame"><rect width="{W}" height="{H}"/></clipPath></defs>
+<g clip-path="url(#frame)">''', picture(ART / "background.jpg", 0, 0, W, H),
+    '<g class="ambient">', picture(OUT / "restoration.png", 0, 0, W, H)]
+for layer in layers:
+    name = layer["name"]
+    animation = ""
+    if layer["kind"] == 1:
+        # A full loop takes minutes; duplicate the strip for an invisible wrap.
+        duration = 1800 if name == "cloud-left" else 2400
+        svg.append(f'<g><animateTransform attributeName="transform" type="translate" values="0 0;{W} 0" dur="{duration}s" repeatCount="indefinite"/>')
+        for shift in (0, -W):
+            svg.append(picture(OUT / (name + ".png"), layer["x"]+shift, layer["y"], layer["width"], layer["height"]))
+        svg.append('</g>')
+        continue
+    if layer["kind"] == 2:
+        animation = '<animateTransform attributeName="transform" type="translate" values="0 0;.18 -.4;0 0;-.18 .15;0 0" dur="5.6s" repeatCount="indefinite"/>'
+    elif layer["kind"] == 3:
+        animation = '<animateTransform attributeName="transform" type="translate" values="0 0;.18 -.22;0 0;-.18 .18;0 0" dur=".18s" repeatCount="indefinite"/>'
+    elif layer["kind"] == 4:
+        animation = '<animateTransform attributeName="transform" type="translate" values="0 0;.3 -.1;0 0;-.3 .1;0 0" dur="11s" repeatCount="indefinite"/>'
+    svg.append(picture(OUT / (name + ".png"), layer["x"], layer["y"], layer["width"], layer["height"], animation=animation))
+
+for x, y, period, rise, count in [(125,516,9,54,4), (665,805,7,30,3)]:
+    for i in range(count):
+        animation = (f'<animateTransform attributeName="transform" type="translate" values="0 0;12 -{rise}" dur="{period}s" begin="-{i*period/count}s" repeatCount="indefinite"/>'
+                     f'<animate attributeName="opacity" values="0;.11;.08;0" keyTimes="0;.15;.55;1" dur="{period}s" begin="-{i*period/count}s" repeatCount="indefinite"/>')
+        svg.append(picture(OUT / "smoke.png", x-5, y-10, 10, 10, 'opacity="0"', animation))
+for x,y,w,h in [(1121,297,42,48),(1018,414,60,44)]:
+    svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffb94c" opacity="0"><animate attributeName="opacity" values="0;.025;0" dur="9.4s" repeatCount="indefinite"/></rect>')
+for i in range(16):
+    x, y = 44 + i*97 % 1570, 530 + i*67 % 330
+    period = 22 + i % 7
+    svg.append(f'<rect x="{x}" y="{y}" width="2" height="2" fill="#ddbb82" opacity="0"><animateTransform attributeName="transform" type="translate" values="0 0;35 -18" dur="{period}s" begin="-{i*1.7}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.14;.14;0" keyTimes="0;.2;.8;1" dur="{period}s" begin="-{i*1.7}s" repeatCount="indefinite"/></rect>')
+svg.append('</g></g></svg>')
+if options.svg:
+    options.svg.parent.mkdir(parents=True, exist_ok=True)
+    options.svg.write_text("\n".join(svg), encoding="utf-8")
+
+# At rest, extraction + restoration must reconstruct every original pixel.
+composite = Image.alpha_composite(source, plate)
+for layer in layers:
+    sprite = Image.open(OUT / (layer["name"] + ".png"))
+    composite.alpha_composite(sprite, (layer["x"], layer["y"]))
+assert not ImageChops.difference(composite.convert("RGB"), source.convert("RGB")).getbbox(), "Resting composition changed"
+print(f"Generated {len(layers)} original-pixel layers and restoration plate.")
+print("Original JPEG SHA256:", hashlib.sha256((ART / "background.jpg").read_bytes()).hexdigest())

@@ -22,3 +22,4 @@ MainMenu (Scene)
 - Ask AI to generate a Main Menu background over multiple prompt rounds.
 ![alt text](initial_main_menu_scene.png)
 
+- Prompt Codex to integrate it into the main menu scene responsively and add animations desinged on animations desinged on chatGPT.
