@@ -7,6 +7,7 @@ public sealed class MainMenuLogoIntro : MonoBehaviour
     [SerializeField, Min(0)] private float delay = .15f;
     [SerializeField, Min(.01f)] private float duration = 1.15f;
     [SerializeField, Min(0)] private float slideDistance = 36;
+    [SerializeField] private bool interactiveOnComplete;
 
     private RectTransform rect;
     private CanvasGroup opacity;
@@ -32,6 +33,12 @@ public sealed class MainMenuLogoIntro : MonoBehaviour
         Apply();
     }
 
+    public void SetInteractiveOnComplete(bool interactive)
+    {
+        interactiveOnComplete = interactive;
+        Apply();
+    }
+
     /// <summary>Preview a particular moment without starting or looping another animation.</summary>
     public void SetElapsedTime(double seconds)
     {
@@ -43,8 +50,8 @@ public sealed class MainMenuLogoIntro : MonoBehaviour
     {
         if (!rect) rect = (RectTransform)transform;
         if (!opacity) opacity = GetComponent<CanvasGroup>();
-        opacity.interactable = false;
-        opacity.blocksRaycasts = false;
+        opacity.interactable = interactiveOnComplete && progress >= 1;
+        opacity.blocksRaycasts = opacity.interactable;
         opacity.alpha = Mathf.SmoothStep(0, 1, progress);
         // Match the slide to the fade, with zero velocity at both ends.
         float slide = progress * progress * progress * (progress * (progress * 6 - 15) + 10);

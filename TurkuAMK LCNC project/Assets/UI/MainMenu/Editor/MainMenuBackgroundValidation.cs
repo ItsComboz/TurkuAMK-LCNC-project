@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 /// <summary>Run via menu or -executeMethod MainMenuBackgroundValidation.Run.</summary>
 public static class MainMenuBackgroundValidation
@@ -38,8 +39,12 @@ public static class MainMenuBackgroundValidation
             var canvas = controller.GetComponent<Canvas>();
             var scaler = controller.GetComponent<CanvasScaler>();
             Require(scaler.referenceResolution == new Vector2(1920, 1080), "Reference resolution");
-            Require(!controller.GetComponentsInChildren<Selectable>().Any(), "Background has interactive UI");
-            Require(controller.GetComponentsInChildren<Image>().All(image => !image.raycastTarget), "Raycast target");
+            Require(controller.GetComponentsInChildren<Button>().Length == 2, "Expected two menu buttons");
+            Require(controller.GetComponent<GraphicRaycaster>(), "Menu raycaster missing");
+            Require(controller.GetComponentsInChildren<Image>().All(image => image.raycastTarget ==
+                (image.GetComponentInParent<Button>() != null)), "Only button artwork should receive raycasts");
+            var events = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<EventSystem>()).Single();
+            Require(events.GetComponent<UnityEngine.InputSystem.UI.InputSystemUIInputModule>(), "Input System UI module missing");
             Require(controller.GetComponentsInChildren<Image>().All(image => image.sprite || image.transform == controller.transform.GetChild(0)), "Missing sprite reference");
             Require(controller.GetComponentsInChildren<RectMask2D>().Length == 1, "Cloud clipping mask");
             Require(!controller.GetComponentsInChildren<Image>().Any(image => image.name.StartsWith("foliage-")), "Wind layers remain active");
@@ -69,9 +74,18 @@ public static class MainMenuBackgroundValidation
                 Require(logoImage.rectTransform.rect.width <= size.x * .8f + .01f, "Logo overflows narrow viewport");
                 Require(Mathf.Abs(logoImage.rectTransform.rect.width / logoImage.rectTransform.rect.height -
                     logoImage.sprite.rect.width / logoImage.sprite.rect.height) < .001f, "Logo stretched");
+                var buttons = controller.GetComponentsInChildren<Button>();
+                var first = (RectTransform)buttons.Single(button => button.name == "Single Player Button").transform;
+                var second = (RectTransform)buttons.Single(button => button.name == "Co-op Button").transform;
+                Require(Mathf.Abs(first.anchoredPosition.x - second.anchoredPosition.x) < .01f, "Buttons not centered");
+                Require(first.anchoredPosition.y - first.rect.height / 2 >
+                    second.anchoredPosition.y + second.rect.height / 2, "Buttons overlap or order is wrong");
+                Require(buttons.All(button => ((RectTransform)button.transform).rect.width * 1.06f <= size.x + .01f),
+                    "Hovered button overflows viewport");
             }
 
             ValidateLogoIntro(logoIntro);
+            ValidateButtons(controller, events);
 
             controller.Tick(0);
             var images = controller.GetComponentsInChildren<Image>();
@@ -163,9 +177,10 @@ public static class MainMenuBackgroundValidation
             {
                 Canvas.ForceUpdateCanvases();
                 controller.Tick(time);
-                controller.GetComponentInChildren<MainMenuLogoIntro>().SetElapsedTime(time);
+                foreach (var intro in controller.GetComponentsInChildren<MainMenuLogoIntro>()) intro.SetElapsedTime(time);
                 Canvas.ForceUpdateCanvases();
                 camera.Render();
+                if (time == 0 || time == 1.4) ValidateButtonRaycasts(controller, camera, time > 1.3);
                 RenderTexture previous = RenderTexture.active;
                 RenderTexture.active = target;
                 var texture = new Texture2D(1920,1080,TextureFormat.RGB24,false);
@@ -213,6 +228,76 @@ public static class MainMenuBackgroundValidation
         intro.SetElapsedTime(100);
         Require(opacity.alpha == 1 && rect.anchoredPosition == settled, "Logo intro loops");
         Require(!opacity.blocksRaycasts && !opacity.interactable, "Logo intercepts input");
+    }
+
+    private static void ValidateButtons(MainMenuBackground controller, EventSystem events)
+    {
+        int singles = 0, coops = 0;
+        UnityEngine.Events.UnityAction onSingle = () => singles++;
+        UnityEngine.Events.UnityAction onCoop = () => coops++;
+        controller.SinglePlayerClicked.AddListener(onSingle);
+        controller.CoOpClicked.AddListener(onCoop);
+        try
+        {
+            var buttons = controller.GetComponentsInChildren<Button>();
+            var single = buttons.Single(button => button.name == "Single Player Button");
+            var coop = buttons.Single(button => button.name == "Co-op Button");
+            var pointer = new PointerEventData(events) { button = PointerEventData.InputButton.Left };
+            foreach (Button button in buttons)
+            {
+                var intro = button.GetComponent<MainMenuLogoIntro>();
+                intro.SetElapsedTime(0);
+                button.OnPointerClick(pointer);
+                Require(singles == 0 && coops == 0, "Invisible button can be clicked");
+            }
+            foreach (Button button in buttons) button.GetComponent<MainMenuLogoIntro>().SetElapsedTime(2);
+            single.OnPointerClick(pointer);
+            Require(singles == 1 && coops == 0, "Single player click routing");
+            coop.OnPointerClick(pointer);
+            Require(singles == 1 && coops == 1, "Co-op click routing");
+            Require(single.navigation.selectOnDown == coop && coop.navigation.selectOnUp == single, "Button navigation");
+            foreach (Button button in buttons)
+            {
+                var hover = button.GetComponent<MainMenuButtonHover>();
+                var visual = button.targetGraphic.rectTransform;
+                Vector2 position = ((RectTransform)button.transform).anchoredPosition;
+                ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerEnterHandler);
+                hover.AdvanceHover(1f / 60);
+                Require(visual.localScale.x > 1 && visual.localScale.x < 1.06f, "Hover scale jumps instantly");
+                for (int i = 0; i < 30; i++) hover.AdvanceHover(1f / 60);
+                float enlarged = visual.localScale.x;
+                Require(enlarged > 1.055f && enlarged <= 1.06f, "Hover scale missing");
+                ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerExitHandler);
+                hover.AdvanceHover(1f / 60);
+                Require(visual.localScale.x < enlarged && visual.localScale.x > 1, "Hover exit jumps instantly");
+                for (int i = 0; i < 60; i++) hover.AdvanceHover(1f / 60);
+                Require(Mathf.Abs(visual.localScale.x - 1) < .001f, "Hover exit did not settle");
+                Require(((RectTransform)button.transform).anchoredPosition == position, "Hover changed button layout");
+            }
+            controller.Rebuild();
+            controller.GetComponentsInChildren<Button>().Single(button => button.name == "Single Player Button").OnPointerClick(pointer);
+            Require(singles == 2 && coops == 1, "Rebuild lost or duplicated click event listeners");
+        }
+        finally
+        {
+            controller.SinglePlayerClicked.RemoveListener(onSingle);
+            controller.CoOpClicked.RemoveListener(onCoop);
+        }
+    }
+
+    private static void ValidateButtonRaycasts(MainMenuBackground controller, Camera camera, bool visible)
+    {
+        var events = controller.gameObject.scene.GetRootGameObjects()
+            .SelectMany(root => root.GetComponentsInChildren<EventSystem>()).Single();
+        foreach (Button button in controller.GetComponentsInChildren<Button>())
+        {
+            var pointer = new PointerEventData(events) {
+                position = RectTransformUtility.WorldToScreenPoint(camera, button.transform.position) };
+            var hits = new System.Collections.Generic.List<RaycastResult>();
+            controller.GetComponent<GraphicRaycaster>().Raycast(pointer, hits);
+            Require(hits.Any(hit => hit.gameObject.GetComponentInParent<Button>() == button) == visible,
+                visible ? "Visible menu button is not receiving pointer input" : "Hidden button blocks pointer input");
+        }
     }
 
     private static void ValidateFaceRendering(MainMenuBackground controller, Camera camera, Texture2D frame)
