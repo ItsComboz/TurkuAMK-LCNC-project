@@ -31,6 +31,10 @@ public sealed class MainMenuBackground : MonoBehaviour
     public UnityEvent SinglePlayerClicked => onSinglePlayerClicked;
     public UnityEvent CoOpClicked => onCoOpClicked;
 
+    [Header("Pixel-art rendering")]
+    [SerializeField] private Material pixelArtMaterial;
+    [SerializeField, Range(1, 12)] private float pixelSize = 4;
+
     [Header("Ambient animation")]
     [SerializeField, Range(0f, 1f)] private float motionStrength = 1f;
     [SerializeField] private bool previewInEditor;
@@ -71,6 +75,8 @@ public sealed class MainMenuBackground : MonoBehaviour
     private Button singlePlayerButton, coOpButton;
     private MainMenuLogoIntro singlePlayerIntro, coOpIntro;
     private Layout definition;
+    private Material runtimePixelMaterial;
+    private static readonly int PixelSizeId = Shader.PropertyToID("_PixelSize");
     private readonly List<MovingLayer> moving = new List<MovingLayer>();
     private readonly List<Particle> particles = new List<Particle>();
     private readonly List<Image> lights = new List<Image>();
@@ -116,6 +122,8 @@ public sealed class MainMenuBackground : MonoBehaviour
             return;
         }
 
+        if (pixelArtMaterial)
+            runtimePixelMaterial = new Material(pixelArtMaterial) { hideFlags = HideFlags.HideAndDontSave };
         generatedRoot = Rect("Background layers (generated)", transform);
         generatedRoot.gameObject.hideFlags = HideFlags.DontSave;
         generatedRoot.anchorMin = Vector2.zero;
@@ -124,6 +132,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         var matte = generatedRoot.gameObject.AddComponent<Image>();
         matte.color = new Color32(24, 33, 43, 255);
         matte.raycastTarget = false;
+        matte.material = runtimePixelMaterial;
 
         artwork = Rect("Artwork - preserve complete composition", generatedRoot);
         artwork.sizeDelta = new Vector2(definition.width, definition.height);
@@ -189,6 +198,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         logoImage.sprite = logo;
         logoImage.preserveAspect = true;
         logoImage.raycastTarget = false;
+        logoImage.material = runtimePixelMaterial;
         logoIntro = rect.gameObject.AddComponent<MainMenuLogoIntro>();
     }
 
@@ -228,6 +238,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         image.sprite = sprite;
         image.preserveAspect = true;
         image.raycastTarget = true;
+        image.material = runtimePixelMaterial;
         button.targetGraphic = image;
         button.onClick.AddListener(clicked);
         root.gameObject.AddComponent<MainMenuButtonHover>().Configure(visual);
@@ -246,6 +257,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         Image image = deformable ? rect.gameObject.AddComponent<MainMenuLayerImage>() : rect.gameObject.AddComponent<Image>();
         image.sprite = sprite;
         image.raycastTarget = false;
+        image.material = runtimePixelMaterial;
         return image;
     }
 
@@ -270,6 +282,8 @@ public sealed class MainMenuBackground : MonoBehaviour
         Vector2 available = ((RectTransform)transform).rect.size;
         float scale = Mathf.Min(available.x / definition.width, available.y / definition.height);
         artwork.localScale = Vector3.one * Mathf.Max(0, scale);
+        if (runtimePixelMaterial)
+            runtimePixelMaterial.SetFloat(PixelSizeId, Mathf.Max(1, Mathf.Round(pixelSize * GetComponent<Canvas>().scaleFactor)));
         if (logoImage && logoIntro)
         {
             Rect safe = Screen.safeArea;
@@ -355,6 +369,12 @@ public sealed class MainMenuBackground : MonoBehaviour
             else DestroyImmediate(generatedRoot.gameObject);
         }
         generatedRoot = artwork = null;
+        if (runtimePixelMaterial)
+        {
+            if (Application.isPlaying) Destroy(runtimePixelMaterial);
+            else DestroyImmediate(runtimePixelMaterial);
+        }
+        runtimePixelMaterial = null;
         logoImage = null;
         logoIntro = null;
         singlePlayerButton = coOpButton = null;

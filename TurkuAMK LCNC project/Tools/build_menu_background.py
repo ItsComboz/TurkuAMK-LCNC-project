@@ -38,7 +38,7 @@ def meta(path, texture=False, folder=False, smooth=False):
         if texture and smooth:
             # Keep GUIDs, and preserve the original RGB in transparent texels.
             text = target.read_text()
-            text = text.replace("filterMode: 0", "filterMode: 1")
+            text = text.replace("filterMode: 1", "filterMode: 0")
             text = text.replace("alphaIsTransparency: 1", "alphaIsTransparency: 0")
             target.write_text(text, encoding="utf-8")
         return
@@ -80,7 +80,7 @@ def meta(path, texture=False, folder=False, smooth=False):
     else:
         text += "DefaultImporter:\n  externalObjects: {}\n"
     if texture and smooth:
-        text = text.replace("filterMode: 0", "filterMode: 1")
+        text = text.replace("filterMode: 1", "filterMode: 0")
         text = text.replace("alphaIsTransparency: 1", "alphaIsTransparency: 0")
     target.write_text(text, encoding="utf-8")
 

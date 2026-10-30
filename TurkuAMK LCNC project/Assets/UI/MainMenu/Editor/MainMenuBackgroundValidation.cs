@@ -91,8 +91,10 @@ public static class MainMenuBackgroundValidation
             var images = controller.GetComponentsInChildren<Image>();
             Require(!images.Any(image => image.name.StartsWith("Dust ")), "Dust particles still present");
             Require(images.Count(image => image.name.StartsWith("Exhaust 656 ")) == 3, "Generator exhaust missing");
-            Require(images.Where(image => image is MainMenuLayerImage)
-                .All(image => image.mainTexture.filterMode == FilterMode.Bilinear), "Animated texture can shimmer under subpixel motion");
+            Require(images.All(image => image.material && image.material.shader.name == "UI/MainMenuPixelArt"),
+                "Menu artwork does not share the pixel-art shader");
+            Require(images.Where(image => image.sprite).All(image => image.mainTexture.filterMode == FilterMode.Point),
+                "Menu artwork has inconsistent texture filtering");
             var initial = images.Select(image => image.rectTransform.anchoredPosition).ToArray();
             controller.Tick(1.4);
             Require(images.Where((image, index) => Vector2.Distance(initial[index], image.rectTransform.anchoredPosition) > .01f).Any(), "No animated layers");
