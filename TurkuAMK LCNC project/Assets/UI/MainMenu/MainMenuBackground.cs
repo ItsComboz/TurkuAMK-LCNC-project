@@ -41,6 +41,14 @@ public sealed class MainMenuBackground : MonoBehaviour
     public UnityEvent CoOpClicked => onCoOpClicked;
     public bool IsP2PVisible { get; private set; }
 
+    public void SetMenuInputEnabled(bool enabled)
+    {
+        if (!contentRoot) return;
+        var group = contentRoot.GetComponent<CanvasGroup>();
+        if (!group) group = contentRoot.gameObject.AddComponent<CanvasGroup>();
+        group.interactable = group.blocksRaycasts = enabled;
+    }
+
     [Header("Pixel-art rendering")]
     [SerializeField] private Material pixelArtMaterial;
     [SerializeField, Range(1, 12)] private float pixelSize = 4;

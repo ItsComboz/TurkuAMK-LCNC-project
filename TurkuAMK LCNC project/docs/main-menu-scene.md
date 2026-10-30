@@ -60,4 +60,10 @@ MainMenu (Scene)
 
 ![alt text](../Assets/UI/QuitButton.png)
 
-- Integrate the button returning to main menu from stages with Codex.<>
+- Integrate the button returning to main menu from stages with Codex.
+
+- Use ChatGPT generate a paper for P2P dialog.
+
+![alt text](../Assets/UI/MainMenu/P2PSetupAssets/dialog_paper.png)
+
+- Use Codex to integrate a construction site larp contract dialog for peer to peer signaling.

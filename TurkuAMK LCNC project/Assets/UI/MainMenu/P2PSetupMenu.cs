@@ -15,10 +15,23 @@ public sealed class P2PSetupMenu : MonoBehaviour
     public UnityEvent CreateOfferClicked => onCreateOfferClicked;
     public UnityEvent AcceptOfferClicked => onAcceptOfferClicked;
 
-    public void CreateOffer() => onCreateOfferClicked.Invoke();
-    public void AcceptOffer() => onAcceptOfferClicked.Invoke();
+    public void CreateOffer()
+    {
+        if (Application.isPlaying) GetComponent<P2PContractDialog>().OpenOffer();
+        onCreateOfferClicked.Invoke();
+    }
+    public void AcceptOffer()
+    {
+        if (Application.isPlaying) GetComponent<P2PContractDialog>().OpenAccept();
+        onAcceptOfferClicked.Invoke();
+    }
     public void Open() => Switch(true);
-    public void Back() => Switch(false);
+    public void Back()
+    {
+        var dialog = GetComponent<P2PContractDialog>();
+        if (dialog && dialog.IsOpen) { dialog.Close(); return; }
+        Switch(false);
+    }
 
     private void Switch(bool showP2P)
     {

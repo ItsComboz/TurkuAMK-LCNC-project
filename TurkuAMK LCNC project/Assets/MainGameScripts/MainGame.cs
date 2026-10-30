@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class MainGame : MonoBehaviour
 {
-    private P2P p2p;
+    private P2PSession p2p;
 
     [SerializeField] private Button createOfferButton;
     [SerializeField] private Button acceptOfferButton;
@@ -15,9 +15,9 @@ public class MainGame : MonoBehaviour
     [SerializeField] private TMP_InputField answerInput;
     [SerializeField] private TMP_InputField messageInput;
 
-    async void Start()
+    void Start()
     {
-        p2p = GetComponent<P2P>();
+        p2p = GetComponent<P2PSession>();
 
         createOfferButton.onClick.AddListener(async () =>
         {

@@ -14,7 +14,6 @@ public sealed class MainMenuButtonHover : MonoBehaviour, IPointerEnterHandler, I
     private bool pointerInside;
     private float currentScale = 1;
     private Texture2D pointerCursor;
-    private static MainMenuButtonHover cursorOwner;
 
     public void Configure(RectTransform artwork)
     {
@@ -87,17 +86,14 @@ public sealed class MainMenuButtonHover : MonoBehaviour, IPointerEnterHandler, I
             ReleaseCursor();
             return;
         }
-        if (cursorOwner == this) return;
+        if (UIHoverCursorState.IsOwnedBy(this)) return;
         if (!pointerCursor) pointerCursor = CreatePointerCursor();
-        Cursor.SetCursor(pointerCursor, new Vector2(10, 1), CursorMode.Auto);
-        cursorOwner = this;
+        UIHoverCursorState.Set(this, pointerCursor, new Vector2(10, 1));
     }
 
     private void ReleaseCursor()
     {
-        if (cursorOwner != this) return;
-        Cursor.SetCursor(null, Vector2.zero, CursorMode.Auto);
-        cursorOwner = null;
+        UIHoverCursorState.Release(this);
     }
 
     private static Texture2D CreatePointerCursor()

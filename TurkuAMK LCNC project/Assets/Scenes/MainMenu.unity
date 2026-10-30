@@ -508,6 +508,8 @@ GameObject:
   - component: {fileID: 900000005}
   - component: {fileID: 900000006}
   - component: {fileID: 900000007}
+  - component: {fileID: 900000008}
+  - component: {fileID: 900000009}
   m_Layer: 5
   m_Name: Animated Main Menu Background
   m_TagString: Untagged
@@ -710,6 +712,35 @@ MonoBehaviour:
   transitionBlurShader: {fileID: 4800000, guid: 845285a1e26c4d138458a0642b5f9e8c, type: 3}
   blurDuration: 0.16
   dissolveDuration: 0.22
+--- !u!114 &900000008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900000000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: b57603c7a00b379439254d4f49d1d5b2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+--- !u!114 &900000009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 900000000}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 10315ca9983f4f67a6f56216a57a18be, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  paperSprite: {fileID: 21300000, guid: d7f84841baf354b408956a0087b6a9ac, type: 3}
+  documentFont: {fileID: 12800000, guid: 7369f3646e6b470aa99b94c5cc5149bd, type: 3}
+  signatureFont: {fileID: 12800000, guid: cd6d9b84f5e244f59badbc7964a0fb2d, type: 3}
+  textShader: {fileID: 4800000, guid: fe393ace9b354375a9cb14cdbbc28be4, type: 3}
+  blurShader: {fileID: 4800000, guid: 0ae2924891bf47149cdff0f3774c562f, type: 3}
+  woodClick: {fileID: 8300000, guid: 1373c78d658f47c398d411f363a20330, type: 3}
+  clickVolume: 0.55
 --- !u!1 &900001000
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7369f3646e6b470aa99b94c5cc5149bd
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  includeFontData: 1
+  fontName: Crimson Text
+  fontNames:
+  - Crimson Text
+  fallbackFontReferences: []
+  userData:
+  assetBundleName:
+  assetBundleVariant:
