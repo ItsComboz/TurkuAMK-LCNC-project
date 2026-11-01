@@ -1,0 +1,166 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>Each stage owns its title, entrance sound and looping music.</summary>
+[DisallowMultipleComponent, RequireComponent(typeof(Canvas), typeof(CanvasScaler))]
+public sealed class StagePresentation : MonoBehaviour
+{
+    [SerializeField] private Sprite stageTitle;
+    [SerializeField] private AudioSource introAudio;
+    [SerializeField] private AudioSource musicAudio;
+    [SerializeField] private Material pixelArtMaterial;
+    [SerializeField, Range(1, 12)] private float pixelSize = 4;
+    [SerializeField, Min(1)] private float titleWidth = 1200;
+    [SerializeField, Min(.01f)] private float dropDuration = .45f;
+    [SerializeField, Min(.01f)] private float titleFadeDuration = .4f;
+    [SerializeField, Min(.01f)] private float musicFadeDuration = .9f;
+
+    private Image title;
+    private CanvasGroup titleOpacity;
+    private Material runtimeMaterial;
+    private Coroutine sequence;
+    private float dropProgress, musicVolume;
+
+    private void OnEnable()
+    {
+        if (!Application.isPlaying) return;
+        if (!stageTitle || !introAudio || !introAudio.clip || !musicAudio || !musicAudio.clip)
+        {
+            Debug.LogError("Stage title, entrance sound and music must be assigned.", this);
+            return;
+        }
+
+        musicVolume = musicAudio.volume;
+        musicAudio.Stop();
+        musicAudio.volume = 0;
+        introAudio.Stop();
+        // Preload before the scene dissolve finishes, so the sound and drop start together.
+        introAudio.clip.LoadAudioData();
+        musicAudio.clip.LoadAudioData();
+        CreateTitle();
+        sequence = StartCoroutine(PlayEntrance());
+    }
+
+    private void CreateTitle()
+    {
+        dropProgress = 0;
+        var root = new GameObject("Stage title (generated)", typeof(RectTransform), typeof(CanvasGroup), typeof(Image));
+        root.hideFlags = HideFlags.DontSave;
+        root.transform.SetParent(transform, false);
+        title = root.GetComponent<Image>();
+        title.sprite = stageTitle;
+        title.preserveAspect = true;
+        title.raycastTarget = false;
+        title.rectTransform.anchorMin = title.rectTransform.anchorMax = title.rectTransform.pivot = new Vector2(.5f, .5f);
+        titleOpacity = root.GetComponent<CanvasGroup>();
+        titleOpacity.blocksRaycasts = titleOpacity.interactable = false;
+        if (pixelArtMaterial)
+        {
+            runtimeMaterial = new Material(pixelArtMaterial) { hideFlags = HideFlags.HideAndDontSave };
+            title.material = runtimeMaterial;
+        }
+        FitTitle();
+    }
+
+    private IEnumerator PlayEntrance()
+    {
+        // The title and sound must be visible/audible together, after the outgoing snapshot is gone.
+        while (SceneTransition.IsTransitioning) yield return null;
+        while (introAudio.clip.loadState == AudioDataLoadState.Loading) yield return null;
+        introAudio.Play();
+        double started = Time.unscaledTimeAsDouble;
+        float soundDuration = introAudio.clip.length / Mathf.Max(.01f, Mathf.Abs(introAudio.pitch));
+        float dropSeconds = Mathf.Min(dropDuration, soundDuration * .45f);
+        double elapsed;
+        do
+        {
+            elapsed = Time.unscaledTimeAsDouble - started;
+            float t = Mathf.Clamp01((float)elapsed / Mathf.Max(.01f, dropSeconds));
+            dropProgress = 1 - Mathf.Pow(1 - t, 3);
+            FitTitle();
+            yield return null;
+        } while (elapsed < soundDuration || (introAudio.isPlaying && elapsed < soundDuration + .25f));
+        // Muted editor audio can suspend its clock; do not let that freeze the UI or replay the sting later.
+        introAudio.Stop();
+        dropProgress = 1;
+
+        // Only start the loop after the entrance sound has finished; fade the title out alongside it.
+        while (musicAudio.clip.loadState == AudioDataLoadState.Loading) yield return null;
+        musicAudio.loop = true;
+        musicAudio.Play();
+        float duration = Mathf.Max(titleFadeDuration, musicFadeDuration);
+        for (float time = 0; time < duration; time += Mathf.Min(Time.unscaledDeltaTime, 1f / 30))
+        {
+            titleOpacity.alpha = 1 - Mathf.SmoothStep(0, 1, time / titleFadeDuration);
+            musicAudio.volume = musicVolume * Mathf.SmoothStep(0, 1, time / musicFadeDuration);
+            yield return null;
+        }
+        titleOpacity.alpha = 0;
+        title.gameObject.SetActive(false);
+        musicAudio.volume = musicVolume;
+        sequence = null;
+    }
+
+    private void LateUpdate()
+    {
+        if (title && title.gameObject.activeSelf) FitTitle();
+    }
+
+    private void FitTitle()
+    {
+        if (!title) return;
+        Vector2 available = ((RectTransform)transform).rect.size;
+        Rect safe = Screen.safeArea;
+        float safeWidth = Screen.width > 0 ? safe.width / Screen.width : 1;
+        float safeHeight = Screen.height > 0 ? safe.height / Screen.height : 1;
+        Vector2 center = new Vector2(
+            Screen.width > 0 ? available.x * (safe.center.x / Screen.width - .5f) : 0,
+            Screen.height > 0 ? available.y * (safe.center.y / Screen.height - .5f) : 0);
+        float ratio = stageTitle.rect.height / stageTitle.rect.width;
+        float width = Mathf.Max(1, Mathf.Min(titleWidth, available.x * safeWidth * .85f,
+            available.y * safeHeight * .4f / ratio));
+        title.rectTransform.sizeDelta = new Vector2(width, width * ratio);
+        Vector2 start = new Vector2(center.x, available.y / 2 + width * ratio / 2 + 40);
+        title.rectTransform.anchoredPosition = Vector2.Lerp(start, center, dropProgress);
+        if (runtimeMaterial)
+            runtimeMaterial.SetFloat("_PixelSize", Mathf.Max(1, Mathf.Round(pixelSize * GetComponent<Canvas>().scaleFactor)));
+    }
+
+    /// <summary>Let SceneTransition fade the current audio without the entrance sequence raising its volume again.</summary>
+    public void PrepareForSceneExit()
+    {
+        if (sequence != null) StopCoroutine(sequence);
+        sequence = null;
+    }
+
+    public void PrepareForGameOver()
+    {
+        PrepareForSceneExit();
+        if (title) title.gameObject.SetActive(false);
+        if (introAudio) introAudio.Stop();
+    }
+
+    private void OnDisable()
+    {
+        PrepareForSceneExit();
+        if (introAudio) introAudio.Stop();
+        if (musicAudio && Application.isPlaying)
+        {
+            musicAudio.Stop();
+            musicAudio.volume = musicVolume;
+        }
+        if (title)
+        {
+            if (Application.isPlaying) Destroy(title.gameObject);
+            else DestroyImmediate(title.gameObject);
+        }
+        if (runtimeMaterial)
+        {
+            if (Application.isPlaying) Destroy(runtimeMaterial);
+            else DestroyImmediate(runtimeMaterial);
+        }
+        title = null;
+        runtimeMaterial = null;
+    }
+}

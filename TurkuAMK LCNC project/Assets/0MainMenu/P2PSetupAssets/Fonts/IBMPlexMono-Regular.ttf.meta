@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: cd6d9b84f5e244f59badbc7964a0fb2d
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  includeFontData: 1
+  fontName: IBM Plex Mono
+  fontNames:
+  - IBM Plex Mono
+  fallbackFontReferences: []
+  userData:
+  assetBundleName:
+  assetBundleVariant:

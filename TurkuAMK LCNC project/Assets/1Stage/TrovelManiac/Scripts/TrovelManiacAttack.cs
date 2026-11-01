@@ -1,0 +1,160 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
+
+[MovedFrom(true, null, null, "EnemyAttack")]
+[DisallowMultipleComponent, RequireComponent(typeof(TrovelManiacMovement))]
+public sealed class TrovelManiacAttack : MonoBehaviour
+{
+    [Header("Attack")]
+    [SerializeField, Min(0)] private int attackDamage = 10;
+    [SerializeField, Min(0)] private float attackRange = 1.6f;
+    [SerializeField, Min(0)] private float attackCooldown = 1.5f;
+    [SerializeField, Min(0)] private float combatExitPadding = .25f;
+    [Header("Timing (idle / wind-up / contact / recovery)")]
+    [SerializeField, Min(.01f)] private float windupDuration = .24f;
+    [SerializeField, Min(.01f)] private float hitboxLifetime = .16f;
+    [SerializeField, Min(.01f)] private float recoveryDuration = .24f;
+    [Header("Independent, invisible hitbox")]
+    [SerializeField] private GameObject attackHitboxPrefab;
+    [SerializeField, Min(0)] private float hitboxDistance = .85f;
+    [SerializeField] private LayerMask damageLayers = ~0;
+    [SerializeField] private bool requireLineOfSight = true;
+    [SerializeField] private LayerMask obstacleLayers = ~0;
+
+    public bool IsAttacking { get; private set; }
+    public bool HoldsPosition => IsAttacking || holdingPosition;
+    private TrovelManiacMovement movement;
+    private TrovelManiacAnimator spriteAnimator;
+    private Coroutine attackRoutine;
+    private GameObject activeHitbox;
+    private float nextAttackTime;
+    private bool holdingPosition;
+    private Transform combatTarget;
+    private readonly List<Collider2D> overlappingColliders = new List<Collider2D>();
+    private readonly HashSet<PlayerHealthFunctionality> damagedPlayers = new HashSet<PlayerHealthFunctionality>();
+    private readonly List<RaycastHit2D> sightHits = new List<RaycastHit2D>();
+
+    private void Awake()
+    {
+        movement = GetComponent<TrovelManiacMovement>();
+        spriteAnimator = GetComponent<TrovelManiacAnimator>();
+        if (!attackHitboxPrefab) Debug.LogError("Assign TrovelManiac's attack hitbox prefab.", this);
+    }
+
+    private void Update()
+    {
+        if (IsAttacking) return;
+        Transform target = movement.Target;
+        var health = target ? target.GetComponent<PlayerHealthFunctionality>() : null;
+        if (!target || !target.gameObject.activeInHierarchy || (health && health.CurrentHealth <= 0))
+        {
+            holdingPosition = false;
+            combatTarget = null;
+            return;
+        }
+        if (combatTarget != target) holdingPosition = false;
+        Vector2 offset = target.position - transform.position;
+        float range = attackRange + (holdingPosition ? combatExitPadding : 0);
+        if (offset.sqrMagnitude > range * range)
+        {
+            holdingPosition = false;
+            return;
+        }
+        // Keep a melee stance through the cooldown and small contact pushes.
+        // Another enemy briefly crossing the sight line must not restart walking.
+        bool clearStrike = HasLineOfSight(target);
+        if (!holdingPosition && !clearStrike) return;
+        holdingPosition = true;
+        combatTarget = target;
+        if (movement.IsKnockedBack || Time.time < nextAttackTime || !attackHitboxPrefab || !clearStrike) return;
+        nextAttackTime = Time.time + attackCooldown;
+        movement.Face(offset);
+        Vector2 direction = TrovelManiacDirections.ToWorld(movement.Facing, movement.DirectionCamera);
+        IsAttacking = true;
+        attackRoutine = StartCoroutine(PerformAttack(direction));
+    }
+
+    private IEnumerator PerformAttack(Vector2 direction)
+    {
+        if (spriteAnimator) spriteAnimator.BeginAttack(movement.Facing, windupDuration, hitboxLifetime, recoveryDuration);
+        yield return new WaitForSeconds(windupDuration);
+        // Lock the swing direction, even when the player crosses behind us.
+        float rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        activeHitbox = Instantiate(attackHitboxPrefab,
+            transform.position + (Vector3)(direction * hitboxDistance), Quaternion.Euler(0, 0, rotation));
+        var hitboxCollider = activeHitbox.GetComponent<Collider2D>();
+        if (!hitboxCollider)
+        {
+            Debug.LogError("TrovelManiac's hitbox requires a Collider2D.", this);
+            CancelAttack();
+            yield break;
+        }
+        hitboxCollider.isTrigger = true;
+        damagedPlayers.Clear();
+        var filter = new ContactFilter2D { useTriggers = true };
+        filter.SetLayerMask(damageLayers);
+        float activeUntil = Time.time + hitboxLifetime;
+        do
+        {
+            Physics2D.SyncTransforms();
+            overlappingColliders.Clear();
+            Physics2D.OverlapCollider(hitboxCollider, filter, overlappingColliders);
+            foreach (var contact in overlappingColliders)
+            {
+                var health = contact.GetComponentInParent<PlayerHealthFunctionality>();
+                if (health && health.CompareTag("Player") && !damagedPlayers.Contains(health) && HasLineOfSight(health.transform))
+                {
+                    damagedPlayers.Add(health);
+                    health.TakeDamage(attackDamage);
+                }
+            }
+            yield return new WaitForFixedUpdate();
+        } while (Time.time < activeUntil);
+        Destroy(activeHitbox);
+        activeHitbox = null;
+        yield return new WaitForSeconds(recoveryDuration);
+        IsAttacking = false;
+        attackRoutine = null;
+        if (spriteAnimator) spriteAnimator.EndAttack();
+        // A displaced target may be just outside actual weapon reach. After a
+        // miss, approach again instead of remaining in a permanent standoff.
+        if (damagedPlayers.Count == 0 && movement.Target &&
+            ((Vector2)(movement.Target.position - transform.position)).sqrMagnitude > attackRange * attackRange)
+            holdingPosition = false;
+    }
+
+    public void CancelAttack()
+    {
+        if (attackRoutine != null) StopCoroutine(attackRoutine);
+        attackRoutine = null;
+        if (activeHitbox)
+        {
+            activeHitbox.SetActive(false);
+            Destroy(activeHitbox);
+        }
+        activeHitbox = null;
+        IsAttacking = false;
+        holdingPosition = false;
+        combatTarget = null;
+        if (spriteAnimator) spriteAnimator.EndAttack();
+    }
+
+    private void OnDisable() => CancelAttack();
+
+    private bool HasLineOfSight(Transform target)
+    {
+        if (!requireLineOfSight) return true;
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(obstacleLayers);
+        sightHits.Clear();
+        Physics2D.Linecast(transform.position, target.position, filter, sightHits);
+        foreach (var hit in sightHits)
+        {
+            if (!hit.collider || hit.transform.IsChildOf(transform) || hit.transform.IsChildOf(target)) continue;
+            return false;
+        }
+        return true;
+    }
+}

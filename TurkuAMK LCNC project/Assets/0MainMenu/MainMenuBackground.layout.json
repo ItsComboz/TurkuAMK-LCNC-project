@@ -1,0 +1,38 @@
+{
+  "width": 1672,
+  "height": 941,
+  "layers": [
+    {
+      "name": "cloud-left",
+      "x": -264,
+      "y": 24,
+      "width": 528,
+      "height": 84,
+      "kind": 1
+    },
+    {
+      "name": "cloud-right",
+      "x": 836,
+      "y": 24,
+      "width": 334,
+      "height": 84,
+      "kind": 1
+    },
+    {
+      "name": "horse",
+      "x": 1146,
+      "y": 632,
+      "width": 219,
+      "height": 209,
+      "kind": 2
+    },
+    {
+      "name": "generator",
+      "x": 549,
+      "y": 772,
+      "width": 133,
+      "height": 97,
+      "kind": 3
+    }
+  ]
+}

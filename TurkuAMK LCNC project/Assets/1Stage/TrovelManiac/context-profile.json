@@ -1,0 +1,314 @@
+{
+  "character": {
+    "id": "trovel-maniac",
+    "name": "Trovel Maniac",
+    "game": "Horsing Around",
+    "role": "Construction worker enemy",
+    "description": "A stocky, muscular construction worker with an oversized yellow hard hat, a thick black moustache, orange high-visibility workwear and a pointed masonry trowel held in his left hand.",
+    "identity": {
+      "species": "Human",
+      "gender": "Male",
+      "ageAppearance": "Middle-aged",
+      "profession": "Construction worker",
+      "personalityAppearance": [
+        "Rough",
+        "Gruff",
+        "Stubborn",
+        "Slightly comical",
+        "Intimidating but cartoonish"
+      ]
+    },
+    "anatomy": {
+      "build": "Short, stocky and muscular",
+      "proportions": {
+        "head": "Large and broad relative to body",
+        "neck": "Short and thick",
+        "shoulders": "Broad and rounded",
+        "torso": "Wide, compact and barrel-shaped",
+        "arms": "Thick, muscular and relatively short",
+        "hands": "Large, exaggerated work-gloved fists",
+        "legs": "Short, thick and widely spaced",
+        "feet": "Oversized, broad work boots"
+      },
+      "silhouette": "Compact, heavyset construction worker with a large helmet, broad shoulders, thick arms, short legs and oversized boots.",
+      "symmetry": "Natural anatomical symmetry, except for the permanent left-handed trowel."
+    },
+    "face": {
+      "skin": {
+        "color": "Warm peach-tan",
+        "shading": "Warm orange-brown shadows",
+        "details": "Subtle rugged skin texture"
+      },
+      "hair": {
+        "color": "Very dark brown",
+        "style": "Short hair, mostly concealed beneath helmet",
+        "visibility": "Primarily visible at the back and sides"
+      },
+      "eyes": {
+        "size": "Small",
+        "placement": "Deep beneath helmet brim",
+        "expression": "Stern and focused"
+      },
+      "nose": {
+        "shape": "Large, rounded and bulbous",
+        "color": "Warm reddish peach",
+        "prominence": "Strongly protruding in profile"
+      },
+      "moustache": {
+        "color": "Very dark brown to black",
+        "shape": "Thick, bushy, curved downward on both sides",
+        "size": "Large and highly recognizable",
+        "importance": "Essential defining facial feature"
+      },
+      "mouth": {
+        "shape": "Small horizontal mouth beneath moustache",
+        "expression": "Generally stern"
+      },
+      "ears": "Small, rounded and visible in side views",
+      "facialHair": "Prominent moustache without a full beard"
+    },
+    "clothing": {
+      "helmet": {
+        "type": "Construction hard hat",
+        "color": "Golden yellow",
+        "shape": "Large rounded dome with a projecting brim",
+        "details": [
+          "Raised structural ridges",
+          "Central raised ridge",
+          "Warm golden highlights",
+          "Orange-brown shadow regions",
+          "Dark outline beneath brim"
+        ],
+        "material": "Hard glossy plastic",
+        "importance": "Essential silhouette feature"
+      },
+      "upperBody": {
+        "type": "High-visibility orange work overalls",
+        "baseLayer": {
+          "type": "White sleeveless undershirt",
+          "color": "Off-white",
+          "visibility": "Visible on chest and upper torso"
+        },
+        "overalls": {
+          "color": "Saturated construction orange",
+          "front": [
+            "Orange shoulder straps",
+            "Bright pale reflective trim along straps",
+            "Open central chest exposing undershirt",
+            "Dark waist belt with metallic grey buckle"
+          ],
+          "back": [
+            "Solid orange upper back panel",
+            "Two vertical pale reflective stripes",
+            "Horizontal reflective stripe connecting vertical stripes",
+            "Dark horizontal waist region"
+          ],
+          "surface": "Slightly worn industrial workwear with deliberate dark shading"
+        },
+        "arms": {
+          "sleeves": "Sleeveless",
+          "skin": "Exposed muscular upper arms",
+          "details": "Warm skin highlights and darker contour shading"
+        }
+      },
+      "gloves": {
+        "type": "Heavy-duty work gloves",
+        "color": "Dark charcoal brown",
+        "material": "Thick leather or rugged protective fabric",
+        "shape": "Large, rounded and bulky",
+        "cuffs": "Wide dark cuffs around wrists",
+        "leftHand": "Permanently holds the masonry trowel",
+        "rightHand": "Free, wearing a matching glove"
+      },
+      "pants": {
+        "type": "Orange construction work trousers",
+        "color": "Deep construction orange",
+        "fit": "Loose and bulky",
+        "details": [
+          "Dark orange fold shading",
+          "Subtle grey-brown dirt and wear marks",
+          "Pale silver-grey reflective bands around lower legs",
+          "Wide trouser legs covering upper boots"
+        ]
+      },
+      "boots": {
+        "type": "Heavy industrial safety boots",
+        "color": "Dark charcoal brown",
+        "shape": "Oversized with broad rounded toes",
+        "material": "Rugged matte leather",
+        "details": [
+          "Thick dark soles",
+          "Subtle brown-grey highlights",
+          "Heavy squared-off silhouette"
+        ]
+      }
+    },
+    "equipment": {
+      "primaryTool": {
+        "name": "Masonry trowel",
+        "category": "Construction hand tool",
+        "hand": "Anatomical left hand",
+        "handedness": "Always left-handed regardless of camera direction",
+        "blade": {
+          "material": "Steel",
+          "color": "Cool silver-grey",
+          "shape": "Short, broad triangular masonry blade tapering to a distinct pointed tip",
+          "surface": "Flat faceted metal with light grey highlights and dark grey edges",
+          "thickness": "Thin metal blade with a visually readable silhouette"
+        },
+        "handle": {
+          "color": "Dark brown to charcoal",
+          "material": "Wood or dark industrial grip",
+          "size": "Short handheld grip"
+        },
+        "scale": "Compact hand trowel, not a shovel or large weapon",
+        "visualImportance": "Essential part of the character identity"
+      }
+    },
+    "visualStyle": {
+      "medium": "2D pixel art",
+      "genre": "Retro construction-themed roguelike",
+      "quality": "High-quality production-ready game sprite",
+      "pixelDensity": "Consistent pixel density across character, clothing, equipment and outlines",
+      "pixelTechnique": [
+        "Crisp deliberate pixel clusters",
+        "Readable silhouettes",
+        "Controlled pixel-level shading",
+        "Compact localized highlights",
+        "Dark contour outlines",
+        "Detailed but restrained texture",
+        "No unnecessary micro-detail"
+      ],
+      "outlines": {
+        "style": "Strong dark pixel-art outlines",
+        "color": "Near-black with dark brown variations",
+        "weight": "Consistent with approved reference sprites"
+      },
+      "shading": {
+        "method": "Stylized directional shading",
+        "contrast": "Moderately strong",
+        "highlights": "Warm highlights on helmet, skin and orange clothing",
+        "shadows": "Dark brown and charcoal shadow regions",
+        "consistency": "Same lighting interpretation from every viewing direction"
+      },
+      "palette": {
+        "primary": [
+          "Construction orange",
+          "Golden yellow",
+          "Dark brown",
+          "Charcoal black"
+        ],
+        "secondary": [
+          "Warm peach skin",
+          "Off-white",
+          "Reflective silver-grey",
+          "Steel grey"
+        ],
+        "saturation": "Warm and moderately saturated",
+        "contrast": "Strong enough for gameplay readability"
+      },
+      "aesthetic": [
+        "Classic detailed retro pixel art",
+        "Chunky stylized anatomy",
+        "Slightly exaggerated cartoon proportions",
+        "Industrial construction-site theme",
+        "Consistent pixel scale",
+        "No photorealism",
+        "No smooth vector rendering",
+        "No modern 3D-rendered appearance"
+      ]
+    },
+    "camera": {
+      "projection": "Orthographic 2D sprite representation",
+      "elevation": "Slightly elevated viewpoint consistent with approved directional references",
+      "perspective": "Directional character views with consistent top visibility",
+      "directions": [
+        "South",
+        "SouthWest",
+        "West",
+        "NorthWest",
+        "North",
+        "NorthEast",
+        "East",
+        "SouthEast"
+      ],
+      "directionRules": [
+        "The entire character must face the requested direction",
+        "Head, shoulders, torso, hips and feet must share a coherent orientation",
+        "Side views must show genuine side-profile anatomy",
+        "Diagonal views must show genuine three-quarter anatomy",
+        "Front views show the chest, moustache and front reflective straps",
+        "Rear views show the helmet back, hair and rear reflective pattern",
+        "Maintain consistent camera elevation across all directions",
+        "Maintain the same character proportions from all directions",
+        "Preserve anatomical left-handedness without relying on image mirroring"
+      ]
+    },
+    "sprite": {
+      "frameSize": {
+        "width": 128,
+        "height": 128,
+        "unit": "px"
+      },
+      "background": "Transparent",
+      "format": "RGBA PNG",
+      "composition": {
+        "scale": "Consistent with original reference sprites",
+        "alignment": "Consistent character position across directional references",
+        "grounding": "Feet aligned to a consistent ground baseline",
+        "visibility": "Entire character and held equipment remain within frame boundaries"
+      }
+    },
+    "identityConstraints": [
+      "Always depict the same individual character",
+      "Preserve exact facial structure and oversized black moustache",
+      "Preserve yellow hard hat design and proportions",
+      "Preserve orange overalls and reflective stripe arrangement",
+      "Preserve white undershirt and exposed upper arms",
+      "Preserve bulky dark gloves and boots",
+      "Keep the masonry trowel in the anatomical left hand",
+      "Keep the trowel blade triangular and metallic silver-grey",
+      "Maintain stocky exaggerated proportions",
+      "Maintain reference-matched pixel art style and density",
+      "Maintain consistent facial features across viewing directions",
+      "Do not redesign clothing, accessories or equipment",
+      "Do not introduce new permanent character features",
+      "Do not replace the character with a generic construction worker"
+    ],
+    "negativeConstraints": [
+      "No photorealism",
+      "No 3D rendering",
+      "No vector art",
+      "No anime proportions",
+      "No thin or elongated anatomy",
+      "No realistic human proportions",
+      "No smooth airbrushed gradients",
+      "No blurred pixel edges",
+      "No inconsistent pixel density",
+      "No additional tools or weapons",
+      "No right-handed trowel",
+      "No shovel replacing the trowel",
+      "No different helmet design",
+      "No altered moustache",
+      "No long sleeves",
+      "No missing reflective stripes",
+      "No character redesign",
+      "No background scenery",
+      "No text or interface elements"
+    ]
+  },
+  "referenceAssets": {
+    "authority": "Original approved sprite artwork",
+    "directions": {
+        "South": "Default__South.png",
+        "SouthWest": "Default__southWest.png",
+        "West": "Default__West.png",
+        "NorthWest": "Default__NorthWest.png",
+        "North": "Default__North.png",
+        "NorthEast": "Default__NorthEast.png",
+        "East": "Default__East.png",
+        "SouthEast": "Default__SouthEast.png"
+    },
+    "referencePolicy": "The approved sprites are the definitive source of truth for exact character identity, colors, proportions, costume construction, equipment, camera perspective and pixel-art rendering. Text descriptions must not override visible reference details."
+  }
+}
