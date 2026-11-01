@@ -1,4 +1,4 @@
-Big start prompt for Map geneartion attempt 1:
+- Big start prompt for Map geneartion attempt 1:
     "Asset list = Folder in the project. 
     If this is a possible solution to use, do this. 
 
@@ -14,10 +14,10 @@ Big start prompt for Map geneartion attempt 1:
 
         This prompt generated a "working" randomised map generation framework. It needs alitle bit of tweaking since its not randomly choosing all tiles from a list, but only choosing the asset set as number 1 on a list its supous to choose from.
 
-Asked AI to fix previously mensioned tile choosing mistake.
+- Asked AI to fix previously mensioned tile choosing mistake.
     Output was a few lines of change that fixed the functionality
     Currently settings need to be tweaked manually for different size of tiles, but it works when settings are correct
 
 
-Asked AI to: Take given source images and generate 128x128 pixel art images with litle added grass and other greenery, but keep it minimal only subtle details. Images have to be 128x128 pixels and PNG format. No transparent pixels, padding or empty borders. Make each Picture downloadable image that is ready to use for Unity 2D Project to be blaced side by side next to each other. Don't make each tile too similar.
+- Asked AI to: Take given source images and generate 128x128 pixel art images with litle added grass and other greenery, but keep it minimal only subtle details. Images have to be 128x128 pixels and PNG format. No transparent pixels, padding or empty borders. Make each Picture downloadable image that is ready to use for Unity 2D Project to be blaced side by side next to each other. Don't make each tile too similar.
     Output was what we asked from it. Tiles might need alitle bit of tweaking in the future, but it is a good start
