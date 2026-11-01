@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4119024896749216474}
   - component: {fileID: 3464294789336467373}
   - component: {fileID: 1423529570945606139}
+  - component: {fileID: 3585119870529619516}
   - component: {fileID: 9086089294247892331}
   - component: {fileID: 6445281361481639271}
   m_Layer: 0
@@ -66,6 +67,18 @@ MonoBehaviour:
   hitboxLifetime: 0.2
   attackCooldown: 1
   attackDamage: 10
+--- !u!114 &3585119870529619516
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7500441716368160721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a7e71d8408ba594aaec366ddeff7d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthFunctionality
 --- !u!70 &9086089294247892331
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
