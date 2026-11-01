@@ -19,9 +19,11 @@ public class Mapgenerationlogic : MonoBehaviour
     [SerializeField] private GameObject[] southTiles;
     [SerializeField] private GameObject[] westTiles;
     [SerializeField] private GameObject[] northEastCornerTiles;
-    [SerializeField] private GameObject[] southEastCornerTiles;
     [SerializeField] private GameObject[] southWestCornerTiles;
-    [SerializeField] private GameObject[] northWestCornerTiles;
+
+    [Header("Reserved area prefabs")]
+    [SerializeField] private GameObject northWestAreaPrefab;
+    [SerializeField] private GameObject southEastAreaPrefab;
 
     [Header("Special tiles (2x2)")]
     [SerializeField] private GameObject[] specialTiles;
@@ -73,7 +75,8 @@ public class Mapgenerationlogic : MonoBehaviour
         bool[,] specialTileCells = new bool[mapSize, mapSize];
         PlaceSpecialTiles(specialTileCells);
         PlaceRegularTiles(specialTileCells);
-        PlacePlayerAtMapCenter();
+        PlaceReservedAreaPrefabs();
+        PlacePlayerInNorthWestArea();
         SpawnEnemies(specialTileCells);
     }
 
@@ -108,6 +111,14 @@ public class Mapgenerationlogic : MonoBehaviour
         {
             for (int y = 1; y < mapSize - 2; y++)
             {
+                if (IsInReservedSpawnArea(x, y)
+                    || IsInReservedSpawnArea(x + 1, y)
+                    || IsInReservedSpawnArea(x, y + 1)
+                    || IsInReservedSpawnArea(x + 1, y + 1))
+                {
+                    continue;
+                }
+
                 possibleAnchors.Add(new Vector2Int(x, y));
             }
         }
@@ -173,7 +184,7 @@ public class Mapgenerationlogic : MonoBehaviour
         {
             for (int y = 0; y < mapSize; y++)
             {
-                if (occupiedCells[x, y])
+                if (occupiedCells[x, y] || IsInReservedSpawnArea(x, y))
                 {
                     continue;
                 }
@@ -218,9 +229,7 @@ public class Mapgenerationlogic : MonoBehaviour
         bool west = x == 0;
 
         if (north && east) return northEastCornerTiles;
-        if (south && east) return southEastCornerTiles;
         if (south && west) return southWestCornerTiles;
-        if (north && west) return northWestCornerTiles;
         if (north) return northTiles;
         if (east) return eastTiles;
         if (south) return southTiles;
@@ -236,9 +245,7 @@ public class Mapgenerationlogic : MonoBehaviour
         bool west = x == 0;
 
         if (north && east) return "north-east corner tiles";
-        if (south && east) return "south-east corner tiles";
         if (south && west) return "south-west corner tiles";
-        if (north && west) return "north-west corner tiles";
         if (north) return "north tiles";
         if (east) return "east tiles";
         if (south) return "south tiles";
@@ -246,11 +253,32 @@ public class Mapgenerationlogic : MonoBehaviour
         return "center tiles";
     }
 
-    private void PlacePlayerAtMapCenter()
+    private void PlacePlayerInNorthWestArea()
     {
         if (playerToCenter != null)
         {
-            playerToCenter.position = transform.TransformPoint(Vector3.zero);
+            float cornerOffset = (Mathf.Min(mapSize, 3) - 1) * 0.5f;
+            Vector3 localPosition = new Vector3(
+                (cornerOffset - (mapSize - 1) * 0.5f) * tileSpacing,
+                (mapSize - 1 - cornerOffset - (mapSize - 1) * 0.5f) * tileSpacing,
+                0f);
+            playerToCenter.position = transform.TransformPoint(localPosition);
+        }
+    }
+
+    private void PlaceReservedAreaPrefabs()
+    {
+        int cornerOffset = (Mathf.Min(mapSize, 3) - 1) / 2;
+        if (northWestAreaPrefab != null)
+        {
+            Vector3 position = GetTilePosition(cornerOffset, mapSize - 1 - cornerOffset);
+            Instantiate(northWestAreaPrefab, position, GetPrefabRotation(northWestAreaPrefab), generatedObjectsRoot);
+        }
+
+        if (southEastAreaPrefab != null)
+        {
+            Vector3 position = GetTilePosition(mapSize - 1 - cornerOffset, cornerOffset);
+            Instantiate(southEastAreaPrefab, position, GetPrefabRotation(southEastAreaPrefab), generatedObjectsRoot);
         }
     }
 
@@ -278,7 +306,7 @@ public class Mapgenerationlogic : MonoBehaviour
         {
             for (int y = 0; y < mapSize; y++)
             {
-                if (!occupiedCells[x, y] && !IsInPlayerSafeZone(x, y))
+                if (!occupiedCells[x, y] && !IsInReservedSpawnArea(x, y))
                 {
                     eligibleCells.Add(new Vector2Int(x, y));
                 }
@@ -287,7 +315,7 @@ public class Mapgenerationlogic : MonoBehaviour
 
         if (eligibleCells.Count == 0)
         {
-            Debug.LogWarning("No eligible map tiles are available for enemy spawns outside the centered 3x3 safe area.", this);
+            Debug.LogWarning("No eligible map tiles are available for enemy spawns outside the reserved corner areas.", this);
             return;
         }
 
@@ -308,13 +336,11 @@ public class Mapgenerationlogic : MonoBehaviour
         }
     }
 
-    private bool IsInPlayerSafeZone(int x, int y)
+    private bool IsInReservedSpawnArea(int x, int y)
     {
-        int safeZoneStart = (mapSize - 3) / 2;
-        return x >= safeZoneStart
-            && x < safeZoneStart + 3
-            && y >= safeZoneStart
-            && y < safeZoneStart + 3;
+        bool inNorthWestArea = x < 3 && y >= mapSize - 3;
+        bool inSouthEastArea = x >= mapSize - 3 && y < 3;
+        return inNorthWestArea || inSouthEastArea;
     }
 
     private Vector3 GetTilePosition(int x, int y)

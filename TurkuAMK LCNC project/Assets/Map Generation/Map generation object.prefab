@@ -61,12 +61,10 @@ MonoBehaviour:
   - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
   northEastCornerTiles:
   - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
-  southEastCornerTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
   southWestCornerTiles:
   - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
-  northWestCornerTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  northWestAreaPrefab: {fileID: 0}
+  southEastAreaPrefab: {fileID: 0}
   specialTiles:
   - {fileID: 365277882547375133, guid: d86a6acacb2c2bb4e9151b545844de40, type: 3}
   - {fileID: 1608274887272952705, guid: 19471aa4f9e3b394983fe11ad369f749, type: 3}
