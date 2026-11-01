@@ -116,6 +116,10 @@
   <img src="./SpriteFrames/Walk/South/LeftSecond.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/RightSecond.png" width="128" />
   <img src="./SpriteFrames/Default/South.png" width="128" />
 </p>
 
@@ -123,6 +127,10 @@
 
 <p align="center">
   <img src="./SpriteFrames/Default/West.png" width="128" />
+  <img src="./SpriteFrames/Walk/West/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/West/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/West/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/West/LeftSecond.png" width="128" />
   <img src="./SpriteFrames/Walk/West/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/West/RightSecond.png" width="128" />
   <img src="./SpriteFrames/Walk/West/LeftFirst.png" width="128" />
@@ -138,5 +146,24 @@
   <img src="./SpriteFrames/Walk/North/LeftSecond.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/RightSecond.png" width="128" />
   <img src="./SpriteFrames/Default/North.png" width="128" />
+</p>
+
+### Walk east
+
+<p align="center">
+  <img src="./SpriteFrames/Default/East.png" width="128" />
+  <img src="./SpriteFrames/Walk/East/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/East/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/East/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/East/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/East/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/East/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/East/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/East/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Default/East.png" width="128" />
 </p>
