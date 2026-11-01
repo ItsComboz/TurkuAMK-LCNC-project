@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Mapgenerationlogic : MonoBehaviour
 {
@@ -8,7 +9,15 @@ public class Mapgenerationlogic : MonoBehaviour
     [SerializeField] private int mapSize = 10;
     [Min(0.01f)]
     [SerializeField] private float tileSpacing = 1f;
-    [SerializeField] private Transform playerToCenter;
+    [Header("Player spawn (north-west interior)")]
+    [FormerlySerializedAs("playerToCenter")]
+    [SerializeField] private Transform playerSpawnPoint;
+    [SerializeField, Min(1)] private int spawnInsetTiles = 2;
+    [SerializeField, Min(0)] private int spawnSafeRadiusTiles = 1;
+    [SerializeField, Min(0)] private float playerSpawnSpacing = 2;
+    [SerializeField, Range(.05f, .3f)] private float spawnSearchStepInTiles = .2f;
+
+    public Vector3 PlayerSpawnPosition { get; private set; }
 
     [Header("Interior tiles")]
     [SerializeField] private GameObject[] centerTiles;
@@ -37,6 +46,7 @@ public class Mapgenerationlogic : MonoBehaviour
 
     private readonly HashSet<string> missingCategoryWarnings = new HashSet<string>();
     private Transform generatedObjectsRoot;
+    private readonly List<Collider2D> spawnOverlaps = new List<Collider2D>();
 
     private void Start()
     {
@@ -73,7 +83,7 @@ public class Mapgenerationlogic : MonoBehaviour
         bool[,] specialTileCells = new bool[mapSize, mapSize];
         PlaceSpecialTiles(specialTileCells);
         PlaceRegularTiles(specialTileCells);
-        PlacePlayerAtMapCenter();
+        PlacePlayersAtSpawn();
         SpawnEnemies(specialTileCells);
     }
 
@@ -84,6 +94,7 @@ public class Mapgenerationlogic : MonoBehaviour
             return;
         }
 
+        generatedObjectsRoot.gameObject.SetActive(false);
         Destroy(generatedObjectsRoot.gameObject);
         generatedObjectsRoot = null;
     }
@@ -129,6 +140,9 @@ public class Mapgenerationlogic : MonoBehaviour
             {
                 continue;
             }
+            // Keep the spawn's safety area free of large special structures.
+            if (IsInPlayerSafeZone(anchor.x, anchor.y) || IsInPlayerSafeZone(anchor.x+1, anchor.y) ||
+                IsInPlayerSafeZone(anchor.x, anchor.y+1) || IsInPlayerSafeZone(anchor.x+1, anchor.y+1)) continue;
 
             GameObject prefab = GetRandomPrefab(specialTiles, "special tiles");
             if (prefab == null)
@@ -246,12 +260,68 @@ public class Mapgenerationlogic : MonoBehaviour
         return "center tiles";
     }
 
-    private void PlacePlayerAtMapCenter()
+    public Vector2Int GetPlayerSpawnCell()
     {
-        if (playerToCenter != null)
+        int inset = Mathf.Clamp(spawnInsetTiles, 0, (mapSize-1)/2);
+        return new Vector2Int(inset, mapSize-1-inset);
+    }
+
+    private void PlacePlayersAtSpawn()
+    {
+        Vector2Int cell = GetPlayerSpawnCell();
+        Vector3 position = GetTilePosition(cell.x,cell.y);
+        PlayerSpawnPosition = position;
+        if (playerSpawnPoint) playerSpawnPoint.position = position;
+        Physics2D.SyncTransforms();
+        GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
+        System.Array.Sort(players, (a,b) => string.CompareOrdinal(a.name,b.name));
+        for (int i=0;i<players.Length;i++)
         {
-            playerToCenter.position = transform.TransformPoint(Vector3.zero);
+            Transform player = players[i].transform;
+            Vector3 desired = position + transform.right * ((i-(players.Length-1)*.5f)*playerSpawnSpacing);
+            Vector3 spawn = FindClearSpawn(player,desired);
+            player.position = spawn;
+            var body = player.GetComponent<Rigidbody2D>();
+            if (body)
+            {
+                body.position = spawn;
+                body.linearVelocity = Vector2.zero;
+                body.angularVelocity = 0;
+            }
+            if (i==0)
+            {
+                PlayerSpawnPosition = spawn;
+                if (playerSpawnPoint) playerSpawnPoint.position = spawn;
+                var camera = Camera.main;
+                var follow = camera ? camera.GetComponent<CameraFollow>() : null;
+                if (follow) follow.SetTarget(player,true);
+            }
+            Physics2D.SyncTransforms();
         }
+    }
+
+    private Vector3 FindClearSpawn(Transform player, Vector3 desired)
+    {
+        var collider = player.GetComponent<Collider2D>();
+        if (!collider) return desired;
+        Vector2 centerOffset = (Vector2)collider.bounds.center - (Vector2)player.position;
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(Physics2D.AllLayers);
+        for (int radius=0;radius<=3;radius++)
+        for (int sample=0;sample<(radius==0?1:8);sample++)
+        {
+            float angle = sample*Mathf.PI/4;
+            Vector3 localOffset = new Vector3(Mathf.Cos(angle),Mathf.Sin(angle),0)*radius*spawnSearchStepInTiles*tileSpacing;
+            Vector3 candidate = desired + (radius==0?Vector3.zero:transform.TransformVector(localOffset));
+            spawnOverlaps.Clear();
+            Physics2D.OverlapBox((Vector2)candidate+centerOffset,collider.bounds.size,player.eulerAngles.z,filter,spawnOverlaps);
+            bool blocked = false;
+            foreach (var overlap in spawnOverlaps)
+                if (overlap && !overlap.transform.IsChildOf(player)) { blocked=true; break; }
+            if (!blocked) return candidate;
+        }
+        Debug.LogWarning("Player spawn area is obstructed; check the north-west spawn tile.",this);
+        return desired;
     }
 
     private void SpawnEnemies(bool[,] occupiedCells)
@@ -287,7 +357,7 @@ public class Mapgenerationlogic : MonoBehaviour
 
         if (eligibleCells.Count == 0)
         {
-            Debug.LogWarning("No eligible map tiles are available for enemy spawns outside the centered 3x3 safe area.", this);
+            Debug.LogWarning("No eligible map tiles are available for enemy spawns outside the player spawn safety area.", this);
             return;
         }
 
@@ -310,11 +380,8 @@ public class Mapgenerationlogic : MonoBehaviour
 
     private bool IsInPlayerSafeZone(int x, int y)
     {
-        int safeZoneStart = (mapSize - 3) / 2;
-        return x >= safeZoneStart
-            && x < safeZoneStart + 3
-            && y >= safeZoneStart
-            && y < safeZoneStart + 3;
+        Vector2Int spawn = GetPlayerSpawnCell();
+        return Mathf.Abs(x-spawn.x) <= spawnSafeRadiusTiles && Mathf.Abs(y-spawn.y) <= spawnSafeRadiusTiles;
     }
 
     private Vector3 GetTilePosition(int x, int y)
