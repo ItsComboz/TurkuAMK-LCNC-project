@@ -11,6 +11,7 @@ public sealed class TrovelManiacAttack : MonoBehaviour
     [SerializeField, Min(0)] private int attackDamage = 10;
     [SerializeField, Min(0)] private float attackRange = 1.6f;
     [SerializeField, Min(0)] private float attackCooldown = 1.5f;
+    [SerializeField, Min(0)] private float combatExitPadding = .25f;
     [Header("Timing (idle / wind-up / contact / recovery)")]
     [SerializeField, Min(.01f)] private float windupDuration = .24f;
     [SerializeField, Min(.01f)] private float hitboxLifetime = .16f;
@@ -23,11 +24,14 @@ public sealed class TrovelManiacAttack : MonoBehaviour
     [SerializeField] private LayerMask obstacleLayers = ~0;
 
     public bool IsAttacking { get; private set; }
+    public bool HoldsPosition => IsAttacking || holdingPosition;
     private TrovelManiacMovement movement;
     private TrovelManiacAnimator spriteAnimator;
     private Coroutine attackRoutine;
     private GameObject activeHitbox;
     private float nextAttackTime;
+    private bool holdingPosition;
+    private Transform combatTarget;
     private readonly List<Collider2D> overlappingColliders = new List<Collider2D>();
     private readonly HashSet<PlayerHealthFunctionality> damagedPlayers = new HashSet<PlayerHealthFunctionality>();
     private readonly List<RaycastHit2D> sightHits = new List<RaycastHit2D>();
@@ -41,13 +45,30 @@ public sealed class TrovelManiacAttack : MonoBehaviour
 
     private void Update()
     {
-        if (IsAttacking || movement.IsKnockedBack || Time.time < nextAttackTime || !attackHitboxPrefab) return;
+        if (IsAttacking) return;
         Transform target = movement.Target;
-        if (!target || !target.gameObject.activeInHierarchy) return;
-        var health = target.GetComponent<PlayerHealthFunctionality>();
-        if (health && health.CurrentHealth <= 0) return;
+        var health = target ? target.GetComponent<PlayerHealthFunctionality>() : null;
+        if (!target || !target.gameObject.activeInHierarchy || (health && health.CurrentHealth <= 0))
+        {
+            holdingPosition = false;
+            combatTarget = null;
+            return;
+        }
+        if (combatTarget != target) holdingPosition = false;
         Vector2 offset = target.position - transform.position;
-        if (offset.sqrMagnitude > attackRange * attackRange || !HasLineOfSight(target)) return;
+        float range = attackRange + (holdingPosition ? combatExitPadding : 0);
+        if (offset.sqrMagnitude > range * range)
+        {
+            holdingPosition = false;
+            return;
+        }
+        // Keep a melee stance through the cooldown and small contact pushes.
+        // Another enemy briefly crossing the sight line must not restart walking.
+        bool clearStrike = HasLineOfSight(target);
+        if (!holdingPosition && !clearStrike) return;
+        holdingPosition = true;
+        combatTarget = target;
+        if (movement.IsKnockedBack || Time.time < nextAttackTime || !attackHitboxPrefab || !clearStrike) return;
         nextAttackTime = Time.time + attackCooldown;
         movement.Face(offset);
         Vector2 direction = TrovelManiacDirections.ToWorld(movement.Facing, movement.DirectionCamera);
@@ -97,6 +118,11 @@ public sealed class TrovelManiacAttack : MonoBehaviour
         IsAttacking = false;
         attackRoutine = null;
         if (spriteAnimator) spriteAnimator.EndAttack();
+        // A displaced target may be just outside actual weapon reach. After a
+        // miss, approach again instead of remaining in a permanent standoff.
+        if (damagedPlayers.Count == 0 && movement.Target &&
+            ((Vector2)(movement.Target.position - transform.position)).sqrMagnitude > attackRange * attackRange)
+            holdingPosition = false;
     }
 
     public void CancelAttack()
@@ -110,6 +136,8 @@ public sealed class TrovelManiacAttack : MonoBehaviour
         }
         activeHitbox = null;
         IsAttacking = false;
+        holdingPosition = false;
+        combatTarget = null;
         if (spriteAnimator) spriteAnimator.EndAttack();
     }
 

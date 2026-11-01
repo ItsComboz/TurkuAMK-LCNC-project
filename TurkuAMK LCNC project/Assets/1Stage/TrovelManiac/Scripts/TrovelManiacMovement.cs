@@ -19,6 +19,8 @@ public sealed class TrovelManiacMovement : MonoBehaviour
     [SerializeField] private Vector2 bodyOffset = new Vector2(0, -.025f);
     [SerializeField] private PhysicsMaterial2D bodyMaterial;
     [SerializeField, Min(0)] private float movingThreshold = .03f;
+    [SerializeField, Min(0)] private float movementStopDelay = .1f;
+    [SerializeField, Range(0, 20)] private float directionHysteresis = 7f;
     [Header("Knockback")]
     [SerializeField, Min(0)] private float knockbackDuration = .2f;
     [SerializeField, Min(0)] private float knockbackSpeed = 8f;
@@ -33,6 +35,7 @@ public sealed class TrovelManiacMovement : MonoBehaviour
     private TrovelManiacAttack attack;
     private Vector2 lastPosition, knockbackDirection;
     private float knockbackTimer, nextTargetRefresh;
+    private float lastMovingTime = float.NegativeInfinity;
 
     private void Awake()
     {
@@ -87,17 +90,21 @@ public sealed class TrovelManiacMovement : MonoBehaviour
     private void FixedUpdate()
     {
         Vector2 delta = body.position - lastPosition;
-        IsMoving = delta.sqrMagnitude > Mathf.Pow(movingThreshold * Time.fixedDeltaTime, 2);
         lastPosition = body.position;
         if (IsKnockedBack)
         {
+            IsMoving = false;
             body.linearVelocity = knockbackDirection * knockbackSpeed;
             knockbackTimer = Mathf.Max(0, knockbackTimer - Time.fixedDeltaTime);
             return;
         }
-        if ((attack && attack.IsAttacking) || !target || !target.gameObject.activeInHierarchy)
+        if ((attack && attack.HoldsPosition) || !target || !target.gameObject.activeInHierarchy)
         {
+            if (attack && !attack.IsAttacking && target && faceTargetWhenStopped)
+                Face((Vector2)target.position - body.position);
             body.linearVelocity = Vector2.zero;
+            IsMoving = false;
+            lastMovingTime = float.NegativeInfinity;
             return;
         }
         Vector2 offset = (Vector2)target.position - body.position;
@@ -110,12 +117,21 @@ public sealed class TrovelManiacMovement : MonoBehaviour
         float distanceToStop = Mathf.Max(0, offset.magnitude - stoppingDistance);
         body.linearVelocity = shouldMove
             ? direction * Mathf.Min(moveSpeed, distanceToStop / Time.fixedDeltaTime) : Vector2.zero;
+        // Only intentional locomotion drives the walk cycle. Contact pushes
+        // while standing/attacking do not, and a single stalled tick is ignored.
+        if (shouldMove && Vector2.Dot(delta, direction) > movingThreshold * Time.fixedDeltaTime)
+            lastMovingTime = Time.fixedTime;
+        IsMoving = shouldMove && Time.fixedTime - lastMovingTime <= movementStopDelay;
     }
 
     public void Face(Vector2 worldDirection)
     {
         if (worldDirection.sqrMagnitude > .0001f)
-            Facing = TrovelManiacDirections.FromWorld(worldDirection, directionCamera);
+        {
+            Vector2 current = TrovelManiacDirections.ToWorld(Facing, directionCamera);
+            if (Vector2.Angle(current, worldDirection) > 22.5f + directionHysteresis)
+                Facing = TrovelManiacDirections.FromWorld(worldDirection, directionCamera);
+        }
     }
 
     public void Knockback(Vector2 direction)
