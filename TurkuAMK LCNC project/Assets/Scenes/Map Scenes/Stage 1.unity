@@ -120,6 +120,7 @@ NavMeshSettings:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 --- !u!1001 &226706880
 PrefabInstance:
@@ -187,6 +188,8 @@ PrefabInstance:
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
 >>>>>>> Player-Controller
+=======
+>>>>>>> Röiukko-enemy
 --- !u!1 &959568726
 GameObject:
   m_ObjectHideFlags: 0
@@ -355,10 +358,6 @@ PrefabInstance:
     - target: {fileID: 3464294789336467373, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: moveSpeed
       value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3585119870529619516, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
-      propertyPath: maxHealth
-      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_LocalPosition.x
