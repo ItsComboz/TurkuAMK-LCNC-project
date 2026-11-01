@@ -68,7 +68,7 @@
   <img src="./SpriteFrames/Default/South.png" width="128" />
 </p>
 
-### Attack south west
+### Attack south-west
 
 <p align="center">
   <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
@@ -94,7 +94,7 @@
   <img src="./SpriteFrames/Default/West.png" width="128" />
 </p>
 
-### Attack north west
+### Attack north-west
 
 <p align="center">
   <img src="./SpriteFrames/Default/NorthWest.png" width="128" />
@@ -120,7 +120,7 @@
   <img src="./SpriteFrames/Default/North.png" width="128" />
 </p>
 
-### Attack north east
+### Attack north-east
 
 <p align="center">
   <img src="./SpriteFrames/Default/NorthEast.png" width="128" />
@@ -146,7 +146,7 @@
   <img src="./SpriteFrames/Default/East.png" width="128" />
 </p>
 
-### Attack south east
+### Attack south-east
 
 <p align="center">
   <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
@@ -202,6 +202,21 @@
   <img src="./SpriteFrames/Walk/North/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightSecond.png" width="128" />
   <img src="./SpriteFrames/Default/North.png" width="128" />
+</p>
+
+### Walk north-east
+
+<p align="center">
+  <img src="./SpriteFrames/Default/NorthEast.png" width="128" />
+  <img src="./SpriteFrames/Walk/NorthEast/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/NorthEast/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/NorthEast/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/NorthEast/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/NorthEast/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/NorthEast/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/NorthEast/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/NorthEast/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Default/NorthEast.png" width="128" />
 </p>
 
 ### Walk east
