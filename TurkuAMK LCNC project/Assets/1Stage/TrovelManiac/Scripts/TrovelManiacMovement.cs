@@ -1,68 +1,134 @@
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-public class EnemyMovement : MonoBehaviour
+[MovedFrom(true, null, null, "EnemyMovement")]
+[DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
+public sealed class TrovelManiacMovement : MonoBehaviour
 {
-    [Header("Movement")]
-    public float moveSpeed = 2f;
-    public float stoppingDistance = 2f;
-
-    private Transform player;
-    private Rigidbody2D rb;
+    [Header("Chase")]
+    [SerializeField, Min(0)] private float moveSpeed = 2f;
+    [SerializeField, Min(0)] private float stoppingDistance = 1.4f;
+    [SerializeField, Min(.05f)] private float targetRefreshInterval = .3f;
+    [SerializeField] private bool eightDirectionMovement = true;
+    [SerializeField] private bool faceTargetWhenStopped = true;
+    [SerializeField] private bool autoFindPlayers = true;
+    [SerializeField] private Transform target;
+    [SerializeField] private Camera directionCamera;
+    [Header("Physical body (world units, independent of tool/animation)")]
+    [SerializeField] private Vector2 bodySize = new Vector2(.85f, 1.6f);
+    [SerializeField] private Vector2 bodyOffset = new Vector2(0, -.025f);
+    [SerializeField] private PhysicsMaterial2D bodyMaterial;
+    [SerializeField, Min(0)] private float movingThreshold = .03f;
     [Header("Knockback")]
-    public float knockbackDuration = 0.2f;
-    public float knockbackSpeed = 8f;
+    [SerializeField, Min(0)] private float knockbackDuration = .2f;
+    [SerializeField, Min(0)] private float knockbackSpeed = 8f;
 
-    private Vector2 knockbackDirection;
-    private float knockbackTimer;
+    public Transform Target => target;
+    public TrovelManiacDirection Facing { get; private set; } = TrovelManiacDirection.South;
+    public bool IsMoving { get; private set; }
+    public bool IsKnockedBack => knockbackTimer > 0;
+    public Camera DirectionCamera => directionCamera;
 
-    void Start()
+    private Rigidbody2D body;
+    private TrovelManiacAttack attack;
+    private Vector2 lastPosition, knockbackDirection;
+    private float knockbackTimer, nextTargetRefresh;
+
+    private void Awake()
     {
-        rb = GetComponent<Rigidbody2D>();
-
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
-
-        if (playerObject != null)
-        {
-            player = playerObject.transform;
-        }
+        body = GetComponent<Rigidbody2D>();
+        attack = GetComponent<TrovelManiacAttack>();
+        if (!directionCamera) directionCamera = Camera.main;
+        ConfigureBody();
+        lastPosition = body.position;
     }
 
-    void FixedUpdate()
+    private void OnValidate() => ConfigureBody();
+
+    private void ConfigureBody()
     {
-        if (knockbackTimer > 0f)
+        var capsule = GetComponent<CapsuleCollider2D>();
+        if (capsule)
         {
-            rb.MovePosition(
-                rb.position +
-                knockbackDirection * knockbackSpeed * Time.fixedDeltaTime
-            );
-
-            knockbackTimer -= Time.fixedDeltaTime;
-            return;
+            capsule.direction = CapsuleDirection2D.Vertical;
+            capsule.size = new Vector2(Mathf.Max(.05f, bodySize.x), Mathf.Max(.05f, bodySize.y));
+            capsule.offset = bodyOffset;
+            capsule.isTrigger = false;
+            capsule.sharedMaterial = bodyMaterial;
         }
-        if (player == null || !player.gameObject.activeInHierarchy)
-            return;
-
-        float distance = Vector2.Distance(
-            rb.position,
-            player.position
-        );
-
-        Vector2 direction =
-            ((Vector2)player.position - rb.position).normalized;
-
-        if (distance > stoppingDistance)
-        {
-            Vector2 newPosition =
-                rb.position +
-                direction * moveSpeed * Time.fixedDeltaTime;
-
-            rb.MovePosition(newPosition);
-        }
+        var rigidbody = GetComponent<Rigidbody2D>();
+        if (!rigidbody) return;
+        rigidbody.gravityScale = 0;
+        rigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
+        rigidbody.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        rigidbody.interpolation = RigidbodyInterpolation2D.Interpolate;
     }
+
+    private void Update()
+    {
+        if (!directionCamera) directionCamera = Camera.main;
+        if (!autoFindPlayers) return;
+        if (Time.time < nextTargetRefresh) return;
+        nextTargetRefresh = Time.time + targetRefreshInterval;
+        Transform nearest = null;
+        float nearestDistance = float.PositiveInfinity;
+        foreach (var player in GameObject.FindGameObjectsWithTag("Player"))
+        {
+            var health = player.GetComponent<PlayerHealthFunctionality>();
+            if (health && health.CurrentHealth <= 0) continue;
+            float distance = ((Vector2)player.transform.position - body.position).sqrMagnitude;
+            if (distance >= nearestDistance) continue;
+            nearestDistance = distance;
+            nearest = player.transform;
+        }
+        target = nearest;
+    }
+
+    private void FixedUpdate()
+    {
+        Vector2 delta = body.position - lastPosition;
+        IsMoving = delta.sqrMagnitude > Mathf.Pow(movingThreshold * Time.fixedDeltaTime, 2);
+        lastPosition = body.position;
+        if (IsKnockedBack)
+        {
+            body.linearVelocity = knockbackDirection * knockbackSpeed;
+            knockbackTimer = Mathf.Max(0, knockbackTimer - Time.fixedDeltaTime);
+            return;
+        }
+        if ((attack && attack.IsAttacking) || !target || !target.gameObject.activeInHierarchy)
+        {
+            body.linearVelocity = Vector2.zero;
+            return;
+        }
+        Vector2 offset = (Vector2)target.position - body.position;
+        bool shouldMove = offset.sqrMagnitude > stoppingDistance * stoppingDistance;
+        if (offset.sqrMagnitude > .0001f && (shouldMove || faceTargetWhenStopped)) Face(offset);
+        Vector2 direction = eightDirectionMovement
+            ? TrovelManiacDirections.ToWorld(Facing, directionCamera) : offset.normalized;
+        // The physics solver supplies wall sliding and body contact. Diagonal
+        // speed stays normalized; the actor never teleports through obstacles.
+        float distanceToStop = Mathf.Max(0, offset.magnitude - stoppingDistance);
+        body.linearVelocity = shouldMove
+            ? direction * Mathf.Min(moveSpeed, distanceToStop / Time.fixedDeltaTime) : Vector2.zero;
+    }
+
+    public void Face(Vector2 worldDirection)
+    {
+        if (worldDirection.sqrMagnitude > .0001f)
+            Facing = TrovelManiacDirections.FromWorld(worldDirection, directionCamera);
+    }
+
     public void Knockback(Vector2 direction)
     {
+        if (direction.sqrMagnitude < .0001f) return;
+        if (attack) attack.CancelAttack();
         knockbackDirection = direction.normalized;
         knockbackTimer = knockbackDuration;
+    }
+
+    private void OnDisable()
+    {
+        if (body) body.linearVelocity = Vector2.zero;
+        IsMoving = false;
     }
 }

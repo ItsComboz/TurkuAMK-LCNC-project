@@ -1,0 +1,363 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3599272351468900088
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1572108632040424476}
+  - component: {fileID: 6346184678662307218}
+  - component: {fileID: 8561271090113623625}
+  - component: {fileID: 7770774180894717688}
+  - component: {fileID: 2211047902577837488}
+  - component: {fileID: 4002565401868323713}
+  - component: {fileID: 2211047902577837489}
+  m_Layer: 0
+  m_Name: TrovelManiac
+  m_TagString: Enemy
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1572108632040424476
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 9147657571887049472}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!50 &6346184678662307218
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_BodyType: 0
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 1
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 4
+--- !u!114 &8561271090113623625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 574f8a23033a23e4791540a55d11c3a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrovelManiacAttack
+  attackDamage: 10
+  attackRange: 1.6
+  attackCooldown: 1.5
+  attackHitboxPrefab: {fileID: 774623642914296536, guid: 60f269d5647d580d8f95746e7fcc2226, type: 3}
+  hitboxDistance: 0.85
+  hitboxLifetime: 0.16
+  windupDuration: 0.24
+  recoveryDuration: 0.24
+  damageLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &7770774180894717688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d651dd903bc740b4da1be046a2894281, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrovelManiacHealth
+  maxHealth: 100
+--- !u!114 &2211047902577837488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d7e139abfbaa1544a1642d81665ad97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrovelManiacMovement
+  moveSpeed: 2
+  stoppingDistance: 1.4
+  targetRefreshInterval: 0.3
+  eightDirectionMovement: 1
+  faceTargetWhenStopped: 1
+  target: {fileID: 0}
+  directionCamera: {fileID: 0}
+  bodySize: {x: 0.85, y: 1.6}
+  bodyOffset: {x: 0, y: -0.025}
+  bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
+  movingThreshold: 0.03
+  knockbackDuration: 0.2
+  knockbackSpeed: 8
+--- !u!70 &4002565401868323713
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.025}
+  m_Size: {x: 0.85, y: 1.6}
+  m_Direction: 0
+--- !u!1 &4860901447195091146
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9147657571887049472}
+  - component: {fileID: 792834742033530853}
+  m_Layer: 0
+  m_Name: TrovelManiacSprite
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9147657571887049472
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4860901447195091146}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.875, z: 0}
+  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1572108632040424476}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &792834742033530853
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4860901447195091146}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 1000
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: fe10faa79355509595dae9d63786d074, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 1
+  m_BlendShapeWeights: []
+--- !u!114 &2211047902577837489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95ee0b0ed949593489230dbeb93eb1d5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TrovelManiacAnimator
+  spriteRenderer: {fileID: 792834742033530853}
+  visualScale: 2
+  visualOffset: {x: 0, y: -0.875}
+  sortingOrder: 1000
+  walkFramesPerSecond: 8
+  directions:
+  - direction: 0
+    idle: {fileID: 21300000, guid: 619c8ae947d55148b742f15bf49c34a1, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 88981cd42b975485a6cae10d4e378786, type: 3}
+    - {fileID: 21300000, guid: fd2318331ccf57a8a49f9075332382f7, type: 3}
+    - {fileID: 21300000, guid: ab44e0c7138e59f592a37799f2b32adf, type: 3}
+    - {fileID: 21300000, guid: 3006e5e44eae5d85aafda39190143f45, type: 3}
+    attack:
+    - {fileID: 21300000, guid: ad7d57617c825157be02d6fd2190e956, type: 3}
+    - {fileID: 21300000, guid: 6a8e781bdbb656a6bf5f7770ea9284e3, type: 3}
+    - {fileID: 21300000, guid: 7934efa2afe25c508edc8b9fcd483a09, type: 3}
+  - direction: 1
+    idle: {fileID: 21300000, guid: ab5f4b7b86c2539f8cdb55f0ef412eff, type: 3}
+    walk:
+    - {fileID: 21300000, guid: ecdd7bbd44235c40b446483ac4fa6061, type: 3}
+    - {fileID: 21300000, guid: be8b7a1ad0ef5d9a9e8099faf86ce6c7, type: 3}
+    - {fileID: 21300000, guid: 8bf7af97dbd4532abb70cd188d482eba, type: 3}
+    - {fileID: 21300000, guid: c3e3e4b5c2105d2f988af82856b3a05c, type: 3}
+    attack:
+    - {fileID: 21300000, guid: b192f8d92e645aa2a01517491c6e7233, type: 3}
+    - {fileID: 21300000, guid: a6cf31c4b9c35b5f931ccb48690bde09, type: 3}
+    - {fileID: 21300000, guid: 9b4f686e4b785bd1a19bc8bcfc180da7, type: 3}
+  - direction: 2
+    idle: {fileID: 21300000, guid: 71d983ac6d125e76b8c6019e7c067b28, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 9b168e6456cc5b25b4429fbbd0f3ea02, type: 3}
+    - {fileID: 21300000, guid: 1017d6d96e095886a88e9aef9d2d0f83, type: 3}
+    - {fileID: 21300000, guid: 34e86b0ce5a7562b8c1be14d192dc1a7, type: 3}
+    - {fileID: 21300000, guid: 4f119cf9411758ab99ec7a682e886afb, type: 3}
+    attack:
+    - {fileID: 21300000, guid: f59fb01960a95fd6a414aaa3b0938851, type: 3}
+    - {fileID: 21300000, guid: 899ea614f39457feb179f048ea980e84, type: 3}
+    - {fileID: 21300000, guid: e3b4d814336f512b96ece2ba55f6c5b5, type: 3}
+  - direction: 3
+    idle: {fileID: 21300000, guid: e56c25780cb851769b6c1ae766cab138, type: 3}
+    walk:
+    - {fileID: 21300000, guid: e2b7d4dbdf885e98bd14b5fd241fae60, type: 3}
+    - {fileID: 21300000, guid: a1cfeb089c80573990e3dae26f455f8c, type: 3}
+    - {fileID: 21300000, guid: 1c960c427fa55e8391d84fd71c45509c, type: 3}
+    - {fileID: 21300000, guid: bc895ccfbcde557e8d999f5df6d319cf, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 243afc54a2fe5a75861d4d67dff7850f, type: 3}
+    - {fileID: 21300000, guid: ba836cf380ef5db8a6f619f67e33dae8, type: 3}
+    - {fileID: 21300000, guid: 9098169f58425f5392e1d9c1a3c56562, type: 3}
+  - direction: 4
+    idle: {fileID: 21300000, guid: fe10faa79355509595dae9d63786d074, type: 3}
+    walk:
+    - {fileID: 21300000, guid: e52a3b07568055c8a5d1c47504247ac8, type: 3}
+    - {fileID: 21300000, guid: 7c6dcebc6247550fbaf0af4158f09e6e, type: 3}
+    - {fileID: 21300000, guid: 9e3f692c7ce556e1a5a76225882f6bd8, type: 3}
+    - {fileID: 21300000, guid: ae327fdbad325a46b2bd2bb2208ae9c1, type: 3}
+    attack:
+    - {fileID: 21300000, guid: c72e5db6db12536881afbfaa6563a336, type: 3}
+    - {fileID: 21300000, guid: e35932f15b0b5fc58ef18cace76f5b93, type: 3}
+    - {fileID: 21300000, guid: 70ba0cc0ab535acead5090726fdea99a, type: 3}
+  - direction: 5
+    idle: {fileID: 21300000, guid: aa5d63c08f355c609cc1eb9ecdf84e23, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 7a6b1f0f68655333b883653ec8897c86, type: 3}
+    - {fileID: 21300000, guid: ec18bfa1d5fe5b4b8b01deee381aa235, type: 3}
+    - {fileID: 21300000, guid: 5d24d3438fc355869fb0d20921661a52, type: 3}
+    - {fileID: 21300000, guid: b47a16bb35175cdd917df9b12c91c969, type: 3}
+    attack:
+    - {fileID: 21300000, guid: c51dd4b0f96353c38d6d7d66c1c94ab8, type: 3}
+    - {fileID: 21300000, guid: fb0d5c4d2e7f5183854e2db62b71a80f, type: 3}
+    - {fileID: 21300000, guid: 96ccda81087857d0b2b8cd214e9e3ab6, type: 3}
+  - direction: 6
+    idle: {fileID: 21300000, guid: e8de4d86aec258ddaa4bef00b8e19868, type: 3}
+    walk:
+    - {fileID: 21300000, guid: b854e318b6e558b499c101c97ac5bd0a, type: 3}
+    - {fileID: 21300000, guid: 49a690c001b55cf085a4d04ffad4a3d6, type: 3}
+    - {fileID: 21300000, guid: e0553ff481325bb5b010d04239e508fd, type: 3}
+    - {fileID: 21300000, guid: 67dfdf967af054f3b347f1ef24ed0196, type: 3}
+    attack:
+    - {fileID: 21300000, guid: d5229b9f3b7e58a9b4a7f0807dd3e6d5, type: 3}
+    - {fileID: 21300000, guid: d5223021e1005082be4d5baf24319863, type: 3}
+    - {fileID: 21300000, guid: dc0e69c8b4cf5d7aa686eb98cb1c6ce9, type: 3}
+  - direction: 7
+    idle: {fileID: 21300000, guid: 135b0e3a472a5cf9b349df8c24088278, type: 3}
+    walk:
+    - {fileID: 21300000, guid: c4d3ab5f2ed85a17902e48d064717e6d, type: 3}
+    - {fileID: 21300000, guid: 6eab00d1343c545a9c7c601e1478ca15, type: 3}
+    - {fileID: 21300000, guid: 945ba8e770765c6ba00857cc4bedddbe, type: 3}
+    - {fileID: 21300000, guid: a50cfc28e7545905b61f3f35f15d4939, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 60a84b1372ca51c5bded2b2e03773da4, type: 3}
+    - {fileID: 21300000, guid: 56847501c1885a8eab627a3337b90935, type: 3}
+    - {fileID: 21300000, guid: d9fb6c53c68e5b5090a3977d2388d89d, type: 3}

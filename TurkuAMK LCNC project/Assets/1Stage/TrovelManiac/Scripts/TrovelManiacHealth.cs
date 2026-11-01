@@ -1,45 +1,59 @@
-
+using System.Collections;
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-public class EnemyHealth : MonoBehaviour
+[MovedFrom(true, null, null, "EnemyHealth")]
+[DisallowMultipleComponent]
+public sealed class TrovelManiacHealth : MonoBehaviour
 {
-    public int maxHealth = 100;
+    [Header("Health")]
+    [SerializeField, Min(1)] private int maxHealth = 100;
+    [SerializeField] private bool knockbackOnHit = true;
+    [Header("Damage feedback")]
+    [SerializeField, Min(0)] private float damageFlashDuration = .12f;
+    [SerializeField] private Color damageFlashColor = new Color(1, .35f, .25f, 1);
 
-    private int currentHealth;
+    public int CurrentHealth { get; private set; }
+    private TrovelManiacMovement movement;
+    private TrovelManiacAttack attack;
+    private SpriteRenderer[] sprites;
+    private Color[] colors;
+    private Coroutine flashRoutine;
 
-    void Start()
+    private void Awake()
     {
-        currentHealth = maxHealth;
+        CurrentHealth = maxHealth;
+        movement = GetComponent<TrovelManiacMovement>();
+        attack = GetComponent<TrovelManiacAttack>();
+        sprites = GetComponentsInChildren<SpriteRenderer>();
+        colors = new Color[sprites.Length];
+        for (int i = 0; i < sprites.Length; i++) colors[i] = sprites[i].color;
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage) => TakeDamage(damage, transform.position);
+
+    public void TakeDamage(int damage, Vector2 hitOrigin)
     {
-        currentHealth -= damage;
-
-        Debug.Log("Enemy health: " + currentHealth);
-
-        if (currentHealth <= 0)
+        if (damage <= 0 || CurrentHealth <= 0) return;
+        CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
+        if (CurrentHealth == 0)
         {
-            Die();
+            if (attack) attack.enabled = false;
+            if (movement) movement.enabled = false;
+            foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
+            Destroy(gameObject);
+            return;
         }
-        EnemyMovement movement = GetComponent<EnemyMovement>();
-
-        if (movement != null)
-        {
-            GameObject player = GameObject.FindGameObjectWithTag("Player");
-
-            if (player != null)
-            {
-                Vector2 direction =
-                    (transform.position - player.transform.position).normalized;
-
-                movement.Knockback(direction);
-            }
-        }
+        if (knockbackOnHit && movement) movement.Knockback((Vector2)transform.position - hitOrigin);
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = StartCoroutine(Flash());
     }
 
-    void Die()
+    private IEnumerator Flash()
     {
-        Destroy(gameObject);
+        foreach (var sprite in sprites) sprite.color = damageFlashColor;
+        yield return new WaitForSeconds(damageFlashDuration);
+        for (int i = 0; i < sprites.Length; i++) if (sprites[i]) sprites[i].color = colors[i];
+        flashRoutine = null;
     }
 }

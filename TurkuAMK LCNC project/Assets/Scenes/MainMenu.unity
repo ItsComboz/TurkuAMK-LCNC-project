@@ -688,7 +688,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3847e60c31445a0da82eeee15c5dc1f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  singlePlayerScene: Assets/Scenes/Map Scenes/Stage 1.unity
+  singlePlayerScene: Assets/Scenes/MapScenes/Stage1.unity
   transitionBlurShader: {fileID: 4800000, guid: 845285a1e26c4d138458a0642b5f9e8c, type: 3}
   blurDuration: 0.16
   dissolveDuration: 0.22

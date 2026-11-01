@@ -12,7 +12,7 @@ public class PlayerAttack : MonoBehaviour
 
     private float nextAttackTime;
     private readonly List<Collider2D> overlappingColliders = new List<Collider2D>();
-    private readonly HashSet<EnemyHealth> damagedEnemies = new HashSet<EnemyHealth>();
+    private readonly HashSet<TrovelManiacHealth> damagedEnemies = new HashSet<TrovelManiacHealth>();
 
     private void Update()
     {
@@ -79,12 +79,12 @@ public class PlayerAttack : MonoBehaviour
 
         foreach (Collider2D overlappingCollider in overlappingColliders)
         {
-            EnemyHealth enemyHealth = overlappingCollider.GetComponentInParent<EnemyHealth>();
+            TrovelManiacHealth enemyHealth = overlappingCollider.GetComponentInParent<TrovelManiacHealth>();
             if (enemyHealth != null
                 && enemyHealth.CompareTag("Enemy")
                 && damagedEnemies.Add(enemyHealth))
             {
-                enemyHealth.TakeDamage(attackDamage);
+                enemyHealth.TakeDamage(attackDamage, transform.position);
             }
         }
 

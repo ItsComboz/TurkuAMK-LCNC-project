@@ -5,7 +5,7 @@ using UnityEngine;
 public sealed class GameFlow : MonoBehaviour
 {
     public const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
-    public const string FirstStageScenePath = "Assets/Scenes/Map Scenes/Stage 1.unity";
+    public const string FirstStageScenePath = "Assets/Scenes/MapScenes/Stage1.unity";
 
     [SerializeField] private string singlePlayerScene = FirstStageScenePath;
     [Header("Quick blur dissolve")]
