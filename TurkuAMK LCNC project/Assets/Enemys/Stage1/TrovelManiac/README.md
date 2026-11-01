@@ -107,3 +107,14 @@
   <img src="./SpriteFrames/Attack/East/First.png" width="128" />
   <img src="./SpriteFrames/Default/East.png" width="128" />
 </p>
+
+### Walk south
+
+<p align="center">
+  <img src="./SpriteFrames/Default/South.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/2.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/3.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/4.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/5.png" width="128" />
+  <img src="./SpriteFrames/Default/South.png" width="128" />
+</p>
