@@ -119,6 +119,17 @@
   <img src="./SpriteFrames/Default/South.png" width="128" />
 </p>
 
+### Walk west
+
+<p align="center">
+  <img src="./SpriteFrames/Default/West.png" width="128" />
+  <img src="./SpriteFrames/Walk/West/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/West/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/West/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/West/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Default/West.png" width="128" />
+</p>
+
 ### Walk north
 
 <p align="center">
