@@ -174,6 +174,22 @@
   <img src="./SpriteFrames/Default/South.png" width="128" />
 </p>
 
+### Walk south-west
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthWest/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthWest/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthWest/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthWest/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthWest/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthWest/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthWest/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthWest/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthWest/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
+</p>
+
 ### Walk west
 
 <p align="center">
