@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 319370258011229237}
   - component: {fileID: 1562963113545837087}
   m_Layer: 0
-  m_Name: Map generation object
+  m_Name: MapGenerationObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44,7 +44,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f847f2c47171348ae664d6b696ab94, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Mapgenerationlogic
+  m_EditorClassIdentifier: Assembly-CSharp::MapGenerationLogic
   mapSize: 10
   tileSpacing: 11.25
   playerSpawnPoint: {fileID: 8736225219036638407}
@@ -65,12 +65,11 @@ MonoBehaviour:
   - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
   northEastCornerTiles:
   - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
-  southEastCornerTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
   southWestCornerTiles:
   - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
-  northWestCornerTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  reservedAreaSize: 3
+  northWestAreaPrefab: {fileID: 0}
+  southEastAreaPrefab: {fileID: 0}
   specialTiles:
   - {fileID: 365277882547375133, guid: d86a6acacb2c2bb4e9151b545844de40, type: 3}
   - {fileID: 1608274887272952705, guid: 19471aa4f9e3b394983fe11ad369f749, type: 3}
