@@ -3,7 +3,7 @@ using UnityEngine.Scripting.APIUpdating;
 
 [MovedFrom(true, null, null, "EnemyMovement")]
 [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
-public sealed class TrovelManiacMovement : MonoBehaviour
+public sealed class TrowelManiacMovement : MonoBehaviour
 {
     [Header("Chase")]
     [SerializeField, Min(0)] private float moveSpeed = 2f;
@@ -26,13 +26,13 @@ public sealed class TrovelManiacMovement : MonoBehaviour
     [SerializeField, Min(0)] private float knockbackSpeed = 8f;
 
     public Transform Target => target;
-    public TrovelManiacDirection Facing { get; private set; } = TrovelManiacDirection.South;
+    public TrowelManiacDirection Facing { get; private set; } = TrowelManiacDirection.South;
     public bool IsMoving { get; private set; }
     public bool IsKnockedBack => knockbackTimer > 0;
     public Camera DirectionCamera => directionCamera;
 
     private Rigidbody2D body;
-    private TrovelManiacAttack attack;
+    private TrowelManiacAttack attack;
     private Vector2 lastPosition, knockbackDirection;
     private float knockbackTimer, nextTargetRefresh;
     private float lastMovingTime = float.NegativeInfinity;
@@ -40,7 +40,7 @@ public sealed class TrovelManiacMovement : MonoBehaviour
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
-        attack = GetComponent<TrovelManiacAttack>();
+        attack = GetComponent<TrowelManiacAttack>();
         if (!directionCamera) directionCamera = Camera.main;
         ConfigureBody();
         lastPosition = body.position;
@@ -111,7 +111,7 @@ public sealed class TrovelManiacMovement : MonoBehaviour
         bool shouldMove = offset.sqrMagnitude > stoppingDistance * stoppingDistance;
         if (offset.sqrMagnitude > .0001f && (shouldMove || faceTargetWhenStopped)) Face(offset);
         Vector2 direction = eightDirectionMovement
-            ? TrovelManiacDirections.ToWorld(Facing, directionCamera) : offset.normalized;
+            ? TrowelManiacDirections.ToWorld(Facing, directionCamera) : offset.normalized;
         // The physics solver supplies wall sliding and body contact. Diagonal
         // speed stays normalized; the actor never teleports through obstacles.
         float distanceToStop = Mathf.Max(0, offset.magnitude - stoppingDistance);
@@ -128,9 +128,9 @@ public sealed class TrovelManiacMovement : MonoBehaviour
     {
         if (worldDirection.sqrMagnitude > .0001f)
         {
-            Vector2 current = TrovelManiacDirections.ToWorld(Facing, directionCamera);
+            Vector2 current = TrowelManiacDirections.ToWorld(Facing, directionCamera);
             if (Vector2.Angle(current, worldDirection) > 22.5f + directionHysteresis)
-                Facing = TrovelManiacDirections.FromWorld(worldDirection, directionCamera);
+                Facing = TrowelManiacDirections.FromWorld(worldDirection, directionCamera);
         }
     }
 

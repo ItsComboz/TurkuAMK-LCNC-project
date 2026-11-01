@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: 900300001}
   - component: {fileID: 900300002}
   m_Layer: 0
-  m_Name: TrovelManiac
+  m_Name: TrowelManiac
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -78,7 +78,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 574f8a23033a23e4791540a55d11c3a6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrovelManiacAttack
+  m_EditorClassIdentifier: Assembly-CSharp::TrowelManiacAttack
   attackDamage: 10
   attackRange: 1.6
   attackCooldown: 1.5
@@ -101,7 +101,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d651dd903bc740b4da1be046a2894281, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrovelManiacHealth
+  m_EditorClassIdentifier: Assembly-CSharp::TrowelManiacHealth
   maxHealth: 100
 --- !u!114 &2211047902577837488
 MonoBehaviour:
@@ -114,7 +114,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d7e139abfbaa1544a1642d81665ad97, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TrovelManiacMovement
+  m_EditorClassIdentifier: Assembly-CSharp::TrowelManiacMovement
   moveSpeed: 2
   stoppingDistance: 1.4
   targetRefreshInterval: 0.3
@@ -176,7 +176,7 @@ GameObject:
   - component: {fileID: 9147657571887049472}
   - component: {fileID: 792834742033530853}
   m_Layer: 0
-  m_Name: TrovelManiacSprite
+  m_Name: TrowelManiacSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -268,7 +268,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95ee0b0ed949593489230dbeb93eb1d5, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::TrovelManiacAnimator
+  m_EditorClassIdentifier: Assembly-CSharp::TrowelManiacAnimator
   spriteRenderer: {fileID: 792834742033530853}
   visualScale: 2
   visualOffset: {x: 0, y: -0.875}

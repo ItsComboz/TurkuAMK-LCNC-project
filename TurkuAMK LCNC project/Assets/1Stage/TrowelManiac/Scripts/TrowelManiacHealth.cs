@@ -4,7 +4,7 @@ using UnityEngine.Scripting.APIUpdating;
 
 [MovedFrom(true, null, null, "EnemyHealth")]
 [DisallowMultipleComponent]
-public sealed class TrovelManiacHealth : MonoBehaviour
+public sealed class TrowelManiacHealth : MonoBehaviour
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 100;
@@ -14,8 +14,8 @@ public sealed class TrovelManiacHealth : MonoBehaviour
     [SerializeField] private Color damageFlashColor = new Color(1, .35f, .25f, 1);
 
     public int CurrentHealth { get; private set; }
-    private TrovelManiacMovement movement;
-    private TrovelManiacAttack attack;
+    private TrowelManiacMovement movement;
+    private TrowelManiacAttack attack;
     private SpriteRenderer[] sprites;
     private Color[] colors;
     private Coroutine flashRoutine;
@@ -23,8 +23,8 @@ public sealed class TrovelManiacHealth : MonoBehaviour
     private void Awake()
     {
         CurrentHealth = maxHealth;
-        movement = GetComponent<TrovelManiacMovement>();
-        attack = GetComponent<TrovelManiacAttack>();
+        movement = GetComponent<TrowelManiacMovement>();
+        attack = GetComponent<TrowelManiacAttack>();
         sprites = GetComponentsInChildren<SpriteRenderer>();
         colors = new Color[sprites.Length];
         for (int i = 0; i < sprites.Length; i++) colors[i] = sprites[i].color;

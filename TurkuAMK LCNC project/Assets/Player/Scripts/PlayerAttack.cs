@@ -15,7 +15,7 @@ public class PlayerAttack : MonoBehaviour
     public Vector2 AttackDirection { get; private set; } = Vector2.down;
     public bool IsAttacking => Time.time < attackPoseUntil;
     private readonly List<Collider2D> overlappingColliders = new List<Collider2D>();
-    private readonly HashSet<TrovelManiacHealth> damagedEnemies = new HashSet<TrovelManiacHealth>();
+    private readonly HashSet<TrowelManiacHealth> damagedEnemies = new HashSet<TrowelManiacHealth>();
 
     private void Update()
     {
@@ -84,7 +84,7 @@ public class PlayerAttack : MonoBehaviour
 
         foreach (Collider2D overlappingCollider in overlappingColliders)
         {
-            TrovelManiacHealth enemyHealth = overlappingCollider.GetComponentInParent<TrovelManiacHealth>();
+            TrowelManiacHealth enemyHealth = overlappingCollider.GetComponentInParent<TrowelManiacHealth>();
             if (enemyHealth != null
                 && enemyHealth.CompareTag("Enemy")
                 && damagedEnemies.Add(enemyHealth))

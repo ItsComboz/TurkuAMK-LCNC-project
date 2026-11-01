@@ -1,6 +1,6 @@
 """Finish imagegen's eight directional sheets as a consistent Unity sprite set.
 
-Requires Pillow, NumPy and SciPy. Inputs: Tools/outputs/trovel-unified-v1/inputs.json.
+Requires Pillow, NumPy and SciPy. Inputs: Tools/outputs/trowel-unified-v1/inputs.json.
 Original artwork is read only. Each generated cell keeps its own action pose.
 """
 from pathlib import Path
@@ -14,8 +14,8 @@ from PIL import Image, ImageDraw
 from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "Assets/Enemys/Stage1/TrovelManiac/SpriteFrames"
-REVIEW = ROOT / "Tools/outputs/trovel-unified-v1"
+SOURCE = ROOT / "Assets/1Stage/TrowelManiac/SpriteFrames"
+REVIEW = ROOT / "Tools/outputs/trowel-unified-v1"
 OUT = SOURCE.parent / "Experiments/UnifiedFrames_v1"
 DIRECTIONS = ["South", "SouthWest", "West", "NorthWest", "North", "NorthEast", "East", "SouthEast"]
 STATES = ["Default", "LeftFirst", "LeftSecond", "RightFirst", "RightSecond", "First", "Second", "Third"]
@@ -42,7 +42,7 @@ def meta(path, folder=False):
         corrected = previous.replace("spriteAlignment: 9", "alignment: 9")
         if corrected != previous: target.write_text(corrected, encoding="utf-8")
         return
-    guid = uuid.uuid5(uuid.NAMESPACE_URL, "lcnc/trovel-unified-v1/" + path.relative_to(ROOT).as_posix()).hex
+    guid = uuid.uuid5(uuid.NAMESPACE_URL, "lcnc/trowel-unified-v1/" + path.relative_to(ROOT).as_posix()).hex
     text = "fileFormatVersion: 2\nguid: " + guid + "\n"
     if folder:
         text += "folderAsset: yes\nDefaultImporter:\n  externalObjects: {}\n"

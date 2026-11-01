@@ -1,21 +1,21 @@
 using System;
 using UnityEngine;
 
-public enum TrovelManiacDirection { North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest }
+public enum TrowelManiacDirection { North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest }
 
 /// <summary>Compass sectors are measured on screen, clockwise from the top.</summary>
-public static class TrovelManiacDirections
+public static class TrowelManiacDirections
 {
-    public static TrovelManiacDirection FromWorld(Vector2 direction, Camera camera)
+    public static TrowelManiacDirection FromWorld(Vector2 direction, Camera camera)
     {
-        if (direction.sqrMagnitude < .0001f) return TrovelManiacDirection.South;
+        if (direction.sqrMagnitude < .0001f) return TrowelManiacDirection.South;
         Vector2 right = camera ? ((Vector2)camera.transform.right).normalized : Vector2.right;
         Vector2 up = camera ? ((Vector2)camera.transform.up).normalized : Vector2.up;
         float angle = Mathf.Atan2(Vector2.Dot(direction, right), Vector2.Dot(direction, up)) * Mathf.Rad2Deg;
-        return (TrovelManiacDirection)Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        return (TrowelManiacDirection)Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
     }
 
-    public static Vector2 ToWorld(TrovelManiacDirection direction, Camera camera)
+    public static Vector2 ToWorld(TrowelManiacDirection direction, Camera camera)
     {
         float angle = (int)direction * 45 * Mathf.Deg2Rad;
         Vector2 right = camera ? ((Vector2)camera.transform.right).normalized : Vector2.right;
@@ -24,8 +24,8 @@ public static class TrovelManiacDirections
     }
 }
 
-[DisallowMultipleComponent, RequireComponent(typeof(TrovelManiacMovement))]
-public sealed class TrovelManiacAnimator : MonoBehaviour
+[DisallowMultipleComponent, RequireComponent(typeof(TrowelManiacMovement))]
+public sealed class TrowelManiacAnimator : MonoBehaviour
 {
     [Header("Visual body")]
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -39,7 +39,7 @@ public sealed class TrovelManiacAnimator : MonoBehaviour
     [Serializable]
     public sealed class DirectionFrames
     {
-        public TrovelManiacDirection direction;
+        public TrowelManiacDirection direction;
         public Sprite idle;
         [Tooltip("Walking cycle, in the order shown by the character README.")]
         public Sprite[] walk;
@@ -47,18 +47,18 @@ public sealed class TrovelManiacAnimator : MonoBehaviour
         public Sprite[] attack;
     }
 
-    private TrovelManiacMovement movement;
+    private TrowelManiacMovement movement;
     private float walkTime, attackStart, windup, active, recovery;
     private bool wasMoving, attacking;
-    private TrovelManiacDirection attackDirection;
+    private TrowelManiacDirection attackDirection;
     private MaterialPropertyBlock spriteProperties;
     private static readonly int MainTexture = Shader.PropertyToID("_MainTex");
 
     private void Awake()
     {
-        movement = GetComponent<TrovelManiacMovement>();
+        movement = GetComponent<TrowelManiacMovement>();
         ApplyVisualSettings();
-        Show(FindFrames(TrovelManiacDirection.South)?.idle);
+        Show(FindFrames(TrowelManiacDirection.South)?.idle);
     }
 
     private void OnValidate() => ApplyVisualSettings();
@@ -111,7 +111,7 @@ public sealed class TrovelManiacAnimator : MonoBehaviour
         wasMoving = moving;
     }
 
-    public void BeginAttack(TrovelManiacDirection direction, float windupDuration, float activeDuration, float recoveryDuration)
+    public void BeginAttack(TrowelManiacDirection direction, float windupDuration, float activeDuration, float recoveryDuration)
     {
         attackDirection = direction;
         windup = Mathf.Max(.01f, windupDuration);
@@ -129,7 +129,7 @@ public sealed class TrovelManiacAnimator : MonoBehaviour
         if (movement) Show(FindFrames(movement.Facing)?.idle);
     }
 
-    private DirectionFrames FindFrames(TrovelManiacDirection direction)
+    private DirectionFrames FindFrames(TrowelManiacDirection direction)
     {
         if (directions != null)
             foreach (var frames in directions) if (frames != null && frames.direction == direction) return frames;

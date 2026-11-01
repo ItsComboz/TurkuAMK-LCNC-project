@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4731289264357435719}
   - component: {fileID: 8193974725220823761}
   m_Layer: 0
-  m_Name: TrovelManiacHitbox
+  m_Name: TrowelManiacHitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -1,4 +1,4 @@
-# TrovelManiac (Enemy)
+# TrowelManiac (Enemy)
 
 ## Default frames
 

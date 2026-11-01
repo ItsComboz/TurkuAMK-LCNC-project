@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
 
 [MovedFrom(true, null, null, "EnemyAttack")]
-[DisallowMultipleComponent, RequireComponent(typeof(TrovelManiacMovement))]
-public sealed class TrovelManiacAttack : MonoBehaviour
+[DisallowMultipleComponent, RequireComponent(typeof(TrowelManiacMovement))]
+public sealed class TrowelManiacAttack : MonoBehaviour
 {
     [Header("Attack")]
     [SerializeField, Min(0)] private int attackDamage = 10;
@@ -25,8 +25,8 @@ public sealed class TrovelManiacAttack : MonoBehaviour
 
     public bool IsAttacking { get; private set; }
     public bool HoldsPosition => IsAttacking || holdingPosition;
-    private TrovelManiacMovement movement;
-    private TrovelManiacAnimator spriteAnimator;
+    private TrowelManiacMovement movement;
+    private TrowelManiacAnimator spriteAnimator;
     private Coroutine attackRoutine;
     private GameObject activeHitbox;
     private float nextAttackTime;
@@ -38,9 +38,9 @@ public sealed class TrovelManiacAttack : MonoBehaviour
 
     private void Awake()
     {
-        movement = GetComponent<TrovelManiacMovement>();
-        spriteAnimator = GetComponent<TrovelManiacAnimator>();
-        if (!attackHitboxPrefab) Debug.LogError("Assign TrovelManiac's attack hitbox prefab.", this);
+        movement = GetComponent<TrowelManiacMovement>();
+        spriteAnimator = GetComponent<TrowelManiacAnimator>();
+        if (!attackHitboxPrefab) Debug.LogError("Assign TrowelManiac's attack hitbox prefab.", this);
     }
 
     private void Update()
@@ -71,7 +71,7 @@ public sealed class TrovelManiacAttack : MonoBehaviour
         if (movement.IsKnockedBack || Time.time < nextAttackTime || !attackHitboxPrefab || !clearStrike) return;
         nextAttackTime = Time.time + attackCooldown;
         movement.Face(offset);
-        Vector2 direction = TrovelManiacDirections.ToWorld(movement.Facing, movement.DirectionCamera);
+        Vector2 direction = TrowelManiacDirections.ToWorld(movement.Facing, movement.DirectionCamera);
         IsAttacking = true;
         attackRoutine = StartCoroutine(PerformAttack(direction));
     }
@@ -87,7 +87,7 @@ public sealed class TrovelManiacAttack : MonoBehaviour
         var hitboxCollider = activeHitbox.GetComponent<Collider2D>();
         if (!hitboxCollider)
         {
-            Debug.LogError("TrovelManiac's hitbox requires a Collider2D.", this);
+            Debug.LogError("TrowelManiac's hitbox requires a Collider2D.", this);
             CancelAttack();
             yield break;
         }
