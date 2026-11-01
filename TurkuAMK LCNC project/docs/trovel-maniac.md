@@ -5,3 +5,5 @@
 # 01-11-2026
 
 - Genereate rest of the animations (walk) over multiple rounds of prompting ChatGPT finish with clipping best frames using Canva and optimize with Zopfli compression.
+
+- Use codex to unify all frames with python script.

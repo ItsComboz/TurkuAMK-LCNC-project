@@ -1,0 +1,1195 @@
+{
+  "frameCount": 64,
+  "size": [
+    128,
+    128
+  ],
+  "commonBodyHeight": 111,
+  "baselineY": 120,
+  "outlineColor": [
+    33,
+    27,
+    26
+  ],
+  "palette": [
+    [
+      33,
+      27,
+      26
+    ],
+    [
+      48,
+      35,
+      30
+    ],
+    [
+      64,
+      47,
+      37
+    ],
+    [
+      83,
+      61,
+      44
+    ],
+    [
+      105,
+      77,
+      53
+    ],
+    [
+      127,
+      95,
+      66
+    ],
+    [
+      93,
+      87,
+      76
+    ],
+    [
+      127,
+      124,
+      110
+    ],
+    [
+      165,
+      161,
+      142
+    ],
+    [
+      201,
+      195,
+      170
+    ],
+    [
+      227,
+      219,
+      195
+    ],
+    [
+      246,
+      239,
+      217
+    ],
+    [
+      74,
+      75,
+      78
+    ],
+    [
+      108,
+      111,
+      115
+    ],
+    [
+      148,
+      152,
+      154
+    ],
+    [
+      185,
+      190,
+      193
+    ],
+    [
+      224,
+      227,
+      222
+    ],
+    [
+      102,
+      49,
+      27
+    ],
+    [
+      137,
+      67,
+      36
+    ],
+    [
+      168,
+      88,
+      49
+    ],
+    [
+      194,
+      108,
+      63
+    ],
+    [
+      220,
+      132,
+      81
+    ],
+    [
+      240,
+      155,
+      101
+    ],
+    [
+      251,
+      179,
+      125
+    ],
+    [
+      255,
+      203,
+      154
+    ],
+    [
+      100,
+      35,
+      12
+    ],
+    [
+      134,
+      43,
+      10
+    ],
+    [
+      169,
+      55,
+      9
+    ],
+    [
+      201,
+      66,
+      7
+    ],
+    [
+      229,
+      80,
+      7
+    ],
+    [
+      245,
+      99,
+      12
+    ],
+    [
+      255,
+      122,
+      22
+    ],
+    [
+      255,
+      146,
+      42
+    ],
+    [
+      119,
+      62,
+      7
+    ],
+    [
+      153,
+      88,
+      5
+    ],
+    [
+      187,
+      113,
+      3
+    ],
+    [
+      220,
+      143,
+      4
+    ],
+    [
+      244,
+      171,
+      8
+    ],
+    [
+      255,
+      197,
+      27
+    ],
+    [
+      255,
+      221,
+      69
+    ],
+    [
+      255,
+      238,
+      123
+    ]
+  ],
+  "frames": [
+    {
+      "path": "Default/South.png",
+      "sourceSha256": "f963578aa21f4face9dbbd9b9314997a1757c60853fda0223500ed034f9ca289",
+      "outputSha256": "8991efc657c0d5f2fc68ac986378474660b48681a904a4c946ed2e58ad6d4659",
+      "bounds": [
+        14,
+        10,
+        102,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6513
+    },
+    {
+      "path": "Walk/South/LeftFirst.png",
+      "sourceSha256": "c2096b46651407b097c0d48cabd27a265df0d1213d82f743c7383046f8a95ae8",
+      "outputSha256": "50bd261ac13c288a67d82570cfdd42579bc6ca40e4557a434fdb5e22fe60d2cd",
+      "bounds": [
+        18,
+        10,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6052
+    },
+    {
+      "path": "Walk/South/LeftSecond.png",
+      "sourceSha256": "d0289ebd160be8a6704a713c3190d2d5e5f24b575c7af4db6a79a30cc2eaf739",
+      "outputSha256": "8682860ff9be23736a56023539bc3b0ad0f655050f1db2619faba1769ff3a116",
+      "bounds": [
+        18,
+        10,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5873
+    },
+    {
+      "path": "Walk/South/RightFirst.png",
+      "sourceSha256": "af860a1ea7df032ac67d7b1d8c12eee181c78c0a0195ed40d2a392da49d67205",
+      "outputSha256": "78e4a6d672cd16e484c9b2c9a3719c23ba5fd1aacaf5c901927597a4057ee89d",
+      "bounds": [
+        18,
+        10,
+        100,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5911
+    },
+    {
+      "path": "Walk/South/RightSecond.png",
+      "sourceSha256": "6ff78beea42e97d2f3c29134f2e4d5cbabefa5ce2485f5cdf46256fe42e6acf1",
+      "outputSha256": "49064bd39c762e20e1b08f464a48a01af550091255a2a8e8fe47d6ede242cc65",
+      "bounds": [
+        18,
+        10,
+        100,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5814
+    },
+    {
+      "path": "Attack/South/First.png",
+      "sourceSha256": "ae7e5ca9f57abc9cf30cb3b979416a31125f0d928ec55a19883026c781539b17",
+      "outputSha256": "fb7b6c3594e89e11c7780014a5f4166791bca63a76b3575a2707802a32133b6e",
+      "bounds": [
+        20,
+        10,
+        102,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6053
+    },
+    {
+      "path": "Attack/South/Second.png",
+      "sourceSha256": "29a53c2fd32c57f67382767a0deca94c0d569f6452319037c5bf3b6148507050",
+      "outputSha256": "59c16b2a859d96a3259cf27055b5eb03e4b66854cbff08b200348e92262832e1",
+      "bounds": [
+        18,
+        10,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6211
+    },
+    {
+      "path": "Attack/South/Third.png",
+      "sourceSha256": "7d0af27501f3dfe1805f1354411d5b4f6b2857c31c3c3eb8fecaa36760f57a6b",
+      "outputSha256": "5dce05c148c3bcda83dbdd0ec9af4b17364b88292a4a9bbb2219c2484defa816",
+      "bounds": [
+        21,
+        10,
+        104,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6156
+    },
+    {
+      "path": "Default/SouthWest.png",
+      "sourceSha256": "7749cf0269c267609b4b0531bfb2fa626abc13e179569c0868d07bfbe3aaf634",
+      "outputSha256": "22855f485f9ebcfda570cde55437179b0c1392bf4bf27bae4cc45deec7bf7a12",
+      "bounds": [
+        20,
+        10,
+        100,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5874
+    },
+    {
+      "path": "Walk/SouthWest/LeftFirst.png",
+      "sourceSha256": "f8b10ec3361a086a4a8d430c6e875079e59d2ad5259868d8573529b342e2541a",
+      "outputSha256": "30e7eb4a8687f48f99df0a887c2798b8d97a4f4946959d1d4212e64c3d5151c8",
+      "bounds": [
+        26,
+        10,
+        97,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5301
+    },
+    {
+      "path": "Walk/SouthWest/LeftSecond.png",
+      "sourceSha256": "3f61f8e9ea7e269284671df5b789e225ed4b783286b48b7649de50e22082191d",
+      "outputSha256": "8b55fe84261ccdde66e7fbabc99f028af8b2c557cce52613b1539837ecb863fa",
+      "bounds": [
+        24,
+        10,
+        96,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5123
+    },
+    {
+      "path": "Walk/SouthWest/RightFirst.png",
+      "sourceSha256": "f9cf4ceb560d24797c464b7833de19dae2eb27b3cbcb58150d70f976ad1a5be4",
+      "outputSha256": "74bafcd428241b3e1f98000dd9303a6cb9d23546fa6784ff4714eddb315ff291",
+      "bounds": [
+        27,
+        10,
+        97,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5043
+    },
+    {
+      "path": "Walk/SouthWest/RightSecond.png",
+      "sourceSha256": "db12a8b46381a254052516b166c98aeb1e62a1ca52ce46137b439a00317c8c1a",
+      "outputSha256": "6e80df047af0beb0c1a5123f1fb555c304d075e1db8ef291b9b57bb68d7fe293",
+      "bounds": [
+        24,
+        10,
+        98,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5483
+    },
+    {
+      "path": "Attack/SouthWest/First.png",
+      "sourceSha256": "212a326d4e4c35cd131d219338581ef4887d33db2b50ac561d08ddb8499ed49b",
+      "outputSha256": "bb8fb4d3dbf8fddbfb38ebca9e1ed4e6ff5804ce5edc4ddc2f08444ee929af43",
+      "bounds": [
+        24,
+        10,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5636
+    },
+    {
+      "path": "Attack/SouthWest/Second.png",
+      "sourceSha256": "4aba20ded0782ab4885b2a2c9b384be59ab91004bbfdfe1d0d94ab9903d7616a",
+      "outputSha256": "a7fb30a0429b5fa10e410d77d40e345081ad106f4164397395766de16d269ffc",
+      "bounds": [
+        22,
+        10,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5761
+    },
+    {
+      "path": "Attack/SouthWest/Third.png",
+      "sourceSha256": "174f2a7f28e2421c6022318860177611c8a8263441c89b23c61aa46aa836e591",
+      "outputSha256": "c807d344e1a95ac55a897c609fd12e3b5c2563234db43671a7bf5f2fc3672df2",
+      "bounds": [
+        18,
+        10,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5757
+    },
+    {
+      "path": "Default/West.png",
+      "sourceSha256": "641748215b3649fe5e2eeb6c20cab4e73db89af13a0090a1645bc73e928e0000",
+      "outputSha256": "d30028a2bc9ba6db0f86f8e71818aa4a68020a0d6b0db1932af5ab78322aa000",
+      "bounds": [
+        22,
+        10,
+        91,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5187
+    },
+    {
+      "path": "Walk/West/LeftFirst.png",
+      "sourceSha256": "37092da86482168899387178bfa725c8dd213d3bd98d51693f60515f7b572ebe",
+      "outputSha256": "e50f4f3044b7d5cfe011b002b9e897d903fe13c43c2138764c5383dd621341c6",
+      "bounds": [
+        24,
+        10,
+        90,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5017
+    },
+    {
+      "path": "Walk/West/LeftSecond.png",
+      "sourceSha256": "210e8def0c9abbd93bf3e2b802a793b46235e08159b203154f2f76d7d76dcba5",
+      "outputSha256": "cd2a46108bba7df88e0b50939b11c3dd818280737f59424ac1e30cd1f26d9da0",
+      "bounds": [
+        23,
+        10,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5349
+    },
+    {
+      "path": "Walk/West/RightFirst.png",
+      "sourceSha256": "6fbb76314605b7bfb53aaeeb0510271661932f77c0359d5f07ddd73c60f8914b",
+      "outputSha256": "bb747bb28bb1504fcba2a6b540f0b241e01450f36f8c3c1917982e7869341c89",
+      "bounds": [
+        24,
+        10,
+        86,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4958
+    },
+    {
+      "path": "Walk/West/RightSecond.png",
+      "sourceSha256": "b781e7769497e2ba2400e0d493daf7c3e664dff63ea4ce02e2bf4ba4461dbdd7",
+      "outputSha256": "42e643bd9b26101697cb74d9e50a5ccd2f72f74d04c7d4b19e6bce2feba4ef01",
+      "bounds": [
+        22,
+        10,
+        111,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5704
+    },
+    {
+      "path": "Attack/West/First.png",
+      "sourceSha256": "a5bd4891a04274569334df8fdba4da9a2a7b8a2538c2f908afd8d6eb3f619c73",
+      "outputSha256": "165c45b2667670a5915a8ea9557278897ba9012e9454c2a3862b2e44d96b340d",
+      "bounds": [
+        21,
+        10,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5508
+    },
+    {
+      "path": "Attack/West/Second.png",
+      "sourceSha256": "c543be9d1155cb530b7d0cd35bc68f90e03c699e564bb09ac1235ade71460dcd",
+      "outputSha256": "1169dd69a143fe672776bc825ddd93f0965d485f9570034f5a16d8218a87bf12",
+      "bounds": [
+        19,
+        10,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5616
+    },
+    {
+      "path": "Attack/West/Third.png",
+      "sourceSha256": "ef0a879814a82d27afafc964f09f0aca0eca005854c0ba10b83ddc2b771cb74e",
+      "outputSha256": "ca972c6e19e6edf8e8ef3b5cb8a4d90382c01b65fc5d19d910d502bbac32602e",
+      "bounds": [
+        6,
+        10,
+        117,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5894
+    },
+    {
+      "path": "Default/NorthWest.png",
+      "sourceSha256": "8eece21b5af29dba436411247ae20c845507ab65d680935c318955342f4dde98",
+      "outputSha256": "cce2c4177b43e0a76158235615effd4a3cfcdc23f6137eb4b45a97ab2bf630ac",
+      "bounds": [
+        22,
+        10,
+        110,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6271
+    },
+    {
+      "path": "Walk/NorthWest/LeftFirst.png",
+      "sourceSha256": "b0029322b0828aa53fdbd1cd021d8e0bd3b930fbd59490c4595dfdeb03e636ed",
+      "outputSha256": "75649aa49d0c7450afcca819531a3a3299fd6720c9f922af06ae673394ad9f48",
+      "bounds": [
+        20,
+        10,
+        109,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6292
+    },
+    {
+      "path": "Walk/NorthWest/LeftSecond.png",
+      "sourceSha256": "d46c058d86d25757e11dfd55127058f7c77ba0f83792eb6cbe587bfa45d00d1d",
+      "outputSha256": "de463439a41f2acda358e25654f006cb005a94ba45e770d64e26239b98d2f6da",
+      "bounds": [
+        21,
+        10,
+        108,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6148
+    },
+    {
+      "path": "Walk/NorthWest/RightFirst.png",
+      "sourceSha256": "ef9d2032c3690c163af6ec69815e23c5f4923e722c8a0427622b9635dac71737",
+      "outputSha256": "217881370840af71ed562157105683000ec8a95403b3e4dc05078800ab62a7a3",
+      "bounds": [
+        20,
+        10,
+        107,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5736
+    },
+    {
+      "path": "Walk/NorthWest/RightSecond.png",
+      "sourceSha256": "099e8170e1c04bf55d1213c7f7fa47ce361a4c5678ff7e23a3e4b548da68553c",
+      "outputSha256": "6cb550052dfcdb68caa9a5102913e4dffa3972e754c97e1c62e49e6a78a25553",
+      "bounds": [
+        21,
+        10,
+        109,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5668
+    },
+    {
+      "path": "Attack/NorthWest/First.png",
+      "sourceSha256": "56b97dfb3f80bec50c10447979ff7bfc9bef3297df22b6733fdba322a936bff2",
+      "outputSha256": "809b4cfe498704f509cf7a5fe34625bbc92f6f29f3007667a0e2fe783734472c",
+      "bounds": [
+        22,
+        10,
+        110,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6450
+    },
+    {
+      "path": "Attack/NorthWest/Second.png",
+      "sourceSha256": "dd6f8c34ad615a5dbc7d670e5d4f44e8f74d35c0477af0fd749099dfa5ba1b94",
+      "outputSha256": "33b254625276843599a995ae6cf4e37f25f56cfaaa4866e0b24d12362991fb35",
+      "bounds": [
+        18,
+        10,
+        113,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6067
+    },
+    {
+      "path": "Attack/NorthWest/Third.png",
+      "sourceSha256": "186917b2ad27afb259f1198aa1f4c0721a496a4f89d47acdf6af6327c0f08153",
+      "outputSha256": "9b3d78d9eed5c807152481ef897a9dc404bde8ad358a76a855f8b1f4a507de30",
+      "bounds": [
+        12,
+        10,
+        114,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6101
+    },
+    {
+      "path": "Default/North.png",
+      "sourceSha256": "ba1e795895b0b1139335c80f092937d8a1eb27c03819596ad30d30f367dc8e57",
+      "outputSha256": "af2a3684410d142684d90038b94a364cc5dae19cd609fb070f6a93f32816fdd8",
+      "bounds": [
+        14,
+        10,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6348
+    },
+    {
+      "path": "Walk/North/LeftFirst.png",
+      "sourceSha256": "a25de0ad40b66451ae0e55df82c85289ea6715910a4d0bab68374f81822d6726",
+      "outputSha256": "97168435e85f70e7ab688ee7ffb343e2a2f31729515cd77e0162a2bc706f3118",
+      "bounds": [
+        18,
+        10,
+        96,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5221
+    },
+    {
+      "path": "Walk/North/LeftSecond.png",
+      "sourceSha256": "a14aae32c345f2b352082cfa1f6e4d94803eb8fb867cacae19c915cc95a28e28",
+      "outputSha256": "5d687314652b77981fff7edbb65048edd4136c457a22a86f67b2dc6daf297f13",
+      "bounds": [
+        18,
+        10,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5707
+    },
+    {
+      "path": "Walk/North/RightFirst.png",
+      "sourceSha256": "79516eb88ae2236eeea06690da44a5d7eeeef2d02ea4a9c144e1e334223ebefc",
+      "outputSha256": "2079f366c26aa9c886c1a0c04460bd4141a98d7f54c64c007e3d0d1d47d2b64c",
+      "bounds": [
+        18,
+        10,
+        96,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5343
+    },
+    {
+      "path": "Walk/North/RightSecond.png",
+      "sourceSha256": "b51842bd0e9759d24cd123c90c6357f3e1d837efda8ef8ce59ff67ce25a38beb",
+      "outputSha256": "ce8e6b8326b3a2041509a56bc63b8902b9b131f529e3394ff64a52133a5105bd",
+      "bounds": [
+        18,
+        10,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5834
+    },
+    {
+      "path": "Attack/North/First.png",
+      "sourceSha256": "14324ee49d4d04fa23a62001615efb136f239b919b6b0e89475ae0fc078e2a07",
+      "outputSha256": "96681617297e7009e1186d32eed954b5b0bcfc3655173a83f4b2a0fc847c107c",
+      "bounds": [
+        10,
+        10,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6681
+    },
+    {
+      "path": "Attack/North/Second.png",
+      "sourceSha256": "4689d330049d223d60c249c013018872456effea81104be9cd7a8a070314ed0a",
+      "outputSha256": "cfd87f481e1a78b2530fcd66ed517ec7a1dc2f347fee68e538e021bd6f542a9c",
+      "bounds": [
+        14,
+        10,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6533
+    },
+    {
+      "path": "Attack/North/Third.png",
+      "sourceSha256": "6df6cc57cf171fc1d235ca3e72626d6bdefb5f16b4ff3cf613e615d3b3fe0125",
+      "outputSha256": "0f8d8a6459892c94c7ea3c400b66663ee0a4581991b84031048d330dd79583a9",
+      "bounds": [
+        21,
+        10,
+        104,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6053
+    },
+    {
+      "path": "Default/NorthEast.png",
+      "sourceSha256": "1f1e18597f0de3a7ad33d01d14b1d4b3d4bab0c9cfb831ea6fa0935e04aa30ed",
+      "outputSha256": "16d384a2329b1319ea8f821bdbf7f3aaeb3939d7a8cedc7319b029018162c95b",
+      "bounds": [
+        27,
+        10,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5434
+    },
+    {
+      "path": "Walk/NorthEast/LeftFirst.png",
+      "sourceSha256": "01af995ebed9adebca7836deb5e5938e825aaf305e3376c942d7a8bd640e5b9c",
+      "outputSha256": "8876e9931045d5f3921eb80395f723d4af9a3895aea18ef1396ee5ff5f2d30fe",
+      "bounds": [
+        34,
+        10,
+        104,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4577
+    },
+    {
+      "path": "Walk/NorthEast/LeftSecond.png",
+      "sourceSha256": "383756810313bcf6c8f7cd8b9027968a13adc9126ef598441e5db2fd0753df5a",
+      "outputSha256": "8984db27fed227d4dc86c15b87458bbd873c45e5b27bfc4e0309b30ea8ea0e26",
+      "bounds": [
+        36,
+        10,
+        100,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4831
+    },
+    {
+      "path": "Walk/NorthEast/RightFirst.png",
+      "sourceSha256": "70c3ab147ffc33ac6a1bd9f5b1206b58f0f7d33d06c1b1b982271ea250b8b551",
+      "outputSha256": "a3d317e4b738d0ef6b312f83d3004a1eee760a2f8b7697ef128fb671582b659f",
+      "bounds": [
+        32,
+        10,
+        105,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4915
+    },
+    {
+      "path": "Walk/NorthEast/RightSecond.png",
+      "sourceSha256": "c9ef97d1c1cded9e7592ba98f57ecb54f8403609e67b79f0de6f8c5f4065cc25",
+      "outputSha256": "7057cd417cfbc5d39609f9aac70da801decb0b4fc1d494db7b8fd3b2bf8479c5",
+      "bounds": [
+        32,
+        10,
+        100,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5027
+    },
+    {
+      "path": "Attack/NorthEast/First.png",
+      "sourceSha256": "bf3d2fc79eb4d360dcbce6a5fae2970716e626a69cde85a1c2b7d19c5ba1cc97",
+      "outputSha256": "b94d11f8b1d6c1001240fb3668d374af1dcb9f30f4e8c6b05bf41da49d98603e",
+      "bounds": [
+        20,
+        10,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5755
+    },
+    {
+      "path": "Attack/NorthEast/Second.png",
+      "sourceSha256": "26d86897bdb87725de8914ff67685b9df16eba41810267e311a0b5cb1a360a31",
+      "outputSha256": "a42e8f56e0daec9879299730bb98ecef926d288d785eed119ba5e887ea8e0d60",
+      "bounds": [
+        28,
+        10,
+        125,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5796
+    },
+    {
+      "path": "Attack/NorthEast/Third.png",
+      "sourceSha256": "1172ed1974ecad2459379a627fd604ed6b395be871ba6072d06f5096a86562af",
+      "outputSha256": "7a6b94f08d85d58b76c66ab38457f1ad9ffc2e0dad4042ad294f61842088c8b2",
+      "bounds": [
+        28,
+        10,
+        122,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5836
+    },
+    {
+      "path": "Default/East.png",
+      "sourceSha256": "05342f8f79f20fa34c7ad131079ffc41e6a7aff8dc191111679f34f17338c506",
+      "outputSha256": "ff47dcd91d032e6c26a77a31a1d9fb14bfc00e35a3e2dd784cd618f0c07dcd61",
+      "bounds": [
+        30,
+        10,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5274
+    },
+    {
+      "path": "Walk/East/LeftFirst.png",
+      "sourceSha256": "0216e318ff7cfad1cb941d764eda56a5cdd94c5f1c989bc442938147bf049a52",
+      "outputSha256": "b7e58d054c4a23a0eb0c6acafe38b81dc292559d76d0a6b0d26d865fbf3e7664",
+      "bounds": [
+        33,
+        10,
+        97,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4680
+    },
+    {
+      "path": "Walk/East/LeftSecond.png",
+      "sourceSha256": "e0594841fcff3685adaa3a3428ab60949a7ce774dca48a3fdd7dbd4f880f4b7f",
+      "outputSha256": "467540843ab887509bb06eb0f9d54734eb4b418e4250184ca84889340718fd0f",
+      "bounds": [
+        20,
+        10,
+        97,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5281
+    },
+    {
+      "path": "Walk/East/RightFirst.png",
+      "sourceSha256": "ce91dc0bb75d03066c9b0ef966506cb6fbba270cf7409bb8311ea924ae556b08",
+      "outputSha256": "6a9845b534d44252e8bb4d31b9fcfff14eba096fb686ae8e928c10328b1e0cbe",
+      "bounds": [
+        38,
+        10,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4740
+    },
+    {
+      "path": "Walk/East/RightSecond.png",
+      "sourceSha256": "0ee6d53787a476aefe7fce8d5aa4812f1d789d8e24e4464110fdb0d9838d5861",
+      "outputSha256": "b6b338740faca96d6974babd4b3b9361b53ecbdd5afb215da366b3b51c24ec95",
+      "bounds": [
+        24,
+        10,
+        98,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5220
+    },
+    {
+      "path": "Attack/East/First.png",
+      "sourceSha256": "d9d05ae583ae9c67e80ee2e2d78f94149e6a4cd60614216a2690f60982245865",
+      "outputSha256": "6d3155d50a7ea1287eb45995b8fd9457215b937f7f67188fee6fb3890dfb112d",
+      "bounds": [
+        25,
+        10,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5109
+    },
+    {
+      "path": "Attack/East/Second.png",
+      "sourceSha256": "5162642dc13159991d772c4c08edd840088657810290d0adc0fb6f0e99064739",
+      "outputSha256": "fdbdbfc354d6ba825e3545af09b5506d53e1098145546a02e41d5160a5c49332",
+      "bounds": [
+        16,
+        10,
+        109,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5333
+    },
+    {
+      "path": "Attack/East/Third.png",
+      "sourceSha256": "a8c3e8715411e0c0a2eedc681b9aec228d2e7bba4d197bcd0c4aa8131f41da18",
+      "outputSha256": "08b60f4e5d4faf1cde50419d70059725b735d6219d0e0e600222cbbb7078800c",
+      "bounds": [
+        8,
+        10,
+        110,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5411
+    },
+    {
+      "path": "Default/SouthEast.png",
+      "sourceSha256": "5410e6b564894048e15e1271f5175d4a00757bdebb2fa4c6d1c1ce721b3b736c",
+      "outputSha256": "ae6146cac13b76dfcf8569613ec15287766415d4f88a3a8edfc4ba12d85380ca",
+      "bounds": [
+        23,
+        10,
+        102,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6065
+    },
+    {
+      "path": "Walk/SouthEast/LeftFirst.png",
+      "sourceSha256": "9657afb39b65c79aea8e1c8bc3c17ed746685ffcf65491124b6eded17bcd1307",
+      "outputSha256": "e7cd103eea6315ec56a8cd5ec76b1b5f7b3ab4bc77b913fce5e725a27a9f9c2f",
+      "bounds": [
+        27,
+        10,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5402
+    },
+    {
+      "path": "Walk/SouthEast/LeftSecond.png",
+      "sourceSha256": "70c0b49ad03a895993e7cd94ee7bbbe6439a798ffac39e238219817b78ce9c74",
+      "outputSha256": "a4859cfb1c1a6e0d0d033c04c61fe773daccc0f1609112906a3e1ef6f09e6f6d",
+      "bounds": [
+        28,
+        10,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5546
+    },
+    {
+      "path": "Walk/SouthEast/RightFirst.png",
+      "sourceSha256": "968e640f7310d4d1a980eea85206495da1ad8a9e0bea2e93a893519c0732be83",
+      "outputSha256": "e79f7fdf9582d9539e0c1ba3d15a119e7300c1f082337d0b191c788ff7da3a4a",
+      "bounds": [
+        26,
+        10,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5734
+    },
+    {
+      "path": "Walk/SouthEast/RightSecond.png",
+      "sourceSha256": "3f2fa763da2aeb23e2482a4428eb2c83a81d611519489bd2c038109a438ea7d7",
+      "outputSha256": "50ee992c616ae8ae2f84bbd76c7f3dc9224966ccc2a6bc70e7232d501bd77be4",
+      "bounds": [
+        25,
+        10,
+        100,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5464
+    },
+    {
+      "path": "Attack/SouthEast/First.png",
+      "sourceSha256": "16c4be1a7b016325433a376516ba2eb10c7bc532f446890a331b616ebeb273b5",
+      "outputSha256": "f0aa5974e319b6bcaa259c97134ef149a9d1ca0e246b2d34e9d5e0b978866055",
+      "bounds": [
+        22,
+        10,
+        102,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6086
+    },
+    {
+      "path": "Attack/SouthEast/Second.png",
+      "sourceSha256": "e3337d5277e60722bce94654e49efb16f9713d112642857e4a9261a0ae21c93e",
+      "outputSha256": "b6058b3f79f3eb59b0b47cfdd37448d2403af3fbccb39d586d2b808c8cfb1c99",
+      "bounds": [
+        21,
+        10,
+        111,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6112
+    },
+    {
+      "path": "Attack/SouthEast/Third.png",
+      "sourceSha256": "a77b3363d6c035552d373a11c399b5cff344a84b4a17c2ae222e415dadcea025",
+      "outputSha256": "1d15f6052d11b0b79fa7c9b1b3feb4543438297849eb54829232fb3c8c1ec1b0",
+      "bounds": [
+        20,
+        10,
+        111,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6106
+    }
+  ],
+  "generationTool": "built-in image_gen",
+  "prompts": {
+    "South": "Edit the attached GAME SPRITE SHEET, preserving its exact 4 column by 2 row arrangement, eight distinct poses and the exact same stocky moustached construction worker character and left-hand masonry trowel. Produce a cleaned, harmonized pixel-art sheet at exactly 1024x512 pixels (each cell256x256 representing an exact 128x128 logical pixel grid doubled with nearest neighbor). Image1 is the edit target. First sprite upper left is the approved identity and color reference. Row major order MUST stay: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Do not substitute idle for the walking or attack poses. Preserve each pose, direction, equipment, clothing, identity, proportions, moustache and yellow helmet. Technical cleanup only: SAME warm golden-yellow helmet, SAME construction orange outfit, SAME peach skin, SAME offwhite reflective tape in every cell. Consistent soft upper-left illumination and shared dark brown shadow palette. Crisp deliberate pixel clusters with no blur, no dithering, no semi-transparent haze or glows. Outer contours MUST be solid dark charcoal-brown #211b1a, exactly two logical pixels thick (4 physical pixels here), not thick black sticker borders. Interior detail lines one logical pixel thick. Normalize body scale and camera height identically across all eight cells, centered by pelvis in each cell, boot soles on the common y=120 logical ground baseline, helmet tops around y=9. Arms may move in the retained action poses. Keep entire tool in cell with >=3px logical clear margins. Real fully transparent background and no ground shadow. No cell dividers, text, labels, extra sprites or scenery. Do not redesign. Keep the sheet grid exact with no padding between cells.",
+    "SouthWest": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: SouthWest. Preserve this direction from Image1 in all eight cells.",
+    "West": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: West. Preserve this direction from Image1 in all eight cells.",
+    "North": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: North. Preserve this direction from Image1 in all eight cells.",
+    "NorthWest": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: NorthWest. Preserve this direction from Image1 in all eight cells.",
+    "NorthEast": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: NorthEast. Preserve this direction from Image1 in all eight cells.",
+    "East": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: East. Preserve this direction from Image1 in all eight cells.",
+    "SouthEast": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: SouthEast. Preserve this direction from Image1 in all eight cells."
+  },
+  "note": "Experimental edited variants. Source poses were imagegen edit constraints; inspect animation before adopting."
+}
