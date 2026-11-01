@@ -21,3 +21,12 @@ Asked AI to fix previously mensioned tile choosing mistake.
 
 Asked AI to: Take given source images and generate 128x128 pixel art images with litle added grass and other greenery, but keep it minimal only subtle details. Images have to be 128x128 pixels and PNG format. No transparent pixels, padding or empty borders. Make each Picture downloadable image that is ready to use for Unity 2D Project to be blaced side by side next to each other. Don't make each tile too similar.
     Output was what we asked from it. Tiles might need alitle bit of tweaking in the future, but it is a good start
+
+Asked AI to change player spawnpoint location as a 3x3 area in the TOP left of the map, and create Boss area at bottom right of the map. 
+    Output was a almoust functional, as locations where correct as asked, but I forgot to ask for a Prefab box for those objects.
+
+Asked AI to add Prefab slot for those areas to fix issue above. 
+    Output was functional and added the needed prefab slots correctly.
+
+Asked AI to remove now unnesessary prefab slots for "North West Corner tiles" and "South East Corner tiles" and generation for them.
+    Output: I wrote "South West corner tiles" by acsident, and AI understood to confirm if I ment South East Corner tiles. Which is very impressive understanding. AI removed those now unneeded features flawlesly
