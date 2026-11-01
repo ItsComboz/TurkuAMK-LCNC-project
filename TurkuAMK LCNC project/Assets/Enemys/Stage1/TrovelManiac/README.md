@@ -39,6 +39,7 @@
   <img src="./Experiments/UnifiedFrames_v1/Default/NorthEast.png" width="128" />
   <img src="./Experiments/UnifiedFrames_v1/Default/East.png" width="128" />
   <img src="./Experiments/UnifiedFrames_v1/Default/SouthEast.png" width="128" />
+  <img src="./Experiments/UnifiedFrames_v1/Default/South.png" width="128" />
 </p>
 
 ### Rotation counter clockwise
