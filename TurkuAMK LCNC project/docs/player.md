@@ -23,6 +23,7 @@
 | 23.–26.10.2026 | Sebastian | Unity Animator | Perplexity / ChatGPT | Ohjeet sprite sheetin slicaukseen, animaatioklippien luontiin ja Animatorin asetuksiin | Vaiheittaiset ohjeet ja C#-esimerkkejä | Ohjeiden pohjalta tehty Animator Controller | Virheellisiä transitioneita korjattiin ja asetukset testattiin Unityssä | AI osaa selittää perusvaiheet, mutta käyttöliittymän erot ja projektin virheet vaativat omaa testausta |
 | 26.10.2026 | Sebastian | Pelaajan liike | ChatGPT / Perplexity | Unity 6 -yhteensopiva liikeskripti Input Systemille | HorseMovement.cs-skripti | Skriptin rakenne ja Input System -tuki | Alkuperäinen legacy-input-ratkaisu ei toiminut projektin asetuksilla; korvattiin Input System -versiolla | AI-ratkaisu pitää sovittaa projektin asetuksiin, eikä ensimmäinen vastaus aina toimi |
 
+# 01-11-2026
 
 - Use ChatGPT to find horse death sound effect.
 

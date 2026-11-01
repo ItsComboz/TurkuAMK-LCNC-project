@@ -1,0 +1,899 @@
+fileFormatVersion: 2
+guid: 839c75db7b90335408a3a47e6a9bc8cf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8608014274811872374
+    second: GameOverText_0
+  - first:
+      213: 4804937645701649236
+    second: GameOverText_1
+  - first:
+      213: -3908361711769381027
+    second: GameOverText_2
+  - first:
+      213: -7777654898048757238
+    second: GameOverText_3
+  - first:
+      213: 5576576047418435022
+    second: GameOverText_4
+  - first:
+      213: 3174193924990802039
+    second: GameOverText_5
+  - first:
+      213: -376684636657962260
+    second: GameOverText_6
+  - first:
+      213: 498249675830251794
+    second: GameOverText_7
+  - first:
+      213: 6542555402789112200
+    second: GameOverText_8
+  - first:
+      213: -5568913148617426911
+    second: GameOverText_9
+  - first:
+      213: 2948085715971197741
+    second: GameOverText_10
+  - first:
+      213: 1609488034113414467
+    second: GameOverText_11
+  - first:
+      213: 4885976809533072229
+    second: GameOverText_12
+  - first:
+      213: -6037536542250659711
+    second: GameOverText_13
+  - first:
+      213: 897551315116964667
+    second: GameOverText_14
+  - first:
+      213: -3998448907144162644
+    second: GameOverText_15
+  - first:
+      213: -2962577753175661402
+    second: GameOverText_16
+  - first:
+      213: 6858171101543580740
+    second: GameOverText_17
+  - first:
+      213: 7376566355781829183
+    second: GameOverText_18
+  - first:
+      213: 357879796913982199
+    second: GameOverText_19
+  - first:
+      213: -1298624612085578087
+    second: GameOverText_20
+  - first:
+      213: 55545032280564309
+    second: GameOverText_21
+  - first:
+      213: -1039031304777451113
+    second: GameOverText_22
+  - first:
+      213: -7563813816079532582
+    second: GameOverText_23
+  - first:
+      213: -2991081518013830118
+    second: GameOverText_24
+  - first:
+      213: 7763042936331639652
+    second: GameOverText_25
+  - first:
+      213: -85458889998826097
+    second: GameOverText_26
+  - first:
+      213: -1208150697904591089
+    second: GameOverText_27
+  - first:
+      213: 7824388159766261653
+    second: GameOverText_28
+  - first:
+      213: -2286800036818922643
+    second: GameOverText_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GameOverText_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 1143
+        height: 657
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67447af206fc57770800000000000000
+      internalID: 8608014274811872374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_1
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 15
+        width: 1005
+        height: 663
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 453d2f3c4519ea240800000000000000
+      internalID: 4804937645701649236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_2
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 664
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d579f340bb5b2c9c0800000000000000
+      internalID: -3908361711769381027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_3
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 626
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a021a38f318301490800000000000000
+      internalID: -7777654898048757238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_4
+      rect:
+        serializedVersion: 2
+        x: 1363
+        y: 641
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5e3518e5af36d40800000000000000
+      internalID: 5576576047418435022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_5
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 642
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7789743ae800d0c20800000000000000
+      internalID: 3174193924990802039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_6
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 643
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce2b7a7915fb5caf0800000000000000
+      internalID: -376684636657962260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_7
+      rect:
+        serializedVersion: 2
+        x: 888
+        y: 629
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 211d059b0732ae600800000000000000
+      internalID: 498249675830251794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_8
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 629
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889ce829973dbca50800000000000000
+      internalID: 6542555402789112200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_9
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 628
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128f7a72ffe37b2b0800000000000000
+      internalID: -5568913148617426911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_10
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 626
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2bcddbc654b9e820800000000000000
+      internalID: 2948085715971197741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_11
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 617
+        width: 7
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 345629fe6dc065610800000000000000
+      internalID: 1609488034113414467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_12
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 612
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563e301750a7ec340800000000000000
+      internalID: 4885976809533072229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_13
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 606
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18095b8c08c563ca0800000000000000
+      internalID: -6037536542250659711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_14
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 592
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b3b396a2eb47c00800000000000000
+      internalID: 897551315116964667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_15
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 588
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca29f1557e7a288c0800000000000000
+      internalID: -3998448907144162644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_16
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 586
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a46d7ada3fc2e6d0800000000000000
+      internalID: -2962577753175661402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_17
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 93
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 444ca5cd74e1d2f50800000000000000
+      internalID: 6858171101543580740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_18
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 65
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3249729404de5660800000000000000
+      internalID: 7376566355781829183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_19
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 72
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fac85777c177f400800000000000000
+      internalID: 357879796913982199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_20
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 71
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9964f04bbcb5afde0800000000000000
+      internalID: -1298624612085578087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_21
+      rect:
+        serializedVersion: 2
+        x: 1367
+        y: 79
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 552ee1e99e555c000800000000000000
+      internalID: 55545032280564309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_22
+      rect:
+        serializedVersion: 2
+        x: 1374
+        y: 77
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799ba38888e9491f0800000000000000
+      internalID: -1039031304777451113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_23
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 65
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add3369b86fe70790800000000000000
+      internalID: -7563813816079532582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_24
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 31
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1cac80f43b8d76d0800000000000000
+      internalID: -2991081518013830118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_25
+      rect:
+        serializedVersion: 2
+        x: 770
+        y: 47
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b17249b6edbbb60800000000000000
+      internalID: 7763042936331639652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_26
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 47
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8588b2a79360def0800000000000000
+      internalID: -85458889998826097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_27
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 47
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0fa1406759cb3fe0800000000000000
+      internalID: -1208150697904591089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_28
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 33
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59fe3af639fc59c60800000000000000
+      internalID: 7824388159766261653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameOverText_29
+      rect:
+        serializedVersion: 2
+        x: 642
+        y: 33
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d63de058b77a340e0800000000000000
+      internalID: -2286800036818922643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GameOverText_0: 8608014274811872374
+      GameOverText_1: 4804937645701649236
+      GameOverText_10: 2948085715971197741
+      GameOverText_11: 1609488034113414467
+      GameOverText_12: 4885976809533072229
+      GameOverText_13: -6037536542250659711
+      GameOverText_14: 897551315116964667
+      GameOverText_15: -3998448907144162644
+      GameOverText_16: -2962577753175661402
+      GameOverText_17: 6858171101543580740
+      GameOverText_18: 7376566355781829183
+      GameOverText_19: 357879796913982199
+      GameOverText_2: -3908361711769381027
+      GameOverText_20: -1298624612085578087
+      GameOverText_21: 55545032280564309
+      GameOverText_22: -1039031304777451113
+      GameOverText_23: -7563813816079532582
+      GameOverText_24: -2991081518013830118
+      GameOverText_25: 7763042936331639652
+      GameOverText_26: -85458889998826097
+      GameOverText_27: -1208150697904591089
+      GameOverText_28: 7824388159766261653
+      GameOverText_29: -2286800036818922643
+      GameOverText_3: -7777654898048757238
+      GameOverText_4: 5576576047418435022
+      GameOverText_5: 3174193924990802039
+      GameOverText_6: -376684636657962260
+      GameOverText_7: 498249675830251794
+      GameOverText_8: 6542555402789112200
+      GameOverText_9: -5568913148617426911
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -134,6 +134,13 @@ public sealed class StagePresentation : MonoBehaviour
         sequence = null;
     }
 
+    public void PrepareForGameOver()
+    {
+        PrepareForSceneExit();
+        if (title) title.gameObject.SetActive(false);
+        if (introAudio) introAudio.Stop();
+    }
+
     private void OnDisable()
     {
         PrepareForSceneExit();

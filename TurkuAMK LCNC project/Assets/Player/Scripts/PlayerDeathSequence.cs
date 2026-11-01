@@ -1,0 +1,186 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>Death sting, stage-style title drop, then the existing menu dissolve.</summary>
+[DisallowMultipleComponent]
+public sealed class PlayerDeathSequence : MonoBehaviour
+{
+    [Header("Death assets")]
+    [SerializeField] private AudioClip deathSound;
+    [SerializeField] private Sprite gameOverTitle;
+    [SerializeField] private Shader transitionBlurShader;
+    [SerializeField] private Material pixelArtMaterial;
+    [SerializeField, Range(0,1)] private float deathVolume = .85f;
+    [Header("Stage-style title")]
+    [SerializeField, Min(1)] private float titleWidth = 1200;
+    [SerializeField, Range(1,12)] private float pixelSize = 4;
+    [SerializeField, Min(.01f)] private float dropDuration = .45f;
+    [SerializeField, Range(0,1)] private float backgroundDimAmount = .2f;
+    [Header("Audio and return timing (unscaled seconds)")]
+    [SerializeField, Min(.01f)] private float musicFadeDuration = .35f;
+    [SerializeField, Min(.01f)] private float returnDelay = 5f;
+    [SerializeField, Min(.01f)] private float deathSoundFadeDuration = .35f;
+    [SerializeField, Min(.01f)] private float blurDuration = .16f;
+    [SerializeField, Min(.01f)] private float dissolveDuration = .22f;
+
+    public static bool IsPlaying => active;
+    private static PlayerDeathSequence active;
+    private RectTransform overlay, titleRect;
+    private Canvas canvas;
+    private Image backdrop;
+    private CanvasGroup titleOpacity;
+    private AudioSource audioSource;
+    private Material runtimeMaterial;
+    private float progress, previousTimeScale;
+    private bool ownsPause;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetState() => active = null;
+
+    private void Awake()
+    {
+        if (deathSound) deathSound.LoadAudioData();
+    }
+
+    public bool Play()
+    {
+        if (!Application.isPlaying || active || SceneTransition.IsTransitioning) return false;
+        if (!deathSound || !gameOverTitle)
+        {
+            Debug.LogError("Player death sound and Game Over title must be assigned.", this);
+            return false;
+        }
+        active = this;
+        previousTimeScale = Time.timeScale;
+        ownsPause = true;
+        Time.timeScale = 0;
+        var stageSounds = new List<AudioSource>();
+        foreach (var stage in FindObjectsByType<StagePresentation>())
+        {
+            stage.PrepareForGameOver();
+            stageSounds.AddRange(stage.GetComponentsInChildren<AudioSource>());
+        }
+        // Clear keyboard/gamepad selection as well as pointer input. Otherwise
+        // a selected Quit button could skip the death title and its sound.
+        if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+        foreach (var quit in FindObjectsByType<StageQuitButton>()) quit.enabled = false;
+        CreateOverlay();
+        StartCoroutine(PlaySequence(stageSounds));
+        return true;
+    }
+
+    private void CreateOverlay()
+    {
+        overlay = new GameObject("Game Over (generated)", typeof(RectTransform), typeof(Canvas),
+            typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(Image), typeof(AudioSource)).GetComponent<RectTransform>();
+        overlay.gameObject.hideFlags = HideFlags.DontSave;
+        overlay.gameObject.layer = 5;
+        canvas = overlay.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = short.MaxValue-1;
+        var scaler = overlay.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920,1080);
+        scaler.matchWidthOrHeight = .5f;
+        backdrop = overlay.GetComponent<Image>();
+        backdrop.color = Color.clear;
+        backdrop.raycastTarget = true;
+
+        titleRect = new GameObject("Game Over title", typeof(RectTransform), typeof(CanvasGroup), typeof(Image)).GetComponent<RectTransform>();
+        titleRect.SetParent(overlay,false);
+        titleRect.gameObject.layer = 5;
+        titleRect.anchorMin = titleRect.anchorMax = titleRect.pivot = new Vector2(.5f,.5f);
+        titleOpacity = titleRect.GetComponent<CanvasGroup>();
+        titleOpacity.alpha = 0;
+        titleOpacity.blocksRaycasts = titleOpacity.interactable = false;
+        var image = titleRect.GetComponent<Image>();
+        image.sprite = gameOverTitle;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+        if (pixelArtMaterial)
+        {
+            runtimeMaterial = new Material(pixelArtMaterial) { hideFlags = HideFlags.HideAndDontSave };
+            image.material = runtimeMaterial;
+        }
+        audioSource = overlay.GetComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        audioSource.loop = false;
+        audioSource.spatialBlend = 0;
+        audioSource.ignoreListenerPause = true;
+        audioSource.volume = deathVolume;
+        audioSource.clip = deathSound;
+        Canvas.ForceUpdateCanvases();
+        FitTitle();
+    }
+
+    private IEnumerator PlaySequence(List<AudioSource> stageSounds)
+    {
+        var volumes = new float[stageSounds.Count];
+        for (int i=0;i<volumes.Length;i++) volumes[i] = stageSounds[i] ? stageSounds[i].volume : 0;
+        while (deathSound.loadState == AudioDataLoadState.Loading) yield return null;
+        audioSource.Play();
+        double started = Time.unscaledTimeAsDouble;
+        float returnAfter = Mathf.Max(dropDuration,returnDelay);
+        float soundFadeDuration = Mathf.Min(returnAfter,Mathf.Max(.01f,deathSoundFadeDuration));
+        while (Time.unscaledTimeAsDouble-started < returnAfter)
+        {
+            float elapsed = (float)(Time.unscaledTimeAsDouble-started);
+            float t = Mathf.Clamp01(elapsed/Mathf.Max(.01f,dropDuration));
+            progress = 1-Mathf.Pow(1-t,3);
+            titleOpacity.alpha = Mathf.SmoothStep(0,1,t*3);
+            backdrop.color = new Color(0,0,0,backgroundDimAmount*progress);
+            float fade = 1-Mathf.SmoothStep(0,1,elapsed/Mathf.Max(.01f,musicFadeDuration));
+            for (int i=0;i<stageSounds.Count;i++)
+                if (stageSounds[i]) stageSounds[i].volume = volumes[i]*fade;
+            audioSource.volume = deathVolume*(1-Mathf.SmoothStep(0,1,
+                (elapsed-(returnAfter-soundFadeDuration))/soundFadeDuration));
+            FitTitle();
+            yield return null;
+        }
+        // Return before the clip's second loud sound, even while gameplay is paused.
+        audioSource.Stop();
+        Time.timeScale = 1;
+        ownsPause = false;
+        if (transitionBlurShader && transitionBlurShader.isSupported &&
+            SceneTransition.LoadScene(GameFlow.MainMenuScenePath,transitionBlurShader,blurDuration,dissolveDuration)) yield break;
+        SceneManager.LoadScene(GameFlow.MainMenuScenePath);
+    }
+
+    private void LateUpdate()
+    {
+        if (overlay) FitTitle();
+    }
+
+    private void FitTitle()
+    {
+        if (!titleRect || !overlay) return;
+        Vector2 available = overlay.rect.size;
+        Rect safe = Screen.safeArea;
+        float safeWidth = Screen.width>0 ? safe.width/Screen.width : 1;
+        float safeHeight = Screen.height>0 ? safe.height/Screen.height : 1;
+        Vector2 center = new Vector2(Screen.width>0 ? available.x*(safe.center.x/Screen.width-.5f) : 0,
+            Screen.height>0 ? available.y*(safe.center.y/Screen.height-.5f) : 0);
+        float ratio = gameOverTitle.rect.height/gameOverTitle.rect.width;
+        float width = Mathf.Max(1,Mathf.Min(titleWidth,available.x*safeWidth*.85f,available.y*safeHeight*.4f/ratio));
+        titleRect.sizeDelta = new Vector2(width,width*ratio);
+        Vector2 start = new Vector2(center.x,available.y/2+width*ratio/2+40);
+        titleRect.anchoredPosition = Vector2.Lerp(start,center,progress);
+        if (runtimeMaterial) runtimeMaterial.SetFloat("_PixelSize",Mathf.Max(1,Mathf.Round(pixelSize*canvas.scaleFactor)));
+    }
+
+    private void OnDisable()
+    {
+        if (active != this) return;
+        StopAllCoroutines();
+        if (audioSource) audioSource.Stop();
+        if (overlay) Destroy(overlay.gameObject);
+        if (runtimeMaterial) Destroy(runtimeMaterial);
+        if (ownsPause) Time.timeScale = previousTimeScale;
+        ownsPause = false;
+        active = null;
+    }
+}

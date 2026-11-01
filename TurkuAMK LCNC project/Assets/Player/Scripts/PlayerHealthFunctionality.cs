@@ -81,6 +81,25 @@ public class PlayerHealthFunctionality : MonoBehaviour
 
     private void Die()
     {
-        Destroy(gameObject);
+        if (flashCoroutine != null) StopCoroutine(flashCoroutine);
+        for (int i = 0; i < spriteRenderers.Length; i++)
+            if (spriteRenderers[i]) spriteRenderers[i].color = originalSpriteColors[i];
+        var movement = GetComponent<PlayerMovement>();
+        var attack = GetComponent<PlayerAttack>();
+        var animation = GetComponent<PlayerAnimator>();
+        if (movement) movement.enabled = false;
+        if (attack) attack.enabled = false;
+        if (animation) animation.enabled = false;
+        foreach (var animator in GetComponentsInChildren<Animator>()) animator.enabled = false;
+        foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
+        var body = GetComponent<Rigidbody2D>();
+        if (body)
+        {
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0;
+            body.simulated = false;
+        }
+        var deathSequence = GetComponent<PlayerDeathSequence>();
+        if (!deathSequence || !deathSequence.Play()) Destroy(gameObject);
     }
 }
