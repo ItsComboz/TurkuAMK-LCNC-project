@@ -1,0 +1,7 @@
+# 31-10-2026
+
+- Genereate most animations (default and attack) over multiple rounds of prompting ChatGPT finish with clipping best frames using Canva and optimize with Zopfli compression.
+
+# 01-11-2026
+
+- Genereate rest of the animations (walk) over multiple rounds of prompting ChatGPT finish with clipping best frames using Canva and optimize with Zopfli compression.
