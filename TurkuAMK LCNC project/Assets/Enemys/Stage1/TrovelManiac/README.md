@@ -264,3 +264,19 @@
   <img src="./SpriteFrames/Walk/East/RightSecond.png" width="128" />
   <img src="./SpriteFrames/Default/East.png" width="128" />
 </p>
+
+### Walk south-east
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthEast/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthEast/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthEast/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthEast/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthEast/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthEast/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthEast/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthEast/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/SouthEast/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
+</p>
