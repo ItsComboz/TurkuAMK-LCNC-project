@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+using UnityEngine.Scripting.APIUpdating;
 
-public class Mapgenerationlogic : MonoBehaviour
+[MovedFrom(true, null, null, "Mapgenerationlogic")]
+public sealed class MapGenerationLogic : MonoBehaviour
 {
     [Header("Map")]
     [Min(1)]
@@ -17,8 +19,6 @@ public class Mapgenerationlogic : MonoBehaviour
     [SerializeField, Min(0)] private float playerSpawnSpacing = 2;
     [SerializeField, Range(.05f, .3f)] private float spawnSearchStepInTiles = .2f;
 
-    public Vector3 PlayerSpawnPosition { get; private set; }
-
     [Header("Interior tiles")]
     [SerializeField] private GameObject[] centerTiles;
 
@@ -28,9 +28,15 @@ public class Mapgenerationlogic : MonoBehaviour
     [SerializeField] private GameObject[] southTiles;
     [SerializeField] private GameObject[] westTiles;
     [SerializeField] private GameObject[] northEastCornerTiles;
-    [SerializeField] private GameObject[] southEastCornerTiles;
     [SerializeField] private GameObject[] southWestCornerTiles;
-    [SerializeField] private GameObject[] northWestCornerTiles;
+
+    [Header("Reserved area prefabs")]
+    [Tooltip("Square corner areas in tiles. Reduced on small maps so the two areas fit.")]
+    [SerializeField, Min(1)] private int reservedAreaSize = 3;
+    [Tooltip("Optional complete start area. Empty: generate normal ground tiles instead.")]
+    [SerializeField] private GameObject northWestAreaPrefab;
+    [Tooltip("Optional complete boss area. Random enemies and special tiles never spawn here.")]
+    [SerializeField] private GameObject southEastAreaPrefab;
 
     [Header("Special tiles (2x2)")]
     [SerializeField] private GameObject[] specialTiles;
@@ -44,6 +50,9 @@ public class Mapgenerationlogic : MonoBehaviour
     [Min(1)]
     [SerializeField] private int tilesPerEnemyGroup = 2;
 
+    public Vector3 PlayerSpawnPosition { get; private set; }
+
+    private int ReservedAreaSize => Mathf.Clamp(reservedAreaSize, 1, Mathf.Max(1, mapSize / 2));
     private readonly HashSet<string> missingCategoryWarnings = new HashSet<string>();
     private Transform generatedObjectsRoot;
     private readonly List<Collider2D> spawnOverlaps = new List<Collider2D>();
@@ -81,6 +90,7 @@ public class Mapgenerationlogic : MonoBehaviour
         generatedObjectsRoot.SetParent(transform, false);
 
         bool[,] specialTileCells = new bool[mapSize, mapSize];
+        PlaceReservedAreaPrefabs(specialTileCells);
         PlaceSpecialTiles(specialTileCells);
         PlaceRegularTiles(specialTileCells);
         PlacePlayersAtSpawn();
@@ -119,6 +129,14 @@ public class Mapgenerationlogic : MonoBehaviour
         {
             for (int y = 1; y < mapSize - 2; y++)
             {
+                if (IsProtectedCell(x, y)
+                    || IsProtectedCell(x + 1, y)
+                    || IsProtectedCell(x, y + 1)
+                    || IsProtectedCell(x + 1, y + 1))
+                {
+                    continue;
+                }
+
                 possibleAnchors.Add(new Vector2Int(x, y));
             }
         }
@@ -140,10 +158,6 @@ public class Mapgenerationlogic : MonoBehaviour
             {
                 continue;
             }
-            // Keep the spawn's safety area free of large special structures.
-            if (IsInPlayerSafeZone(anchor.x, anchor.y) || IsInPlayerSafeZone(anchor.x+1, anchor.y) ||
-                IsInPlayerSafeZone(anchor.x, anchor.y+1) || IsInPlayerSafeZone(anchor.x+1, anchor.y+1)) continue;
-
             GameObject prefab = GetRandomPrefab(specialTiles, "special tiles");
             if (prefab == null)
             {
@@ -155,8 +169,7 @@ public class Mapgenerationlogic : MonoBehaviour
             occupiedCells[anchor.x, anchor.y + 1] = true;
             occupiedCells[anchor.x + 1, anchor.y + 1] = true;
 
-            Vector3 position = GetTilePosition(anchor.x, anchor.y)
-                + new Vector3(tileSpacing * 0.5f, tileSpacing * 0.5f, 0f);
+            Vector3 position = GetTilePosition(anchor.x + .5f, anchor.y + .5f);
             Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
             placedCount++;
         }
@@ -232,9 +245,7 @@ public class Mapgenerationlogic : MonoBehaviour
         bool west = x == 0;
 
         if (north && east) return northEastCornerTiles;
-        if (south && east) return southEastCornerTiles;
         if (south && west) return southWestCornerTiles;
-        if (north && west) return northWestCornerTiles;
         if (north) return northTiles;
         if (east) return eastTiles;
         if (south) return southTiles;
@@ -250,9 +261,7 @@ public class Mapgenerationlogic : MonoBehaviour
         bool west = x == 0;
 
         if (north && east) return "north-east corner tiles";
-        if (south && east) return "south-east corner tiles";
         if (south && west) return "south-west corner tiles";
-        if (north && west) return "north-west corner tiles";
         if (north) return "north tiles";
         if (east) return "east tiles";
         if (south) return "south tiles";
@@ -264,6 +273,35 @@ public class Mapgenerationlogic : MonoBehaviour
     {
         int inset = Mathf.Clamp(spawnInsetTiles, 0, (mapSize-1)/2);
         return new Vector2Int(inset, mapSize-1-inset);
+    }
+
+    private void PlaceReservedAreaPrefabs(bool[,] occupiedCells)
+    {
+        PlaceReservedAreaPrefab(northWestAreaPrefab, true, occupiedCells);
+        PlaceReservedAreaPrefab(southEastAreaPrefab, false, occupiedCells);
+    }
+
+    private void PlaceReservedAreaPrefab(GameObject prefab, bool northWest, bool[,] occupiedCells)
+    {
+        // Without an area prefab, ordinary tiles must still cover the whole map.
+        if (!prefab) return;
+
+        int size = ReservedAreaSize;
+        int startX = northWest ? 0 : mapSize - size;
+        int startY = northWest ? mapSize - size : 0;
+        for (int x = startX; x < startX + size; x++)
+        for (int y = startY; y < startY + size; y++)
+        {
+            // A 1x1 map has only one corner; do not overlap the two area prefabs.
+            if (occupiedCells[x, y]) return;
+        }
+
+        float offset = (size - 1) * .5f;
+        Vector3 position = GetTilePosition(startX + offset, startY + offset);
+        Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+        for (int x = startX; x < startX + size; x++)
+        for (int y = startY; y < startY + size; y++)
+            occupiedCells[x, y] = true;
     }
 
     private void PlacePlayersAtSpawn()
@@ -348,7 +386,7 @@ public class Mapgenerationlogic : MonoBehaviour
         {
             for (int y = 0; y < mapSize; y++)
             {
-                if (!occupiedCells[x, y] && !IsInPlayerSafeZone(x, y))
+                if (!occupiedCells[x, y] && !IsProtectedCell(x, y))
                 {
                     eligibleCells.Add(new Vector2Int(x, y));
                 }
@@ -357,7 +395,7 @@ public class Mapgenerationlogic : MonoBehaviour
 
         if (eligibleCells.Count == 0)
         {
-            Debug.LogWarning("No eligible map tiles are available for enemy spawns outside the player spawn safety area.", this);
+            Debug.LogWarning("No eligible map tiles are available outside the reserved corners and player safety area.", this);
             return;
         }
 
@@ -374,8 +412,17 @@ public class Mapgenerationlogic : MonoBehaviour
                 return;
             }
 
-            Instantiate(prefab, GetTilePosition(cell.x, cell.y) + jitter, GetPrefabRotation(prefab), generatedObjectsRoot);
+            Instantiate(prefab, GetTilePosition(cell.x, cell.y) + transform.TransformVector(jitter),
+                GetPrefabRotation(prefab), generatedObjectsRoot);
         }
+    }
+
+    private bool IsProtectedCell(int x, int y)
+    {
+        int size = ReservedAreaSize;
+        bool inNorthWestArea = x < size && y >= mapSize - size;
+        bool inSouthEastArea = x >= mapSize - size && y < size;
+        return inNorthWestArea || inSouthEastArea || IsInPlayerSafeZone(x, y);
     }
 
     private bool IsInPlayerSafeZone(int x, int y)
@@ -384,7 +431,7 @@ public class Mapgenerationlogic : MonoBehaviour
         return Mathf.Abs(x-spawn.x) <= spawnSafeRadiusTiles && Mathf.Abs(y-spawn.y) <= spawnSafeRadiusTiles;
     }
 
-    private Vector3 GetTilePosition(int x, int y)
+    private Vector3 GetTilePosition(float x, float y)
     {
         Vector3 localPosition = new Vector3(
             (x - (mapSize - 1) * 0.5f) * tileSpacing,
