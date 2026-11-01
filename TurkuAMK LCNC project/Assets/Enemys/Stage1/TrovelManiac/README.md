@@ -112,9 +112,20 @@
 
 <p align="center">
   <img src="./SpriteFrames/Default/South.png" width="128" />
-  <img src="./SpriteFrames/Walk/South/2.png" width="128" />
-  <img src="./SpriteFrames/Walk/South/3.png" width="128" />
-  <img src="./SpriteFrames/Walk/South/4.png" width="128" />
-  <img src="./SpriteFrames/Walk/South/5.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/RightSecond.png" width="128" />
   <img src="./SpriteFrames/Default/South.png" width="128" />
+</p>
+
+### Walk north
+
+<p align="center">
+  <img src="./SpriteFrames/Default/North.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/LeftFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/RightFirst.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Default/North.png" width="128" />
 </p>
