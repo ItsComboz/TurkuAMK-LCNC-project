@@ -367,4 +367,18 @@
   <img src="./SpriteFrames/Death/East/Seventh.png" width="128" />
 </p>
 
+### Death south-east
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthEast/First.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthEast/Second.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthEast/Third.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthEast/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthEast/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthEast/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthEast/Seventh.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthEast/Seventh.png" width="128" />
+</p>
+
 
