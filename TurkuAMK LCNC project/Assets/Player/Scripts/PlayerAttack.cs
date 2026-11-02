@@ -13,6 +13,7 @@ public class PlayerAttack : MonoBehaviour
     private float nextAttackTime;
     private float attackPoseUntil;
     private ItemSystem itemSystem;
+    private Collider2D playerCollider;
     public Vector2 AttackDirection { get; private set; } = Vector2.down;
     public int AttackDamage => attackDamage;
     public bool IsAttacking => Time.time < attackPoseUntil;
@@ -22,6 +23,7 @@ public class PlayerAttack : MonoBehaviour
     private void Awake()
     {
         itemSystem = GetComponent<ItemSystem>();
+        playerCollider = GetComponent<Collider2D>();
     }
 
     public bool AddAttackDamage(int damage)
@@ -83,7 +85,10 @@ public class PlayerAttack : MonoBehaviour
             itemSystem.TryFireProjectile(direction);
         }
 
-        Vector3 spawnPosition = transform.position + (Vector3)(direction * hitboxDistance);
+        Vector3 attackOrigin = playerCollider != null
+            ? playerCollider.bounds.center
+            : transform.position;
+        Vector3 spawnPosition = attackOrigin + (Vector3)(direction * hitboxDistance);
         float rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         GameObject hitbox = Instantiate(
             hitboxPrefab,
@@ -114,10 +119,11 @@ public class PlayerAttack : MonoBehaviour
                 && damageable.IsAlive
                 && damagedEnemies.Add(damageableComponent))
             {
-                damageable.TakeItemDamage(attackDamage, transform.position);
+                damageable.TakeItemDamage(attackDamage, attackOrigin);
                 if (damageable.IsAlive && itemSystem != null)
                 {
                     itemSystem.ApplyFireDamage(damageableComponent);
+                    itemSystem.ApplyPoisonDamage(damageableComponent);
                 }
             }
         }

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 21210000}
   - component: {fileID: 11410000}
   m_Layer: 0
-  m_Name: DamageBoostPickup
+  m_Name: StatBoostPickup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -154,8 +154,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   effects: 1
   damageBonus: 5
+  movementSpeedBonus: 1
+  maxHealthBonus: 25
+  healAddedMaxHealth: 1
+  healingBonus: 0
   projectilePrefab: {fileID: 0}
   projectileDamage: 20
   projectileSpeed: 8
   projectileDuration: 15
+  poisonDamagePerTick: 5
+  poisonTickInterval: 0.5
+  poisonEffectDuration: 3
+  poisonEffectParticles: {fileID: 0}
   pickupColor: {r: 0.3, g: 0.9, b: 0.35, a: 1}

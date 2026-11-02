@@ -27,6 +27,21 @@ public class PlayerMovement : MonoBehaviour
         movementFilter.SetLayerMask(collisionLayers);
     }
 
+    public bool AddMoveSpeed(float increase)
+    {
+        float updatedMoveSpeed = moveSpeed + increase;
+        if (increase <= 0f || float.IsNaN(increase) || float.IsInfinity(increase)
+            || moveSpeed < 0f || float.IsNaN(moveSpeed) || float.IsInfinity(moveSpeed)
+            || float.IsNaN(updatedMoveSpeed) || float.IsInfinity(updatedMoveSpeed))
+        {
+            Debug.LogError("Movement speed increase must be positive and finite.", this);
+            return false;
+        }
+
+        moveSpeed = updatedMoveSpeed;
+        return true;
+    }
+
     private void Update()
     {
         var keyboard = Keyboard.current;

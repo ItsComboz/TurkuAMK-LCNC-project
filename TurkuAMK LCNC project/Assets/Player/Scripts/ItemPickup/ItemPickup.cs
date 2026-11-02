@@ -4,9 +4,10 @@ using UnityEngine;
 public enum ItemEffectType
 {
     None = 0,
-    DamageBoost = 1 << 0,
+    StatBoost = 1 << 0,
     ProjectileWeapon = 1 << 1,
-    FireDamage = 1 << 2
+    FireDamage = 1 << 2,
+    PoisonDamage = 1 << 3
 }
 
 [RequireComponent(typeof(Collider2D), typeof(SpriteRenderer))]
@@ -14,8 +15,12 @@ public sealed class ItemPickup : MonoBehaviour
 {
     private static Sprite defaultSprite;
 
-    [SerializeField] private ItemEffectType effects = ItemEffectType.DamageBoost;
+    [SerializeField] private ItemEffectType effects = ItemEffectType.StatBoost;
     [SerializeField, Min(1)] private int damageBonus = 5;
+    [SerializeField, Min(0.01f)] private float movementSpeedBonus = 1f;
+    [SerializeField, Min(1)] private int maxHealthBonus = 25;
+    [SerializeField] private bool healAddedMaxHealth = true;
+    [SerializeField, Min(0)] private int healingBonus;
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField, Min(1)] private int projectileDamage = 20;
     [SerializeField, Min(0.1f)] private float projectileSpeed = 8f;
@@ -24,6 +29,10 @@ public sealed class ItemPickup : MonoBehaviour
     [SerializeField, Min(0.01f)] private float fireTickInterval = 0.5f;
     [SerializeField, Min(0.01f)] private float fireEffectDuration = 3f;
     [SerializeField] private ParticleSystem fireEffectParticles;
+    [SerializeField, Min(1)] private int poisonDamagePerTick = 5;
+    [SerializeField, Min(0.01f)] private float poisonTickInterval = 0.5f;
+    [SerializeField, Min(0.01f)] private float poisonEffectDuration = 3f;
+    [SerializeField] private ParticleSystem poisonEffectParticles;
     [SerializeField] private Color pickupColor = new Color(0.3f, 0.9f, 0.35f, 1f);
 
     private bool collected;
@@ -81,7 +90,8 @@ public sealed class ItemPickup : MonoBehaviour
         }
 
         const ItemEffectType supportedEffects =
-            ItemEffectType.DamageBoost | ItemEffectType.ProjectileWeapon | ItemEffectType.FireDamage;
+            ItemEffectType.StatBoost | ItemEffectType.ProjectileWeapon
+            | ItemEffectType.FireDamage | ItemEffectType.PoisonDamage;
         if (effects == ItemEffectType.None || (effects & ~supportedEffects) != 0)
         {
             Debug.LogError("Select at least one supported item effect.", this);
@@ -106,13 +116,21 @@ public sealed class ItemPickup : MonoBehaviour
             return;
         }
 
-        if ((effects & ItemEffectType.DamageBoost) != 0 && damageBonus <= 0)
+        if ((effects & ItemEffectType.PoisonDamage) != 0
+            && (poisonDamagePerTick <= 0 || poisonTickInterval <= 0f || poisonEffectDuration <= 0f))
         {
-            Debug.LogError("Damage boost effects require positive bonus damage.", this);
+            Debug.LogError("Poison damage, tick interval, and effect duration must all be positive.", this);
             return;
         }
 
-        if ((effects & ItemEffectType.DamageBoost) != 0 && !itemSystem.ApplyDamageBoost(damageBonus))
+        if ((effects & ItemEffectType.StatBoost) != 0
+            && !IsStatBoostConfigurationValid())
+        {
+            Debug.LogError("Stat boost effects require positive damage, movement speed, and max health bonuses.", this);
+            return;
+        }
+
+        if ((effects & ItemEffectType.StatBoost) != 0 && !ApplyStatBoost(itemSystem))
         {
             return;
         }
@@ -137,7 +155,37 @@ public sealed class ItemPickup : MonoBehaviour
             return;
         }
 
+        if ((effects & ItemEffectType.PoisonDamage) != 0
+            && !itemSystem.EquipPoisonDamage(
+                poisonDamagePerTick,
+                poisonTickInterval,
+                poisonEffectDuration,
+                poisonEffectParticles))
+        {
+            return;
+        }
+
         collected = true;
         Destroy(gameObject);
+    }
+
+    private bool IsStatBoostConfigurationValid()
+    {
+        return damageBonus > 0
+            && movementSpeedBonus > 0f
+            && !float.IsNaN(movementSpeedBonus)
+            && !float.IsInfinity(movementSpeedBonus)
+            && maxHealthBonus > 0
+            && healingBonus >= 0;
+    }
+
+    private bool ApplyStatBoost(ItemSystem itemSystem)
+    {
+        return itemSystem.ApplyStatBoosts(
+            damageBonus,
+            movementSpeedBonus,
+            maxHealthBonus,
+            healAddedMaxHealth,
+            healingBonus);
     }
 }

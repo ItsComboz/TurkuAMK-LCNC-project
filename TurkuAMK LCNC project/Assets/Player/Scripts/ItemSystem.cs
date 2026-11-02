@@ -5,6 +5,8 @@ public class ItemSystem : MonoBehaviour
     [SerializeField, Min(0f)] private float projectileSpawnOffset = 0.8f;
 
     private PlayerAttack attack;
+    private PlayerMovement movement;
+    private PlayerHealthFunctionality health;
     private GameObject projectilePrefab;
     private int projectileDamage;
     private float projectileSpeed;
@@ -13,29 +15,64 @@ public class ItemSystem : MonoBehaviour
     private float fireTickInterval;
     private float fireEffectDuration;
     private ParticleSystem fireEffectParticles;
+    private int poisonDamagePerTick;
+    private float poisonTickInterval;
+    private float poisonEffectDuration;
+    private ParticleSystem poisonEffectParticles;
 
     public bool HasProjectileWeapon => projectilePrefab != null;
 
     private void Awake()
     {
         attack = GetComponent<PlayerAttack>();
+        movement = GetComponent<PlayerMovement>();
+        health = GetComponent<PlayerHealthFunctionality>();
     }
 
-    public bool ApplyDamageBoost(int damage)
+    public bool ApplyStatBoosts(
+        int damageBonus,
+        float movementSpeedBonus,
+        int maxHealthBonus,
+        bool healAddedHealth,
+        int healingBonus)
     {
-        if (damage <= 0)
+        if (damageBonus <= 0
+            || movementSpeedBonus <= 0f
+            || float.IsNaN(movementSpeedBonus)
+            || float.IsInfinity(movementSpeedBonus)
+            || maxHealthBonus <= 0
+            || healingBonus < 0)
         {
-            Debug.LogError("Damage boosts require positive damage.", this);
+            Debug.LogError("Stat boosts require positive damage, movement speed, and max health bonuses; healing cannot be negative.", this);
             return false;
         }
 
-        if (attack == null)
+        if (attack == null || movement == null || health == null)
         {
-            Debug.LogError("Player is missing a PlayerAttack component; cannot apply damage boost.", this);
+            Debug.LogError("Player needs PlayerAttack, PlayerMovement, and PlayerHealthFunctionality components to apply stat boosts.", this);
             return false;
         }
 
-        return attack.AddAttackDamage(damage);
+        float updatedMoveSpeed = movement.moveSpeed + movementSpeedBonus;
+        if (attack.AttackDamage > int.MaxValue - damageBonus
+            || movement.moveSpeed < 0f
+            || float.IsNaN(updatedMoveSpeed)
+            || float.IsInfinity(updatedMoveSpeed)
+            || health.MaxHealth > int.MaxValue - maxHealthBonus)
+        {
+            Debug.LogError("Stat boost values exceed the supported player stat limits.", this);
+            return false;
+        }
+
+        attack.AddAttackDamage(damageBonus);
+        movement.AddMoveSpeed(movementSpeedBonus);
+        health.IncreaseMaxHealth(maxHealthBonus, healAddedHealth);
+        if (healingBonus > 0)
+        {
+            health.Heal(healingBonus);
+        }
+
+        return true;
     }
 
     public bool EquipProjectileWeapon(
@@ -103,6 +140,40 @@ public class ItemSystem : MonoBehaviour
             fireEffectParticles);
     }
 
+    public bool EquipPoisonDamage(
+        int damagePerTick,
+        float tickInterval,
+        float effectDuration,
+        ParticleSystem particles)
+    {
+        if (damagePerTick <= 0 || tickInterval <= 0f || effectDuration <= 0f)
+        {
+            Debug.LogError("Poison damage, tick interval, and effect duration must all be positive.", this);
+            return false;
+        }
+
+        poisonDamagePerTick = damagePerTick;
+        poisonTickInterval = tickInterval;
+        poisonEffectDuration = effectDuration;
+        poisonEffectParticles = particles;
+        return true;
+    }
+
+    public void ApplyPoisonDamage(Component target)
+    {
+        if (poisonDamagePerTick <= 0)
+        {
+            return;
+        }
+
+        PoisonDamageEffect.TryApply(
+            target,
+            poisonDamagePerTick,
+            poisonTickInterval,
+            poisonEffectDuration,
+            poisonEffectParticles);
+    }
+
     public bool TryFireProjectile(Vector2 direction)
     {
         if (!HasProjectileWeapon)
@@ -136,7 +207,11 @@ public class ItemSystem : MonoBehaviour
             fireDamagePerTick,
             fireTickInterval,
             fireEffectDuration,
-            fireEffectParticles);
+            fireEffectParticles,
+            poisonDamagePerTick,
+            poisonTickInterval,
+            poisonEffectDuration,
+            poisonEffectParticles);
         return true;
     }
 

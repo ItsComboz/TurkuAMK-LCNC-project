@@ -18,6 +18,10 @@ public sealed class ItemProjectile : MonoBehaviour
     private float fireTickInterval;
     private float fireEffectDuration;
     private ParticleSystem fireEffectParticles;
+    private int poisonDamagePerTick;
+    private float poisonTickInterval;
+    private float poisonEffectDuration;
+    private ParticleSystem poisonEffectParticles;
 
     private void Awake()
     {
@@ -55,13 +59,19 @@ public sealed class ItemProjectile : MonoBehaviour
         int burnDamagePerTick,
         float burnTickInterval,
         float burnDuration,
-        ParticleSystem burnParticles)
+        ParticleSystem burnParticles,
+        int poisonDamage,
+        float poisonInterval,
+        float poisonDuration,
+        ParticleSystem poisonParticles)
     {
         if (travelDirection.sqrMagnitude < 0.0001f
             || projectileDamage <= 0
             || projectileSpeed <= 0f
             || burnDamagePerTick < 0
-            || (burnDamagePerTick > 0 && (burnTickInterval <= 0f || burnDuration <= 0f)))
+            || (burnDamagePerTick > 0 && (burnTickInterval <= 0f || burnDuration <= 0f))
+            || poisonDamage < 0
+            || (poisonDamage > 0 && (poisonInterval <= 0f || poisonDuration <= 0f)))
         {
             Debug.LogError("Projectile initialization requires a direction, positive damage, and positive speed.", this);
             Destroy(gameObject);
@@ -75,6 +85,10 @@ public sealed class ItemProjectile : MonoBehaviour
         fireTickInterval = burnTickInterval;
         fireEffectDuration = burnDuration;
         fireEffectParticles = burnParticles;
+        poisonDamagePerTick = poisonDamage;
+        poisonTickInterval = poisonInterval;
+        poisonEffectDuration = poisonDuration;
+        poisonEffectParticles = poisonParticles;
     }
 
     private void FixedUpdate()
@@ -114,6 +128,16 @@ public sealed class ItemProjectile : MonoBehaviour
                     fireTickInterval,
                     fireEffectDuration,
                     fireEffectParticles);
+            }
+
+            if (damageable.IsAlive && poisonDamagePerTick > 0)
+            {
+                PoisonDamageEffect.TryApply(
+                    damageableComponent,
+                    poisonDamagePerTick,
+                    poisonTickInterval,
+                    poisonEffectDuration,
+                    poisonEffectParticles);
             }
 
             Destroy(gameObject);

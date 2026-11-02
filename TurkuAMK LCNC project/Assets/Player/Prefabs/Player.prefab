@@ -89,6 +89,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthFunctionality
   maxHealth: 100
+  currentHealth: 100
   damageCooldown: 1
   redFlashDuration: 0.2
 --- !u!70 &9086089294247892331

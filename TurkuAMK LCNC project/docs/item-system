@@ -1,3 +1,5 @@
+# 02-11-2026
+
 Asked AI to generate an Item System that can be used to give player character different kinds of boosts.
     Output: System is not functionin as expected. Items can be picked up, but no stat changes or other things are being applied correctly.
 
@@ -20,4 +22,17 @@ Asked AI to fix projectile weapons completly over riding normal attacks, when th
     Output: Now Projectiles work as addition, and not over rides. Projectile cooldown dose not follow normal attacks Cooldown currently. 
 
 Asked AI to fix projectiles not following normal Attacks cooldowns.
-    Output: 
+    Output: Attacks are now synced with players normal attacks.
+
+Asked AI to add Max hp and Movement speed boosts as an option of a stat to change
+    Output: It added these features, but they aren't functional without selecting what Stat to boost, even tho all of them have values set.
+
+Asked AI to change Stat boost to apply all the stats defined in the item and not just what is selected (1 of 3)
+    Output: Stat Boost now applies all three configured bonuses at once: damage, movement speed, and max health. Max health pickups also restore the added health immediately.
+
+Asked AI to add more options to healing players with items. 
+    Output: Can now heal max hp or no, and a heal on its own. 
+
+Asked AI to add PoisonDMG and let Fire stack with poison. But stop eather of these effects from stacking on top of itself.
+    Output: AI added this features and it works as intended
+

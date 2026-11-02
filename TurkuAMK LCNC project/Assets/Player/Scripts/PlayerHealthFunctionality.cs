@@ -4,10 +4,12 @@ using UnityEngine;
 public class PlayerHealthFunctionality : MonoBehaviour
 {
     [SerializeField, Min(1)] private int maxHealth = 100;
+    [SerializeField] private int currentHealth;
     [SerializeField, Min(0f)] private float damageCooldown = 1f;
     [SerializeField, Min(0f)] private float redFlashDuration = 0.2f;
 
-    public int CurrentHealth { get; private set; }
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
 
     private SpriteRenderer[] spriteRenderers;
     private Color[] originalSpriteColors;
@@ -16,7 +18,8 @@ public class PlayerHealthFunctionality : MonoBehaviour
 
     private void Awake()
     {
-        CurrentHealth = Mathf.Max(1, maxHealth);
+        maxHealth = Mathf.Max(1, maxHealth);
+        currentHealth = maxHealth;
 
         spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
         originalSpriteColors = new Color[spriteRenderers.Length];
@@ -26,19 +29,50 @@ public class PlayerHealthFunctionality : MonoBehaviour
         }
     }
 
+    public bool IncreaseMaxHealth(int amount, bool healAddedHealth)
+    {
+        if (amount <= 0 || maxHealth > int.MaxValue - amount)
+        {
+            Debug.LogError("Max health increase must be positive and cannot exceed the integer limit.", this);
+            return false;
+        }
+
+        maxHealth += amount;
+        if (healAddedHealth)
+        {
+            currentHealth += amount;
+        }
+
+        return true;
+    }
+
+    public void Heal(int amount)
+    {
+        if (amount <= 0)
+        {
+            Debug.LogError("Healing amount must be positive.", this);
+            return;
+        }
+
+        if (currentHealth > 0)
+        {
+            currentHealth += Mathf.Min(amount, maxHealth - currentHealth);
+        }
+    }
+
     public void TakeDamage(int damage)
     {
-        if (damage <= 0 || CurrentHealth <= 0 || Time.time < nextDamageTime)
+        if (damage <= 0 || currentHealth <= 0 || Time.time < nextDamageTime)
         {
             return;
         }
 
         nextDamageTime = Time.time + damageCooldown;
-        CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
-        Debug.Log("Player health: " + CurrentHealth, this);
+        currentHealth = Mathf.Max(0, currentHealth - damage);
+        Debug.Log("Player health: " + currentHealth, this);
         FlashRed();
 
-        if (CurrentHealth == 0)
+        if (currentHealth == 0)
         {
             Die();
         }
