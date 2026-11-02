@@ -111,11 +111,8 @@ MonoBehaviour:
   knockbackOnHit: 1
   damageFlashDuration: 0.12
   damageFlashColor: {r: 1, g: 0.35, b: 0.25, a: 1}
-<<<<<<< HEAD
   corpseHoldDuration: 0.15
   corpseFadeDuration: 0.5
-=======
->>>>>>> Item-System
 --- !u!114 &2211047902577837488
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -8,14 +8,9 @@ public class PlayerHealthFunctionality : MonoBehaviour
     [SerializeField, Min(0f)] private float damageCooldown = 1f;
     [SerializeField, Min(0f)] private float redFlashDuration = 0.2f;
 
-<<<<<<< HEAD
-    public int CurrentHealth { get; private set; }
-    public int MaxHealth => Mathf.Max(1, maxHealth);
-    public float NormalizedHealth => Mathf.Clamp01((float)CurrentHealth / MaxHealth);
-=======
     public float CurrentHealth => currentHealth;
-    public float MaxHealth => maxHealth;
->>>>>>> Item-System
+    public float MaxHealth => Mathf.Max(1f, maxHealth);
+    public float NormalizedHealth => Mathf.Clamp01(CurrentHealth / MaxHealth);
 
     private SpriteRenderer[] spriteRenderers;
     private Color[] originalSpriteColors;

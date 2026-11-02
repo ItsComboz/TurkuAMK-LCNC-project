@@ -53,15 +53,10 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
             for (int i=0;i<sprites.Length;i++) if (sprites[i]) sprites[i].color = colors[i];
             if (attack) attack.enabled = false;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
-<<<<<<< HEAD
             if (movement) movement.BeginDeath((Vector2)transform.position-hitOrigin,knockbackOnHit);
             float animationDuration = spriteAnimator ? spriteAnimator.BeginDeath() : 0;
             StartCoroutine(RemoveCorpse(animationDuration));
-            return;
-=======
-            Destroy(gameObject);
             return damageDealt;
->>>>>>> Item-System
         }
         if (knockbackOnHit && movement) movement.Knockback((Vector2)transform.position - hitOrigin);
         if (flashRoutine != null) StopCoroutine(flashRoutine);
