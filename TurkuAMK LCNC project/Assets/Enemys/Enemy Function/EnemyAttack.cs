@@ -8,6 +8,7 @@ public class EnemyAttack : MonoBehaviour
     public float attackCooldown = 1.5f;
 
     private Transform player;
+    private PlayerHP playerHealth;
 
     private float nextAttackTime;
 
@@ -19,7 +20,11 @@ public class EnemyAttack : MonoBehaviour
         if (playerObject != null)
         {
             player = playerObject.transform;
-
+            playerHealth = playerObject.GetComponent<PlayerHP>();
+            if (playerHealth == null)
+            {
+                Debug.LogError("The Player needs a PlayerHP component to receive enemy damage.", playerObject);
+            }
         }
     }
 
@@ -46,6 +51,9 @@ public class EnemyAttack : MonoBehaviour
 
         nextAttackTime = Time.time + attackCooldown;
 
-        Debug.Log("Enemy attacked player! Damage: " + attackDamage);
+        if (playerHealth != null)
+        {
+            playerHealth.TakeDamage(attackDamage);
+        }
     }
 }

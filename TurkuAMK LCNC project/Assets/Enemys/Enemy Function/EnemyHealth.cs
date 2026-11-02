@@ -23,8 +23,9 @@ public class EnemyHealth : MonoBehaviour
             Die();
         }
         EnemyMovement movement = GetComponent<EnemyMovement>();
+        TimpuriMovement timpuriMovement = GetComponent<TimpuriMovement>();
 
-        if (movement != null)
+        if (movement != null || timpuriMovement != null)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
 
@@ -33,7 +34,14 @@ public class EnemyHealth : MonoBehaviour
                 Vector2 direction =
                     (transform.position - player.transform.position).normalized;
 
-                movement.Knockback(direction);
+                if (movement != null)
+                {
+                    movement.Knockback(direction);
+                }
+                else
+                {
+                    timpuriMovement.Knockback(direction);
+                }
             }
         }
     }
