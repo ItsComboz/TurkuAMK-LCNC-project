@@ -196,6 +196,10 @@ PrefabInstance:
       propertyPath: projectileSpawnOffset
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 3585119870529619516, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: damageCooldown
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.76535
@@ -462,6 +466,177 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+--- !u!1001 &1255143484
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.391827
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.5301108
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_Name
+      value: TrowelManiac (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+--- !u!1001 &1973003617
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.8395326
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.7054605
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_Name
+      value: TrowelManiac (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+--- !u!1001 &2051425037
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.717867
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5.469278
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1572108632040424476, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+      propertyPath: m_Name
+      value: TrowelManiac (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
 --- !u!1001 &4182611699665069019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -527,3 +702,6 @@ SceneRoots:
   - {fileID: 390397231}
   - {fileID: 1241493232}
   - {fileID: 4182611699665069019}
+  - {fileID: 1255143484}
+  - {fileID: 2051425037}
+  - {fileID: 1973003617}

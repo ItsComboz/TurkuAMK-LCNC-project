@@ -7,6 +7,7 @@ public class ItemSystem : MonoBehaviour
     private PlayerAttack attack;
     private PlayerMovement movement;
     private PlayerHealthFunctionality health;
+    private Collider2D playerCollider;
     private GameObject projectilePrefab;
     private int projectileDamage;
     private float projectileSpeed;
@@ -28,6 +29,7 @@ public class ItemSystem : MonoBehaviour
         attack = GetComponent<PlayerAttack>();
         movement = GetComponent<PlayerMovement>();
         health = GetComponent<PlayerHealthFunctionality>();
+        playerCollider = GetComponent<Collider2D>();
     }
 
     public bool ApplyStatBoosts(
@@ -228,7 +230,10 @@ public class ItemSystem : MonoBehaviour
 
         direction.Normalize();
 
-        Vector3 spawnPosition = transform.position + (Vector3)(direction * projectileSpawnOffset);
+        Vector3 spawnOrigin = playerCollider != null
+            ? playerCollider.bounds.center
+            : transform.position;
+        Vector3 spawnPosition = spawnOrigin + (Vector3)(direction * projectileSpawnOffset);
         GameObject instance = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
         ItemProjectile projectile = instance.GetComponent<ItemProjectile>();
         if (projectile == null)

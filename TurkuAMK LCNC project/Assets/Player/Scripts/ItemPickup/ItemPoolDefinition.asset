@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c46040e5a5034504b00b8a050e990520, type: 3}
   m_Name: ItemPoolDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ItemPoolDefinition
-  commonDropRatePercent: 34
-  rareDropRatePercent: 34.3
-  legendaryDropRatePercent: 34.8
+  commonDropRatePercent: 0
+  rareDropRatePercent: 49.8
+  legendaryDropRatePercent: 50.2
   commonItems:
   - {fileID: 110000, guid: 1074e5b7cd904eec8e9ae9e31abe34e5, type: 3}
   rareItems:

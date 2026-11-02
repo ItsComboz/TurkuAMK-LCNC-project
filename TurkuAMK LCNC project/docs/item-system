@@ -62,3 +62,18 @@ Big promt for item pedestal creation:
 
     Create prefab(s) and scripts as needed for this feature
         Output: Functional item pedestal scrip with adjustable item pool including drop rates etc. 
+
+Asked AI to fix few bugs regarding projectile shooting breaking after a while
+    Output: Solution that fixed the problem permanently
+
+
+Big prompt for displaying a sign of what item dose next to it before picking it up: 
+    I want to display a "sign" next to items when standing next to an item showing what the item dose and provides and its name to a player before its being picked up. 
+
+    Create functionality that allows this to be displayed via prefabs later. Prioritise showing the sign above the item, if this would hide player prioritise it to be on the left side of the item, if it dosen't fit in camera screen fully on the left, put it on the right side. If possible make this feature take in to account 2 player character for multiplayer in the future. 
+
+    You can set a big square as a prefab for it for time being. If possible the avoid hiding player feature mensioned should take to consideration the size of prefab used. This can be a adjustable square that we fit around the prefab later
+
+    Create new Prefabs and Scirpts as needed
+
+        Output: Item pickups show a reusable preview sign when a player enters the configurable preview radius. The sign displays the item name and configured effects, and tries positions above, left, then right while avoiding nearby players and staying within the camera view. Its footprint and proximity radius are adjustable on each pickup.
