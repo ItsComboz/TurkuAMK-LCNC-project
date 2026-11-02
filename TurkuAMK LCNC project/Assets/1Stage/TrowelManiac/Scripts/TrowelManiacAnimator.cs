@@ -35,6 +35,12 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
     [Header("Animation")]
     [SerializeField, Min(.1f)] private float walkFramesPerSecond = 8;
     [SerializeField] private DirectionFrames[] directions;
+    [Header("Death and corpse fade")]
+    [SerializeField, Min(.1f)] private float deathFramesPerSecond = 10;
+    [SerializeField] private Material corpseFadeMaterial;
+    [SerializeField, Range(0, 3)] private float corpseBlurPixels = 2.5f;
+
+    public bool IsDying { get; private set; }
 
     [Serializable]
     public sealed class DirectionFrames
@@ -45,14 +51,24 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
         public Sprite[] walk;
         [Tooltip("Wind-up, extension, contact (First, Second, Third).")]
         public Sprite[] attack;
+        [Tooltip("Death sequence: First through Seventh. Played once, then hold the final pose.")]
+        public Sprite[] death;
     }
 
     private TrowelManiacMovement movement;
     private float walkTime, attackStart, windup, active, recovery;
     private bool wasMoving, attacking;
     private TrowelManiacDirection attackDirection;
+    private Sprite[] deathFrames;
+    private float deathStart;
+    private bool fadingCorpse;
+    private Sprite corpseQuad;
+    private Color corpseColor;
     private MaterialPropertyBlock spriteProperties;
     private static readonly int MainTexture = Shader.PropertyToID("_MainTex");
+    private static readonly int MainTexelSize = Shader.PropertyToID("_MainTex_TexelSize");
+    private static readonly int DeathBlur = Shader.PropertyToID("_DeathBlur");
+    private static readonly int DeathFade = Shader.PropertyToID("_DeathFade");
 
     private void Awake()
     {
@@ -80,6 +96,15 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (IsDying)
+        {
+            if (!fadingCorpse && deathFrames != null && deathFrames.Length > 0)
+            {
+                int frame = Mathf.Clamp(Mathf.FloorToInt((Time.time-deathStart)*deathFramesPerSecond), 0, deathFrames.Length-1);
+                Show(deathFrames[frame]);
+            }
+            return;
+        }
         var frames = FindFrames(attacking ? attackDirection : movement.Facing);
         if (frames == null) return;
         if (attacking)
@@ -113,6 +138,7 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
 
     public void BeginAttack(TrowelManiacDirection direction, float windupDuration, float activeDuration, float recoveryDuration)
     {
+        if (IsDying) return;
         attackDirection = direction;
         windup = Mathf.Max(.01f, windupDuration);
         active = Mathf.Max(.01f, activeDuration);
@@ -124,9 +150,65 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
 
     public void EndAttack()
     {
+        if (IsDying) return;
         attacking = false;
         walkTime = 0;
         if (movement) Show(FindFrames(movement.Facing)?.idle);
+    }
+
+    public float BeginDeath()
+    {
+        if (IsDying) return 0;
+        IsDying = true;
+        attacking = wasMoving = false;
+        deathStart = Time.time;
+        deathFrames = FindFrames(movement ? movement.Facing : TrowelManiacDirection.South)?.death;
+        if (deathFrames == null || deathFrames.Length == 0) return 0;
+        Show(deathFrames[0]);
+        return deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond);
+    }
+
+    public void BeginCorpseFade()
+    {
+        if (fadingCorpse || !spriteRenderer) return;
+        if (deathFrames != null && deathFrames.Length > 0) Show(deathFrames[deathFrames.Length-1]);
+        fadingCorpse = true;
+        corpseColor = spriteRenderer.color;
+        if (corpseFadeMaterial && spriteRenderer.sprite)
+        {
+            var sprite = spriteRenderer.sprite;
+            // A tight sprite mesh cuts off a blur at the silhouette. Use the
+            // original transparent 128px canvas only for the final fading pose.
+            corpseQuad = Sprite.Create(sprite.texture, sprite.rect,
+                sprite.pivot / sprite.rect.size, sprite.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            corpseQuad.name = "Fading TrowelManiac corpse";
+            corpseQuad.hideFlags = HideFlags.HideAndDontSave;
+            Show(corpseQuad);
+            spriteRenderer.sharedMaterial = corpseFadeMaterial;
+        }
+        SetCorpseFade(0);
+    }
+
+    public void SetCorpseFade(float progress)
+    {
+        if (!spriteRenderer || !fadingCorpse) return;
+        float eased = Mathf.SmoothStep(0, 1, Mathf.Clamp01(progress));
+        if (!corpseFadeMaterial)
+        {
+            spriteRenderer.color = new Color(corpseColor.r, corpseColor.g, corpseColor.b, corpseColor.a*(1-eased));
+            return;
+        }
+        spriteRenderer.GetPropertyBlock(spriteProperties);
+        spriteProperties.SetFloat(DeathBlur, corpseBlurPixels*eased);
+        spriteProperties.SetFloat(DeathFade, 1-eased);
+        var texture = spriteRenderer.sprite.texture;
+        spriteProperties.SetVector(MainTexelSize, new Vector4(1f/texture.width,1f/texture.height,texture.width,texture.height));
+        spriteRenderer.SetPropertyBlock(spriteProperties);
+    }
+
+    private void OnDestroy()
+    {
+        if (corpseQuad) Destroy(corpseQuad);
     }
 
     private DirectionFrames FindFrames(TrowelManiacDirection direction)

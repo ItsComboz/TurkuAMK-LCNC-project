@@ -9,3 +9,9 @@
 - Use codex to unify all frames with python script.
 
 - Use Codex to integrate unified stripe frames to existing enemy scripts and prefabs.
+
+# 02-11-2026
+
+- Generate death animations using ChatGPT and clip out best frames in Canva.
+
+- Unify frames and integrate death animation with Codex.
