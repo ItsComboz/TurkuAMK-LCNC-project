@@ -137,6 +137,8 @@ public sealed class StagePresentation : MonoBehaviour
     public void PrepareForGameOver()
     {
         PrepareForSceneExit();
+        var healthBar = GetComponent<StageHealthBar>();
+        if (healthBar) healthBar.Hide();
         if (title) title.gameObject.SetActive(false);
         if (introAudio) introAudio.Stop();
     }

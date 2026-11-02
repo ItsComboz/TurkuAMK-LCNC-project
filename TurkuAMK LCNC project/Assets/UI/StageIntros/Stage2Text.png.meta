@@ -1,0 +1,847 @@
+fileFormatVersion: 2
+guid: 532158bfe643b0d4eb69138c422614e0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2492056082896981213
+    second: Stage2Text_0
+  - first:
+      213: -2719895713178005088
+    second: Stage2Text_1
+  - first:
+      213: -5312322542101236006
+    second: Stage2Text_2
+  - first:
+      213: -4117962838840665674
+    second: Stage2Text_3
+  - first:
+      213: -7703404045176745188
+    second: Stage2Text_4
+  - first:
+      213: -1118520128634485866
+    second: Stage2Text_5
+  - first:
+      213: -6057860988190665979
+    second: Stage2Text_6
+  - first:
+      213: 6664288917432690165
+    second: Stage2Text_7
+  - first:
+      213: 6506360471089127590
+    second: Stage2Text_8
+  - first:
+      213: 8134906288442074242
+    second: Stage2Text_9
+  - first:
+      213: -6710540934531717425
+    second: Stage2Text_10
+  - first:
+      213: 3242573616657393662
+    second: Stage2Text_11
+  - first:
+      213: 997175834362476026
+    second: Stage2Text_12
+  - first:
+      213: -3873087221997904211
+    second: Stage2Text_13
+  - first:
+      213: -8406098522682161787
+    second: Stage2Text_14
+  - first:
+      213: 221616481256384698
+    second: Stage2Text_15
+  - first:
+      213: 3319447905582282823
+    second: Stage2Text_16
+  - first:
+      213: 5941506918548398384
+    second: Stage2Text_17
+  - first:
+      213: -1727818596799358061
+    second: Stage2Text_18
+  - first:
+      213: -2123901526766896327
+    second: Stage2Text_19
+  - first:
+      213: -6986808793503336318
+    second: Stage2Text_20
+  - first:
+      213: -7029673263157003358
+    second: Stage2Text_21
+  - first:
+      213: -5151237111709369837
+    second: Stage2Text_22
+  - first:
+      213: 4353714842108002553
+    second: Stage2Text_23
+  - first:
+      213: -3290870711642051448
+    second: Stage2Text_24
+  - first:
+      213: -1593840425489884
+    second: Stage2Text_25
+  - first:
+      213: 4672723058086584163
+    second: Stage2Text_26
+  - first:
+      213: -4712959007649773787
+    second: Stage2Text_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Stage2Text_0
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 0
+        width: 1787
+        height: 712
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddc0d6dcdcf859220800000000000000
+      internalID: 2492056082896981213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_1
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 693
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1daed624df04ad0800000000000000
+      internalID: -2719895713178005088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_2
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 699
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad671c93bc6d646b0800000000000000
+      internalID: -5312322542101236006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_3
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 689
+        width: 16
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b994a0bd9e0ad6c0800000000000000
+      internalID: -4117962838840665674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_4
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 677
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13dee5d5d2081590800000000000000
+      internalID: -7703404045176745188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_5
+      rect:
+        serializedVersion: 2
+        x: 1552
+        y: 691
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6930e928ed73a70f0800000000000000
+      internalID: -1118520128634485866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_6
+      rect:
+        serializedVersion: 2
+        x: 1665
+        y: 691
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 503d234f6872eeba0800000000000000
+      internalID: -6057860988190665979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_7
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 679
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f5e524267f4c7c50800000000000000
+      internalID: 6664288917432690165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_8
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 683
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a029e3506c3b4a50800000000000000
+      internalID: 6506360471089127590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_9
+      rect:
+        serializedVersion: 2
+        x: 1697
+        y: 661
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2846ea33b2ef4e070800000000000000
+      internalID: 8134906288442074242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_10
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 658
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6e482f29e5fd2a0800000000000000
+      internalID: -6710540934531717425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_11
+      rect:
+        serializedVersion: 2
+        x: 1713
+        y: 659
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef7eae2468feffc20800000000000000
+      internalID: 3242573616657393662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_12
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 636
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af577c9532ea6dd00800000000000000
+      internalID: 997175834362476026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_13
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 626
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daed5bc21b7004ac0800000000000000
+      internalID: -3873087221997904211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_14
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 523
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58508985ee9875b80800000000000000
+      internalID: -8406098522682161787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_15
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 291
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab8a8a9f307531300800000000000000
+      internalID: 221616481256384698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_16
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 403
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74875ae684c011e20800000000000000
+      internalID: 3319447905582282823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_17
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 403
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0316a9e1019747250800000000000000
+      internalID: 5941506918548398384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_18
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 221
+        width: 6
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39bd57df32e8508e0800000000000000
+      internalID: -1727818596799358061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_19
+      rect:
+        serializedVersion: 2
+        x: 1939
+        y: 136
+        width: 150
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b362770d26682e0800000000000000
+      internalID: -2123901526766896327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_20
+      rect:
+        serializedVersion: 2
+        x: 1961
+        y: 312
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28878a58b6ed90f90800000000000000
+      internalID: -6986808793503336318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_21
+      rect:
+        serializedVersion: 2
+        x: 1978
+        y: 101
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab37767965917e90800000000000000
+      internalID: -7029673263157003358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_22
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 55
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31af0caa3212388b0800000000000000
+      internalID: -5151237111709369837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_23
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 39
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f08139f4908b6c30800000000000000
+      internalID: 4353714842108002553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_24
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 31
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ca6d6068a7452d0800000000000000
+      internalID: -3290870711642051448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_25
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a2c9b19665afff0800000000000000
+      internalID: -1593840425489884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_26
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 15
+        width: 32
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f170b3dd8d8d040800000000000000
+      internalID: 4672723058086584163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Stage2Text_27
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 17
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527ce0cb0c4389eb0800000000000000
+      internalID: -4712959007649773787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Stage2Text_0: 2492056082896981213
+      Stage2Text_1: -2719895713178005088
+      Stage2Text_10: -6710540934531717425
+      Stage2Text_11: 3242573616657393662
+      Stage2Text_12: 997175834362476026
+      Stage2Text_13: -3873087221997904211
+      Stage2Text_14: -8406098522682161787
+      Stage2Text_15: 221616481256384698
+      Stage2Text_16: 3319447905582282823
+      Stage2Text_17: 5941506918548398384
+      Stage2Text_18: -1727818596799358061
+      Stage2Text_19: -2123901526766896327
+      Stage2Text_2: -5312322542101236006
+      Stage2Text_20: -6986808793503336318
+      Stage2Text_21: -7029673263157003358
+      Stage2Text_22: -5151237111709369837
+      Stage2Text_23: 4353714842108002553
+      Stage2Text_24: -3290870711642051448
+      Stage2Text_25: -1593840425489884
+      Stage2Text_26: 4672723058086584163
+      Stage2Text_27: -4712959007649773787
+      Stage2Text_3: -4117962838840665674
+      Stage2Text_4: -7703404045176745188
+      Stage2Text_5: -1118520128634485866
+      Stage2Text_6: -6057860988190665979
+      Stage2Text_7: 6664288917432690165
+      Stage2Text_8: 6506360471089127590
+      Stage2Text_9: 8134906288442074242
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
