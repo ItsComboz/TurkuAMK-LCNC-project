@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 319370258011229237}
   - component: {fileID: 1562963113545837087}
+  - component: {fileID: 1562963113545837088}
   m_Layer: 0
   m_Name: MapGenerationObject
   m_TagString: Untagged
@@ -109,3 +110,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 319370258011229237}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1562963113545837088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6150925509833667813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9eb2104697ea9224ea355dd76785c3f4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ItemGenerationLogic
+  pedestalPrefab: {fileID: 7607948283439470124, guid: f1cc5d72858484547960e6ee4e63b34c, type: 3}
+  itemPoolOverride: {fileID: 0}
+  minimumItems: 2
+  maximumItems: 4
+  borderInsetTiles: 1
+  minimumPlayerDistanceTiles: 2
+  minimumItemDistanceTiles: 2.5
+  positionJitterInTiles: 0.2
+  enemyExclusionRadiusTiles: 1
+  placementAttemptsPerCell: 4
+  placementFootprint: {x: 3, y: 3}
+  placementCenterOffset: {x: 0, y: 0.65}
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295

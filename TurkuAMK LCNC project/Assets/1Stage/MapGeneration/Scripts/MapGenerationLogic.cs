@@ -51,6 +51,8 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField] private int tilesPerEnemyGroup = 2;
 
     public Vector3 PlayerSpawnPosition { get; private set; }
+    public int MapSize => mapSize;
+    public float TileSpacing => tileSpacing;
 
     private int ReservedAreaSize => Mathf.Clamp(reservedAreaSize, 1, Mathf.Max(1, mapSize / 2));
     private readonly HashSet<string> missingCategoryWarnings = new HashSet<string>();
@@ -94,6 +96,9 @@ public sealed class MapGenerationLogic : MonoBehaviour
         PlaceSpecialTiles(specialTileCells);
         PlaceRegularTiles(specialTileCells);
         PlacePlayersAtSpawn();
+        var itemGeneration = GetComponent<ItemGenerationLogic>();
+        if (itemGeneration && itemGeneration.isActiveAndEnabled)
+            itemGeneration.GenerateItems(this,specialTileCells,generatedObjectsRoot);
         SpawnEnemies(specialTileCells);
     }
 
@@ -417,7 +422,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
         }
     }
 
-    private bool IsProtectedCell(int x, int y)
+    public bool IsProtectedCell(int x, int y)
     {
         int size = ReservedAreaSize;
         bool inNorthWestArea = x < size && y >= mapSize - size;
@@ -431,7 +436,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
         return Mathf.Abs(x-spawn.x) <= spawnSafeRadiusTiles && Mathf.Abs(y-spawn.y) <= spawnSafeRadiusTiles;
     }
 
-    private Vector3 GetTilePosition(float x, float y)
+    public Vector3 GetTilePosition(float x, float y)
     {
         Vector3 localPosition = new Vector3(
             (x - (mapSize - 1) * 0.5f) * tileSpacing,

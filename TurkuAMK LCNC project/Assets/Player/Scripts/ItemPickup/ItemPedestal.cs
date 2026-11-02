@@ -11,6 +11,13 @@ public sealed class ItemPedestal : MonoBehaviour
     private Transform spawnedItem;
     private Vector3 spawnedItemBaseLocalPosition;
 
+    /// <summary>Call while the pedestal is inactive, before Awake rolls its item.</summary>
+    public void ConfigurePoolBeforeSpawn(ItemPoolDefinition pool)
+    {
+        if (spawnedItem) return;
+        itemPool = pool;
+    }
+
     private void Awake()
     {
         if (itemPool == null)
