@@ -12,10 +12,29 @@ public class PlayerAttack : MonoBehaviour
 
     private float nextAttackTime;
     private float attackPoseUntil;
+    private ItemSystem itemSystem;
     public Vector2 AttackDirection { get; private set; } = Vector2.down;
+    public int AttackDamage => attackDamage;
     public bool IsAttacking => Time.time < attackPoseUntil;
     private readonly List<Collider2D> overlappingColliders = new List<Collider2D>();
-    private readonly HashSet<TrowelManiacHealth> damagedEnemies = new HashSet<TrowelManiacHealth>();
+    private readonly HashSet<Component> damagedEnemies = new HashSet<Component>();
+
+    private void Awake()
+    {
+        itemSystem = GetComponent<ItemSystem>();
+    }
+
+    public bool AddAttackDamage(int damage)
+    {
+        if (damage <= 0 || attackDamage > int.MaxValue - damage)
+        {
+            Debug.LogError("Attack damage increase must be positive and cannot exceed the integer limit.", this);
+            return false;
+        }
+
+        attackDamage += damage;
+        return true;
+    }
 
     private void Update()
     {
@@ -59,6 +78,10 @@ public class PlayerAttack : MonoBehaviour
         nextAttackTime = Time.time + attackCooldown;
         AttackDirection = direction;
         attackPoseUntil = Time.time + hitboxLifetime;
+        if (itemSystem != null && itemSystem.HasProjectileWeapon)
+        {
+            itemSystem.TryFireProjectile(direction);
+        }
 
         Vector3 spawnPosition = transform.position + (Vector3)(direction * hitboxDistance);
         float rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
@@ -84,12 +107,18 @@ public class PlayerAttack : MonoBehaviour
 
         foreach (Collider2D overlappingCollider in overlappingColliders)
         {
-            TrowelManiacHealth enemyHealth = overlappingCollider.GetComponentInParent<TrowelManiacHealth>();
-            if (enemyHealth != null
-                && enemyHealth.CompareTag("Enemy")
-                && damagedEnemies.Add(enemyHealth))
+            if (ItemDamageableUtility.TryGet(
+                    overlappingCollider,
+                    out IItemDamageable damageable,
+                    out Component damageableComponent)
+                && damageable.IsAlive
+                && damagedEnemies.Add(damageableComponent))
             {
-                enemyHealth.TakeDamage(attackDamage, transform.position);
+                damageable.TakeItemDamage(attackDamage, transform.position);
+                if (damageable.IsAlive && itemSystem != null)
+                {
+                    itemSystem.ApplyFireDamage(damageableComponent);
+                }
             }
         }
 

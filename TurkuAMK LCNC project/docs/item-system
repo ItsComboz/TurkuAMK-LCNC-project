@@ -1,0 +1,23 @@
+Asked AI to generate an Item System that can be used to give player character different kinds of boosts.
+    Output: System is not functionin as expected. Items can be picked up, but no stat changes or other things are being applied correctly.
+
+Aske AI to fix DMG increase not applying.
+    Output: AI fixed this feature without a problem and now it works.
+
+Asked AI to fix projectile addition items not working at all.
+    Output: AI fixed this feature without a problem and now it works.
+
+Asked AI to add item to deal fire DMG on hit to enemyes and to make sure it can be applied to enemyes and deal DMG
+    Output: Fire DMG system that is functional and adjustable, but dosen't apply from projectile hits.
+
+Asked AI to fix projectiles not applying Burn effects.
+    Output: Fire DMG now applies correctly.
+
+Asked AI to make items be able to have multiple effects, and not just one at a time.
+    Output: Items can now have multiple different effects.
+
+Asked AI to fix projectile weapons completly over riding normal attacks, when those where expected as additional effects. 
+    Output: Now Projectiles work as addition, and not over rides. Projectile cooldown dose not follow normal attacks Cooldown currently. 
+
+Asked AI to fix projectiles not following normal Attacks cooldowns.
+    Output: 

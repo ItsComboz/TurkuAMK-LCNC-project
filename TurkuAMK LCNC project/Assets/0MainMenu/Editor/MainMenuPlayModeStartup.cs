@@ -8,6 +8,6 @@ public static class MainMenuPlayModeStartup
     static MainMenuPlayModeStartup()
     {
         EditorSceneManager.playModeStartScene =
-            AssetDatabase.LoadAssetAtPath<SceneAsset>(GameFlow.MainMenuScenePath);
+        AssetDatabase.LoadAssetAtPath<SceneAsset>(GameFlow.MainMenuScenePath);
     }
 }

@@ -4,7 +4,7 @@ using UnityEngine.Scripting.APIUpdating;
 
 [MovedFrom(true, null, null, "EnemyHealth")]
 [DisallowMultipleComponent]
-public sealed class TrowelManiacHealth : MonoBehaviour
+public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 100;
@@ -14,6 +14,7 @@ public sealed class TrowelManiacHealth : MonoBehaviour
     [SerializeField] private Color damageFlashColor = new Color(1, .35f, .25f, 1);
 
     public int CurrentHealth { get; private set; }
+    public bool IsAlive => CurrentHealth > 0;
     private TrowelManiacMovement movement;
     private TrowelManiacAttack attack;
     private SpriteRenderer[] sprites;
@@ -31,6 +32,8 @@ public sealed class TrowelManiacHealth : MonoBehaviour
     }
 
     public void TakeDamage(int damage) => TakeDamage(damage, transform.position);
+
+    public void TakeItemDamage(int damage, Vector2 hitOrigin) => TakeDamage(damage, hitOrigin);
 
     public void TakeDamage(int damage, Vector2 hitOrigin)
     {
