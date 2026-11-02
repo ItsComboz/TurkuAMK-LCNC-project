@@ -297,6 +297,20 @@
   <img src="./SpriteFrames/Death/South/Seventh.png" width="128" />
 </p>
 
+### Death south-west
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthWest/First.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthWest/Second.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthWest/Third.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthWest/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthWest/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthWest/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthWest/Seventh.png" width="128" />
+  <img src="./SpriteFrames/Death/SouthWest/Seventh.png" width="128" />
+</p>
+
 ### Death west
 
 <p align="center">
