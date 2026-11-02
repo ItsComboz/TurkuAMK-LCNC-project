@@ -28,3 +28,8 @@
 - Use ChatGPT to find horse death sound effect.
 
 - Integrate death sound and animations using Codex.
+
+# 02-11-2026
+
+Asked AI to fix player attack check prefab being placed incorrectly from incorrect player location. 
+    Output: Feature was fixed and now works properly in all 4 directions of attack

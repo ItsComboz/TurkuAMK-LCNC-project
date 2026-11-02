@@ -1,0 +1,46 @@
+using UnityEngine;
+
+[DisallowMultipleComponent]
+public sealed class ItemPedestal : MonoBehaviour
+{
+    [SerializeField] private ItemPoolDefinition itemPool;
+    [SerializeField] private Vector3 itemLocalOffset = new Vector3(0f, 0.65f, 0f);
+    [SerializeField, Min(0f)] private float itemBobHeight = 0.1f;
+    [SerializeField, Min(0f)] private float itemBobFrequency = 1f;
+
+    private Transform spawnedItem;
+    private Vector3 spawnedItemBaseLocalPosition;
+
+    private void Awake()
+    {
+        if (itemPool == null)
+        {
+            Debug.LogError("Assign an item pool to this pedestal.", this);
+            return;
+        }
+
+        if (!ItemPoolRunState.TryRoll(itemPool, out GameObject itemPrefab))
+        {
+            return;
+        }
+
+        spawnedItem = Instantiate(
+            itemPrefab,
+            transform.TransformPoint(itemLocalOffset),
+            transform.rotation,
+            transform).transform;
+        spawnedItemBaseLocalPosition = spawnedItem.localPosition;
+    }
+
+    private void Update()
+    {
+        if (spawnedItem == null || itemBobHeight <= 0f || itemBobFrequency <= 0f)
+        {
+            return;
+        }
+
+        Vector3 localPosition = spawnedItemBaseLocalPosition;
+        localPosition.y += Mathf.Sin(Time.time * itemBobFrequency * Mathf.PI * 2f) * itemBobHeight;
+        spawnedItem.localPosition = localPosition;
+    }
+}

@@ -16,6 +16,7 @@ public sealed class PlayerAnimator : MonoBehaviour
     private PlayerMovement movement;
     private PlayerAttack attack;
     private Vector2 facing;
+    public Vector2 FacingDirection => facing;
     private Texture lastTexture;
     private MaterialPropertyBlock spriteProperties;
     private static readonly int MoveX = Animator.StringToHash("MoveX");

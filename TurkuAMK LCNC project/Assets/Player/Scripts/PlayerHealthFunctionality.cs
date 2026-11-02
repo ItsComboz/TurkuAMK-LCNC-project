@@ -3,13 +3,19 @@ using UnityEngine;
 
 public class PlayerHealthFunctionality : MonoBehaviour
 {
-    [SerializeField, Min(1)] private int maxHealth = 100;
+    [SerializeField, Min(1f)] private float maxHealth = 100f;
+    [SerializeField] private float currentHealth;
     [SerializeField, Min(0f)] private float damageCooldown = 1f;
     [SerializeField, Min(0f)] private float redFlashDuration = 0.2f;
 
+<<<<<<< HEAD
     public int CurrentHealth { get; private set; }
     public int MaxHealth => Mathf.Max(1, maxHealth);
     public float NormalizedHealth => Mathf.Clamp01((float)CurrentHealth / MaxHealth);
+=======
+    public float CurrentHealth => currentHealth;
+    public float MaxHealth => maxHealth;
+>>>>>>> Item-System
 
     private SpriteRenderer[] spriteRenderers;
     private Color[] originalSpriteColors;
@@ -18,7 +24,8 @@ public class PlayerHealthFunctionality : MonoBehaviour
 
     private void Awake()
     {
-        CurrentHealth = Mathf.Max(1, maxHealth);
+        maxHealth = Mathf.Max(1f, maxHealth);
+        currentHealth = maxHealth;
 
         spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
         originalSpriteColors = new Color[spriteRenderers.Length];
@@ -28,19 +35,52 @@ public class PlayerHealthFunctionality : MonoBehaviour
         }
     }
 
+    public bool IncreaseMaxHealth(float amount, bool healAddedHealth)
+    {
+        float updatedMaxHealth = maxHealth + amount;
+        if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)
+            || float.IsInfinity(updatedMaxHealth))
+        {
+            Debug.LogError("Max health increase must be positive and finite.", this);
+            return false;
+        }
+
+        maxHealth = updatedMaxHealth;
+        if (healAddedHealth)
+        {
+            currentHealth += amount;
+        }
+
+        return true;
+    }
+
+    public void Heal(float amount)
+    {
+        if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount))
+        {
+            Debug.LogError("Healing amount must be positive and finite.", this);
+            return;
+        }
+
+        if (currentHealth > 0)
+        {
+            currentHealth += Mathf.Min(amount, maxHealth - currentHealth);
+        }
+    }
+
     public void TakeDamage(int damage)
     {
-        if (damage <= 0 || CurrentHealth <= 0 || Time.time < nextDamageTime)
+        if (damage <= 0 || currentHealth <= 0 || Time.time < nextDamageTime)
         {
             return;
         }
 
         nextDamageTime = Time.time + damageCooldown;
-        CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
-        Debug.Log("Player health: " + CurrentHealth, this);
+        currentHealth = Mathf.Max(0, currentHealth - damage);
+        Debug.Log("Player health: " + currentHealth, this);
         FlashRed();
 
-        if (CurrentHealth == 0)
+        if (currentHealth == 0)
         {
             Die();
         }

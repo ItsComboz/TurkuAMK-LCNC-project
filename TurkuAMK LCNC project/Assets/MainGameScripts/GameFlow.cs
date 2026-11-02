@@ -4,7 +4,7 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class GameFlow : MonoBehaviour
 {
-    public const string MainMenuScenePath = "Assets/Scenes/MainMenu.unity";
+    public const string MainMenuScenePath = "Assets/Scenes/ItemsSetup.unity";
     public const string FirstStageScenePath = "Assets/Scenes/MapScenes/Stage1.unity";
 
     [SerializeField] private string singlePlayerScene = FirstStageScenePath;
@@ -26,5 +26,9 @@ public sealed class GameFlow : MonoBehaviour
         loading = true;
         Time.timeScale = 1;
         loading = SceneTransition.LoadScene(singlePlayerScene, transitionBlurShader, blurDuration, dissolveDuration);
+        if (loading)
+        {
+            ItemPoolRunState.BeginNewRun();
+        }
     }
 }

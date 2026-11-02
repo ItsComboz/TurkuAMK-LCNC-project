@@ -4,7 +4,7 @@ using UnityEngine.Scripting.APIUpdating;
 
 [MovedFrom(true, null, null, "EnemyHealth")]
 [DisallowMultipleComponent]
-public sealed class TrowelManiacHealth : MonoBehaviour
+public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 100;
@@ -17,6 +17,7 @@ public sealed class TrowelManiacHealth : MonoBehaviour
     [SerializeField, Min(.01f)] private float corpseFadeDuration = .5f;
 
     public int CurrentHealth { get; private set; }
+    public bool IsAlive => CurrentHealth > 0;
     private TrowelManiacMovement movement;
     private TrowelManiacAttack attack;
     private TrowelManiacAnimator spriteAnimator;
@@ -37,24 +38,35 @@ public sealed class TrowelManiacHealth : MonoBehaviour
 
     public void TakeDamage(int damage) => TakeDamage(damage, transform.position);
 
-    public void TakeDamage(int damage, Vector2 hitOrigin)
+    public int TakeItemDamage(int damage, Vector2 hitOrigin) => ApplyDamage(damage, hitOrigin);
+
+    public void TakeDamage(int damage, Vector2 hitOrigin) => ApplyDamage(damage, hitOrigin);
+
+    private int ApplyDamage(int damage, Vector2 hitOrigin)
     {
-        if (damage <= 0 || CurrentHealth <= 0) return;
-        CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
+        if (damage <= 0 || CurrentHealth <= 0) return 0;
+        int damageDealt = Mathf.Min(CurrentHealth, damage);
+        CurrentHealth -= damageDealt;
         if (CurrentHealth == 0)
         {
             if (flashRoutine != null) StopCoroutine(flashRoutine);
             for (int i=0;i<sprites.Length;i++) if (sprites[i]) sprites[i].color = colors[i];
             if (attack) attack.enabled = false;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
+<<<<<<< HEAD
             if (movement) movement.BeginDeath((Vector2)transform.position-hitOrigin,knockbackOnHit);
             float animationDuration = spriteAnimator ? spriteAnimator.BeginDeath() : 0;
             StartCoroutine(RemoveCorpse(animationDuration));
             return;
+=======
+            Destroy(gameObject);
+            return damageDealt;
+>>>>>>> Item-System
         }
         if (knockbackOnHit && movement) movement.Knockback((Vector2)transform.position - hitOrigin);
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(Flash());
+        return damageDealt;
     }
 
     private IEnumerator RemoveCorpse(float animationDuration)
