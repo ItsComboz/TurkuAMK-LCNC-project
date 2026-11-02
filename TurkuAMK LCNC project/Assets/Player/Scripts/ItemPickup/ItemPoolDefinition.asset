@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c46040e5a5034504b00b8a050e990520, type: 3}
+  m_Name: ItemPoolDefinition
+  m_EditorClassIdentifier: Assembly-CSharp::ItemPoolDefinition
+  commonDropRatePercent: 34
+  rareDropRatePercent: 34.3
+  legendaryDropRatePercent: 34.8
+  commonItems:
+  - {fileID: 110000, guid: 1074e5b7cd904eec8e9ae9e31abe34e5, type: 3}
+  rareItems:
+  - {fileID: 120000, guid: 202cf6acfe3b4ebc9e79588af3275781, type: 3}
+  legendaryItems:
+  - {fileID: 130000, guid: 1d96da745c9b4b1f98f119b45f48c570, type: 3}
+  defaultItem: {fileID: 110000, guid: 1074e5b7cd904eec8e9ae9e31abe34e5, type: 3}

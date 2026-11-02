@@ -19,6 +19,7 @@ public class ItemSystem : MonoBehaviour
     private float poisonTickInterval;
     private float poisonEffectDuration;
     private ParticleSystem poisonEffectParticles;
+    private float lifeStealPercent;
 
     public bool HasProjectileWeapon => projectilePrefab != null;
 
@@ -32,18 +33,26 @@ public class ItemSystem : MonoBehaviour
     public bool ApplyStatBoosts(
         int damageBonus,
         float movementSpeedBonus,
-        int maxHealthBonus,
+        float maxHealthBonus,
         bool healAddedHealth,
-        int healingBonus)
+        float healingBonus,
+        float lifeStealPercentBonus)
     {
         if (damageBonus <= 0
             || movementSpeedBonus <= 0f
             || float.IsNaN(movementSpeedBonus)
             || float.IsInfinity(movementSpeedBonus)
-            || maxHealthBonus <= 0
-            || healingBonus < 0)
+            || maxHealthBonus <= 0f
+            || float.IsNaN(maxHealthBonus)
+            || float.IsInfinity(maxHealthBonus)
+            || healingBonus < 0f
+            || float.IsNaN(healingBonus)
+            || float.IsInfinity(healingBonus)
+            || lifeStealPercentBonus < 0f
+            || float.IsNaN(lifeStealPercentBonus)
+            || float.IsInfinity(lifeStealPercentBonus))
         {
-            Debug.LogError("Stat boosts require positive damage, movement speed, and max health bonuses; healing cannot be negative.", this);
+            Debug.LogError("Stat boosts require positive damage, movement speed, and max health bonuses; healing and LifeSteal percent must be non-negative.", this);
             return false;
         }
 
@@ -54,11 +63,15 @@ public class ItemSystem : MonoBehaviour
         }
 
         float updatedMoveSpeed = movement.moveSpeed + movementSpeedBonus;
+        float updatedMaxHealth = health.MaxHealth + maxHealthBonus;
+        float updatedLifeStealPercent = lifeStealPercent + lifeStealPercentBonus;
         if (attack.AttackDamage > int.MaxValue - damageBonus
             || movement.moveSpeed < 0f
             || float.IsNaN(updatedMoveSpeed)
             || float.IsInfinity(updatedMoveSpeed)
-            || health.MaxHealth > int.MaxValue - maxHealthBonus)
+            || float.IsInfinity(updatedMaxHealth)
+            || float.IsNaN(updatedLifeStealPercent)
+            || float.IsInfinity(updatedLifeStealPercent))
         {
             Debug.LogError("Stat boost values exceed the supported player stat limits.", this);
             return false;
@@ -72,7 +85,19 @@ public class ItemSystem : MonoBehaviour
             health.Heal(healingBonus);
         }
 
+        lifeStealPercent = updatedLifeStealPercent;
+
         return true;
+    }
+
+    public void RegisterDamageDealt(int damage)
+    {
+        if (damage <= 0 || lifeStealPercent <= 0f || health == null)
+        {
+            return;
+        }
+
+        health.Heal(damage * (lifeStealPercent / 100f));
     }
 
     public bool EquipProjectileWeapon(
@@ -118,7 +143,13 @@ public class ItemSystem : MonoBehaviour
             return false;
         }
 
-        fireDamagePerTick = damagePerTick;
+        if (fireDamagePerTick > int.MaxValue - damagePerTick)
+        {
+            Debug.LogError("Combined fire damage per tick cannot exceed the integer limit.", this);
+            return false;
+        }
+
+        fireDamagePerTick += damagePerTick;
         fireTickInterval = tickInterval;
         fireEffectDuration = effectDuration;
         fireEffectParticles = particles;
@@ -137,7 +168,8 @@ public class ItemSystem : MonoBehaviour
             fireDamagePerTick,
             fireTickInterval,
             fireEffectDuration,
-            fireEffectParticles);
+            fireEffectParticles,
+            this);
     }
 
     public bool EquipPoisonDamage(
@@ -152,7 +184,13 @@ public class ItemSystem : MonoBehaviour
             return false;
         }
 
-        poisonDamagePerTick = damagePerTick;
+        if (poisonDamagePerTick > int.MaxValue - damagePerTick)
+        {
+            Debug.LogError("Combined poison damage per tick cannot exceed the integer limit.", this);
+            return false;
+        }
+
+        poisonDamagePerTick += damagePerTick;
         poisonTickInterval = tickInterval;
         poisonEffectDuration = effectDuration;
         poisonEffectParticles = particles;
@@ -171,7 +209,8 @@ public class ItemSystem : MonoBehaviour
             poisonDamagePerTick,
             poisonTickInterval,
             poisonEffectDuration,
-            poisonEffectParticles);
+            poisonEffectParticles,
+            this);
     }
 
     public bool TryFireProjectile(Vector2 direction)
@@ -211,7 +250,8 @@ public class ItemSystem : MonoBehaviour
             poisonDamagePerTick,
             poisonTickInterval,
             poisonEffectDuration,
-            poisonEffectParticles);
+            poisonEffectParticles,
+            this);
         return true;
     }
 

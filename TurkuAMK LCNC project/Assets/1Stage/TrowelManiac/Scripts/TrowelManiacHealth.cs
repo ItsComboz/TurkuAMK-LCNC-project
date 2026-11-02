@@ -33,23 +33,27 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
 
     public void TakeDamage(int damage) => TakeDamage(damage, transform.position);
 
-    public void TakeItemDamage(int damage, Vector2 hitOrigin) => TakeDamage(damage, hitOrigin);
+    public int TakeItemDamage(int damage, Vector2 hitOrigin) => ApplyDamage(damage, hitOrigin);
 
-    public void TakeDamage(int damage, Vector2 hitOrigin)
+    public void TakeDamage(int damage, Vector2 hitOrigin) => ApplyDamage(damage, hitOrigin);
+
+    private int ApplyDamage(int damage, Vector2 hitOrigin)
     {
-        if (damage <= 0 || CurrentHealth <= 0) return;
-        CurrentHealth = Mathf.Max(0, CurrentHealth - damage);
+        if (damage <= 0 || CurrentHealth <= 0) return 0;
+        int damageDealt = Mathf.Min(CurrentHealth, damage);
+        CurrentHealth -= damageDealt;
         if (CurrentHealth == 0)
         {
             if (attack) attack.enabled = false;
             if (movement) movement.enabled = false;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
             Destroy(gameObject);
-            return;
+            return damageDealt;
         }
         if (knockbackOnHit && movement) movement.Knockback((Vector2)transform.position - hitOrigin);
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(Flash());
+        return damageDealt;
     }
 
     private IEnumerator Flash()

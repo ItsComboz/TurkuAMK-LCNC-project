@@ -142,6 +142,7 @@ MonoBehaviour:
   maxHealthBonus: 25
   healAddedMaxHealth: 1
   healingBonus: 0
+  lifeStealPercent: 0
   projectilePrefab: {fileID: 0}
   projectileDamage: 20
   projectileSpeed: 8

@@ -119,7 +119,12 @@ public class PlayerAttack : MonoBehaviour
                 && damageable.IsAlive
                 && damagedEnemies.Add(damageableComponent))
             {
-                damageable.TakeItemDamage(attackDamage, attackOrigin);
+                int damageDealt = damageable.TakeItemDamage(attackDamage, attackOrigin);
+                if (itemSystem != null)
+                {
+                    itemSystem.RegisterDamageDealt(damageDealt);
+                }
+
                 if (damageable.IsAlive && itemSystem != null)
                 {
                     itemSystem.ApplyFireDamage(damageableComponent);

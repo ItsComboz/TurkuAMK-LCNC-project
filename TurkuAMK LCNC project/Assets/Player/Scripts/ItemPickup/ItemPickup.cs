@@ -18,9 +18,11 @@ public sealed class ItemPickup : MonoBehaviour
     [SerializeField] private ItemEffectType effects = ItemEffectType.StatBoost;
     [SerializeField, Min(1)] private int damageBonus = 5;
     [SerializeField, Min(0.01f)] private float movementSpeedBonus = 1f;
-    [SerializeField, Min(1)] private int maxHealthBonus = 25;
+    [SerializeField, Min(1f)] private float maxHealthBonus = 25f;
     [SerializeField] private bool healAddedMaxHealth = true;
-    [SerializeField, Min(0)] private int healingBonus;
+    [SerializeField, Min(0f)] private float healingBonus;
+    [SerializeField, Min(0f), Tooltip("LifeSteal percentage of damage dealt. LifeSteal pickups add their percentages together.")]
+    private float lifeStealPercent;
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField, Min(1)] private int projectileDamage = 20;
     [SerializeField, Min(0.1f)] private float projectileSpeed = 8f;
@@ -176,7 +178,10 @@ public sealed class ItemPickup : MonoBehaviour
             && !float.IsNaN(movementSpeedBonus)
             && !float.IsInfinity(movementSpeedBonus)
             && maxHealthBonus > 0
-            && healingBonus >= 0;
+            && healingBonus >= 0
+            && lifeStealPercent >= 0f
+            && !float.IsNaN(lifeStealPercent)
+            && !float.IsInfinity(lifeStealPercent);
     }
 
     private bool ApplyStatBoost(ItemSystem itemSystem)
@@ -186,6 +191,7 @@ public sealed class ItemPickup : MonoBehaviour
             movementSpeedBonus,
             maxHealthBonus,
             healAddedMaxHealth,
-            healingBonus);
+            healingBonus,
+            lifeStealPercent);
     }
 }

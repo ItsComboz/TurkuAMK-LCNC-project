@@ -22,6 +22,7 @@ public sealed class ItemProjectile : MonoBehaviour
     private float poisonTickInterval;
     private float poisonEffectDuration;
     private ParticleSystem poisonEffectParticles;
+    private ItemSystem owner;
 
     private void Awake()
     {
@@ -63,7 +64,8 @@ public sealed class ItemProjectile : MonoBehaviour
         int poisonDamage,
         float poisonInterval,
         float poisonDuration,
-        ParticleSystem poisonParticles)
+        ParticleSystem poisonParticles,
+        ItemSystem projectileOwner)
     {
         if (travelDirection.sqrMagnitude < 0.0001f
             || projectileDamage <= 0
@@ -89,6 +91,7 @@ public sealed class ItemProjectile : MonoBehaviour
         poisonTickInterval = poisonInterval;
         poisonEffectDuration = poisonDuration;
         poisonEffectParticles = poisonParticles;
+        owner = projectileOwner;
     }
 
     private void FixedUpdate()
@@ -119,7 +122,12 @@ public sealed class ItemProjectile : MonoBehaviour
             && damageable.IsAlive)
         {
             hasHit = true;
-            damageable.TakeItemDamage(damage, transform.position);
+            int damageDealt = damageable.TakeItemDamage(damage, transform.position);
+            if (owner != null)
+            {
+                owner.RegisterDamageDealt(damageDealt);
+            }
+
             if (damageable.IsAlive && fireDamagePerTick > 0)
             {
                 FireDamageEffect.TryApply(
@@ -127,7 +135,8 @@ public sealed class ItemProjectile : MonoBehaviour
                     fireDamagePerTick,
                     fireTickInterval,
                     fireEffectDuration,
-                    fireEffectParticles);
+                    fireEffectParticles,
+                    owner);
             }
 
             if (damageable.IsAlive && poisonDamagePerTick > 0)
@@ -137,7 +146,8 @@ public sealed class ItemProjectile : MonoBehaviour
                     poisonDamagePerTick,
                     poisonTickInterval,
                     poisonEffectDuration,
-                    poisonEffectParticles);
+                    poisonEffectParticles,
+                    owner);
             }
 
             Destroy(gameObject);

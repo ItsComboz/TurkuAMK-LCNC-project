@@ -155,9 +155,10 @@ MonoBehaviour:
   effects: 3
   damageBonus: 5
   movementSpeedBonus: 10
-  maxHealthBonus: 25
-  healAddedMaxHealth: 1
+  maxHealthBonus: 1000
+  healAddedMaxHealth: 0
   healingBonus: 0
+  lifeStealPercent: 100
   projectilePrefab: {fileID: 100000, guid: 30d0a6ff7f0a432e987ab9f3b2b7c573, type: 3}
   projectileDamage: 20
   projectileSpeed: 8

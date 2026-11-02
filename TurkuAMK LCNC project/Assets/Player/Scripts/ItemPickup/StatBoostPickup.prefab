@@ -154,14 +154,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
   effects: 1
   damageBonus: 5
-  movementSpeedBonus: 1
+  movementSpeedBonus: 100
   maxHealthBonus: 25
   healAddedMaxHealth: 1
   healingBonus: 0
+  lifeStealPercent: 0
   projectilePrefab: {fileID: 0}
   projectileDamage: 20
   projectileSpeed: 8
   projectileDuration: 15
+  fireDamagePerTick: 5
+  fireTickInterval: 0.5
+  fireEffectDuration: 3
+  fireEffectParticles: {fileID: 0}
   poisonDamagePerTick: 5
   poisonTickInterval: 0.5
   poisonEffectDuration: 3

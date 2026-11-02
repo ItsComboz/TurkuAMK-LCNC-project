@@ -12,13 +12,15 @@ public sealed class PoisonDamageEffect : MonoBehaviour
     private ParticleSystem particlePrefab;
     private ParticleSystem activeParticles;
     private Coroutine effectRoutine;
+    private ItemSystem damageOwner;
 
     public static bool TryApply(
         Component targetComponent,
         int damage,
         float interval,
         float effectDuration,
-        ParticleSystem particles)
+        ParticleSystem particles,
+        ItemSystem owner)
     {
         if (targetComponent == null
             || !(targetComponent is IItemDamageable damageable)
@@ -36,7 +38,7 @@ public sealed class PoisonDamageEffect : MonoBehaviour
             effect = targetComponent.gameObject.AddComponent<PoisonDamageEffect>();
         }
 
-        effect.StartEffect(damageable, targetComponent, damage, interval, effectDuration, particles);
+        effect.StartEffect(damageable, targetComponent, damage, interval, effectDuration, particles, owner);
         return true;
     }
 
@@ -46,7 +48,8 @@ public sealed class PoisonDamageEffect : MonoBehaviour
         int damage,
         float interval,
         float effectDuration,
-        ParticleSystem particles)
+        ParticleSystem particles,
+        ItemSystem owner)
     {
         if (effectRoutine != null)
         {
@@ -60,6 +63,7 @@ public sealed class PoisonDamageEffect : MonoBehaviour
         tickInterval = interval;
         duration = effectDuration;
         particlePrefab = particles;
+        damageOwner = owner;
 
         if (particlePrefab != null)
         {
@@ -90,7 +94,11 @@ public sealed class PoisonDamageEffect : MonoBehaviour
                 break;
             }
 
-            target.TakeItemDamage(damagePerTick, transform.position);
+            int damageDealt = target.TakeItemDamage(damagePerTick, transform.position);
+            if (damageOwner != null)
+            {
+                damageOwner.RegisterDamageDealt(damageDealt);
+            }
         }
 
         float remainingDuration = duration - elapsed;

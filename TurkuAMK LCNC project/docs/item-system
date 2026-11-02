@@ -36,3 +36,29 @@ Asked AI to add more options to healing players with items.
 Asked AI to add PoisonDMG and let Fire stack with poison. But stop eather of these effects from stacking on top of itself.
     Output: AI added this features and it works as intended
 
+Asked AI to make fire/poison DMG stack on it self as adding dmg count. 1 count of Fire DMG deals 5 dmg, add 2nd fire item that add's 5 fire DMG. Now you would deal 10 fire DMG
+    Output: AI added this feature and it works as inteded with Poison and Fire independently.
+
+Asked AI to add Lifesteal feature with 2 variables that can be changed and prefab to play particle when player gains HP from LifeSteal. Gaining more than 1 lifesteal item adds heal count together.
+    Output: Lifesteal works as intended and dosen't let you over heal.
+
+
+Big promt for item pedestal creation: 
+    We need a system for item pedestals. Item pedestal will be a prefab that spawns another item randomly from a pool of items. Pool of items should be a prefab list that is set in Unity Editor.
+
+    "New Run" / "Run" = New game
+
+    We are making a game where you play "Runs" and during one run you should only be able to see each item once regardless if you pick up the item or not. 
+
+    When pools of items is out of items there should be item defined that the game defaults to. This item can be seen multiple times if need be. 
+
+    We want 3 tiers of items that have theyr own rarity and adjustable drop rate in %'s.
+
+    Common, Rare, Legendary. Each of these should have its own item pool.
+
+    First roll for rarity of the item based of Drop rate %'s I mensioned earlyer, then choose a random item not already shown in the item pool. If no item is viable in that itempool, choose another item pool. If non have items that can be shown, spawn default item mensioned earlyer. 
+
+    Itempools need to reset each time new run has been started. Moving to a new stage shouldn't reset the itempool, only new run. Items need to be rolled for and spawned when ItemPedestal is created. 
+
+    Create prefab(s) and scripts as needed for this feature
+        Output: Functional item pedestal scrip with adjustable item pool including drop rates etc. 

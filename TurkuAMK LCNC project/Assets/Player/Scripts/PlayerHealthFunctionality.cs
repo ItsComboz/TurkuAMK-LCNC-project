@@ -3,13 +3,13 @@ using UnityEngine;
 
 public class PlayerHealthFunctionality : MonoBehaviour
 {
-    [SerializeField, Min(1)] private int maxHealth = 100;
-    [SerializeField] private int currentHealth;
+    [SerializeField, Min(1f)] private float maxHealth = 100f;
+    [SerializeField] private float currentHealth;
     [SerializeField, Min(0f)] private float damageCooldown = 1f;
     [SerializeField, Min(0f)] private float redFlashDuration = 0.2f;
 
-    public int CurrentHealth => currentHealth;
-    public int MaxHealth => maxHealth;
+    public float CurrentHealth => currentHealth;
+    public float MaxHealth => maxHealth;
 
     private SpriteRenderer[] spriteRenderers;
     private Color[] originalSpriteColors;
@@ -18,7 +18,7 @@ public class PlayerHealthFunctionality : MonoBehaviour
 
     private void Awake()
     {
-        maxHealth = Mathf.Max(1, maxHealth);
+        maxHealth = Mathf.Max(1f, maxHealth);
         currentHealth = maxHealth;
 
         spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
@@ -29,15 +29,17 @@ public class PlayerHealthFunctionality : MonoBehaviour
         }
     }
 
-    public bool IncreaseMaxHealth(int amount, bool healAddedHealth)
+    public bool IncreaseMaxHealth(float amount, bool healAddedHealth)
     {
-        if (amount <= 0 || maxHealth > int.MaxValue - amount)
+        float updatedMaxHealth = maxHealth + amount;
+        if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)
+            || float.IsInfinity(updatedMaxHealth))
         {
-            Debug.LogError("Max health increase must be positive and cannot exceed the integer limit.", this);
+            Debug.LogError("Max health increase must be positive and finite.", this);
             return false;
         }
 
-        maxHealth += amount;
+        maxHealth = updatedMaxHealth;
         if (healAddedHealth)
         {
             currentHealth += amount;
@@ -46,11 +48,11 @@ public class PlayerHealthFunctionality : MonoBehaviour
         return true;
     }
 
-    public void Heal(int amount)
+    public void Heal(float amount)
     {
-        if (amount <= 0)
+        if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount))
         {
-            Debug.LogError("Healing amount must be positive.", this);
+            Debug.LogError("Healing amount must be positive and finite.", this);
             return;
         }
 

@@ -26,5 +26,9 @@ public sealed class GameFlow : MonoBehaviour
         loading = true;
         Time.timeScale = 1;
         loading = SceneTransition.LoadScene(singlePlayerScene, transitionBlurShader, blurDuration, dissolveDuration);
+        if (loading)
+        {
+            ItemPoolRunState.BeginNewRun();
+        }
     }
 }
