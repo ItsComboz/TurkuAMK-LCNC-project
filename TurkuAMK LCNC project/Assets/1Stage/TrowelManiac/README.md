@@ -281,3 +281,59 @@
   <img src="./Experiments/UnifiedFrames_v1/Walk/SouthEast/RightFirst.png" width="128" />
   <img src="./Experiments/UnifiedFrames_v1/Default/SouthEast.png" width="128" />
 </p>
+
+
+### Death south
+
+<p align="center">
+  <img src="./SpriteFrames/Default/South.png" width="128" />
+  <img src="./SpriteFrames/Death/South/First.png" width="128" />
+  <img src="./SpriteFrames/Death/South/Second.png" width="128" />
+  <img src="./SpriteFrames/Death/South/Third.png" width="128" />
+  <img src="./SpriteFrames/Death/South/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Death/South/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Death/South/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Death/South/Seventh.png" width="128" />
+</p>
+
+### Death west
+
+<p align="center">
+  <img src="./SpriteFrames/Default/West.png" width="128" />
+  <img src="./SpriteFrames/Death/West/First.png" width="128" />
+  <img src="./SpriteFrames/Death/West/Second.png" width="128" />
+  <img src="./SpriteFrames/Death/West/Third.png" width="128" />
+  <img src="./SpriteFrames/Death/West/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Death/West/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Death/West/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Death/West/Seventh.png" width="128" />
+</p>
+
+
+### Death north
+
+<p align="center">
+  <img src="./SpriteFrames/Default/North.png" width="128" />
+  <img src="./SpriteFrames/Death/North/First.png" width="128" />
+  <img src="./SpriteFrames/Death/North/Second.png" width="128" />
+  <img src="./SpriteFrames/Death/North/Third.png" width="128" />
+  <img src="./SpriteFrames/Death/North/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Death/North/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Death/North/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Death/North/Seventh.png" width="128" />
+</p>
+
+### Death east
+
+<p align="center">
+  <img src="./SpriteFrames/Default/East.png" width="128" />
+  <img src="./SpriteFrames/Death/East/First.png" width="128" />
+  <img src="./SpriteFrames/Death/East/Second.png" width="128" />
+  <img src="./SpriteFrames/Death/East/Third.png" width="128" />
+  <img src="./SpriteFrames/Death/East/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Death/East/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Death/East/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Death/East/Seventh.png" width="128" />
+</p>
+
+
