@@ -311,6 +311,19 @@
   <img src="./SpriteFrames/Death/West/Seventh.png" width="128" />
 </p>
 
+### Death north-west
+
+<p align="center">
+  <img src="./SpriteFrames/Default/NorthWest.png" width="128" />
+  <img src="./SpriteFrames/Death/NorthWest/First.png" width="128" />
+  <img src="./SpriteFrames/Death/NorthWest/Second.png" width="128" />
+  <img src="./SpriteFrames/Death/NorthWest/Third.png" width="128" />
+  <img src="./SpriteFrames/Death/NorthWest/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Death/NorthWest/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Death/NorthWest/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Death/NorthWest/Seventh.png" width="128" />
+  <img src="./SpriteFrames/Death/NorthWest/Seventh.png" width="128" />
+</p>
 
 ### Death north
 
@@ -350,6 +363,7 @@
   <img src="./SpriteFrames/Death/East/Fourth.png" width="128" />
   <img src="./SpriteFrames/Death/East/Fifth.png" width="128" />
   <img src="./SpriteFrames/Death/East/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Death/East/Seventh.png" width="128" />
   <img src="./SpriteFrames/Death/East/Seventh.png" width="128" />
 </p>
 
