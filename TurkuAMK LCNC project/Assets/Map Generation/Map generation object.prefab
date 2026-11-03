@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6150925509833667813
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 319370258011229237}
+  - component: {fileID: 1562963113545837087}
+  m_Layer: 0
+  m_Name: Map generation object
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &319370258011229237
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6150925509833667813}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8736225219036638407}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1562963113545837087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6150925509833667813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07f847f2c47171348ae664d6b696ab94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mapgenerationlogic
+  mapSize: 10
+  tileSpacing: 11.25
+  playerToCenter: {fileID: 8736225219036638407}
+  centerTiles:
+  - {fileID: 3998684440839811598, guid: 7294d7daee1f4804aa8c41de6632ce21, type: 3}
+  - {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
+  northTiles:
+  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  eastTiles:
+  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  southTiles:
+  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  westTiles:
+  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  northEastCornerTiles:
+  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  southEastCornerTiles:
+  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  southWestCornerTiles:
+  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  northWestCornerTiles:
+  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  specialTiles:
+  - {fileID: 365277882547375133, guid: d86a6acacb2c2bb4e9151b545844de40, type: 3}
+  - {fileID: 1608274887272952705, guid: 19471aa4f9e3b394983fe11ad369f749, type: 3}
+  maximumSpecialTiles: 0
+  enemyPrefabs:
+  - {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+  enemiesPerTileGroup: 1
+  tilesPerEnemyGroup: 10
+--- !u!1 &6416027867136259237
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8736225219036638407}
+  m_Layer: 0
+  m_Name: Center Object
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8736225219036638407
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6416027867136259237}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 319370258011229237}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

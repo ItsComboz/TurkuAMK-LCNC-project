@@ -1,12 +1,25 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
+    public float moveSpeed = 5f;
 
-public float moveSpeed = 5f;
+    private Rigidbody2D body;
+    private readonly RaycastHit2D[] movementHits = new RaycastHit2D[32];
+    private ContactFilter2D movementFilter;
 
-    void FixedUpdate()
+    private void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+        movementFilter = new ContactFilter2D
+        {
+            useTriggers = false
+        };
+    }
+
+    private void FixedUpdate()
     {
         var keyboard = Keyboard.current;
         if (keyboard == null)
@@ -25,6 +38,28 @@ public float moveSpeed = 5f;
             movement.Normalize();
         }
 
-        transform.position += (Vector3)(movement * moveSpeed * Time.deltaTime);
+        Vector2 movementStep = movement * moveSpeed * Time.fixedDeltaTime;
+        float distance = movementStep.magnitude;
+        if (distance == 0f)
+        {
+            return;
+        }
+
+        int hitCount = body.Cast(
+            movementStep / distance,
+            movementFilter,
+            movementHits,
+            distance);
+
+        float allowedDistance = distance;
+        for (int i = 0; i < hitCount; i++)
+        {
+            if (movementHits[i].distance < allowedDistance)
+            {
+                allowedDistance = Mathf.Max(0f, movementHits[i].distance - 0.01f);
+            }
+        }
+
+        body.MovePosition(body.position + movementStep.normalized * allowedDistance);
     }
 }
