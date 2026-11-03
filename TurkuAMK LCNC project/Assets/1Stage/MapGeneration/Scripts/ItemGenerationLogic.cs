@@ -49,7 +49,7 @@ public sealed class ItemGenerationLogic : MonoBehaviour
         }
 
         var candidates = new List<Vector2Int>();
-        int inset = Mathf.Max(1,borderInsetTiles);
+        int inset = Mathf.Max(map.PlayableInsetTiles, Mathf.Max(1,borderInsetTiles));
         for (int x=inset;x<map.MapSize-inset;x++)
         for (int y=inset;y<map.MapSize-inset;y++)
             if (!unavailableCells[x,y] && !map.IsProtectedCell(x,y)) candidates.Add(new Vector2Int(x,y));

@@ -48,6 +48,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapGenerationLogic
   mapSize: 10
   tileSpacing: 11.25
+  boundaryInsetTiles: 1
   playerSpawnPoint: {fileID: 8736225219036638407}
   spawnInsetTiles: 2
   spawnSafeRadiusTiles: 1
@@ -56,18 +57,34 @@ MonoBehaviour:
   centerTiles:
   - {fileID: 3998684440839811598, guid: 7294d7daee1f4804aa8c41de6632ce21, type: 3}
   - {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
-  northTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
-  eastTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
-  southTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
-  westTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
-  northEastCornerTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
-  southWestCornerTiles:
-  - {fileID: 4828293032950143650, guid: e17e49e052b8a7740a2ba105da7a12b2, type: 3}
+  northTiles: []
+  eastTiles: []
+  southTiles: []
+  westTiles: []
+  northEastCornerTiles: []
+  southWestCornerTiles: []
+  generateBarriers: 1
+  barrierWallSprite: {fileID: -7910127128901405170, guid: b38a75abadff66e43b9a407b2556de11, type: 3}
+  barrierMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  barrierHeightTiles: 0.8
+  barrierSeamOverlapPixels: 3
+  barrierCollisionThicknessTiles: 0.12
+  northBarrierSortingOrder: 20
+  southBarrierSortingOrder: 30000
+  sideBarrierSprite: {fileID: 4918482037015577244, guid: f1620684bcf98c34ab910519d7c8ed98, type: 3}
+  sideBarrierScale: 1
+  sideBarrierCollarBottomPixels: 286
+  sideBarrierCollisionWidthPixels: 172
+  sideBarrierSortingOrder: 30
+  generateForest: 1
+  forestSprite: {fileID: -3512015384158745719, guid: a26a313b19a60d441b032c241dc5e26e, type: 3}
+  forestHeightTiles: 1.25
+  forestOverlapFraction: 0.06
+  forestDepthOverlapFraction: 0.78
+  forestDistanceBehindWallTiles: 0.08
+  forestSidePaddingTiles: 2
+  forestSortingOrder: -10
+  forestBackdropColor: {r: 0.25, g: 0.21, b: 0.13, a: 1}
   reservedAreaSize: 3
   northWestAreaPrefab: {fileID: 0}
   southEastAreaPrefab: {fileID: 0}
@@ -79,6 +96,9 @@ MonoBehaviour:
   - {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
   enemiesPerTileGroup: 1
   tilesPerEnemyGroup: 10
+  enemyBorderInsetTiles: 1
+  enemySpawnClearance: 0.1
+  enemySpawnAttempts: 16
 --- !u!1 &6416027867136259237
 GameObject:
   m_ObjectHideFlags: 0
