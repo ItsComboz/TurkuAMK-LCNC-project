@@ -152,17 +152,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b33db8e93fc4e5e9f46b11a2b9cb98e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
-  effects: 7
+  effects: 2
   damageBonus: 1
-  movementSpeedBonus: 0.01
+  movementSpeedBonus: 1
   maxHealthBonus: 1
-  healAddedMaxHealth: 0
+  healAddedMaxHealth: 1
   healingBonus: 0
   lifeStealPercent: 0
   projectilePrefab: {fileID: 100000, guid: 30d0a6ff7f0a432e987ab9f3b2b7c573, type: 3}
-  projectileDamage: 1
-  projectileSpeed: 0.1
-  projectileDuration: 1
+  projectileDamage: 20
+  projectileSpeed: 8
+  projectileDuration: 0
   fireDamagePerTick: 1
   fireTickInterval: 0.01
   fireEffectDuration: 0.01
