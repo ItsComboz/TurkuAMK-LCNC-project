@@ -5,15 +5,6 @@ TextureImporter:
   - first:
       213: -7306361860716753752
     second: VolumeBar_0
-  - first:
-      213: -5423386493333128177
-    second: VolumeBar_1
-  - first:
-      213: -8218842269216058458
-    second: VolumeBar_2
-  - first:
-      213: 5708260350114792644
-    second: VolumeBar_3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -46,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -57,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -86,7 +77,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -99,7 +90,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -114,10 +105,10 @@ TextureImporter:
       name: VolumeBar_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 2105
-        height: 716
+        x: 56
+        y: 208
+        width: 1663
+        height: 496
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,72 +119,6 @@ TextureImporter:
       bones: []
       spriteID: 8ac048339969a9a90800000000000000
       internalID: -7306361860716753752
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: VolumeBar_1
-      rect:
-        serializedVersion: 2
-        x: 1752
-        y: 691
-        width: 8
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f0c3a39f7b24cb4b0800000000000000
-      internalID: -5423386493333128177
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: VolumeBar_2
-      rect:
-        serializedVersion: 2
-        x: 2075
-        y: 554
-        width: 26
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6a3596e508ec0fd80800000000000000
-      internalID: -8218842269216058458
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: VolumeBar_3
-      rect:
-        serializedVersion: 2
-        x: 2108
-        y: 500
-        width: 45
-        height: 41
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4c40a067b80d73f40800000000000000
-      internalID: 5708260350114792644
       vertices: []
       indices: 
       edges: []
@@ -213,9 +138,6 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       VolumeBar_0: -7306361860716753752
-      VolumeBar_1: -5423386493333128177
-      VolumeBar_2: -8218842269216058458
-      VolumeBar_3: 5708260350114792644
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
