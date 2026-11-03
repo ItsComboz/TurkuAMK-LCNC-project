@@ -1,10 +1,11 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
 
 [MovedFrom(true, null, null, "EnemyHealth")]
 [DisallowMultipleComponent]
-public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
+public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealthBarSource
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 100;
@@ -14,6 +15,8 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
     [SerializeField] private Color damageFlashColor = new Color(1, .35f, .25f, 1);
 
     public int CurrentHealth { get; private set; }
+    public float HealthRatio => (float)CurrentHealth / maxHealth;
+    public event Action<float> HealthRatioChanged;
     public bool IsAlive => CurrentHealth > 0;
     private TrowelManiacMovement movement;
     private TrowelManiacAttack attack;
@@ -23,6 +26,7 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
 
     private void Awake()
     {
+        maxHealth = Mathf.Max(1, maxHealth);
         CurrentHealth = maxHealth;
         movement = GetComponent<TrowelManiacMovement>();
         attack = GetComponent<TrowelManiacAttack>();
@@ -42,6 +46,7 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
         if (damage <= 0 || CurrentHealth <= 0) return 0;
         int damageDealt = Mathf.Min(CurrentHealth, damage);
         CurrentHealth -= damageDealt;
+        HealthRatioChanged?.Invoke(HealthRatio);
         if (CurrentHealth == 0)
         {
             if (attack) attack.enabled = false;
