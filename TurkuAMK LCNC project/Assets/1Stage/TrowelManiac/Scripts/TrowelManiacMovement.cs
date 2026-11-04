@@ -29,6 +29,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     public TrowelManiacDirection Facing { get; private set; } = TrowelManiacDirection.South;
     public bool IsMoving { get; private set; }
     public bool IsKnockedBack => knockbackTimer > 0;
+    public bool IsDead { get; private set; }
     public Camera DirectionCamera => directionCamera;
     public Vector2 BodyCenter => bodyCollider ? bodyCollider.bounds.center : body.position;
     public Vector2 TargetCenter => target ? GetColliderCenter(target) : body.position;
@@ -73,6 +74,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
 
     private void Update()
     {
+        if (IsDead) return;
         if (!directionCamera) directionCamera = Camera.main;
         if (!autoFindPlayers) return;
         if (Time.time < nextTargetRefresh) return;
@@ -98,8 +100,16 @@ public sealed class TrowelManiacMovement : MonoBehaviour
         if (IsKnockedBack)
         {
             IsMoving = false;
-            body.linearVelocity = knockbackDirection * knockbackSpeed;
+            float strength = IsDead ? Mathf.SmoothStep(0, 1, knockbackTimer / Mathf.Max(.01f, knockbackDuration)) : 1;
+            body.linearVelocity = knockbackDirection * knockbackSpeed * strength;
             knockbackTimer = Mathf.Max(0, knockbackTimer - Time.fixedDeltaTime);
+            return;
+        }
+        if (IsDead)
+        {
+            body.linearVelocity = Vector2.zero;
+            body.simulated = false;
+            enabled = false;
             return;
         }
         if ((attack && attack.HoldsPosition) || !target || !target.gameObject.activeInHierarchy)
@@ -130,6 +140,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
 
     public void Face(Vector2 worldDirection)
     {
+        if (IsDead) return;
         if (worldDirection.sqrMagnitude > .0001f)
         {
             Vector2 current = TrowelManiacDirections.ToWorld(Facing, directionCamera);
@@ -151,10 +162,23 @@ public sealed class TrowelManiacMovement : MonoBehaviour
 
     public void Knockback(Vector2 direction)
     {
-        if (direction.sqrMagnitude < .0001f) return;
+        if (IsDead || direction.sqrMagnitude < .0001f) return;
         if (attack) attack.CancelAttack();
         knockbackDirection = direction.normalized;
         knockbackTimer = knockbackDuration;
+    }
+
+    public void BeginDeath(Vector2 direction, bool applyKnockback)
+    {
+        if (IsDead) return;
+        IsDead = true;
+        target = null;
+        IsMoving = false;
+        lastMovingTime = float.NegativeInfinity;
+        body.linearVelocity = Vector2.zero;
+        knockbackTimer = applyKnockback && direction.sqrMagnitude > .0001f ? knockbackDuration : 0;
+        knockbackDirection = direction.normalized;
+        if (knockbackTimer > 0) body.linearVelocity = knockbackDirection * knockbackSpeed;
     }
 
     private void OnDisable()

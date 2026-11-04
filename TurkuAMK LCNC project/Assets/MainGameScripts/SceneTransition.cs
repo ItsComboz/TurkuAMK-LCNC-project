@@ -41,6 +41,8 @@ public sealed class SceneTransition : MonoBehaviour
     {
         EventSystem previousEvents = EventSystem.current;
         bool eventsWereEnabled = previousEvents && previousEvents.enabled;
+        var healthBars = FindObjectsByType<StageHealthBar>();
+        foreach (var bar in healthBars) bar.Hide();
         foreach (var stage in FindObjectsByType<StagePresentation>()) stage.PrepareForSceneExit();
         // Let the quiet click finish independently of the outgoing scene's ambient fade.
         var sounds = System.Array.FindAll(FindObjectsByType<AudioSource>(), source => !source.GetComponent<MenuButtonClickSound>());
@@ -55,6 +57,10 @@ public sealed class SceneTransition : MonoBehaviour
             load = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Single);
             if (load == null) yield break;
             load.allowSceneActivation = false;
+            // A snapshot would freeze a partially visible HUD. Finish its short
+            // exit while the incoming scene preloads, then capture the stage.
+            while (System.Array.Exists(healthBars, bar => bar && bar.isActiveAndEnabled && !bar.IsHidden))
+                yield return null;
             yield return new WaitForEndOfFrame();
 
             var group = CaptureOverlay(shader);

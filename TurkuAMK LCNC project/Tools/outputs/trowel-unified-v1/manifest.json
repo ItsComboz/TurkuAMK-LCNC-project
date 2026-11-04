@@ -1,5 +1,5 @@
 {
-  "frameCount": 64,
+  "frameCount": 120,
   "size": [
     128,
     128
@@ -340,6 +340,167 @@
       "opaquePixels": 6156
     },
     {
+      "path": "Death/South/First.png",
+      "sourceSha256": "145f86c9ac41a6f4045deff1c748a1e3fbf50227868579a9b43ec95d76b0cdf5",
+      "outputSha256": "41fb1c8f08f60bec2eb57c8dae496466306b2e3c96cb8c031ba6c49d62699dee",
+      "bounds": [
+        27,
+        10,
+        105,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5987,
+      "sequenceScale": 1.0373831775700935,
+      "sourceBounds": [
+        32,
+        14,
+        107,
+        121
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/South/Second.png",
+      "sourceSha256": "9072788ef6a28005ed0908558a4b08ec7f0de83e52565624042212ca4be33d08",
+      "outputSha256": "ba0472bc196548361743599077394866f49478408fc73a83c146dc4b59356cf7",
+      "bounds": [
+        24,
+        10,
+        105,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5916,
+      "sequenceScale": 1.0373831775700935,
+      "sourceBounds": [
+        29,
+        14,
+        107,
+        121
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/South/Third.png",
+      "sourceSha256": "891eb7f12d0629aea4bd51772503e71b391fb111186f579421a1f7f4962aab9d",
+      "outputSha256": "f2920b72d6210b6a08ce50237bfbec0fa5c2bb09de86a90d29e747a9c50cb508",
+      "bounds": [
+        20,
+        11,
+        100,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5912,
+      "sequenceScale": 1.0373831775700935,
+      "sourceBounds": [
+        25,
+        15,
+        102,
+        121
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/South/Fourth.png",
+      "sourceSha256": "722a2a34e029a855786e4f3727a875136cbeb4c73008edd284ce07e71150a285",
+      "outputSha256": "e242c3f3d6f0c0891cbe37527cc5f34c60c96fbad210dc2ddec5949c1c1da08f",
+      "bounds": [
+        20,
+        18,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5599,
+      "sequenceScale": 1.0373831775700935,
+      "sourceBounds": [
+        25,
+        22,
+        103,
+        121
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/South/Fifth.png",
+      "sourceSha256": "e93ebb58462cf8147cfb89d8cb1ee8dbda1c824fcb18ce1fadbb97d174d5d464",
+      "outputSha256": "c44929f860266f8656c057adbf4620e735871a407f07f4b3319a2c3a94116d97",
+      "bounds": [
+        21,
+        23,
+        104,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5628,
+      "sequenceScale": 1.0373831775700935,
+      "sourceBounds": [
+        26,
+        27,
+        106,
+        121
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/South/Sixth.png",
+      "sourceSha256": "4986bd97b48a6217403a9d9f4d905c34526894bc75032f56c464dc9e284611af",
+      "outputSha256": "56c6066415672ad19d388103991623553662c8fc2cc6eec25f884d576b0b142b",
+      "bounds": [
+        29,
+        30,
+        112,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4926,
+      "sequenceScale": 1.0373831775700935,
+      "sourceBounds": [
+        34,
+        33,
+        114,
+        121
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/South/Seventh.png",
+      "sourceSha256": "a0266c8014df1a1393d26c72f87e1a3961fceb746bf841457d86cfcdb8928ce9",
+      "outputSha256": "a293844e3ff1893e05caa494f6aec4fb6183055e4473951d95c9824ad6e15a78",
+      "bounds": [
+        17,
+        57,
+        117,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3934,
+      "sequenceScale": 1.0373831775700935,
+      "sourceBounds": [
+        22,
+        59,
+        118,
+        121
+      ],
+      "sequenceOriginX": -6
+    },
+    {
       "path": "Default/SouthWest.png",
       "sourceSha256": "7749cf0269c267609b4b0531bfb2fa626abc13e179569c0868d07bfbe3aaf634",
       "outputSha256": "22855f485f9ebcfda570cde55437179b0c1392bf4bf27bae4cc45deec7bf7a12",
@@ -458,6 +619,167 @@
       "outlinePixels": 2,
       "outlineMetric": "two inward 8-neighbour pixel rings",
       "opaquePixels": 5757
+    },
+    {
+      "path": "Death/SouthWest/First.png",
+      "sourceSha256": "e4a7089d81644b0aca199178e28fa8717c43e2f0da6403f194ede1b56577407e",
+      "outputSha256": "80d3bb363139caf7393262bf6a63d7d1144d8137a5e1d36d9f99295aace569d0",
+      "bounds": [
+        22,
+        10,
+        96,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5265,
+      "sequenceScale": 0.9098360655737705,
+      "sourceBounds": [
+        17,
+        4,
+        98,
+        126
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/SouthWest/Second.png",
+      "sourceSha256": "5b8606de0aa4259e8e6cf7b2431d81cca0b1c29b717fc11b280ccd6a525aea0e",
+      "outputSha256": "19bf65ca0f6095bb22664f5029de1399647d0eac784b6ecda1405e6e8ddd6e3f",
+      "bounds": [
+        29,
+        10,
+        102,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5340,
+      "sequenceScale": 0.9098360655737705,
+      "sourceBounds": [
+        24,
+        4,
+        104,
+        126
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/SouthWest/Third.png",
+      "sourceSha256": "08689a8c2f16eb90a45df8e7a759e927dffcfd26cedff95c517905398bc21726",
+      "outputSha256": "7903ec4347cf196d9bdeb57ef2d792a27004995dd82b710eae42b5a5bb54a594",
+      "bounds": [
+        21,
+        17,
+        102,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5243,
+      "sequenceScale": 0.9098360655737705,
+      "sourceBounds": [
+        15,
+        12,
+        104,
+        126
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/SouthWest/Fourth.png",
+      "sourceSha256": "2fcf3a4bfdb82c238f96c3c576646083ad2d9059c44a7edbd20cb7a0e4da0849",
+      "outputSha256": "57ffa6c0de09717b237a0832a5684d4b13699568d988b3632ae265aa1409ee1a",
+      "bounds": [
+        21,
+        24,
+        100,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4796,
+      "sequenceScale": 0.9098360655737705,
+      "sourceBounds": [
+        15,
+        19,
+        102,
+        126
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/SouthWest/Fifth.png",
+      "sourceSha256": "8ffdf20dc7589a3ce226c483613faa8f2a3d5b9b19a1fcc7793e021a3f2f5248",
+      "outputSha256": "b8d053abff4aa9dfc8b580f0686f7fc4866229ba51798b800fb3051ec2344b66",
+      "bounds": [
+        22,
+        33,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4518,
+      "sequenceScale": 0.9098360655737705,
+      "sourceBounds": [
+        16,
+        29,
+        105,
+        126
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/SouthWest/Sixth.png",
+      "sourceSha256": "fcca91ccf73384dea28e814ff8478980dcba43e9d2bea9447b7a2ea1c8a35fad",
+      "outputSha256": "61543df4d988d4efe7a0425c969017d1cf7c2769c4733c2174d6355c98a39809",
+      "bounds": [
+        18,
+        45,
+        109,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3968,
+      "sequenceScale": 0.9098360655737705,
+      "sourceBounds": [
+        12,
+        42,
+        112,
+        126
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/SouthWest/Seventh.png",
+      "sourceSha256": "54c28e3159302f1786600941ff8ad1c5809f2a2be99a18a29d1e54b1aa9ce84f",
+      "outputSha256": "09a078587a37837e38cf3fad47d1279b89dd36c810a4d24a9d1f1b9aca8a6df7",
+      "bounds": [
+        14,
+        58,
+        115,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3792,
+      "sequenceScale": 0.9098360655737705,
+      "sourceBounds": [
+        8,
+        57,
+        119,
+        126
+      ],
+      "sequenceOriginX": 7
     },
     {
       "path": "Default/West.png",
@@ -580,6 +902,167 @@
       "opaquePixels": 5894
     },
     {
+      "path": "Death/West/First.png",
+      "sourceSha256": "f5ff7d1d8d23a40619ce3db52801aa6bfff1a78c6c3efb29923b33ee4bebad39",
+      "outputSha256": "d0fe847c15c50511958363b6af170583e9dc6c75ac078d03e82db453bb533042",
+      "bounds": [
+        24,
+        10,
+        89,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4405,
+      "sequenceScale": 0.940677966101695,
+      "sourceBounds": [
+        24,
+        7,
+        93,
+        125
+      ],
+      "sequenceOriginX": 1
+    },
+    {
+      "path": "Death/West/Second.png",
+      "sourceSha256": "3e3bd5bbab523f0e1a1d414d6c50cf1a40454fdf4ee195efaf2971339fc4883e",
+      "outputSha256": "1f32e61d625add0f99ff253f1e8d4c6a52769891009aba2dd1156b12488a8e23",
+      "bounds": [
+        25,
+        8,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4690,
+      "sequenceScale": 0.940677966101695,
+      "sourceBounds": [
+        25,
+        5,
+        106,
+        125
+      ],
+      "sequenceOriginX": 1
+    },
+    {
+      "path": "Death/West/Third.png",
+      "sourceSha256": "15074616a1914c6555de3661e62a165fb49687bc42f70f64124d24a013305e2e",
+      "outputSha256": "72726eaa3cb200882528ba0d28ee67bf7a5ff745c03f156a19abe432a9c933dd",
+      "bounds": [
+        24,
+        14,
+        100,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4777,
+      "sequenceScale": 0.940677966101695,
+      "sourceBounds": [
+        24,
+        11,
+        105,
+        125
+      ],
+      "sequenceOriginX": 1
+    },
+    {
+      "path": "Death/West/Fourth.png",
+      "sourceSha256": "0c26e7aea069a835e5f3ed258cc3407e799a2786e9f1eb1ea9cbc1d62e4418be",
+      "outputSha256": "b3855107dba3ef5f1f964879e87b4750c4bff02010ed4650c9d65a77760b9ab3",
+      "bounds": [
+        27,
+        26,
+        98,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4685,
+      "sequenceScale": 0.940677966101695,
+      "sourceBounds": [
+        28,
+        24,
+        103,
+        125
+      ],
+      "sequenceOriginX": 1
+    },
+    {
+      "path": "Death/West/Fifth.png",
+      "sourceSha256": "3a62d983a9ec41c26856a18c416baeb9668429f2ac26206a1fe45e984561a932",
+      "outputSha256": "7d90bc8f8a55bd3df5c073b284a12a831f0503cf9bc02939724c8e8c5657c057",
+      "bounds": [
+        15,
+        34,
+        97,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4505,
+      "sequenceScale": 0.940677966101695,
+      "sourceBounds": [
+        15,
+        32,
+        102,
+        125
+      ],
+      "sequenceOriginX": 1
+    },
+    {
+      "path": "Death/West/Sixth.png",
+      "sourceSha256": "d2e63ace55ffb1abccf5128326efa50c51f378bdddae404e8bb0b81f8558cde7",
+      "outputSha256": "eeecdd8af7567abf28b008cabd78a907a27620c08c3457827df1471f62f1cf2d",
+      "bounds": [
+        16,
+        54,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3847,
+      "sequenceScale": 0.940677966101695,
+      "sourceBounds": [
+        16,
+        54,
+        104,
+        125
+      ],
+      "sequenceOriginX": 1
+    },
+    {
+      "path": "Death/West/Seventh.png",
+      "sourceSha256": "98f1ff8de3ed50846e3272e9a01582ee395cb16e454afd7b16dc1e888487efe3",
+      "outputSha256": "116048070290224c0a3295e9a2d2fc20fef81ab933cd012aea9ebdd397af9a43",
+      "bounds": [
+        4,
+        66,
+        102,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3834,
+      "sequenceScale": 0.940677966101695,
+      "sourceBounds": [
+        3,
+        67,
+        107,
+        125
+      ],
+      "sequenceOriginX": 1
+    },
+    {
       "path": "Default/NorthWest.png",
       "sourceSha256": "8eece21b5af29dba436411247ae20c845507ab65d680935c318955342f4dde98",
       "outputSha256": "cce2c4177b43e0a76158235615effd4a3cfcdc23f6137eb4b45a97ab2bf630ac",
@@ -698,6 +1181,167 @@
       "outlinePixels": 2,
       "outlineMetric": "two inward 8-neighbour pixel rings",
       "opaquePixels": 6101
+    },
+    {
+      "path": "Death/NorthWest/First.png",
+      "sourceSha256": "8b3760c511caad25e71e945656e6b7e1332a5c6a0df1860cdcc114052ec35f24",
+      "outputSha256": "24c6ee785230c25fa4ba55265178588e4e8109b3edf05099abb71670d49933d9",
+      "bounds": [
+        18,
+        10,
+        96,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5641,
+      "sequenceScale": 0.925,
+      "sourceBounds": [
+        26,
+        5,
+        110,
+        125
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/NorthWest/Second.png",
+      "sourceSha256": "4684b4d6eceb6c12db930212c8036039cfc26d743ce5add72e29a6b8c5f11984",
+      "outputSha256": "7121c48dda396c5cf727599cad57e425f3dc0566a95ed92c760a892b0494c119",
+      "bounds": [
+        14,
+        16,
+        96,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5157,
+      "sequenceScale": 0.925,
+      "sourceBounds": [
+        22,
+        11,
+        111,
+        125
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/NorthWest/Third.png",
+      "sourceSha256": "45f027d306fb058152e2bdca9633168d0ae06471d77b79bb493cae345d7547c8",
+      "outputSha256": "004e1375c5143dc701a044be12d2a39fb05241bf7954f143ad7220a1b9c2912d",
+      "bounds": [
+        19,
+        18,
+        107,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5424,
+      "sequenceScale": 0.925,
+      "sourceBounds": [
+        27,
+        14,
+        122,
+        125
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/NorthWest/Fourth.png",
+      "sourceSha256": "8dcd3bdc7a431171b9a0a824eec2043496b0db70200ca7385589273554b3b0aa",
+      "outputSha256": "7cc11450878ab5ec320df08b368fc16d77551471ba725c9fa2ebc3a61e8ae584",
+      "bounds": [
+        17,
+        24,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5110,
+      "sequenceScale": 0.925,
+      "sourceBounds": [
+        25,
+        20,
+        118,
+        125
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/NorthWest/Fifth.png",
+      "sourceSha256": "b834caf7cad5c75987984ea7f47676a005c971c5b8e5133f3fd1565b59960c7a",
+      "outputSha256": "8239ec2a56b0a60d081d0fafe118069c27b0d53567571b152473f0f5bf1fe3ce",
+      "bounds": [
+        4,
+        32,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4790,
+      "sequenceScale": 0.925,
+      "sourceBounds": [
+        11,
+        28,
+        116,
+        124
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/NorthWest/Sixth.png",
+      "sourceSha256": "ac217852a5e812b9e82a663ae8e164a99da3f0ed04641b9847a3c5855b497229",
+      "outputSha256": "802bef5f714368ccf8a04160c8cf0da25db9044a2167b8492292faac0c982372",
+      "bounds": [
+        4,
+        53,
+        102,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4042,
+      "sequenceScale": 0.925,
+      "sourceBounds": [
+        11,
+        36,
+        117,
+        109
+      ],
+      "sequenceOriginX": -6
+    },
+    {
+      "path": "Death/NorthWest/Seventh.png",
+      "sourceSha256": "b16732c1bdb31adafc42b5c695792f0f6aa6c79daf7d3181062754adc2323586",
+      "outputSha256": "8c79c7c0957d93548cb9132ea183e98130370473a2c20138de9ed0d664857cb6",
+      "bounds": [
+        4,
+        66,
+        105,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3646,
+      "sequenceScale": 0.925,
+      "sourceBounds": [
+        11,
+        66,
+        120,
+        125
+      ],
+      "sequenceOriginX": -6
     },
     {
       "path": "Default/North.png",
@@ -820,6 +1464,167 @@
       "opaquePixels": 6053
     },
     {
+      "path": "Death/North/First.png",
+      "sourceSha256": "407a5ec8ca7cf4f9b2628aa7dffd54a4541e53999b072ace4abae42fe506e60c",
+      "outputSha256": "3e7ad7168ef527aeb087745dc0e3f1052045fcb6f82368629a7298333f6306a1",
+      "bounds": [
+        24,
+        10,
+        112,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 6223,
+      "sequenceScale": 0.9736842105263158,
+      "sourceBounds": [
+        19,
+        8,
+        109,
+        122
+      ],
+      "sequenceOriginX": 6
+    },
+    {
+      "path": "Death/North/Second.png",
+      "sourceSha256": "cca6903fd2c023bbd824978b2d6d87379089f0665f31a973d84ec0d5aa73da88",
+      "outputSha256": "3b83a82dbb5be6666b87317994f7c397e70e7cf78118d91260bccf4f8938860c",
+      "bounds": [
+        25,
+        12,
+        108,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5937,
+      "sequenceScale": 0.9736842105263158,
+      "sourceBounds": [
+        20,
+        10,
+        105,
+        122
+      ],
+      "sequenceOriginX": 6
+    },
+    {
+      "path": "Death/North/Third.png",
+      "sourceSha256": "e08de4684678fb24516ed1c1d69e28346c564803dc18b25aca37fbf003b90ef6",
+      "outputSha256": "52a44deff16594b71277614f557772682a9396c2ee6e4e1b78600b1fb9175b19",
+      "bounds": [
+        25,
+        15,
+        105,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5680,
+      "sequenceScale": 0.9736842105263158,
+      "sourceBounds": [
+        20,
+        13,
+        102,
+        122
+      ],
+      "sequenceOriginX": 6
+    },
+    {
+      "path": "Death/North/Fourth.png",
+      "sourceSha256": "fb12b3f3fcba8261a01ce6c82bfb74e844d9e80f972af0f4db052760638ecae7",
+      "outputSha256": "0d4f95723ea915d04244908027672416fef968f73abc24bbf392b2e1efcec281",
+      "bounds": [
+        23,
+        18,
+        112,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5823,
+      "sequenceScale": 0.9736842105263158,
+      "sourceBounds": [
+        17,
+        16,
+        108,
+        122
+      ],
+      "sequenceOriginX": 6
+    },
+    {
+      "path": "Death/North/Fifth.png",
+      "sourceSha256": "6eb42257850020bdafe7035c0da7eb57eadf836208c9523d372505aed6d1a8e2",
+      "outputSha256": "cb9f89272a8e75baf08bf7b0c42a3b31bc0f061b77519e6eef897ec36c240a09",
+      "bounds": [
+        15,
+        31,
+        108,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5314,
+      "sequenceScale": 0.9736842105263158,
+      "sourceBounds": [
+        9,
+        33,
+        105,
+        125
+      ],
+      "sequenceOriginX": 6
+    },
+    {
+      "path": "Death/North/Sixth.png",
+      "sourceSha256": "9c4be6973ae7a4d6189186bcaac6a5523b368040951c241fbc0d671076a8a97f",
+      "outputSha256": "c85e2273f3af8ee825c3584a7f15108124d217640c2cbbc12fa035f410585dce",
+      "bounds": [
+        18,
+        45,
+        110,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4378,
+      "sequenceScale": 0.9736842105263158,
+      "sourceBounds": [
+        12,
+        47,
+        107,
+        125
+      ],
+      "sequenceOriginX": 6
+    },
+    {
+      "path": "Death/North/Seventh.png",
+      "sourceSha256": "0c16fce3c61654bb7c1a223228673e33ee02d63a0c59b6cf7048ae64ddec1611",
+      "outputSha256": "cacbb9afa6130b181e018f686ce199d47f4a3ec5b56eed8bd67d57235dc4a16b",
+      "bounds": [
+        10,
+        65,
+        116,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3644,
+      "sequenceScale": 0.9736842105263158,
+      "sourceBounds": [
+        4,
+        68,
+        113,
+        125
+      ],
+      "sequenceOriginX": 6
+    },
+    {
       "path": "Default/NorthEast.png",
       "sourceSha256": "1f1e18597f0de3a7ad33d01d14b1d4b3d4bab0c9cfb831ea6fa0935e04aa30ed",
       "outputSha256": "16d384a2329b1319ea8f821bdbf7f3aaeb3939d7a8cedc7319b029018162c95b",
@@ -938,6 +1743,167 @@
       "outlinePixels": 2,
       "outlineMetric": "two inward 8-neighbour pixel rings",
       "opaquePixels": 5836
+    },
+    {
+      "path": "Death/NorthEast/First.png",
+      "sourceSha256": "f85090fb1643531beda303d8bcf853ccd5ae421c5093f3ea6f3a7499f499ccc0",
+      "outputSha256": "8741393881447e653d1a3d4872885601e59501e9ead4f91a13703c738d4e36d5",
+      "bounds": [
+        34,
+        10,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5239,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        28,
+        7,
+        100,
+        123
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/NorthEast/Second.png",
+      "sourceSha256": "31a20eadc3594e199c88de84a30d0f05f485a27230b19685f9af5404ed7eeeff",
+      "outputSha256": "7ecfdd486a58bcf3a0db10bea632fdfec45108e10bdfdd20e112f3e67b20479a",
+      "bounds": [
+        34,
+        10,
+        114,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5413,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        28,
+        7,
+        112,
+        123
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/NorthEast/Third.png",
+      "sourceSha256": "6914ebcf64b55adad7a099113c8b16808e8bd6d6cbe7398867a59e67046cc932",
+      "outputSha256": "220ed2c6f9c9df5d6ec51b94ba98d6e5f3c51e494681c68650be23913dffb4ba",
+      "bounds": [
+        35,
+        19,
+        119,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5039,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        29,
+        15,
+        117,
+        122
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/NorthEast/Fourth.png",
+      "sourceSha256": "01cc33fec394daea0ee0e44350eae7c926e64cb2f1bd17c9a74e2bfaf74d93a6",
+      "outputSha256": "c2de5acc1e5250bd716a2a38b48e974c4ba4d9c72abdc28b44c3112473e4f911",
+      "bounds": [
+        33,
+        27,
+        122,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4897,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        27,
+        25,
+        120,
+        123
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/NorthEast/Fifth.png",
+      "sourceSha256": "9035a14ddeea8ca49d02239eddda817ea26a0af88f49422270a1451f2c416bc1",
+      "outputSha256": "23af696c223182d710d4ed528304561a4b78fbd8e448ca2080fd6ed9db76c06d",
+      "bounds": [
+        25,
+        39,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3995,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        19,
+        37,
+        100,
+        123
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/NorthEast/Sixth.png",
+      "sourceSha256": "5aae831ba494f678afa51585ecc6d9c9311dfa758ca146644ed3e954e6ccf330",
+      "outputSha256": "d45149f307416009bfaa7067428d158d6e3a8673176679a8049bed227f5ac504",
+      "bounds": [
+        21,
+        54,
+        106,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3476,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        15,
+        53,
+        104,
+        123
+      ],
+      "sequenceOriginX": 7
+    },
+    {
+      "path": "Death/NorthEast/Seventh.png",
+      "sourceSha256": "840a0eb11cc860d5878e51414a27696909b2194b8abfff8c2599a94e51320f1f",
+      "outputSha256": "66dc18bce5d03ff876cd3cb08b3390ceb8b9d30d7ff9d5ace755be7aa4ef98db",
+      "bounds": [
+        18,
+        65,
+        117,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3200,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        12,
+        64,
+        115,
+        123
+      ],
+      "sequenceOriginX": 7
     },
     {
       "path": "Default/East.png",
@@ -1060,6 +2026,167 @@
       "opaquePixels": 5411
     },
     {
+      "path": "Death/East/First.png",
+      "sourceSha256": "db225d9350256ee4402ac5ae1084f3d03e964ee339088b60b0ebb8bc17fc02f0",
+      "outputSha256": "62ee1e14782f235a9452140a243a99f655623f20c748fac91c99f5f5ba789ae9",
+      "bounds": [
+        23,
+        10,
+        98,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5027,
+      "sequenceScale": 1.0,
+      "sourceBounds": [
+        20,
+        13,
+        95,
+        124
+      ],
+      "sequenceOriginX": 3
+    },
+    {
+      "path": "Death/East/Second.png",
+      "sourceSha256": "5e2f7a5413aa102e568eed8ae8ab01f8b13bf1b43f2b16c5bd4ac1ff03e79e78",
+      "outputSha256": "8625827905285ff0715fa71d1a4b13bd563142d09743765a683b66b81e5c1488",
+      "bounds": [
+        26,
+        24,
+        116,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4596,
+      "sequenceScale": 1.0,
+      "sourceBounds": [
+        23,
+        26,
+        113,
+        123
+      ],
+      "sequenceOriginX": 3
+    },
+    {
+      "path": "Death/East/Third.png",
+      "sourceSha256": "863eeebde8812985a7e1c70480d6a3b38ccffa8645d7112c72ce23bd0c08c584",
+      "outputSha256": "559044c86da4418d59a9c6ddb6029435de2f4ff4c76df073a62193cb137ea127",
+      "bounds": [
+        23,
+        35,
+        122,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4590,
+      "sequenceScale": 1.0,
+      "sourceBounds": [
+        20,
+        31,
+        119,
+        117
+      ],
+      "sequenceOriginX": 3
+    },
+    {
+      "path": "Death/East/Fourth.png",
+      "sourceSha256": "f2fea2011e1cdc8833bb4a025fb4ec39aa15899c2a0cc9ac81f332eb43559329",
+      "outputSha256": "fd484ad189acce4dde4dc3a7cc614960512355d94e82d3c405218ce69bcabebb",
+      "bounds": [
+        13,
+        43,
+        114,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5096,
+      "sequenceScale": 1.0,
+      "sourceBounds": [
+        10,
+        33,
+        111,
+        111
+      ],
+      "sequenceOriginX": 3
+    },
+    {
+      "path": "Death/East/Fifth.png",
+      "sourceSha256": "fd18916195c953d0fc98511a25acc5de77078ed5f5df2a71bc18351a66eb8021",
+      "outputSha256": "aaa087b5036cb1fa39b8d7fa5b6c3ae2c775cc08391cf4c3dfecaf6034649e67",
+      "bounds": [
+        13,
+        46,
+        116,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5097,
+      "sequenceScale": 1.0,
+      "sourceBounds": [
+        10,
+        49,
+        113,
+        124
+      ],
+      "sequenceOriginX": 3
+    },
+    {
+      "path": "Death/East/Sixth.png",
+      "sourceSha256": "96aa7509d414a2c9387ed83f7553fcc49466f6196b8b95359b0261cafea51687",
+      "outputSha256": "682959d58b91bee4738c80d7548dab31ec07b314551535446021d4d332817d12",
+      "bounds": [
+        18,
+        51,
+        116,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4850,
+      "sequenceScale": 1.0,
+      "sourceBounds": [
+        15,
+        54,
+        113,
+        124
+      ],
+      "sequenceOriginX": 3
+    },
+    {
+      "path": "Death/East/Seventh.png",
+      "sourceSha256": "644d822cf950318d18f3cd30b7cd81cd5a83707ecdd53ada62d46cddb74dc7b8",
+      "outputSha256": "cd4ab08594bfce46883e8f4afa4f3f8c60ad320188ce7b5be94c63bb201e6243",
+      "bounds": [
+        10,
+        60,
+        122,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4619,
+      "sequenceScale": 1.0,
+      "sourceBounds": [
+        7,
+        63,
+        119,
+        124
+      ],
+      "sequenceOriginX": 3
+    },
+    {
       "path": "Default/SouthEast.png",
       "sourceSha256": "5410e6b564894048e15e1271f5175d4a00757bdebb2fa4c6d1c1ce721b3b736c",
       "outputSha256": "ae6146cac13b76dfcf8569613ec15287766415d4f88a3a8edfc4ba12d85380ca",
@@ -1178,9 +2305,179 @@
       "outlinePixels": 2,
       "outlineMetric": "two inward 8-neighbour pixel rings",
       "opaquePixels": 6106
+    },
+    {
+      "path": "Death/SouthEast/First.png",
+      "sourceSha256": "6ac0f4c514c078c05d6153af0b36ca1fdd3cd6ef358d5da26dfb0f9bbd68f883",
+      "outputSha256": "07860f6ed8bdcc802dc7aa769307f3c2374968913acfa1aa971f0e1ebb3e78dc",
+      "bounds": [
+        26,
+        10,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5511,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        27,
+        9,
+        103,
+        125
+      ],
+      "sequenceOriginX": 0
+    },
+    {
+      "path": "Death/SouthEast/Second.png",
+      "sourceSha256": "4037bd3d0d315096809db5aa9f4ab5ec4e6193cb4c88d6acb7678e4b903d52fa",
+      "outputSha256": "dafbf86710034ff1bf0dca80dd4d4bbcb2915b2eb3902627fb83ccaad0ba3bd3",
+      "bounds": [
+        17,
+        13,
+        98,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5647,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        18,
+        12,
+        103,
+        125
+      ],
+      "sequenceOriginX": 0
+    },
+    {
+      "path": "Death/SouthEast/Third.png",
+      "sourceSha256": "78acc6de6d0a573b79a36d5d4308461cbdf9011192ed5cdf95625e65fe2b415e",
+      "outputSha256": "2d59c2af0a4c3071c8f48f11018419e7df3b514efda265290d164fff31e5f497",
+      "bounds": [
+        15,
+        17,
+        94,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 5423,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        16,
+        16,
+        99,
+        125
+      ],
+      "sequenceOriginX": 0
+    },
+    {
+      "path": "Death/SouthEast/Fourth.png",
+      "sourceSha256": "ef84920a9033dbd01002baae45b6c2f0136907e8746c6533538ff83822832e10",
+      "outputSha256": "5cf48b2014fde45295727d2cabef219b14886fdab523c2972543e57d99cd5fc7",
+      "bounds": [
+        20,
+        31,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4904,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        21,
+        31,
+        104,
+        125
+      ],
+      "sequenceOriginX": 0
+    },
+    {
+      "path": "Death/SouthEast/Fifth.png",
+      "sourceSha256": "6de419f972a876ea7067303227c70a2a693e7165cdecfe624e0215c16e065af6",
+      "outputSha256": "53f5b8d160c6375dc70360f539c554f543c8e362ebb1496d46128de9e7ca04ff",
+      "bounds": [
+        18,
+        35,
+        105,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4968,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        19,
+        35,
+        110,
+        125
+      ],
+      "sequenceOriginX": 0
+    },
+    {
+      "path": "Death/SouthEast/Sixth.png",
+      "sourceSha256": "5d18731fcbdbdb0f401f80ed4c48039a368c907458efc8bb4f2847c8bfb431c8",
+      "outputSha256": "c4f5eed9a8150156720da887a51f84955db812d0df54dec96b8e802dca92d383",
+      "bounds": [
+        17,
+        47,
+        104,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 4366,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        18,
+        48,
+        109,
+        125
+      ],
+      "sequenceOriginX": 0
+    },
+    {
+      "path": "Death/SouthEast/Seventh.png",
+      "sourceSha256": "a322e264bc989809bcfa3203f1535298f22231aaf67c977437630e01a10f9893",
+      "outputSha256": "dbea0404d63bdc902a36913b6fc084623eee48189c539603fd214e3fc9f8beed",
+      "bounds": [
+        15,
+        61,
+        107,
+        121
+      ],
+      "baselineY": 120,
+      "outlinePixels": 2,
+      "outlineMetric": "two inward 8-neighbour pixel rings",
+      "opaquePixels": 3969,
+      "sequenceScale": 0.9568965517241379,
+      "sourceBounds": [
+        16,
+        62,
+        112,
+        125
+      ],
+      "sequenceOriginX": 0
     }
   ],
-  "generationTool": "built-in image_gen",
+  "unifier": "Tools/trowel_maniac_unifier.py",
+  "sourceDirectory": "Assets/1Stage/TrowelManiac/SourceSpriteFrames",
+  "outputDirectory": "Assets/1Stage/TrowelManiac/SpriteFrames",
+  "actionFrameCounts": {
+    "idle": 8,
+    "walk": 32,
+    "attack": 24,
+    "death": 56
+  },
+  "generationTool": "Python: Pillow, NumPy, SciPy; existing generated sheets for idle/walk/attack",
   "prompts": {
     "South": "Edit the attached GAME SPRITE SHEET, preserving its exact 4 column by 2 row arrangement, eight distinct poses and the exact same stocky moustached construction worker character and left-hand masonry trowel. Produce a cleaned, harmonized pixel-art sheet at exactly 1024x512 pixels (each cell256x256 representing an exact 128x128 logical pixel grid doubled with nearest neighbor). Image1 is the edit target. First sprite upper left is the approved identity and color reference. Row major order MUST stay: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Do not substitute idle for the walking or attack poses. Preserve each pose, direction, equipment, clothing, identity, proportions, moustache and yellow helmet. Technical cleanup only: SAME warm golden-yellow helmet, SAME construction orange outfit, SAME peach skin, SAME offwhite reflective tape in every cell. Consistent soft upper-left illumination and shared dark brown shadow palette. Crisp deliberate pixel clusters with no blur, no dithering, no semi-transparent haze or glows. Outer contours MUST be solid dark charcoal-brown #211b1a, exactly two logical pixels thick (4 physical pixels here), not thick black sticker borders. Interior detail lines one logical pixel thick. Normalize body scale and camera height identically across all eight cells, centered by pelvis in each cell, boot soles on the common y=120 logical ground baseline, helmet tops around y=9. Arms may move in the retained action poses. Keep entire tool in cell with >=3px logical clear margins. Real fully transparent background and no ground shadow. No cell dividers, text, labels, extra sprites or scenery. Do not redesign. Keep the sheet grid exact with no padding between cells.",
     "SouthWest": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: SouthWest. Preserve this direction from Image1 in all eight cells.",
@@ -1191,5 +2488,5 @@
     "East": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: East. Preserve this direction from Image1 in all eight cells.",
     "SouthEast": "Technical harmonization of a production pixel-art GAME SPRITE SHEET. Image1 is the EDIT TARGET and has 8 sprites in a precise 4-column 2-row grid. Image2 is the SOUTH-direction STYLE/COLOR REFERENCE ONLY: NEVER copy its poses or viewing direction. Preserve exactly all eight target poses in their existing row-major cells: idle, walk LeftFirst, walk LeftSecond, walk RightFirst, walk RightSecond, attack First, attack Second, attack Third. Preserve the stocky muscular worker's exact identity, moustache, hardhat, orange workwear and reflective stripe arrangement; tool stays in the anatomical LEFT hand with the target's original visibility/occlusion. Preserve target camera elevation and each pose's directional anatomy and motion. Do NOT mirror. Harmonize helmet golden-yellow, construction orange fabric, warm peach skin, offwhite tape and dark brown gloves/boots with Image2; same palette, same upper-left soft illumination in EVERY frame; remove variations in brightness and saturation. Crisp logical128x128 pixel-art cells, common character scale (helmet top about9 and boot baseline120), balanced center at pelvis; full body and tool entirely inside each cell with >=3 logical pixel clear margin. Consistent dark charcoal-brown #211b1a outlines exactly2 logical pixels thick, inner details1px, no giant black sticker border. No gradients/blur, no antialias haze, no glow or background shadow. Real transparent background. Exact output aspect2:1,1024x512pixels, 4x2 equal256px cells corresponding to doubled128px logical sprites. No labels, separators, extra sprites, text, redesign, or scenery. Target direction: SouthEast. Preserve this direction from Image1 in all eight cells."
   },
-  "note": "Experimental edited variants. Source poses were imagegen edit constraints; inspect animation before adopting."
+  "note": "Death uses original source poses with a fixed scale and horizontal origin per direction; fallen frames keep their natural height."
 }

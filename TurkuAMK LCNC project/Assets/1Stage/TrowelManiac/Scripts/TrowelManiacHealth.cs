@@ -13,6 +13,9 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
     [Header("Damage feedback")]
     [SerializeField, Min(0)] private float damageFlashDuration = .12f;
     [SerializeField] private Color damageFlashColor = new Color(1, .35f, .25f, 1);
+    [Header("Corpse timing (after the death animation)")]
+    [SerializeField, Min(0)] private float corpseHoldDuration = .15f;
+    [SerializeField, Min(.01f)] private float corpseFadeDuration = .5f;
 
     public int CurrentHealth { get; private set; }
     public float HealthRatio => (float)CurrentHealth / maxHealth;
@@ -20,6 +23,7 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
     public bool IsAlive => CurrentHealth > 0;
     private TrowelManiacMovement movement;
     private TrowelManiacAttack attack;
+    private TrowelManiacAnimator spriteAnimator;
     private SpriteRenderer[] sprites;
     private Color[] colors;
     private Coroutine flashRoutine;
@@ -30,6 +34,7 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
         CurrentHealth = maxHealth;
         movement = GetComponent<TrowelManiacMovement>();
         attack = GetComponent<TrowelManiacAttack>();
+        spriteAnimator = GetComponent<TrowelManiacAnimator>();
         sprites = GetComponentsInChildren<SpriteRenderer>();
         colors = new Color[sprites.Length];
         for (int i = 0; i < sprites.Length; i++) colors[i] = sprites[i].color;
@@ -49,16 +54,33 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
         HealthRatioChanged?.Invoke(HealthRatio);
         if (CurrentHealth == 0)
         {
+            if (flashRoutine != null) StopCoroutine(flashRoutine);
+            for (int i=0;i<sprites.Length;i++) if (sprites[i]) sprites[i].color = colors[i];
             if (attack) attack.enabled = false;
-            if (movement) movement.enabled = false;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
-            Destroy(gameObject);
+            if (movement) movement.BeginDeath((Vector2)transform.position-hitOrigin,knockbackOnHit);
+            float animationDuration = spriteAnimator ? spriteAnimator.BeginDeath() : 0;
+            StartCoroutine(RemoveCorpse(animationDuration));
             return damageDealt;
         }
         if (knockbackOnHit && movement) movement.Knockback((Vector2)transform.position - hitOrigin);
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(Flash());
         return damageDealt;
+    }
+
+    private IEnumerator RemoveCorpse(float animationDuration)
+    {
+        yield return new WaitForSeconds(animationDuration+corpseHoldDuration);
+        if (spriteAnimator) spriteAnimator.BeginCorpseFade();
+        float duration = Mathf.Max(.01f,corpseFadeDuration);
+        for (float elapsed=0;elapsed<duration;elapsed+=Time.deltaTime)
+        {
+            if (spriteAnimator) spriteAnimator.SetCorpseFade(elapsed/duration);
+            yield return null;
+        }
+        if (spriteAnimator) spriteAnimator.SetCorpseFade(1);
+        Destroy(gameObject);
     }
 
     private IEnumerator Flash()
