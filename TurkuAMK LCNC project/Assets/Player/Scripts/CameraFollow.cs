@@ -8,6 +8,8 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private float smoothTime = 0.3f;
     [SerializeField] private float maxDistance = 5f;
 
+    public Transform Target => target;
+
     private Vector3 velocity = Vector3.zero;
 
     private void Start()

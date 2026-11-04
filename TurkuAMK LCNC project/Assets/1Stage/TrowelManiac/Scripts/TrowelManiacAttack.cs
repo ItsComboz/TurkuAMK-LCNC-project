@@ -55,7 +55,7 @@ public sealed class TrowelManiacAttack : MonoBehaviour
             return;
         }
         if (combatTarget != target) holdingPosition = false;
-        Vector2 offset = target.position - transform.position;
+        Vector2 offset = movement.TargetCenter - movement.BodyCenter;
         float range = attackRange + (holdingPosition ? combatExitPadding : 0);
         if (offset.sqrMagnitude > range * range)
         {
@@ -71,7 +71,7 @@ public sealed class TrowelManiacAttack : MonoBehaviour
         if (movement.IsKnockedBack || Time.time < nextAttackTime || !attackHitboxPrefab || !clearStrike) return;
         nextAttackTime = Time.time + attackCooldown;
         movement.Face(offset);
-        Vector2 direction = TrowelManiacDirections.ToWorld(movement.Facing, movement.DirectionCamera);
+        Vector2 direction = offset.normalized;
         IsAttacking = true;
         attackRoutine = StartCoroutine(PerformAttack(direction));
     }
@@ -83,7 +83,7 @@ public sealed class TrowelManiacAttack : MonoBehaviour
         // Lock the swing direction, even when the player crosses behind us.
         float rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         activeHitbox = Instantiate(attackHitboxPrefab,
-            transform.position + (Vector3)(direction * hitboxDistance), Quaternion.Euler(0, 0, rotation));
+            (Vector3)movement.BodyCenter + (Vector3)(direction * hitboxDistance), Quaternion.Euler(0, 0, rotation));
         var hitboxCollider = activeHitbox.GetComponent<Collider2D>();
         if (!hitboxCollider)
         {
@@ -120,8 +120,7 @@ public sealed class TrowelManiacAttack : MonoBehaviour
         if (spriteAnimator) spriteAnimator.EndAttack();
         // A displaced target may be just outside actual weapon reach. After a
         // miss, approach again instead of remaining in a permanent standoff.
-        if (damagedPlayers.Count == 0 && movement.Target &&
-            ((Vector2)(movement.Target.position - transform.position)).sqrMagnitude > attackRange * attackRange)
+        if (damagedPlayers.Count == 0)
             holdingPosition = false;
     }
 
@@ -149,7 +148,11 @@ public sealed class TrowelManiacAttack : MonoBehaviour
         var filter = new ContactFilter2D { useTriggers = false };
         filter.SetLayerMask(obstacleLayers);
         sightHits.Clear();
-        Physics2D.Linecast(transform.position, target.position, filter, sightHits);
+        Physics2D.Linecast(
+            movement.BodyCenter,
+            TrowelManiacMovement.GetColliderCenter(target),
+            filter,
+            sightHits);
         foreach (var hit in sightHits)
         {
             if (!hit.collider || hit.transform.IsChildOf(transform) || hit.transform.IsChildOf(target)) continue;

@@ -9,6 +9,8 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f;
     [SerializeField, Min(0)] private float collisionSkin = .01f;
     [SerializeField] private LayerMask collisionLayers = ~0;
+    [SerializeField, Range(1, 8), Tooltip("Collision projections used to slide along walls and corners.")]
+    private int maximumSlideIterations = 3;
 
     public Vector2 MoveInput { get; private set; }
     public bool IsMoving { get; private set; }
@@ -25,6 +27,21 @@ public class PlayerMovement : MonoBehaviour
             useTriggers = false
         };
         movementFilter.SetLayerMask(collisionLayers);
+    }
+
+    public bool AddMoveSpeed(float increase)
+    {
+        float updatedMoveSpeed = moveSpeed + increase;
+        if (increase <= 0f || float.IsNaN(increase) || float.IsInfinity(increase)
+            || moveSpeed < 0f || float.IsNaN(moveSpeed) || float.IsInfinity(moveSpeed)
+            || float.IsNaN(updatedMoveSpeed) || float.IsInfinity(updatedMoveSpeed))
+        {
+            Debug.LogError("Movement speed increase must be positive and finite.", this);
+            return false;
+        }
+
+        moveSpeed = updatedMoveSpeed;
+        return true;
     }
 
     private void Update()
@@ -54,29 +71,47 @@ public class PlayerMovement : MonoBehaviour
     {
         IsMoving = false;
         Vector2 movementStep = MoveInput * moveSpeed * Time.fixedDeltaTime;
-        float distance = movementStep.magnitude;
-        if (distance == 0f)
+        if (movementStep.sqrMagnitude < .00000001f)
         {
             return;
         }
 
-        int hitCount = body.Cast(
-            movementStep / distance,
-            movementFilter,
-            movementHits,
-            distance);
-
-        float allowedDistance = distance;
-        for (int i = 0; i < hitCount; i++)
+        for (int iteration = 0; iteration < Mathf.Clamp(maximumSlideIterations, 1, 8); iteration++)
         {
-            if (movementHits[i].distance < allowedDistance)
-            {
-                allowedDistance = Mathf.Max(0f, movementHits[i].distance - collisionSkin);
-            }
+            if (!FindBlockingHit(movementStep, out var hit)) break;
+            float distance = movementStep.magnitude;
+            Vector2 direction = movementStep / distance;
+            float allowed = Mathf.Max(0, hit.distance - collisionSkin);
+            Vector2 remaining = movementStep - direction * allowed;
+            // Preserve tangential input. Recast the resulting displacement from the
+            // original position, without teleporting the body or breaking interpolation.
+            movementStep -= hit.normal * Mathf.Min(0, Vector2.Dot(remaining, hit.normal));
+            if (movementStep.sqrMagnitude < .00000001f) break;
         }
 
-        IsMoving = allowedDistance > .0001f;
-        body.MovePosition(body.position + movementStep.normalized * allowedDistance);
+        // A final sweep keeps the complete move safe if several surfaces meet.
+        if (FindBlockingHit(movementStep, out var finalHit))
+            movementStep = movementStep.normalized * Mathf.Max(0, finalHit.distance - collisionSkin);
+        IsMoving = movementStep.sqrMagnitude > .00000001f;
+        body.MovePosition(body.position + movementStep);
+    }
+
+    private bool FindBlockingHit(Vector2 step, out RaycastHit2D closest)
+    {
+        closest = default;
+        float distance = step.magnitude;
+        if (distance < .0001f) return false;
+        Vector2 direction = step / distance;
+        int hitCount = body.Cast(direction, movementFilter, movementHits, distance);
+        float nearest = float.PositiveInfinity;
+        for (int i = 0; i < hitCount; i++)
+        {
+            var hit = movementHits[i];
+            if (Vector2.Dot(direction, hit.normal) >= -.0001f || hit.distance >= nearest) continue;
+            nearest = hit.distance;
+            closest = hit;
+        }
+        return nearest < distance;
     }
 
     private void OnDisable()

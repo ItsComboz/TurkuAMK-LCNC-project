@@ -31,8 +31,11 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     public bool IsKnockedBack => knockbackTimer > 0;
     public bool IsDead { get; private set; }
     public Camera DirectionCamera => directionCamera;
+    public Vector2 BodyCenter => bodyCollider ? bodyCollider.bounds.center : body.position;
+    public Vector2 TargetCenter => target ? GetColliderCenter(target) : body.position;
 
     private Rigidbody2D body;
+    private CapsuleCollider2D bodyCollider;
     private TrowelManiacAttack attack;
     private Vector2 lastPosition, knockbackDirection;
     private float knockbackTimer, nextTargetRefresh;
@@ -41,6 +44,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        bodyCollider = GetComponent<CapsuleCollider2D>();
         attack = GetComponent<TrowelManiacAttack>();
         if (!directionCamera) directionCamera = Camera.main;
         ConfigureBody();
@@ -81,7 +85,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
         {
             var health = player.GetComponent<PlayerHealthFunctionality>();
             if (health && health.CurrentHealth <= 0) continue;
-            float distance = ((Vector2)player.transform.position - body.position).sqrMagnitude;
+            float distance = (GetColliderCenter(player.transform) - BodyCenter).sqrMagnitude;
             if (distance >= nearestDistance) continue;
             nearestDistance = distance;
             nearest = player.transform;
@@ -111,13 +115,13 @@ public sealed class TrowelManiacMovement : MonoBehaviour
         if ((attack && attack.HoldsPosition) || !target || !target.gameObject.activeInHierarchy)
         {
             if (attack && !attack.IsAttacking && target && faceTargetWhenStopped)
-                Face((Vector2)target.position - body.position);
+                Face(TargetCenter - BodyCenter);
             body.linearVelocity = Vector2.zero;
             IsMoving = false;
             lastMovingTime = float.NegativeInfinity;
             return;
         }
-        Vector2 offset = (Vector2)target.position - body.position;
+        Vector2 offset = TargetCenter - BodyCenter;
         bool shouldMove = offset.sqrMagnitude > stoppingDistance * stoppingDistance;
         if (offset.sqrMagnitude > .0001f && (shouldMove || faceTargetWhenStopped)) Face(offset);
         Vector2 direction = eightDirectionMovement
@@ -143,6 +147,17 @@ public sealed class TrowelManiacMovement : MonoBehaviour
             if (Vector2.Angle(current, worldDirection) > 22.5f + directionHysteresis)
                 Facing = TrowelManiacDirections.FromWorld(worldDirection, directionCamera);
         }
+    }
+
+    public static Vector2 GetColliderCenter(Transform targetTransform)
+    {
+        Collider2D targetCollider = targetTransform.GetComponent<Collider2D>();
+        if (targetCollider == null)
+        {
+            targetCollider = targetTransform.GetComponentInChildren<Collider2D>();
+        }
+
+        return targetCollider != null ? targetCollider.bounds.center : targetTransform.position;
     }
 
     public void Knockback(Vector2 direction)

@@ -1,0 +1,236 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+/// <summary>One persistent, safe-area-aware master volume slider for every scene.</summary>
+[DisallowMultipleComponent, DefaultExecutionOrder(20000)]
+public sealed class MasterVolumeControl : MonoBehaviour
+{
+    public const string PreferenceKey = "Audio.MasterVolume";
+    private const string ResourceName = "MasterVolumeControl";
+
+    [Header("Artwork")]
+    [SerializeField] private Sprite frameSprite;
+    [SerializeField] private Sprite handleSprite;
+    [Tooltip("Inner opening in VolumeBar.png, in source pixels with a bottom-left origin.")]
+    [SerializeField] private Rect fillPixels = new Rect(423, 339, 1155, 104);
+    [Tooltip("Handle height relative to the track opening, independent of the handle texture resolution.")]
+    [SerializeField, Range(1, 4)] private float handleHeightMultiplier = 2;
+    [Header("Placement (1920 x 1080 reference canvas)")]
+    [SerializeField, Min(80)] private float barWidth = 300;
+    [SerializeField, Min(0)] private float edgePadding = 32;
+    [SerializeField, Range(.1f, .45f)] private float maximumWidthFraction = .28f;
+    [Header("Track")]
+    [SerializeField] private Color fillColor = new Color(1, .77f, .08f, 1);
+    [SerializeField] private Color emptyColor = new Color(.09f, .065f, .04f, 1);
+
+    public float Volume => AudioListener.volume;
+    public Slider Slider => slider;
+
+    private static MasterVolumeControl instance;
+    private Canvas canvas;
+    private RectTransform safeArea, bar, handle;
+    private Slider slider;
+    private EventSystem fallbackEvents;
+    private bool settingsDirty;
+    private float saveAfter;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetState() => instance = null;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void RestoreVolumeBeforeAudioStarts() => AudioListener.volume = ReadSavedVolume();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    private static void Bootstrap()
+    {
+        if (instance) return;
+        var existing = FindFirstObjectByType<MasterVolumeControl>();
+        if (existing) { instance = existing; return; }
+        var prefab = Resources.Load<GameObject>(ResourceName);
+        if (prefab) Instantiate(prefab);
+        else Debug.LogError("MasterVolumeControl prefab is missing from Resources.");
+    }
+
+    private static float ReadSavedVolume()
+    {
+        float value = PlayerPrefs.GetFloat(PreferenceKey, 1);
+        return float.IsNaN(value) || float.IsInfinity(value) ? 1 : Mathf.Clamp01(value);
+    }
+
+    private void Awake()
+    {
+        if (instance && instance != this) { Destroy(gameObject); return; }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        gameObject.name = "Master Volume";
+        if (!frameSprite || !handleSprite)
+        {
+            Debug.LogError("Assign the volume frame and handle sprites.", this);
+            return;
+        }
+        canvas = GetComponent<Canvas>() ? GetComponent<Canvas>() : gameObject.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = short.MaxValue;
+        var scaler = GetComponent<CanvasScaler>() ? GetComponent<CanvasScaler>() : gameObject.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = .5f;
+        if (!GetComponent<GraphicRaycaster>()) gameObject.AddComponent<GraphicRaycaster>();
+
+        safeArea = Rect("Safe area", transform);
+        bar = Rect("Volume bar", safeArea);
+        bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(1, 1);
+
+        Rect source = frameSprite.rect;
+        Vector2 openingMin = (fillPixels.min - source.min) / source.size;
+        Vector2 openingMax = (fillPixels.max - source.min) / source.size;
+        var track = Rect("Volume track", bar);
+        track.anchorMin = openingMin; track.anchorMax = openingMax;
+        track.offsetMin = track.offsetMax = Vector2.zero;
+        var empty = Image("Empty volume", track, emptyColor);
+        Stretch(empty.rectTransform);
+        var fill = Image("Yellow volume fill", track, fillColor);
+        Stretch(fill.rectTransform);
+        var highlight = Image("Fill highlight", fill.rectTransform, new Color(1, 1, .7f, .24f));
+        Stretch(highlight.rectTransform); highlight.rectTransform.anchorMin = new Vector2(0, .7f);
+        var shadow = Image("Fill shadow", fill.rectTransform, new Color(.5f, .25f, 0, .25f));
+        Stretch(shadow.rectTransform); shadow.rectTransform.anchorMax = new Vector2(1, .2f);
+
+        var frame = Image("Volume frame", bar, Color.white);
+        Stretch(frame.rectTransform); frame.sprite = frameSprite;
+        var input = Image("Volume slider", bar, Color.clear);
+        input.raycastTarget = true;
+        input.rectTransform.anchorMin = openingMin; input.rectTransform.anchorMax = openingMax;
+        input.rectTransform.offsetMin = input.rectTransform.offsetMax = Vector2.zero;
+        slider = input.gameObject.AddComponent<Slider>();
+        slider.minValue = 0; slider.maxValue = 1; slider.wholeNumbers = false;
+        slider.direction = UnityEngine.UI.Slider.Direction.LeftToRight;
+        slider.transition = Selectable.Transition.None;
+        slider.navigation = new Navigation { mode = Navigation.Mode.None };
+        slider.fillRect = fill.rectTransform;
+        var travel = Rect("Handle travel", input.transform);
+        float handleWidth = fillPixels.height * handleHeightMultiplier * handleSprite.rect.width / handleSprite.rect.height;
+        float inset = Mathf.Min(.45f, handleWidth * .5f / fillPixels.width);
+        travel.anchorMin = new Vector2(inset, 0); travel.anchorMax = new Vector2(1 - inset, 1);
+        travel.offsetMin = travel.offsetMax = Vector2.zero;
+        var grip = Image("Volume handle", travel, Color.white);
+        handle = grip.rectTransform;
+        handle.anchorMin = handle.anchorMax = new Vector2(1, .5f);
+        grip.sprite = handleSprite;
+        grip.raycastTarget = true;
+        slider.handleRect = handle;
+        slider.targetGraphic = grip;
+        grip.gameObject.AddComponent<VolumeHandleCursor>().Configure(slider, this);
+        slider.SetValueWithoutNotify(ReadSavedVolume());
+        AudioListener.volume = slider.value;
+        slider.onValueChanged.AddListener(SetVolume);
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        EnsureEventSystem();
+        Canvas.ForceUpdateCanvases();
+        Fit();
+    }
+
+    public void SetVolume(float value)
+    {
+        if (float.IsNaN(value) || float.IsInfinity(value)) return;
+        value = Mathf.Clamp01(value);
+        AudioListener.volume = value;
+        if (slider) slider.SetValueWithoutNotify(value);
+        PlayerPrefs.SetFloat(PreferenceKey, value);
+        settingsDirty = true;
+        saveAfter = Time.unscaledTime + .25f;
+    }
+
+    public void FlushSettings()
+    {
+        if (!settingsDirty) return;
+        PlayerPrefs.Save();
+        settingsDirty = false;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        EnsureEventSystem();
+        FlushSettings();
+    }
+
+    private void EnsureEventSystem()
+    {
+        foreach (var events in FindObjectsByType<EventSystem>())
+            if (events != fallbackEvents && events.gameObject.activeInHierarchy)
+            {
+                if (fallbackEvents) fallbackEvents.gameObject.SetActive(false);
+                return;
+            }
+        if (!fallbackEvents)
+        {
+            var root = new GameObject("Volume fallback EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            root.transform.SetParent(transform, false);
+            fallbackEvents = root.GetComponent<EventSystem>();
+        }
+        fallbackEvents.gameObject.SetActive(true);
+    }
+
+    private void LateUpdate()
+    {
+        if (!canvas || !slider) return;
+        // Same top sorting order as the transition canvas, with the persistent control last.
+        transform.SetAsLastSibling();
+        Fit();
+        if (!EventSystem.current && !SceneTransition.IsTransitioning) EnsureEventSystem();
+        if (settingsDirty && Time.unscaledTime >= saveAfter) FlushSettings();
+    }
+
+    private void Fit()
+    {
+        Rect safe = Screen.safeArea;
+        safeArea.anchorMin = new Vector2(safe.xMin / Mathf.Max(1, Screen.width), safe.yMin / Mathf.Max(1, Screen.height));
+        safeArea.anchorMax = new Vector2(safe.xMax / Mathf.Max(1, Screen.width), safe.yMax / Mathf.Max(1, Screen.height));
+        safeArea.offsetMin = safeArea.offsetMax = Vector2.zero;
+        float width = Mathf.Max(1, Mathf.Min(barWidth, safeArea.rect.width * maximumWidthFraction,
+            safeArea.rect.height * .18f * frameSprite.rect.width / frameSprite.rect.height));
+        float padding = Mathf.Min(edgePadding, Mathf.Min(safeArea.rect.width, safeArea.rect.height) * .04f);
+        bar.sizeDelta = new Vector2(width, width * frameSprite.rect.height / frameSprite.rect.width);
+        bar.anchoredPosition = new Vector2(-padding, -padding);
+        float handleHeight = fillPixels.height * handleHeightMultiplier * width / frameSprite.rect.width;
+        handle.sizeDelta = new Vector2(handleHeight * handleSprite.rect.width / handleSprite.rect.height, handleHeight);
+    }
+
+    private static RectTransform Rect(string objectName, Transform parent)
+    {
+        var rect = new GameObject(objectName, typeof(RectTransform)).GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.gameObject.layer = parent.gameObject.layer;
+        return rect;
+    }
+
+    private static Image Image(string objectName, Transform parent, Color color)
+    {
+        var image = Rect(objectName, parent).gameObject.AddComponent<Image>();
+        image.color = color;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    private static void Stretch(RectTransform rect)
+    {
+        rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one;
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+    }
+
+    private void OnApplicationFocus(bool focused) { if (!focused) FlushSettings(); }
+    private void OnApplicationPause(bool paused) { if (paused) FlushSettings(); }
+    private void OnApplicationQuit() => FlushSettings();
+    private void OnDisable() => FlushSettings();
+
+    private void OnDestroy()
+    {
+        if (instance != this) return;
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        instance = null;
+    }
+}
