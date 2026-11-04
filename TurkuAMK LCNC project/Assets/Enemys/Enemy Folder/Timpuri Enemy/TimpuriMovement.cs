@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(EnemyHealth))]
+[RequireComponent(typeof(Rigidbody2D), typeof(EnemyHealth), typeof(MovementSlowdown))]
 public class TimpuriMovement : MonoBehaviour
 {
     [Header("Movement")]
@@ -12,6 +12,7 @@ public class TimpuriMovement : MonoBehaviour
     public float retreatCooldown = 0.5f;
     private Transform player;
     private Rigidbody2D rb;
+    private MovementSlowdown movementSlowdown;
     [Header("Knockback")]
     public float knockbackDuration = 0.2f;
     public float knockbackSpeed = 8f;
@@ -26,6 +27,11 @@ public class TimpuriMovement : MonoBehaviour
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        movementSlowdown = GetComponent<MovementSlowdown>();
+        if (movementSlowdown == null)
+        {
+            movementSlowdown = gameObject.AddComponent<MovementSlowdown>();
+        }
         rb.gravityScale = 0f;
         gameObject.tag = "Enemy";
     }
@@ -47,7 +53,7 @@ public class TimpuriMovement : MonoBehaviour
         {
             rb.MovePosition(
                 rb.position +
-                knockbackDirection * knockbackSpeed * Time.fixedDeltaTime
+                knockbackDirection * knockbackSpeed * movementSlowdown.SpeedMultiplier * Time.fixedDeltaTime
             );
 
             knockbackTimer -= Time.fixedDeltaTime;
@@ -85,7 +91,7 @@ public class TimpuriMovement : MonoBehaviour
             Vector2 newPosition = Vector2.MoveTowards(
                 rb.position,
                 retreatTarget,
-                retreatSpeed * Time.fixedDeltaTime
+                retreatSpeed * movementSlowdown.SpeedMultiplier * Time.fixedDeltaTime
             );
             rb.MovePosition(newPosition);
 
@@ -110,7 +116,7 @@ public class TimpuriMovement : MonoBehaviour
         {
             Vector2 newPosition =
                 rb.position +
-                direction * moveSpeed * Time.fixedDeltaTime;
+                direction * moveSpeed * movementSlowdown.SpeedMultiplier * Time.fixedDeltaTime;
 
             rb.MovePosition(newPosition);
         }

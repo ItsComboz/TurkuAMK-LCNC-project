@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(MovementSlowdown))]
 public class EnemyMovement : MonoBehaviour
 {
     [Header("Movement")]
@@ -8,6 +9,7 @@ public class EnemyMovement : MonoBehaviour
 
     private Transform player;
     private Rigidbody2D rb;
+    private MovementSlowdown movementSlowdown;
     [Header("Knockback")]
     public float knockbackDuration = 0.2f;
     public float knockbackSpeed = 8f;
@@ -18,6 +20,11 @@ public class EnemyMovement : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        movementSlowdown = GetComponent<MovementSlowdown>();
+        if (movementSlowdown == null)
+        {
+            movementSlowdown = gameObject.AddComponent<MovementSlowdown>();
+        }
 
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
@@ -34,7 +41,7 @@ public class EnemyMovement : MonoBehaviour
         {
             rb.MovePosition(
                 rb.position +
-                knockbackDirection * knockbackSpeed * Time.fixedDeltaTime
+                knockbackDirection * knockbackSpeed * movementSlowdown.SpeedMultiplier * Time.fixedDeltaTime
             );
 
             knockbackTimer -= Time.fixedDeltaTime;
@@ -55,7 +62,7 @@ public class EnemyMovement : MonoBehaviour
         {
             Vector2 newPosition =
                 rb.position +
-                direction * moveSpeed * Time.fixedDeltaTime;
+                direction * moveSpeed * movementSlowdown.SpeedMultiplier * Time.fixedDeltaTime;
 
             rb.MovePosition(newPosition);
         }

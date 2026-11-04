@@ -1,18 +1,24 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(Rigidbody2D), typeof(MovementSlowdown))]
 public class PlayerMovement : MonoBehaviour
 {
     public float moveSpeed = 5f;
 
     private Rigidbody2D body;
+    private MovementSlowdown movementSlowdown;
     private readonly RaycastHit2D[] movementHits = new RaycastHit2D[32];
     private ContactFilter2D movementFilter;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        movementSlowdown = GetComponent<MovementSlowdown>();
+        if (movementSlowdown == null)
+        {
+            movementSlowdown = gameObject.AddComponent<MovementSlowdown>();
+        }
         movementFilter = new ContactFilter2D
         {
             useTriggers = false
@@ -38,7 +44,8 @@ public class PlayerMovement : MonoBehaviour
             movement.Normalize();
         }
 
-        Vector2 movementStep = movement * moveSpeed * Time.fixedDeltaTime;
+        Vector2 movementStep =
+            movement * moveSpeed * movementSlowdown.SpeedMultiplier * Time.fixedDeltaTime;
         float distance = movementStep.magnitude;
         if (distance == 0f)
         {
