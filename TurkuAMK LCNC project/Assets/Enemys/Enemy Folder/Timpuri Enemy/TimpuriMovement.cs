@@ -7,11 +7,13 @@ public class TimpuriMovement : MonoBehaviour
     public float moveSpeed = 2f;
     public float stoppingDistance = 2f;
     public float detectionRange = 2f;
+    [Min(0f)] public float maxChaseDistance = 10f;
     public float retreatDistance = 0.5f;
     public float retreatSpeed = 4f;
     public float retreatCooldown = 0.5f;
     private Transform player;
     private Rigidbody2D rb;
+    private Vector2 startingPosition;
     [Header("Knockback")]
     public float knockbackDuration = 0.2f;
     public float knockbackSpeed = 8f;
@@ -27,6 +29,7 @@ public class TimpuriMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
+        startingPosition = rb.position;
         gameObject.tag = "Enemy";
     }
 
@@ -112,6 +115,9 @@ public class TimpuriMovement : MonoBehaviour
                 rb.position +
                 direction * moveSpeed * Time.fixedDeltaTime;
 
+            Vector2 offsetFromStart = newPosition - startingPosition;
+            newPosition = startingPosition
+                + Vector2.ClampMagnitude(offsetFromStart, maxChaseDistance);
             rb.MovePosition(newPosition);
         }
     }

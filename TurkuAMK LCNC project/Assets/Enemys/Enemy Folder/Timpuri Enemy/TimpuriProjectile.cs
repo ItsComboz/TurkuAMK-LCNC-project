@@ -40,14 +40,14 @@ public class TimpuriProjectile : MonoBehaviour
             && target.gameObject.activeInHierarchy
             && Vector2.Distance(transform.position, target.position) <= hitRadius)
         {
-            PlayerHP playerHealth = target.GetComponent<PlayerHP>();
+            PlayerHealthFunctionality playerHealth = target.GetComponent<PlayerHealthFunctionality>();
             if (playerHealth != null)
             {
                 playerHealth.TakeDamage(damage);
             }
             else
             {
-                Debug.LogError("The Player needs a PlayerHP component to receive projectile damage.", target);
+                Debug.LogError("The Player needs a PlayerHealthFunctionality component to receive projectile damage.", target);
             }
 
             Destroy(gameObject);

@@ -220,6 +220,7 @@ MonoBehaviour:
   moveSpeed: 2
   stoppingDistance: 8
   detectionRange: 6
+  maxChaseDistance: 10
   retreatDistance: 2
   retreatSpeed: 3
   retreatCooldown: 0.5
