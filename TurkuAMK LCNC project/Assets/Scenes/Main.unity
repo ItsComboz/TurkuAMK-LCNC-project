@@ -382,7 +382,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9055864507864156704, guid: a81f685ad29e92940a598cc0e5adc41e, type: 3}
       propertyPath: m_Name
-      value: Timpuri (1)
+      value: NailGunner (1)
       objectReference: {fileID: 0}
     - target: {fileID: 9055864507864156704, guid: a81f685ad29e92940a598cc0e5adc41e, type: 3}
       propertyPath: m_TagString

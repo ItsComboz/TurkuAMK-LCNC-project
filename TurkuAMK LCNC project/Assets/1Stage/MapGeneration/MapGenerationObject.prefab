@@ -95,6 +95,7 @@ MonoBehaviour:
   enemyPrefabs:
   - {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
   - {fileID: 7060849532004507243, guid: 26becd7b46a5c5742b749e00881b0e6f, type: 3}
+  - {fileID: 9055864507864156704, guid: a81f685ad29e92940a598cc0e5adc41e, type: 3}
   enemiesPerTileGroup: 1
   tilesPerEnemyGroup: 10
   enemyBorderInsetTiles: 1
