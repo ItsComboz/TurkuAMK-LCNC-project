@@ -13,11 +13,8 @@ public class TimpuriMovement : MonoBehaviour
     public float retreatCooldown = 0.5f;
     private Transform player;
     private Rigidbody2D rb;
-<<<<<<< HEAD
     private Vector2 startingPosition;
-=======
     private MovementSlowdown movementSlowdown;
->>>>>>> Pour-Guy
     [Header("Knockback")]
     public float knockbackDuration = 0.2f;
     public float knockbackSpeed = 8f;

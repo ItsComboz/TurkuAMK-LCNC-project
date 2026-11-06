@@ -5,9 +5,15 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
-    path: Assets/Maps-Stages/Scenes/SampleScene.unity
+  - enabled: 0
+    path: Assets/Map Generation/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: 552e6ca5f1faf7b409b81e55b2327fb4
+  - enabled: 1
+    path: Assets/Scenes/MapScenes/Stage1.unity
+    guid: e4066ad13c252d048a3c1cf4e22581a1
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
