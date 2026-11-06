@@ -159,13 +159,9 @@ public sealed class PlayerDeathSequence : MonoBehaviour
     {
         if (!titleRect || !overlay) return;
         Vector2 available = overlay.rect.size;
-        Rect safe = Screen.safeArea;
-        float safeWidth = Screen.width>0 ? safe.width/Screen.width : 1;
-        float safeHeight = Screen.height>0 ? safe.height/Screen.height : 1;
-        Vector2 center = new Vector2(Screen.width>0 ? available.x*(safe.center.x/Screen.width-.5f) : 0,
-            Screen.height>0 ? available.y*(safe.center.y/Screen.height-.5f) : 0);
+        Vector2 center = Vector2.zero;
         float ratio = gameOverTitle.rect.height/gameOverTitle.rect.width;
-        float width = Mathf.Max(1,Mathf.Min(titleWidth,available.x*safeWidth*.85f,available.y*safeHeight*.4f/ratio));
+        float width = Mathf.Max(1,Mathf.Min(titleWidth,available.x*.85f,available.y*.4f/ratio));
         titleRect.sizeDelta = new Vector2(width,width*ratio);
         Vector2 start = new Vector2(center.x,available.y/2+width*ratio/2+40);
         titleRect.anchoredPosition = Vector2.Lerp(start,center,progress);

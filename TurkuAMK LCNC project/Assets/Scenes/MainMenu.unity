@@ -613,6 +613,7 @@ MonoBehaviour:
   logoTopMargin: 0
   singlePlayerButtonSprite: {fileID: 2345421473803432669, guid: 98663b60b6109dd438e2269247ef52d3, type: 3}
   coOpButtonSprite: {fileID: -1972169722313171657, guid: d5dcfdb1619540b41b6e613d8a971362, type: 3}
+  exitGameButtonSprite: {fileID: 3878201952027611428, guid: ca73e35306788c04b83a7bdfadb8c035, type: 3}
   p2pTitle: {fileID: 21300000, guid: 9e63a4d0d15bbe64386982a59dd82376, type: 3}
   createOfferSprite: {fileID: -7678984795237612561, guid: 785669bdf64c64544945b1eca93ce25f, type: 3}
   acceptOfferSprite: {fileID: -521255727785798110, guid: 6a0501ed6618b7a4e94ea3d127070e35, type: 3}

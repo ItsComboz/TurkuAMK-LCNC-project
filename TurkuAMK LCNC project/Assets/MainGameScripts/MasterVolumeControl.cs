@@ -4,7 +4,7 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>One persistent, safe-area-aware master volume slider for every scene.</summary>
+/// <summary>One persistent, responsive master volume slider for every scene.</summary>
 [DisallowMultipleComponent, DefaultExecutionOrder(20000)]
 public sealed class MasterVolumeControl : MonoBehaviour
 {
@@ -81,7 +81,7 @@ public sealed class MasterVolumeControl : MonoBehaviour
         scaler.matchWidthOrHeight = .5f;
         if (!GetComponent<GraphicRaycaster>()) gameObject.AddComponent<GraphicRaycaster>();
 
-        safeArea = Rect("Safe area", transform);
+        safeArea = Rect("Viewport", transform);
         bar = Rect("Volume bar", safeArea);
         bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(1, 1);
 
@@ -171,6 +171,7 @@ public sealed class MasterVolumeControl : MonoBehaviour
             var root = new GameObject("Volume fallback EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
             root.transform.SetParent(transform, false);
             fallbackEvents = root.GetComponent<EventSystem>();
+            GameUIInput.Ensure(fallbackEvents);
         }
         fallbackEvents.gameObject.SetActive(true);
     }
@@ -187,9 +188,8 @@ public sealed class MasterVolumeControl : MonoBehaviour
 
     private void Fit()
     {
-        Rect safe = Screen.safeArea;
-        safeArea.anchorMin = new Vector2(safe.xMin / Mathf.Max(1, Screen.width), safe.yMin / Mathf.Max(1, Screen.height));
-        safeArea.anchorMax = new Vector2(safe.xMax / Mathf.Max(1, Screen.width), safe.yMax / Mathf.Max(1, Screen.height));
+        safeArea.anchorMin = Vector2.zero;
+        safeArea.anchorMax = Vector2.one;
         safeArea.offsetMin = safeArea.offsetMax = Vector2.zero;
         float width = Mathf.Max(1, Mathf.Min(barWidth, safeArea.rect.width * maximumWidthFraction,
             safeArea.rect.height * .18f * frameSprite.rect.width / frameSprite.rect.height));
