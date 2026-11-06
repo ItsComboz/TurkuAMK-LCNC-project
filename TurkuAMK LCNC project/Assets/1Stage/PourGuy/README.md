@@ -60,9 +60,6 @@
 
 ### Walk south
 
-
-### Rotation counter clockwise
-
 <p align="center">
   <img src="./SourceSpriteFrames/Default/South.png" width="128" />
   <img src="./SourceSpriteFrames/Walk/South/First.png" width="128" />
@@ -76,4 +73,19 @@
   <img src="./SourceSpriteFrames/Walk/South/Fourth.png" width="128" style="transform: scaleX(-1);" />
   <img src="./SourceSpriteFrames/Walk/South/Fifth.png" width="128" style="transform: scaleX(-1);" />
   <img src="./SourceSpriteFrames/Default/South.png" width="128" />
+</p>
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/North.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/North/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/North/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/North/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/North/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/North/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/North/First.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/North/Second.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/North/Third.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/North/Fourth.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/North/Fifth.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Default/North.png" width="128" />
 </p>
