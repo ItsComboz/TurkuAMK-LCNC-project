@@ -28,7 +28,7 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
     }
 
     public void TakeDamage(int damage) => TakeItemDamage(damage, transform.position);
-    public int TakeItemDamage(int damage, Vector2 hitOrigin)
+    public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true)
     {
         if (!IsAlive || damage <= 0) return 0;
         int dealt = Mathf.Min(CurrentHealth, damage);
@@ -45,7 +45,7 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
         }
         else
         {
-            GetComponent<SlabMihailMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
+            if (applyKnockback) GetComponent<SlabMihailMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
             feedback = StartCoroutine(Flash());
         }
         return dealt;

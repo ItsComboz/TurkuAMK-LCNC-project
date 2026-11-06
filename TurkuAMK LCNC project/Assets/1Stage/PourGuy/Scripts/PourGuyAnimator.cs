@@ -9,7 +9,7 @@ public sealed class PourGuyAnimator : MonoBehaviour
 {
     [Header("Visual body")]
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField, Min(.01f)] private float visualScale = 2;
+    [SerializeField, Min(.01f)] private float visualScale = 2.35f;
     [SerializeField] private Vector2 visualOffset = new Vector2(0, -.725f);
     [SerializeField] private Camera directionCamera;
     [SerializeField, Range(0, 20)] private float directionHysteresis = 7;

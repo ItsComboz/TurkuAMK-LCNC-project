@@ -11,8 +11,8 @@ public sealed class PourGuyMovement : MonoBehaviour
     [SerializeField, Min(0)] private float retreatSpeed = 3;
     [SerializeField, Min(.05f)] private float targetRefreshInterval = .3f;
     [Header("Physical body")]
-    [SerializeField] private Vector2 bodySize = new Vector2(.85f, 1.4f);
-    [SerializeField] private Vector2 bodyOffset = new Vector2(0, -.025f);
+    [SerializeField] private Vector2 bodySize = new Vector2(.99875f, 1.645f);
+    [SerializeField] private Vector2 bodyOffset = new Vector2(0, .0975f);
     [SerializeField] private PhysicsMaterial2D bodyMaterial;
     [Header("Knockback")]
     [SerializeField, Min(0)] private float knockbackDuration = .2f;

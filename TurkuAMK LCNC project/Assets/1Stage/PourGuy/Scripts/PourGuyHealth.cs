@@ -31,7 +31,7 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
     }
 
     public void TakeDamage(int damage) => TakeItemDamage(damage, transform.position);
-    public int TakeItemDamage(int damage, Vector2 hitOrigin)
+    public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true)
     {
         if (!IsAlive || damage <= 0) return 0;
         int dealt = Mathf.Min(CurrentHealth, damage);
@@ -41,7 +41,7 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
         {
             var attack = GetComponent<PourGuyAttack>();
             if (attack) attack.enabled = false;
-            GetComponent<PourGuyMovement>()?.BeginDeath((Vector2)transform.position - hitOrigin, knockbackOnDeath);
+            GetComponent<PourGuyMovement>()?.BeginDeath((Vector2)transform.position - hitOrigin, knockbackOnDeath && applyKnockback);
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
             RestoreColors(1);
             var animator = GetComponent<PourGuyAnimator>();
@@ -49,7 +49,7 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
         }
         else
         {
-            GetComponent<PourGuyMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
+            if (applyKnockback) GetComponent<PourGuyMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
             feedback = StartCoroutine(Flash());
         }
         return dealt;

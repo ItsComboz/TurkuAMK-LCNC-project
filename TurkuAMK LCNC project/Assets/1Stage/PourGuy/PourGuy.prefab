@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.725, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 2.35, y: 2.35, z: 2.35}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 45103951169968948}
@@ -246,8 +246,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.025}
-  m_Size: {x: 0.85, y: 1.4}
+  m_Offset: {x: 0, y: 0.0975}
+  m_Size: {x: 0.99875, y: 1.645}
   m_Direction: 0
 --- !u!114 &4077335046180740249
 MonoBehaviour:
@@ -266,8 +266,8 @@ MonoBehaviour:
   retreatDistance: 2.5
   retreatSpeed: 3
   targetRefreshInterval: 0.3
-  bodySize: {x: 0.85, y: 1.4}
-  bodyOffset: {x: 0, y: -0.025}
+  bodySize: {x: 0.99875, y: 1.645}
+  bodyOffset: {x: 0, y: 0.0975}
   bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
   knockbackDuration: 0.2
   knockbackSpeed: 6
@@ -335,7 +335,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PourGuyAnimator
   spriteRenderer: {fileID: 2889749290424027846}
-  visualScale: 2
+  visualScale: 2.35
   visualOffset: {x: 0, y: -0.725}
   directionCamera: {fileID: 0}
   directionHysteresis: 7

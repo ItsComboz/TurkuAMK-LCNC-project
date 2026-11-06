@@ -28,7 +28,7 @@ public sealed class NailGunnerHealth : MonoBehaviour, IItemDamageable
     }
 
     public void TakeDamage(int damage) => TakeItemDamage(damage, transform.position);
-    public int TakeItemDamage(int damage, Vector2 hitOrigin)
+    public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true)
     {
         if (!IsAlive || damage <= 0) return 0;
         int dealt = Mathf.Min(CurrentHealth, damage);
@@ -45,7 +45,7 @@ public sealed class NailGunnerHealth : MonoBehaviour, IItemDamageable
         }
         else
         {
-            GetComponent<NailGunnerMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
+            if (applyKnockback) GetComponent<NailGunnerMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
             feedback = StartCoroutine(Flash());
         }
         return dealt;

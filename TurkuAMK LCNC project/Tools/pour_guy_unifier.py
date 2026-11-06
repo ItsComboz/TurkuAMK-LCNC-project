@@ -5,8 +5,9 @@ Run: python Tools/pour_guy_unifier.py
 
 Reads the local frames listed by PourGuy/README.md: Default, Walk, Attack, Death,
 and Splash. Writes matching filenames under SpriteFrames. Default supplies the
-shared palette and character transforms. Whole actions retain one scale/origin;
-fallen poses stay fallen, and Splash retains its separate droplets and center.
+shared palette and directional chest proportions. Walk poses share one stature;
+throws retain their crouches and falls retain one transform for the whole action.
+Splash retains its separate droplets and center.
 The review directory contains the original/finished comparison and pixel metrics.
 """
 from __future__ import annotations
@@ -35,6 +36,9 @@ OUTLINE_PIXELS = 2
 ALPHA_THRESHOLD = 160
 GAIN_LIMIT = .06
 SEQUENCE_GAIN_LIMIT = .3
+BODY_WIDTH_LIMIT = .18
+WIDTH_RESIDUAL_LIMIT = .025
+WALK_BOB_PIXELS = 1
 PALETTE_SIZE = 96
 STROKE = (33, 27, 26)
 MARGIN = 3
@@ -196,6 +200,8 @@ def validate(image: Image.Image, height: int, outline: int, palette_colors: np.n
     if min(bounds[:2]) < MARGIN or max(bounds[2:]) > FRAME_SIZE - MARGIN:
         raise ValueError("Artwork touches the frame edge")
     kind = pose_type or ("Default" if standing else "Walk")
+    if kind == "Walk" and (bounds[3] - bounds[1] != height or abs(bounds[3] - BASELINE_Y - 1) > WALK_BOB_PIXELS):
+        raise ValueError("Walk stature or controlled ground bob differs")
     return dict(bounds=list(bounds), baselineY=None if kind == "Splash" else BASELINE_Y,
                 bodyHeight=None if kind == "Splash" else bounds[3] - bounds[1], contentHeight=bounds[3] - bounds[1],
                 referenceBodyHeight=None if kind == "Splash" else height, poseType=kind,
@@ -203,17 +209,109 @@ def validate(image: Image.Image, height: int, outline: int, palette_colors: np.n
                 paletteColors=len({tuple(c) for c in data[mask, :3]}))
 
 
-def place_sequence(image: Image.Image, bounds: tuple[int, ...], default_record: dict) -> tuple[Image.Image, dict]:
-    scale = default_record["scale"]
+def torso_width(image: Image.Image) -> float:
+    """Median chest span; exclude the helmet, boots and grey moving bucket."""
+    data = np.asarray(image)
+    r, g, b = np.moveaxis(data[:, :, :3].astype(float), -1, 0)
+    y = np.indices(data.shape[:2])[0]
+    mask = ((data[:, :, 3] > 0) & (y >= image.height * .30) & (y < image.height * .60)
+            & (r > 100) & (r > g * 1.05) & (g > b * 1.6) & (g > r * .45))
+    widths = []
+    for row in mask:
+        x = np.flatnonzero(row)
+        if len(x) > 4:
+            widths.append(x[-1] - x[0] + 1)
+    if not widths:
+        raise ValueError("Cannot measure the upright chest")
+    return float(np.median(widths))
+
+
+def body_width_corrections(poses: list, default_record: dict, kind: str, limit: float) -> list[float]:
+    # Calibrate a whole action first: an exposed shoulder or outstretched arm
+    # must not make the actor expand/contract every animation frame.
+    calibration = poses[:2] if kind == "Death" else poses
+    widths = [torso_width(image) for _, image, _ in calibration]
+    median = float(np.median(widths))
+    common = float(np.clip(default_record["sourceTorsoWidth"] / median, 1, 1 + limit))
+    if kind == "Death":
+        return [common] * len(poses)
+    return [float(np.clip(common * np.clip(median / width, 1 - WIDTH_RESIDUAL_LIMIT,
+                                           1 + WIDTH_RESIDUAL_LIMIT), 1, 1 + limit))
+            for width in widths]
+
+
+def width_profile(top: float, height: float, falling: bool) -> np.ndarray:
+    yy = np.indices((FRAME_SIZE, FRAME_SIZE))[0]
+    # Upright heads keep their original proportions. Ease the width change
+    # through the shoulders rather than making a seam at the neck.
+    blend = np.clip((yy - top - height * .23) / (height * .19), 0, 1)
+    blend = blend * blend * (3 - 2 * blend)
+    if falling:
+        # One affine width for the entire fall; never stretch a corpse upright
+        # or recompute its width from changing lying-down bounds.
+        blend[:] = 1
+    return blend
+
+
+def width_capacity(canvas: Image.Image, anchor_x: float, top: float, height: float, falling: bool) -> float:
+    data = np.asarray(canvas)
+    xx = np.indices(data.shape[:2])[1]
+    movement = (xx - anchor_x) * width_profile(top, height, falling)
+    opaque = data[:, :, 3] > 0
+    right = opaque & (movement > 0)
+    left = opaque & (movement < 0)
+    capacities = [float("inf")]
+    if np.any(right):
+        capacities.append(1 + float(np.min((FRAME_SIZE - MARGIN - 1 - xx[right]) / movement[right])))
+    if np.any(left):
+        capacities.append(1 + float(np.min((MARGIN - xx[left]) / movement[left])))
+    return max(1, min(capacities))
+
+
+def widen_body(canvas: Image.Image, factor: float, anchor_x: float, top: float, height: float,
+               falling: bool) -> Image.Image:
+    if factor <= 1.0001:
+        return canvas
+    data = np.asarray(canvas)
+    yy, xx = np.indices(data.shape[:2])
+    blend = width_profile(top, height, falling)
+    scale = 1 + (factor - 1) * blend
+    source_x = np.rint(anchor_x + (xx - anchor_x) / scale).astype(int)
+    valid = (source_x >= 0) & (source_x < FRAME_SIZE)
+    warped = data[yy, np.clip(source_x, 0, FRAME_SIZE - 1)].copy()
+    warped[~valid] = 0
+    return Image.fromarray(warped)
+
+
+def place_sequence(image: Image.Image, bounds: tuple[int, ...], default_record: dict,
+                   width_factor: float = 1, kind: str = "Walk", bob: int = 0,
+                   death_scale: float | None = None, death_baseline: float | None = None) -> tuple[Image.Image, dict]:
+    scale = default_record["scale"] if death_scale is None else death_scale
+    scale_x = scale
     default_bounds = default_record["sourceBounds"]
     origin = [default_record["placement"][i] - round(default_bounds[i] * scale) for i in range(2)]
     left, top = [origin[i] + round(bounds[i] * scale) for i in range(2)]
     size = (max(1, round(image.width * scale)), max(1, round(image.height * scale)))
+    if kind == "Walk":
+        # Every walk pose is upright. Normalize its stature independently of
+        # the stance/stride, then retain a small intentional one-pixel bob.
+        scale = default_record["bodyHeight"] / image.height
+        size = (max(1, round(image.width * default_record["scale"])), default_record["bodyHeight"])
+        top = BASELINE_Y + 1 - size[1] + bob
+    elif death_baseline is not None:
+        origin[1] = BASELINE_Y + 1 - round(death_baseline * scale)
+        top = origin[1] + round(bounds[1] * scale)
+    else:
+        # A throw can crouch, but its feet stay on the same ground plane.
+        top = BASELINE_Y + 1 - size[1]
     if min(left, top) < MARGIN or left + size[0] > FRAME_SIZE - MARGIN or top + size[1] > FRAME_SIZE - MARGIN:
         raise ValueError("Action pose does not fit the Default transform; adjust the common body height")
     canvas = Image.new("RGBA", (FRAME_SIZE, FRAME_SIZE))
     canvas.paste(image.resize(size, Image.Resampling.NEAREST), (left, top))
-    return canvas, dict(scale=scale, sequenceOrigin=origin, placement=[left, top])
+    width_factor = min(width_factor, width_capacity(canvas, default_record["headAnchorX"], top, size[1], kind == "Death"))
+    canvas = widen_body(canvas, width_factor, default_record["headAnchorX"], top, size[1], kind == "Death")
+    return canvas, dict(scale=scale, scaleX=scale_x, scaleY=scale,
+                        bodyWidthCorrection=round(width_factor, 6), sequenceOrigin=origin, placement=[left, top])
 
 
 def process_walk(source: Path, default_records: list[dict], palette: np.ndarray,
@@ -228,15 +326,21 @@ def process_walk(source: Path, default_records: list[dict], palette: np.ndarray,
                          f"extra: {sorted(map(str, actual - expected))}")
     for direction, states in WALK_STATES.items():
         default_record = next(r for r in default_records if r["path"] == f"{direction}.png")
-        poses = []
+        source_poses = []
         for state in states:
             relative = Path(direction) / f"{state}.png"
             path = source / relative
             source_hashes[path] = digest(path)
             image, bounds = clean_source(path, args.alpha_threshold)
-            canvas, placement = place_sequence(image, bounds, default_record)
+            source_poses.append((relative, image, bounds))
             with Image.open(path) as original:
                 originals[relative] = original.convert("RGBA")
+        corrections = body_width_corrections(source_poses, default_record, "Walk", args.body_width_limit)
+        middle_top = float(np.median([bounds[1] for _, _, bounds in source_poses]))
+        poses = []
+        for (relative, image, bounds), correction in zip(source_poses, corrections):
+            bob = round(float(np.clip((bounds[1] - middle_top) * default_record["scale"], -WALK_BOB_PIXELS, WALK_BOB_PIXELS)))
+            canvas, placement = place_sequence(image, bounds, default_record, correction, "Walk", bob)
             poses.append((relative, canvas, bounds, placement))
         luminances = [helmet_luminance(canvas) for _, canvas, _, _ in poses]
         sequence_gain = float(np.clip(reference_luminance / max(.001, float(np.median(luminances))),
@@ -268,17 +372,33 @@ def process_character_action(kind: str, source: Path, default_records: list[dict
         if not paths:
             continue
         default = next(r for r in default_records if r["path"] == f"{direction}.png")
-        poses = []
+        source_poses = []
         for path in paths:
             consumed.add(path)
             hashes[path] = digest(path)
             image, bounds = clean_source(path, args.alpha_threshold)
-            # This is the same fixed affine transform used by the walk cycle.
-            # No per-pose stretching or centering of a falling body or bucket.
-            canvas, placement = place_sequence(image, bounds, default)
             key = path.relative_to(source)
             with Image.open(path) as original:
                 originals[key] = original.convert("RGBA")
+            source_poses.append((key, image, bounds))
+        corrections = body_width_corrections(source_poses, default, kind, args.body_width_limit)
+        death_scale = death_baseline = None
+        if kind == "Death":
+            death_scale = default["bodyHeight"] / float(np.median([im.height for _, im, _ in source_poses[:2]]))
+            death_baseline = float(np.median([bounds[3] for _, _, bounds in source_poses[:2]]))
+            # Choose a width which fits EVERY falling pose, not just the first.
+            # Keep that same affine transform until the corpse fades out.
+            capacities = []
+            for _, image, bounds in source_poses:
+                canvas, placement = place_sequence(image, bounds, default, 1, kind,
+                                                   death_scale=death_scale, death_baseline=death_baseline)
+                capacities.append(width_capacity(canvas, default["headAnchorX"], placement["placement"][1],
+                                                 round(image.height * death_scale), True))
+            corrections = [min(corrections[0], min(capacities))] * len(source_poses)
+        poses = []
+        for (key, image, bounds), correction in zip(source_poses, corrections):
+            canvas, placement = place_sequence(image, bounds, default, correction, kind,
+                                               death_scale=death_scale, death_baseline=death_baseline)
             poses.append((key, canvas, bounds, placement))
         # A fallen helmet changes orientation and may disappear. Calibrate only
         # from the opening upright poses, then hold the exposure through death.
@@ -356,9 +476,10 @@ def readme_sequences(path: Path) -> tuple[list[dict], set[Path]]:
         for tag in re.findall(r"<img\b([^>]+)>", line):
             attrs = dict(re.findall(r'([\w-]+)\s*=\s*"([^"]*)"', tag))
             src = attrs.get("src", "")
-            if not src.startswith("./SourceSpriteFrames/"):
+            prefix = next((prefix for prefix in ("./SourceSpriteFrames/", "./SpriteFrames/") if src.startswith(prefix)), None)
+            if prefix is None:
                 continue
-            relative = Path(src[len("./SourceSpriteFrames/"):])
+            relative = Path(src[len(prefix):])
             if relative.is_absolute() or ".." in relative.parts:
                 raise ValueError("README image must stay inside SourceSpriteFrames")
             listed.add(relative)
@@ -482,7 +603,7 @@ def review_walk(defaults_before: dict, defaults_after: dict, before: dict, after
     sheet = Image.new("RGB", (columns * cell * 2, len(DIRECTIONS) * row_height + 24), (63, 66, 73))
     draw = ImageDraw.Draw(sheet)
     draw.text((8, 5), "SOURCE | Default, then supplied walk frames", fill="white")
-    draw.text((columns * cell + 8, 5), "UNIFIED | fixed scale/origin per direction", fill="white")
+    draw.text((columns * cell + 8, 5), "UNIFIED | matched stature/chest | controlled 1px bob", fill="white")
     for row, direction in enumerate(DIRECTIONS):
         default_key = Path(f"{direction}.png")
         keys = [Path(direction) / f"{state}.png" for state in WALK_STATES[direction]]
@@ -573,10 +694,14 @@ def main() -> None:
     parser.add_argument("--skip-walk", action="store_true", help="Skip Walk while processing the other listed actions")
     parser.add_argument("--only-default", action="store_true", help="Only regenerate the five Default frames")
     parser.add_argument("--body-height", type=int, default=BODY_HEIGHT)
+    parser.add_argument("--body-width-limit", type=float, default=BODY_WIDTH_LIMIT,
+                        help="Maximum proportional chest-width correction; 0 disables it (default .18)")
     parser.add_argument("--outline", type=int, choices=(1, 2, 3), default=OUTLINE_PIXELS)
     parser.add_argument("--alpha-threshold", type=int, choices=range(1, 256), default=ALPHA_THRESHOLD, metavar="1..255")
     parser.add_argument("--gain-limit", type=float, default=GAIN_LIMIT)
     args = parser.parse_args()
+    if not 0 <= args.body_width_limit <= .25:
+        parser.error("Body-width correction must be in 0..0.25")
     if not 16 <= args.body_height <= BASELINE_Y + 1 - MARGIN or not 0 <= args.gain_limit <= .3:
         parser.error("Invalid body height or gain limit (allowed 0..0.3)")
     source, output, review = args.source.resolve(), args.output.resolve(), args.review.resolve()
@@ -608,7 +733,7 @@ def main() -> None:
         with Image.open(path) as original:
             originals[relative] = original.convert("RGBA")
         records.append(dict(path=relative.as_posix(), sourcePath=relative.as_posix(), sourceBounds=list(bounds),
-                            sourceSha256=source_hashes[path], **placement, **light_metrics))
+                            sourceSha256=source_hashes[path], sourceTorsoWidth=torso_width(image), **placement, **light_metrics))
     palette = shared_palette(corrected_images, masks, args.outline)
     for record, canvas, corrected in zip(records, canvases, corrected_images):
         result, color_metrics = finish(canvas, corrected, palette, args.outline)
@@ -670,7 +795,10 @@ def main() -> None:
                   paletteMethod="median-cut seeds, CIELAB refinement; only the five Default sources",
                   referenceHelmetLuminance=reference_luminance,
                   sequenceGainLimit=SEQUENCE_GAIN_LIMIT,
-                  walkPlacementPolicy="One Default-derived scale/origin per direction; original step and bob offsets retained",
+                  bodyWidthLimit=args.body_width_limit, widthResidualLimit=WIDTH_RESIDUAL_LIMIT, walkBobPixels=WALK_BOB_PIXELS,
+                  walkPlacementPolicy="Default stature and directional chest proportions; foot baseline +/-1px; head width preserved",
+                  widthPlacementPolicy="Whole-action chest calibration with bounded residual; smooth shoulder transition; never clip artwork",
+                  deathPlacementPolicy="One affine transform calibrated from first two upright poses; shared width fits all fallen poses",
                   sourceDirectory=str(source), outputDirectory=str(output),
                   walkSourceDirectory=str(walk_source), walkOutputDirectory=str(walk_output),
                   readme=str(readme), readmeSha256=digest(readme), readmeFrameCoverage=len(expected),

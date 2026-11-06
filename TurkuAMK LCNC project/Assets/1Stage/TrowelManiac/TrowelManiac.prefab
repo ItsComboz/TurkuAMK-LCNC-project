@@ -134,8 +134,8 @@ MonoBehaviour:
   autoFindPlayers: 1
   target: {fileID: 0}
   directionCamera: {fileID: 0}
-  bodySize: {x: 0.85, y: 1.6}
-  bodyOffset: {x: 0, y: -0.025}
+  bodySize: {x: 0.78625, y: 1.48}
+  bodyOffset: {x: 0, y: -0.085}
   bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
   movingThreshold: 0.03
   movementStopDelay: 0.1
@@ -176,8 +176,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.025}
-  m_Size: {x: 0.85, y: 1.6}
+  m_Offset: {x: 0, y: -0.085}
+  m_Size: {x: 0.78625, y: 1.48}
   m_Direction: 0
 --- !u!114 &2211047902577837489
 MonoBehaviour:
@@ -192,7 +192,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::TrowelManiacAnimator
   spriteRenderer: {fileID: 792834742033530853}
-  visualScale: 2
+  visualScale: 1.85
   visualOffset: {x: 0, y: -0.875}
   sortingOrder: 1000
   walkFramesPerSecond: 8
@@ -420,7 +420,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.875, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 1.85, y: 1.85, z: 1.85}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1572108632040424476}
