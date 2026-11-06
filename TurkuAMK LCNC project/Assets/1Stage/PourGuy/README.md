@@ -91,6 +91,26 @@
   <img src="./SourceSpriteFrames/Default/East.png" width="128" style="transform: scaleX(-1);"  />
 </p>
 
+
+### Walk north-west
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/NorthEast.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightSecond.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightThird.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftFirst.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftSecond.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftThird.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightFirst.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightSecond.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightThird.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftFirst.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftSecond.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftThird.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightFirst.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Default/NorthEast.png" width="128" style="transform: scaleX(-1);" />
+</p>
+
 ### Walk north
 
 <p align="center">
@@ -108,6 +128,25 @@
   <img src="./SourceSpriteFrames/Default/North.png" width="128" />
 </p>
 
+### Walk north-east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/NorthEast.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightThird.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftThird.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightThird.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftThird.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/NorthEast.png" width="128" />
+</p>
 
 ### Walk east
 
