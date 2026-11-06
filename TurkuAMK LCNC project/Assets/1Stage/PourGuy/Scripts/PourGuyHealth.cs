@@ -12,6 +12,9 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
     [Header("Removal")]
     [SerializeField, Min(0)] private float corpseHoldDuration = .15f;
     [SerializeField, Min(.01f)] private float corpseFadeDuration = .5f;
+    [SerializeField] private bool knockbackOnDeath = true;
+    [SerializeField] private Material corpseFadeMaterial;
+    [SerializeField, Range(0, 3)] private float corpseBlurPixels = 2.5f;
 
     public int CurrentHealth { get; private set; }
     public bool IsAlive => CurrentHealth > 0;
@@ -38,10 +41,11 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
         {
             var attack = GetComponent<PourGuyAttack>();
             if (attack) attack.enabled = false;
-            GetComponent<PourGuyMovement>()?.BeginDeath();
-            foreach (var animator in GetComponentsInChildren<Animator>()) animator.enabled = false;
+            GetComponent<PourGuyMovement>()?.BeginDeath((Vector2)transform.position - hitOrigin, knockbackOnDeath);
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
-            feedback = StartCoroutine(RemoveCorpse());
+            RestoreColors(1);
+            var animator = GetComponent<PourGuyAnimator>();
+            feedback = StartCoroutine(RemoveCorpse(animator ? animator.BeginDeath() : 0));
         }
         else
         {
@@ -65,12 +69,25 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
             if (sprites[i]) { Color color = colors[i]; color.a *= alpha; sprites[i].color = color; }
     }
 
-    private IEnumerator RemoveCorpse()
+    private IEnumerator RemoveCorpse(float deathDuration)
     {
         RestoreColors(1);
-        yield return new WaitForSeconds(corpseHoldDuration);
+        yield return new WaitForSeconds(deathDuration + corpseHoldDuration);
+        var animator = GetComponent<PourGuyAnimator>();
+        if (animator) animator.HoldCorpse();
+        var fades = new SpriteBlurFade[sprites.Length];
+        for (int i = 0; i < sprites.Length; i++)
+        {
+            if (!sprites[i]) continue;
+            fades[i] = sprites[i].gameObject.AddComponent<SpriteBlurFade>();
+            fades[i].Begin(sprites[i], corpseFadeMaterial, corpseBlurPixels);
+        }
         for (float elapsed = 0; elapsed < corpseFadeDuration; elapsed += Time.deltaTime)
-        { RestoreColors(1 - Mathf.SmoothStep(0, 1, elapsed / corpseFadeDuration)); yield return null; }
+        {
+            foreach (var fade in fades) if (fade) fade.SetProgress(elapsed / corpseFadeDuration);
+            yield return null;
+        }
+        foreach (var fade in fades) if (fade) fade.SetProgress(1);
         Destroy(gameObject);
     }
 }

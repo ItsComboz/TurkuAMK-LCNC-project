@@ -1,2 +1,1 @@
-TurkuAMK[[:space:]]LCNC[[:space:]]project/Install/Windows.zip filter=lfs diff=lfs merge=lfs -text
 Install/Windows.zip filter=lfs diff=lfs merge=lfs -text

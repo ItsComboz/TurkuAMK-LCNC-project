@@ -18,6 +18,12 @@ public sealed class ActorDepthSorting : MonoBehaviour
     private static readonly List<ActorDepthSorting> Actors = new List<ActorDepthSorting>();
     private static int nextRegistration, sortedFrame = -1;
 
+    public void SetGroundOffset(Vector2 value)
+    {
+        groundOffset = value;
+        sortedFrame = -1;
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetRegistry()
     {

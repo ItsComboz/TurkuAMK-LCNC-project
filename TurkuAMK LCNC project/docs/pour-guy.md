@@ -5,3 +5,7 @@
 - Plan rotation animations to README.
 
 - Use Codex to develop a PourGuy Unifier python tool.
+
+- Use ChatGPT to generate all the remaning frames and repeat same steps.
+
+- Add frames to PourGuy enemy logic using Codex.
