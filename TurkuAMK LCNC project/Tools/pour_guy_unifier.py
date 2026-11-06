@@ -5,9 +5,7 @@ Run: python Tools/pour_guy_unifier.py
 
 Reads the local frames listed by PourGuy/README.md: Default, Walk, Attack, Death,
 and Splash. Writes matching filenames under SpriteFrames. Default supplies the
-shared palette, directional chest proportions and canonical leg thickness.
-Default stays unchanged; walking/throwing legs use its trouser silhouette.
-Walk poses share one stature;
+shared palette and directional chest proportions. Walk poses share one stature;
 throws retain their crouches and falls retain one transform for the whole action.
 Splash retains its separate droplets and center.
 The review directory contains the original/finished comparison and pixel metrics.
@@ -41,9 +39,6 @@ SEQUENCE_GAIN_LIMIT = .3
 BODY_WIDTH_LIMIT = .18
 WIDTH_RESIDUAL_LIMIT = .025
 WALK_BOB_PIXELS = 1
-LEG_SCALE_MIN = .65
-LEG_SCALE_MAX = 2.0
-LEG_PROFILE_BANDS = (.74, .90)
 PALETTE_SIZE = 96
 STROKE = (33, 27, 26)
 MARGIN = 3
@@ -231,106 +226,6 @@ def torso_width(image: Image.Image) -> float:
     return float(np.median(widths))
 
 
-def spans(row: np.ndarray) -> list[tuple[int, int]]:
-    edges = np.diff(np.r_[False, row, False].astype(int))
-    return list(zip(np.flatnonzero(edges == 1), np.flatnonzero(edges == -1)))
-
-
-def leg_contours(canvas: Image.Image) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    data = np.asarray(canvas)
-    r, g, b = np.moveaxis(data[:, :, :3].astype(float), -1, 0)
-    yy = np.indices(data.shape[:2])[0]
-    alpha = data[:, :, 3] > 0
-    top, bottom = np.where(alpha)[0][[0, -1]]
-    fraction = (yy[:, 0] - top) / max(1, bottom - top)
-    orange = alpha & (r > 100) & (r > g * 1.6) & (g > b * 2) & (b < 85)
-    metal = alpha & (yy > top + (bottom - top) * .4) & (r + g + b > 200) & (b > g * .7) & (r < g * 1.4)
-    protected = ndimage.binary_dilation(metal, NEIGHBOURS, iterations=2)
-    candidates = []
-    for y in range(canvas.height):
-        if not LEG_PROFILE_BANDS[0] <= fraction[y] <= LEG_PROFILE_BANDS[-1]:
-            continue
-        runs = [(first, last) for first, last in spans(alpha[y] & ~protected[y])
-                if 7 <= last - first <= 35 and np.count_nonzero(orange[y, first:last]) >= 3]
-        if len(runs) in (1, 2):
-            candidates.append((y, runs))
-    # Do not confuse one occluded leg with the joined width of two thighs.
-    # Keep the same number of visible contours while measuring a pose.
-    two = sum(len(runs) == 2 for _, runs in candidates)
-    count = 2 if two >= 4 else 1
-    centres = np.full((canvas.height, count), np.nan)
-    widths = np.full_like(centres, np.nan)
-    for y, runs in candidates:
-        if len(runs) != count:
-            continue
-        for track, (first, last) in enumerate(runs):
-            centres[y, track] = (first + last - 1) * .5
-            widths[y, track] = last - first
-    return centres, widths, protected, fraction
-
-
-def leg_measurements(canvas: Image.Image) -> dict:
-    centres, widths, _, _ = leg_contours(canvas)
-    values = []
-    for track in range(centres.shape[1]):
-        known = np.flatnonzero(np.isfinite(centres[:, track]))
-        if len(known) < 3:
-            continue
-        centreline = ndimage.gaussian_filter1d(np.interp(np.arange(canvas.height), known, centres[known, track]), 2)
-        slope = np.gradient(centreline)
-        values.extend((widths[known, track] / np.sqrt(1 + slope[known] ** 2)).tolist())
-    return dict(thickness=float(np.median(values)) if values else None, visibleLegs=centres.shape[1])
-
-
-def fit_leg_thickness(canvas: Image.Image, reference: dict) -> tuple[Image.Image, dict]:
-    centres, widths, protected, fraction = leg_contours(canvas)
-    original = np.asarray(canvas)
-    yy, xx = np.indices(original.shape[:2])
-    source_x = xx.astype(float)
-    fields, corrections = [], []
-    for track in range(centres.shape[1]):
-        known = np.flatnonzero(np.isfinite(centres[:, track]))
-        if len(known) < 3:
-            fields.append(None)
-            continue
-        centreline = ndimage.gaussian_filter1d(np.interp(np.arange(canvas.height), known, centres[known, track]), 2)
-        slope = np.gradient(centreline)
-        perpendicular = widths[known, track] / np.sqrt(1 + slope[known] ** 2)
-        # One scale per visible leg: do not chase texture shadows or individual
-        # scanline widths. Its centreline and the stride remain in place.
-        factor = float(np.clip(reference["thickness"] / np.median(perpendicular), LEG_SCALE_MIN, LEG_SCALE_MAX))
-        confidence = ndimage.gaussian_filter1d(np.isfinite(centres[:, track]).astype(float), 2)
-        confidence /= max(.001, float(confidence.max()))
-        ramp = np.clip((fraction - .68) / .08, 0, 1) * np.clip((.94 - fraction) / .08, 0, 1)
-        ramp = ramp * ramp * (3 - 2 * ramp)
-        ratio = 1 + (factor - 1) * confidence * ramp
-        fields.append((centreline, ratio))
-        corrections.append(factor)
-    if len(fields) == 1 and fields[0] is not None:
-        centreline, ratio = fields[0]
-        source_x = centreline[:, None] + (xx - centreline[:, None]) / ratio[:, None]
-    elif len(fields) == 2 and all(field is not None for field in fields):
-        middle = (fields[0][0] + fields[1][0]) * .5
-        for track, (centreline, ratio) in enumerate(fields):
-            side = xx <= middle[:, None] if track == 0 else xx > middle[:, None]
-            mapped = centreline[:, None] + (xx - centreline[:, None]) / ratio[:, None]
-            source_x[side] = mapped[side]
-    source_x = np.clip(np.rint(source_x).astype(int), 0, canvas.width - 1)
-    data = original[yy, source_x].copy()
-    preserve = protected | protected[yy, source_x]
-    data[preserve] = original[preserve]
-    result = Image.fromarray(data)
-    before = leg_measurements(canvas)["thickness"]
-    after = leg_measurements(result)["thickness"]
-    bounds = result.getbbox()
-    clipped = min(bounds[:2]) < MARGIN or max(bounds[2:]) > FRAME_SIZE - MARGIN
-    if clipped or (before and (after is None or abs(after - reference["thickness"]) > abs(before - reference["thickness"]))):
-        result = canvas
-        corrections = []
-    return result, dict(referenceLegThickness=round(reference["thickness"], 3),
-                        individualLegScales=[round(value, 4) for value in corrections])
-
-
 def body_width_corrections(poses: list, default_record: dict, kind: str, limit: float) -> list[float]:
     # Calibrate a whole action first: an exposed shoulder or outstretched arm
     # must not make the actor expand/contract every animation frame.
@@ -415,11 +310,8 @@ def place_sequence(image: Image.Image, bounds: tuple[int, ...], default_record: 
     canvas.paste(image.resize(size, Image.Resampling.NEAREST), (left, top))
     width_factor = min(width_factor, width_capacity(canvas, default_record["headAnchorX"], top, size[1], kind == "Death"))
     canvas = widen_body(canvas, width_factor, default_record["headAnchorX"], top, size[1], kind == "Death")
-    leg_metrics = {}
-    if kind != "Death":
-        canvas, leg_metrics = fit_leg_thickness(canvas, default_record["legReference"])
     return canvas, dict(scale=scale, scaleX=scale_x, scaleY=scale,
-                        bodyWidthCorrection=round(width_factor, 6), sequenceOrigin=origin, placement=[left, top], **leg_metrics)
+                        bodyWidthCorrection=round(width_factor, 6), sequenceOrigin=origin, placement=[left, top])
 
 
 def process_walk(source: Path, default_records: list[dict], palette: np.ndarray,
@@ -841,17 +733,7 @@ def main() -> None:
         with Image.open(path) as original:
             originals[relative] = original.convert("RGBA")
         records.append(dict(path=relative.as_posix(), sourcePath=relative.as_posix(), sourceBounds=list(bounds),
-                            sourceSha256=source_hashes[path], sourceTorsoWidth=torso_width(image),
-                            legReference=leg_measurements(canvas), **placement, **light_metrics))
-    # Default is canonical. Use its clearly separated legs to establish the
-    # physical trouser thickness; an overlapped side pose is not two-leg width.
-    leg_references = [r["legReference"]["thickness"] for r in records
-                      if r["legReference"]["visibleLegs"] == 2 and r["legReference"]["thickness"]]
-    canonical_leg_thickness = float(np.median(leg_references))
-    for record in records:
-        measured = record["legReference"]["thickness"]
-        record["legReference"]["thickness"] = float(np.clip(measured or canonical_leg_thickness,
-                                                            canonical_leg_thickness * .9, canonical_leg_thickness * 1.1))
+                            sourceSha256=source_hashes[path], sourceTorsoWidth=torso_width(image), **placement, **light_metrics))
     palette = shared_palette(corrected_images, masks, args.outline)
     for record, canvas, corrected in zip(records, canvases, corrected_images):
         result, color_metrics = finish(canvas, corrected, palette, args.outline)
@@ -917,8 +799,6 @@ def main() -> None:
                   walkPlacementPolicy="Default stature and directional chest proportions; foot baseline +/-1px; head width preserved",
                   widthPlacementPolicy="Whole-action chest calibration with bounded residual; smooth shoulder transition; never clip artwork",
                   deathPlacementPolicy="One affine transform calibrated from first two upright poses; shared width fits all fallen poses",
-                  legScaleLimits=[LEG_SCALE_MIN, LEG_SCALE_MAX],
-                  legPlacementPolicy="Default silhouette thickness; individual leg centreline scaling, perpendicular to stride; no vertical leg or boot resizing",
                   sourceDirectory=str(source), outputDirectory=str(output),
                   walkSourceDirectory=str(walk_source), walkOutputDirectory=str(walk_output),
                   readme=str(readme), readmeSha256=digest(readme), readmeFrameCoverage=len(expected),
