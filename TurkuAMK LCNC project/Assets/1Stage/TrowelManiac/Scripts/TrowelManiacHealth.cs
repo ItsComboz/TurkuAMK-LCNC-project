@@ -38,11 +38,11 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
 
     public void TakeDamage(int damage) => TakeDamage(damage, transform.position);
 
-    public int TakeItemDamage(int damage, Vector2 hitOrigin) => ApplyDamage(damage, hitOrigin);
+    public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true) => ApplyDamage(damage, hitOrigin, applyKnockback);
 
     public void TakeDamage(int damage, Vector2 hitOrigin) => ApplyDamage(damage, hitOrigin);
 
-    private int ApplyDamage(int damage, Vector2 hitOrigin)
+    private int ApplyDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true)
     {
         if (damage <= 0 || CurrentHealth <= 0) return 0;
         int damageDealt = Mathf.Min(CurrentHealth, damage);
@@ -53,12 +53,12 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
             for (int i=0;i<sprites.Length;i++) if (sprites[i]) sprites[i].color = colors[i];
             if (attack) attack.enabled = false;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
-            if (movement) movement.BeginDeath((Vector2)transform.position-hitOrigin,knockbackOnHit);
+            if (movement) movement.BeginDeath((Vector2)transform.position-hitOrigin,knockbackOnHit && applyKnockback);
             float animationDuration = spriteAnimator ? spriteAnimator.BeginDeath() : 0;
             StartCoroutine(RemoveCorpse(animationDuration));
             return damageDealt;
         }
-        if (knockbackOnHit && movement) movement.Knockback((Vector2)transform.position - hitOrigin);
+        if (applyKnockback && knockbackOnHit && movement) movement.Knockback((Vector2)transform.position - hitOrigin);
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(Flash());
         return damageDealt;

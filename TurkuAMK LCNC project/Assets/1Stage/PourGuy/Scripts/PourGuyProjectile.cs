@@ -1,120 +1,79 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PourGuyProjectile : MonoBehaviour
+/// <summary>Flying mortar follows a fixed arc; only its visual rotates, never the final ground puddle.</summary>
+public sealed class PourGuyProjectile : MonoBehaviour
 {
-    private Vector2 startPosition;
-    private Vector2 landingPosition;
-    private float flightTime;
-    private float throwHeight;
-    private int damage;
-    private float impactRadius;
-    private float puddleDuration;
-    private float puddleRadius;
-    private float movementSpeedMultiplier;
-    private Sprite puddleSprite;
-    private int sortingLayerId;
-    private int sortingOrder;
-    private float elapsedFlightTime;
+    [Header("Flight (configured by PourGuyAttack)")]
+    [SerializeField, Min(.01f)] private float flightTime = .65f;
+    [SerializeField, Min(0)] private float throwHeight = 1;
+    [SerializeField, Min(.01f)] private float visualScale = .9f;
+    [SerializeField, Min(0)] private int damage = 10;
+    [SerializeField, Min(.01f)] private float impactRadius = .5f;
+    [SerializeField] private Sprite[] splashFrames;
+    [Header("Ground puddle")]
+    [SerializeField, Min(.01f)] private float puddleDuration = 5;
+    [SerializeField, Min(.01f)] private float puddleRadius = 1.5f;
+    [SerializeField, Range(.01f, 1)] private float movementSpeedMultiplier = .5f;
+    [SerializeField, Min(.01f)] private float puddleFadeDuration = .65f;
+    [SerializeField, Range(0, 3)] private float puddleBlurPixels = 2.5f;
+    [SerializeField] private Material puddleFadeMaterial;
+    [SerializeField] private int puddleSortingOrder = 10;
+    [SerializeField] private Vector2 puddleColliderSize = new Vector2(1.6f, .55f);
+    [SerializeField] private Vector2 puddleColliderOffset = new Vector2(0, -.1f);
 
-    public void Initialize(
-        Vector2 destination,
-        float duration,
-        float height,
-        int projectileDamage,
-        float damageRadius,
-        float puddleLifetime,
-        float puddleSize,
-        float speedMultiplier,
-        Sprite puddleSprite,
-        int projectileSortingLayerId,
-        int projectileSortingOrder)
+    private Vector2 startPosition, landingPosition;
+    private SpriteRenderer visual;
+    private Material baseMaterial;
+    private float elapsed;
+    private bool initialized, landed;
+
+    public void Initialize(Vector2 destination, float duration, float height, float scale, int projectileDamage,
+        float damageRadius, Sprite[] frames, Material spriteMaterial, float lifetime, float radius,
+        float slowMultiplier, float fadeDuration, float blurPixels, Material fadeMaterial, int groundOrder,
+        Vector2 colliderSize, Vector2 colliderOffset)
     {
-        startPosition = transform.position;
-        landingPosition = destination;
-        flightTime = Mathf.Max(0.01f, duration);
-        throwHeight = height;
-        damage = projectileDamage;
-        impactRadius = damageRadius;
-        puddleDuration = puddleLifetime;
-        puddleRadius = puddleSize;
-        movementSpeedMultiplier = speedMultiplier;
-        this.puddleSprite = puddleSprite;
-        sortingLayerId = projectileSortingLayerId;
-        sortingOrder = projectileSortingOrder;
+        if (frames == null || frames.Length < 2) { Destroy(gameObject); return; }
+        startPosition = transform.position; landingPosition = destination;
+        flightTime = Mathf.Max(.01f, duration); throwHeight = Mathf.Max(0, height); visualScale = Mathf.Max(.01f, scale);
+        damage = projectileDamage; impactRadius = Mathf.Max(.01f, damageRadius); splashFrames = frames;
+        baseMaterial = spriteMaterial; puddleDuration = lifetime; puddleRadius = radius;
+        movementSpeedMultiplier = slowMultiplier; puddleFadeDuration = fadeDuration;
+        puddleBlurPixels = blurPixels; puddleFadeMaterial = fadeMaterial; puddleSortingOrder = groundOrder;
+        puddleColliderSize = colliderSize; puddleColliderOffset = colliderOffset;
+        var image = new GameObject("FlyingMortarVisual"); image.transform.SetParent(transform, false);
+        visual = image.AddComponent<SpriteRenderer>(); visual.sprite = frames[0]; visual.sharedMaterial = baseMaterial;
+        image.transform.localScale = Vector3.one * visualScale;
+        gameObject.AddComponent<ActorDepthSorting>().SetGroundOffset(Vector2.zero);
+        initialized = true;
     }
-
     private void Update()
     {
-        elapsedFlightTime += Time.deltaTime;
-        float progress = Mathf.Clamp01(elapsedFlightTime / flightTime);
-        Vector2 position = Vector2.Lerp(startPosition, landingPosition, progress);
-        position.y += Mathf.Sin(progress * Mathf.PI) * throwHeight;
-        transform.position = position;
-
-        if (progress >= 1f)
-        {
-            Land();
-        }
+        if (!initialized || landed) return;
+        elapsed += Time.deltaTime;
+        float progress = Mathf.Clamp01(elapsed / flightTime);
+        transform.position = Vector2.Lerp(startPosition, landingPosition, progress);
+        visual.transform.localPosition = Vector3.up * (Mathf.Sin(progress * Mathf.PI) * throwHeight);
+        Vector2 tangent = landingPosition - startPosition + Vector2.up * (Mathf.Cos(progress * Mathf.PI) * Mathf.PI * throwHeight);
+        if (tangent.sqrMagnitude > .0001f) visual.transform.right = tangent;
+        int flyingCount = splashFrames.Length - 1;
+        visual.sprite = splashFrames[Mathf.Min(flyingCount - 1, Mathf.FloorToInt(progress * flyingCount))];
+        if (progress >= 1) Land();
     }
-
     private void Land()
     {
-        Collider2D[] overlappingColliders =
-            Physics2D.OverlapCircleAll(landingPosition, impactRadius);
-        var damagedPlayers = new HashSet<PlayerHealthFunctionality>();
-
-        foreach (Collider2D overlappingCollider in overlappingColliders)
+        landed = true;
+        var damaged = new HashSet<PlayerHealthFunctionality>();
+        foreach (var hit in Physics2D.OverlapCircleAll(landingPosition, impactRadius))
         {
-            PlayerHealthFunctionality playerHealth =
-                overlappingCollider.GetComponentInParent<PlayerHealthFunctionality>();
-            if (playerHealth != null
-                && playerHealth.CompareTag("Player")
-                && damagedPlayers.Add(playerHealth))
-            {
-                playerHealth.TakeDamage(damage);
-            }
+            var health = hit.GetComponentInParent<PlayerHealthFunctionality>();
+            if (health && health.CurrentHealth > 0 && damaged.Add(health)) health.TakeDamage(damage);
         }
-
-        CreatePuddle();
+        var puddle = new GameObject("PourGuyPuddle").AddComponent<PourGuyPuddle>();
+        puddle.transform.position = landingPosition;
+        puddle.Initialize(splashFrames[splashFrames.Length - 1], baseMaterial, puddleFadeMaterial,
+            puddleDuration, puddleRadius, movementSpeedMultiplier, puddleFadeDuration, puddleBlurPixels,
+            puddleSortingOrder, puddleColliderSize, puddleColliderOffset);
         Destroy(gameObject);
-    }
-
-    private void CreatePuddle()
-    {
-        GameObject puddleObject = new GameObject("Pour Guy Puddle");
-        puddleObject.transform.position = landingPosition;
-        // Radius is in world units, independent of the imported sprite's PPU.
-        float diameter = Mathf.Max(.01f, puddleRadius * 2);
-        puddleObject.transform.localScale = new Vector3(diameter / Mathf.Max(.01f, puddleSprite.bounds.size.x),
-            diameter / Mathf.Max(.01f, puddleSprite.bounds.size.y), 1);
-
-        SpriteRenderer puddleRenderer = puddleObject.AddComponent<SpriteRenderer>();
-        puddleRenderer.sprite = puddleSprite;
-        puddleRenderer.sortingLayerID = sortingLayerId;
-        puddleRenderer.sortingOrder = 10;
-
-        int physicsShapeCount = puddleSprite.GetPhysicsShapeCount();
-        if (physicsShapeCount == 0)
-        {
-            Debug.LogError("The puddle sprite needs a physics shape to create its hitbox.", puddleSprite);
-            Destroy(puddleObject);
-            return;
-        }
-
-        PolygonCollider2D puddleCollider = puddleObject.AddComponent<PolygonCollider2D>();
-        puddleCollider.isTrigger = true;
-        puddleCollider.pathCount = physicsShapeCount;
-
-        var physicsShape = new List<Vector2>();
-        for (int i = 0; i < physicsShapeCount; i++)
-        {
-            physicsShape.Clear();
-            puddleSprite.GetPhysicsShape(i, physicsShape);
-            puddleCollider.SetPath(i, physicsShape);
-        }
-
-        PourGuyPuddle puddle = puddleObject.AddComponent<PourGuyPuddle>();
-        puddle.Initialize(puddleDuration, movementSpeedMultiplier);
     }
 }

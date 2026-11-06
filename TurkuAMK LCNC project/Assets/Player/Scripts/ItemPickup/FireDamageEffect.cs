@@ -94,7 +94,7 @@ public sealed class FireDamageEffect : MonoBehaviour
                 break;
             }
 
-            int damageDealt = target.TakeItemDamage(damagePerTick, transform.position);
+            int damageDealt = target.TakeItemDamage(damagePerTick, transform.position, applyKnockback: false);
             if (damageOwner != null)
             {
                 damageOwner.RegisterDamageDealt(damageDealt);

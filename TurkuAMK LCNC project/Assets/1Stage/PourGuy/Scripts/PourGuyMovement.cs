@@ -11,12 +11,15 @@ public sealed class PourGuyMovement : MonoBehaviour
     [SerializeField, Min(0)] private float retreatSpeed = 3;
     [SerializeField, Min(.05f)] private float targetRefreshInterval = .3f;
     [Header("Physical body")]
-    [SerializeField] private Vector2 bodySize = new Vector2(.85f, 1.4f);
-    [SerializeField] private Vector2 bodyOffset = new Vector2(0, -.025f);
+    [SerializeField] private Vector2 bodySize = new Vector2(.99875f, 1.645f);
+    [SerializeField] private Vector2 bodyOffset = new Vector2(0, .0975f);
     [SerializeField] private PhysicsMaterial2D bodyMaterial;
     [Header("Knockback")]
     [SerializeField, Min(0)] private float knockbackDuration = .2f;
     [SerializeField, Min(0)] private float knockbackSpeed = 6;
+    [Header("Locomotion animation")]
+    [SerializeField, Min(0)] private float movingThreshold = .03f;
+    [SerializeField, Min(0)] private float movementStopDelay = .08f;
 
     public Transform Target { get; private set; }
     public bool IsDead { get; private set; }
@@ -29,6 +32,8 @@ public sealed class PourGuyMovement : MonoBehaviour
     private PourGuyAttack attack;
     private Vector2 knockbackDirection;
     private float knockbackTimer, nextTargetRefresh;
+    private Vector2 lastPosition;
+    private float lastMovingTime = float.NegativeInfinity;
 
     private void Awake()
     {
@@ -37,6 +42,7 @@ public sealed class PourGuyMovement : MonoBehaviour
         slowdown = GetComponent<MovementSlowdown>();
         attack = GetComponent<PourGuyAttack>();
         ConfigureBody();
+        lastPosition = body.position;
     }
 
     private void OnValidate() => ConfigureBody();
@@ -77,35 +83,45 @@ public sealed class PourGuyMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        Vector2 delta = body.position - lastPosition;
+        lastPosition = body.position;
         IsMoving = false;
-        if (IsDead) { body.linearVelocity = Vector2.zero; return; }
         if (IsKnockedBack)
         {
-            body.linearVelocity = knockbackDirection * knockbackSpeed;
+            float strength = IsDead ? Mathf.SmoothStep(0, 1, knockbackTimer / Mathf.Max(.01f, knockbackDuration)) : 1;
+            body.linearVelocity = knockbackDirection * knockbackSpeed * strength;
             knockbackTimer = Mathf.Max(0, knockbackTimer - Time.fixedDeltaTime);
             return;
         }
-        if (!Target || !Target.gameObject.activeInHierarchy || (attack && attack.IsWindingUp))
+        if (IsDead) { body.linearVelocity = Vector2.zero; body.simulated = false; return; }
+        if (!Target || !Target.gameObject.activeInHierarchy || (attack && attack.HoldsPosition))
         { body.linearVelocity = Vector2.zero; return; }
         Vector2 offset = (Vector2)Target.position - BodyCenter;
         float distance = offset.magnitude;
         float speed = distance < retreatDistance ? -retreatSpeed : distance > stoppingDistance ? moveSpeed : 0;
         body.linearVelocity = offset.normalized * speed * slowdown.SpeedMultiplier;
-        IsMoving = body.linearVelocity.sqrMagnitude > .0025f;
+        bool intentional = body.linearVelocity.sqrMagnitude > .0001f;
+        if (intentional && Vector2.Dot(delta, body.linearVelocity.normalized) > movingThreshold * Time.fixedDeltaTime)
+            lastMovingTime = Time.fixedTime;
+        IsMoving = intentional && Time.fixedTime - lastMovingTime <= movementStopDelay;
     }
 
     public void Knockback(Vector2 direction)
     {
         if (IsDead) return;
+        if (attack) attack.CancelAttack();
         knockbackDirection = direction.sqrMagnitude > .0001f ? direction.normalized : Vector2.up;
         knockbackTimer = knockbackDuration;
     }
 
-    public void BeginDeath()
+    public void BeginDeath(Vector2 direction = default, bool applyKnockback = false)
     {
         IsDead = true;
         Target = null;
         body.linearVelocity = Vector2.zero;
+        IsMoving = false;
+        knockbackDirection = direction.sqrMagnitude > .0001f ? direction.normalized : Vector2.zero;
+        knockbackTimer = applyKnockback && knockbackDirection != Vector2.zero ? knockbackDuration : 0;
     }
 
     private void OnDisable() { if (body) body.linearVelocity = Vector2.zero; }

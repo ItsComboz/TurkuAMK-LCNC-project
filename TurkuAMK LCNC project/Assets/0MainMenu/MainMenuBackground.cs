@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-/// <summary>Original-pixel artwork on one fitted surface; all motion uses source pixels.</summary>
+/// <summary>Aspect-filled artwork with responsive viewport UI; motion uses source pixels.</summary>
 [ExecuteAlways, DisallowMultipleComponent, RequireComponent(typeof(Canvas), typeof(GraphicRaycaster))]
 public sealed class MainMenuBackground : MonoBehaviour
 {
@@ -22,6 +22,7 @@ public sealed class MainMenuBackground : MonoBehaviour
     [Header("Menu buttons")]
     [SerializeField] private Sprite singlePlayerButtonSprite;
     [SerializeField] private Sprite coOpButtonSprite;
+    [SerializeField] private Sprite exitGameButtonSprite;
     [Header("P2P setup artwork")]
     [SerializeField] private Sprite p2pTitle;
     [SerializeField] private Sprite createOfferSprite;
@@ -101,6 +102,8 @@ public sealed class MainMenuBackground : MonoBehaviour
     private MainMenuLogoIntro singlePlayerIntro, coOpIntro;
     private Button returnButton;
     private MainMenuLogoIntro returnIntro;
+    private Button quitButton;
+    private MainMenuLogoIntro quitIntro;
     private Layout definition;
     private Material runtimePixelMaterial;
     private static readonly int PixelSizeId = Shader.PropertyToID("_PixelSize");
@@ -110,6 +113,7 @@ public sealed class MainMenuBackground : MonoBehaviour
 
     private void OnEnable()
     {
+        if (Application.isPlaying) GameUIInput.Ensure(eventSystem);
         Rebuild();
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.update += EditorTick;
@@ -162,7 +166,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         matte.raycastTarget = false;
         matte.material = runtimePixelMaterial;
 
-        artwork = Rect("Artwork - preserve complete composition", generatedRoot);
+        artwork = Rect("Artwork - cover viewport", generatedRoot);
         artwork.sizeDelta = new Vector2(definition.width, definition.height);
         artwork.gameObject.AddComponent<RectMask2D>();
         AddImage("Original background", background, 0, 0, definition.width, definition.height);
@@ -257,7 +261,7 @@ public sealed class MainMenuBackground : MonoBehaviour
     {
         Sprite titleSprite = IsP2PVisible ? p2pTitle : logo;
         if (!titleSprite) return;
-        // The title follows the viewport, including portrait letterboxing.
+        // UI follows the viewport independently of the cropped background.
         RectTransform rect = Rect(IsP2PVisible ? "P2P Setup Title" : "Horsing Around Logo", contentRoot);
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, 1);
         logoImage = rect.gameObject.AddComponent<Image>();
@@ -284,6 +288,10 @@ public sealed class MainMenuBackground : MonoBehaviour
                 onSinglePlayerClicked.Invoke, out singlePlayerIntro);
             coOpButton = AddButton("Co-op Button", coOpButtonSprite,
                 onCoOpClicked.Invoke, out coOpIntro);
+            var flow = GetComponent<GameFlow>();
+            if (exitGameButtonSprite && flow)
+                quitButton = AddButton("Exit Game Button", exitGameButtonSprite, flow.QuitGame,
+                    out quitIntro, woodButtonClickSound, woodButtonClickVolume);
         }
         if (singlePlayerButton && coOpButton)
         {
@@ -291,20 +299,27 @@ public sealed class MainMenuBackground : MonoBehaviour
             {
                 mode = Navigation.Mode.Explicit,
                 selectOnDown = coOpButton,
-                selectOnUp = returnButton ? returnButton : coOpButton
+                selectOnUp = quitButton ? quitButton : returnButton ? returnButton : coOpButton
             };
             coOpButton.navigation = new Navigation
             {
                 mode = Navigation.Mode.Explicit,
-                selectOnDown = returnButton ? returnButton : singlePlayerButton,
+                selectOnDown = returnButton ? returnButton : quitButton ? quitButton : singlePlayerButton,
                 selectOnUp = singlePlayerButton
             };
             if (returnButton)
                 returnButton.navigation = new Navigation
                 {
                     mode = Navigation.Mode.Explicit,
-                    selectOnDown = singlePlayerButton,
+                    selectOnDown = quitButton ? quitButton : singlePlayerButton,
                     selectOnUp = coOpButton
+                };
+            if (quitButton)
+                quitButton.navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnDown = singlePlayerButton,
+                    selectOnUp = returnButton ? returnButton : coOpButton
                 };
         }
         if (Application.isPlaying && eventSystem && singlePlayerButton)
@@ -379,7 +394,7 @@ public sealed class MainMenuBackground : MonoBehaviour
     {
         if (!artwork || definition == null) return;
         Vector2 available = ((RectTransform)transform).rect.size;
-        float scale = Mathf.Min(available.x / definition.width, available.y / definition.height);
+        float scale = Mathf.Max(available.x / definition.width, available.y / definition.height);
         artwork.localScale = Vector3.one * Mathf.Max(0, scale);
         // Audio lives on a saved scene object, so rebuilding visuals never deletes
         // its component/settings or restarts the running loop.
@@ -387,37 +402,36 @@ public sealed class MainMenuBackground : MonoBehaviour
             generatorAudio.transform.position = generatorVisual.position;
         if (runtimePixelMaterial)
             runtimePixelMaterial.SetFloat(PixelSizeId, Mathf.Max(1, Mathf.Round(pixelSize * GetComponent<Canvas>().scaleFactor)));
+        float buttonsTop = FitButtons(available);
         if (logoImage && logoIntro)
         {
-            Rect safe = Screen.safeArea;
-            float safeWidth = Screen.width > 0 ? safe.width / Screen.width : 1;
-            float safeCenter = Screen.width > 0 ? safe.center.x / Screen.width - .5f : 0;
-            float safeTop = Screen.height > 0 ? (Screen.height - safe.yMax) / Screen.height : 0;
-            float width = Mathf.Max(1, Mathf.Min(logoWidth, Mathf.Min(available.x * safeWidth * .8f, available.y * .9f)));
-            logoImage.rectTransform.sizeDelta = new Vector2(width, width * logoImage.sprite.rect.height / logoImage.sprite.rect.width);
-            logoIntro.SetTargetPosition(new Vector2(available.x * safeCenter, -logoTopMargin - available.y * safeTop));
+            // On narrow windows put the title below the volume control.
+            float top = available.x < available.y * 1.3f ? Mathf.Max(logoTopMargin, 130) : logoTopMargin;
+            float ratio = logoImage.sprite.rect.height / logoImage.sprite.rect.width;
+            float titleSpace = available.y * .5f - buttonsTop - top - Mathf.Min(24, available.y * .025f);
+            float width = Mathf.Max(1, Mathf.Min(logoWidth, available.x * .8f, titleSpace / ratio));
+            logoImage.rectTransform.sizeDelta = new Vector2(width, width * ratio);
+            logoIntro.SetTargetPosition(new Vector2(0, -top));
         }
-        FitButtons(available);
     }
 
-    private void FitButtons(Vector2 available)
+    private float FitButtons(Vector2 available)
     {
-        if (!singlePlayerButton || !coOpButton) return;
-        Rect safe = Screen.safeArea;
-        float safeWidth = Screen.width > 0 ? safe.width / Screen.width : 1;
-        float safeHeight = Screen.height > 0 ? safe.height / Screen.height : 1;
-        Vector2 center = new Vector2(
-            Screen.width > 0 ? available.x * (safe.center.x / Screen.width - .5f) : 0,
-            Screen.height > 0 ? available.y * (safe.center.y / Screen.height - .5f) : 0);
-        float width = Mathf.Min(buttonWidth, available.x * safeWidth * .72f);
-        Sprite firstSprite = IsP2PVisible ? createOfferSprite : singlePlayerButtonSprite;
-        Sprite secondSprite = IsP2PVisible ? acceptOfferSprite : coOpButtonSprite;
-        float firstRatio = firstSprite.rect.height / firstSprite.rect.width;
-        float secondRatio = secondSprite.rect.height / secondSprite.rect.width;
-        float returnRatio = returnButton ? returnButtonSprite.rect.height / returnButtonSprite.rect.width : 0;
-        float gap = Mathf.Min(buttonGap, available.y * safeHeight * .035f);
-        float gaps = returnButton ? gap * 2 : gap;
-        width = Mathf.Max(1, Mathf.Min(width, (available.y * safeHeight * (returnButton ? .55f : .4f) - gaps) /
+        if (!singlePlayerButton || !coOpButton) return 0;
+        Vector2 center = Vector2.zero;
+        float width = Mathf.Min(buttonWidth, available.x * .72f);
+        // Both menus share identical row slots. Exit occupies Return's slot.
+        float firstRatio = Mathf.Max(singlePlayerButtonSprite.rect.height / singlePlayerButtonSprite.rect.width,
+            createOfferSprite ? createOfferSprite.rect.height / createOfferSprite.rect.width : 0);
+        float secondRatio = Mathf.Max(coOpButtonSprite.rect.height / coOpButtonSprite.rect.width,
+            acceptOfferSprite ? acceptOfferSprite.rect.height / acceptOfferSprite.rect.width : 0);
+        Button thirdButton = returnButton ? returnButton : quitButton;
+        MainMenuLogoIntro thirdIntro = returnButton ? returnIntro : quitIntro;
+        Sprite thirdSprite = returnButtonSprite ? returnButtonSprite : exitGameButtonSprite;
+        float returnRatio = thirdButton ? thirdSprite.rect.height / thirdSprite.rect.width : 0;
+        float gap = Mathf.Min(buttonGap, available.y * .035f);
+        float gaps = thirdButton ? gap * 2 : gap;
+        width = Mathf.Max(1, Mathf.Min(width, (available.y * (thirdButton ? .55f : .4f) - gaps) /
             (firstRatio + secondRatio + returnRatio)));
         float firstHeight = width * firstRatio;
         float secondHeight = width * secondRatio;
@@ -427,11 +441,12 @@ public sealed class MainMenuBackground : MonoBehaviour
         float top = (firstHeight + secondHeight + returnHeight + gaps) / 2;
         singlePlayerIntro.SetTargetPosition(center + Vector2.up * (top - firstHeight / 2));
         coOpIntro.SetTargetPosition(center + Vector2.up * (top - firstHeight - gap - secondHeight / 2));
-        if (returnButton)
+        if (thirdButton)
         {
-            ((RectTransform)returnButton.transform).sizeDelta = new Vector2(width, returnHeight);
-            returnIntro.SetTargetPosition(center - Vector2.up * (top - returnHeight / 2));
+            ((RectTransform)thirdButton.transform).sizeDelta = new Vector2(width, returnHeight);
+            thirdIntro.SetTargetPosition(center - Vector2.up * (top - returnHeight / 2));
         }
+        return top;
     }
 
     /// <summary>Absolute time makes wrapping and particle lifetimes independent of frame rate.</summary>
@@ -516,7 +531,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         contentRoot = null;
         logoImage = null;
         logoIntro = null;
-        singlePlayerButton = coOpButton = returnButton = null;
-        singlePlayerIntro = coOpIntro = returnIntro = null;
+        singlePlayerButton = coOpButton = returnButton = quitButton = null;
+        singlePlayerIntro = coOpIntro = returnIntro = quitIntro = null;
     }
 }

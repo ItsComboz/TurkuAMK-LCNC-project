@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 /// <summary>Scene transitions shared by the main menu and future game flow.</summary>
 [DisallowMultipleComponent]
@@ -13,6 +14,23 @@ public sealed class GameFlow : MonoBehaviour
     [SerializeField, Min(.01f)] private float blurDuration = .16f;
     [SerializeField, Min(.01f)] private float dissolveDuration = .22f;
     private bool loading;
+
+    private void Update()
+    {
+        var menu = GetComponent<MainMenuBackground>();
+        if (menu && !menu.IsP2PVisible && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            QuitGame();
+    }
+
+    public void QuitGame()
+    {
+        if (!Application.isPlaying || loading || SceneTransition.IsTransitioning) return;
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.ExitPlaymode();
+#else
+        Application.Quit();
+#endif
+    }
 
     public void StartSinglePlayer()
     {

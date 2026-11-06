@@ -451,13 +451,8 @@ public sealed class P2PContractDialog : MonoBehaviour
     {
         if (!paper) return;
         Vector2 available = ((RectTransform)transform).rect.size;
-        Rect safe = Screen.safeArea;
-        float safeWidth = Screen.width > 0 ? safe.width / Screen.width : 1;
-        float safeHeight = Screen.height > 0 ? safe.height / Screen.height : 1;
-        Vector2 center = new Vector2(
-            Screen.width > 0 ? available.x * (safe.center.x / Screen.width - .5f) : 0,
-            Screen.height > 0 ? available.y * (safe.center.y / Screen.height - .5f) : 0);
-        float fit = Mathf.Max(.01f, Mathf.Min(available.x * safeWidth * .92f / PaperSize.x, available.y * safeHeight * .94f / PaperSize.y));
+        Vector2 center = Vector2.zero;
+        float fit = Mathf.Max(.01f, Mathf.Min(available.x * .92f / PaperSize.x, available.y * .94f / PaperSize.y));
         float t = Mathf.Clamp01(flightProgress);
         float eased = 1 - Mathf.Pow(1 - t, 4);
         float settle = Mathf.Sin(t * Mathf.PI) * 9 * (1 - t);

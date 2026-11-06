@@ -1,148 +1,97 @@
 using UnityEngine;
 
 [DisallowMultipleComponent, RequireComponent(typeof(PourGuyMovement))]
-public class PourGuyAttack : MonoBehaviour
+public sealed class PourGuyAttack : MonoBehaviour
 {
-    [Header("Attack")]
-    [SerializeField, Min(0f)] private float attackRange = 8f;
-    [SerializeField, Min(0f)] private float windupDuration = 2f;
-    [SerializeField, Min(0f)] private float attackCooldown = 3f;
+    [Header("Attack pacing")]
+    [SerializeField, Min(0)] private float attackRange = 8;
+    [SerializeField, Min(.01f)] private float windupDuration = .7f;
+    [SerializeField, Min(.01f)] private float throwDuration = .12f;
+    [SerializeField, Min(.01f)] private float recoveryDuration = .3f;
+    [SerializeField, Min(0)] private float attackCooldown = 3;
+    [SerializeField, Min(0)] private float interruptRecovery = .4f;
     [SerializeField, Min(0)] private int projectileDamage = 10;
+    [Header("Flying mortar")]
+    [SerializeField] private Sprite[] splashFrames;
+    [SerializeField, Min(.01f)] private float projectileFlightTime = .65f;
+    [SerializeField, Min(.01f)] private float projectileScale = .9f;
+    [SerializeField, Min(0)] private float throwHeight = 1;
+    [SerializeField] private Vector2 launchOffset = new Vector2(0, .2f);
+    [SerializeField, Min(0)] private float launchForwardOffset = .4f;
+    [SerializeField, Min(.01f)] private float impactRadius = .5f;
+    [Header("Ground puddle (last Splash frame, never rotated)")]
+    [Tooltip("Seconds the puddle stays on the ground and slows characters BEFORE fading.")]
+    [SerializeField, Min(.01f)] private float puddleDuration = 5;
+    [SerializeField, Min(.01f)] private float puddleRadius = 1.5f;
+    [SerializeField, Range(.01f, 1)] private float movementSpeedMultiplier = .5f;
+    [SerializeField, Min(.01f)] private float puddleFadeDuration = .65f;
+    [SerializeField, Range(0, 3)] private float puddleBlurPixels = 2.5f;
+    [SerializeField] private Material puddleFadeMaterial;
+    [SerializeField] private int puddleSortingOrder = 10;
+    [Tooltip("Trigger footprint in world units per puddle radius; X is horizontal on the ground.")]
+    [SerializeField] private Vector2 puddleColliderSize = new Vector2(1.6f, .55f);
+    [SerializeField] private Vector2 puddleColliderOffset = new Vector2(0, -.1f);
 
-    [Header("Projectile")]
-    [SerializeField, Min(0.01f)] private float projectileFlightTime = 2f;
-    [SerializeField, Min(0.01f)] private float projectileScale = 0.25f;
-    [SerializeField, Min(0f)] private float throwHeight = 1.5f;
-    [SerializeField, Min(0.01f)] private float impactRadius = 0.5f;
-
-    [Header("Puddle")]
-    [SerializeField] private Sprite puddleSprite;
-    [SerializeField, Min(0.01f)] private float puddleDuration = 5f;
-    [SerializeField, Min(0.01f)] private float puddleRadius = 1.5f;
-    [SerializeField, Range(0.01f, 1f)] private float movementSpeedMultiplier = 0.5f;
-
-    private Transform player;
-    private SpriteRenderer spriteRenderer;
-    private Animator animator;
-    private float windupTimer;
-    private float nextAttackTime;
-    private bool windingUp;
+    public bool HoldsPosition => phase != Phase.Idle;
+    public bool IsWindingUp => phase == Phase.Windup;
+    private enum Phase { Idle, Windup, Release, Recovery }
+    private Phase phase;
+    private float phaseEnd, nextAttackTime;
+    private Vector2 committedTarget;
     private PourGuyMovement movement;
-    public bool IsWindingUp => windingUp;
+    private PourGuyAnimator animator;
 
-    private void Start()
+    private void Awake()
     {
-        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        animator = GetComponentInChildren<Animator>();
         movement = GetComponent<PourGuyMovement>();
-
-        GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
-        if (playerObject != null)
-        {
-            player = playerObject.transform;
-        }
+        animator = GetComponent<PourGuyAnimator>();
     }
-
     private void Update()
     {
-        player = movement.Target;
-        if (player == null || !player.gameObject.activeInHierarchy)
+        if (movement.IsDead || movement.IsKnockedBack) { CancelAttack(); return; }
+        if (phase == Phase.Idle)
         {
-            windingUp = false;
-            SetWindingUpAnimation(false);
+            Transform player = movement.Target;
+            if (!player || !player.gameObject.activeInHierarchy || Time.time < nextAttackTime) return;
+            var collider = player.GetComponent<Collider2D>();
+            Vector2 target = collider ? (Vector2)collider.bounds.center : (Vector2)player.position;
+            if (Vector2.Distance(movement.BodyCenter, target) > attackRange) return;
+            committedTarget = target;
+            phase = Phase.Windup; phaseEnd = Time.time + windupDuration;
+            if (animator) animator.BeginAttack(target - movement.BodyCenter, windupDuration, throwDuration, recoveryDuration);
             return;
         }
-
-        if (movement.IsDead || movement.IsKnockedBack)
+        if (Time.time < phaseEnd) return;
+        if (phase == Phase.Windup)
         {
-            windingUp = false;
-            SetWindingUpAnimation(false);
-            return;
+            FireProjectile();
+            phase = Phase.Release; phaseEnd = Time.time + throwDuration;
         }
-
-        if (spriteRenderer != null)
+        else if (phase == Phase.Release) { phase = Phase.Recovery; phaseEnd = Time.time + recoveryDuration; }
+        else
         {
-            spriteRenderer.flipX = player.position.x < transform.position.x;
+            phase = Phase.Idle; nextAttackTime = Time.time + attackCooldown;
+            if (animator) animator.EndAttack();
         }
-
-        if (!windingUp)
-        {
-            float distance = Vector2.Distance(transform.position, player.position);
-            if (Time.time < nextAttackTime || distance > attackRange)
-            {
-                return;
-            }
-
-            windingUp = true;
-            SetWindingUpAnimation(true);
-            windupTimer = windupDuration;
-            return;
-        }
-
-        windupTimer -= Time.deltaTime;
-        if (windupTimer > 0f)
-        {
-            return;
-        }
-
-        var targetCollider = player.GetComponent<Collider2D>();
-        FireProjectile(targetCollider ? (Vector2)targetCollider.bounds.center : (Vector2)player.position);
-        windingUp = false;
-        SetWindingUpAnimation(false);
-        nextAttackTime = Time.time + attackCooldown;
     }
-
-    private void SetWindingUpAnimation(bool isWindingUp)
+    private void FireProjectile()
     {
-        if (animator != null)
-        {
-            animator.SetBool("IsWindingUp", isWindingUp);
-        }
+        if (splashFrames == null || splashFrames.Length < 2)
+        { Debug.LogError("Assign the ordered Splash frames to PourGuyAttack.", this); return; }
+        Vector2 direction = (committedTarget - movement.BodyCenter).normalized;
+        var projectile = new GameObject("PourGuyProjectile").AddComponent<PourGuyProjectile>();
+        projectile.transform.position = movement.BodyCenter + launchOffset + direction * launchForwardOffset;
+        var renderer = animator ? animator.Renderer : GetComponentInChildren<SpriteRenderer>();
+        projectile.Initialize(committedTarget, projectileFlightTime, throwHeight, projectileScale,
+            projectileDamage, impactRadius, splashFrames, renderer ? renderer.sharedMaterial : null,
+            puddleDuration, puddleRadius, movementSpeedMultiplier, puddleFadeDuration,
+            puddleBlurPixels, puddleFadeMaterial, puddleSortingOrder, puddleColliderSize, puddleColliderOffset);
     }
-
-    private void FireProjectile(Vector2 landingPosition)
+    public void CancelAttack()
     {
-        if (spriteRenderer == null || spriteRenderer.sprite == null)
-        {
-            Debug.LogError("PourGuyAttack needs a SpriteRenderer with a sprite to create its projectile.", this);
-            return;
-        }
-
-        if (puddleSprite == null)
-        {
-            Debug.LogError("Assign a puddle sprite to PourGuyAttack.", this);
-            return;
-        }
-
-        GameObject projectileObject = new GameObject("Pour Guy Projectile");
-        projectileObject.transform.position = transform.position;
-        projectileObject.transform.localScale = Vector3.one * projectileScale;
-
-        SpriteRenderer projectileRenderer = projectileObject.AddComponent<SpriteRenderer>();
-        projectileRenderer.sprite = spriteRenderer.sprite;
-        projectileRenderer.color = new Color(0.65f, 0.85f, 1f);
-        projectileRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
-        projectileRenderer.sortingOrder = spriteRenderer.sortingOrder + 1;
-
-        PourGuyProjectile projectile = projectileObject.AddComponent<PourGuyProjectile>();
-        projectileObject.AddComponent<ActorDepthSorting>();
-        projectile.Initialize(
-            landingPosition,
-            projectileFlightTime,
-            throwHeight,
-            projectileDamage,
-            impactRadius,
-            puddleDuration,
-            puddleRadius,
-            movementSpeedMultiplier,
-            puddleSprite,
-            projectileRenderer.sortingLayerID,
-            projectileRenderer.sortingOrder);
+        if (phase == Phase.Idle) return;
+        phase = Phase.Idle; nextAttackTime = Mathf.Max(nextAttackTime, Time.time + interruptRecovery);
+        if (animator) animator.EndAttack();
     }
-
-    private void OnDisable()
-    {
-        windingUp = false;
-        SetWindingUpAnimation(false);
-    }
+    private void OnDisable() => CancelAttack();
 }

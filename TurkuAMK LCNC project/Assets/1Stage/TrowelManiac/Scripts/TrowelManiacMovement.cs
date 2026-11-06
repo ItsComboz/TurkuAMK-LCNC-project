@@ -15,8 +15,8 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     [SerializeField] private Transform target;
     [SerializeField] private Camera directionCamera;
     [Header("Physical body (world units, independent of tool/animation)")]
-    [SerializeField] private Vector2 bodySize = new Vector2(.85f, 1.6f);
-    [SerializeField] private Vector2 bodyOffset = new Vector2(0, -.025f);
+    [SerializeField] private Vector2 bodySize = new Vector2(.78625f, 1.48f);
+    [SerializeField] private Vector2 bodyOffset = new Vector2(0, -.085f);
     [SerializeField] private PhysicsMaterial2D bodyMaterial;
     [SerializeField, Min(0)] private float movingThreshold = .03f;
     [SerializeField, Min(0)] private float movementStopDelay = .1f;

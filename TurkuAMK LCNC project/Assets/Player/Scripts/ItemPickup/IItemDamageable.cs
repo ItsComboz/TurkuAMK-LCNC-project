@@ -4,7 +4,7 @@ using UnityEngine;
 public interface IItemDamageable
 {
     bool IsAlive { get; }
-    int TakeItemDamage(int damage, Vector2 hitOrigin);
+    int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true);
 }
 
 public static class ItemDamageableUtility
