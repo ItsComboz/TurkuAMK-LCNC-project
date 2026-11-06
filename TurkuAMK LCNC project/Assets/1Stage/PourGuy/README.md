@@ -306,6 +306,32 @@
   <img src="./SourceSpriteFrames/Default/SouthEast.png" width="128" />
 </p>
 
+### Death south
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Sixth.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Seventh.png" width="128" />
+</p>
+
+### Death south-west
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/First.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Second.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Third.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Fourth.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Fifth.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Sixth.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Seventh.png" width="128" style="transform: scaleX(-1);" />
+</p>
+
 ### Death west
 
 <p align="center">
@@ -370,4 +396,17 @@
   <img src="./SourceSpriteFrames/Death/East/Fifth.png" width="128" />
   <img src="./SourceSpriteFrames/Death/East/Sixth.png" width="128" />
   <img src="./SourceSpriteFrames/Death/East/Seventh.png" width="128" />
+</p>
+
+### Death south-east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Sixth.png" width="128" />
+  <img src="./SourceSpriteFrames/Death/SouthEast/Seventh.png" width="128" />
 </p>
