@@ -228,6 +228,19 @@
   <img src="./SourceSpriteFrames/Default/East.png" width="128" style="transform: scaleX(-1);" />
 </p>
 
+### Attack north
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/North.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/North/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/North/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/North/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/North/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/North/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/North/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/North.png" width="128" />
+</p>
+
 ### Attack east
 
 <p align="center">
@@ -240,3 +253,4 @@
   <img src="./SourceSpriteFrames/Attack/East/First.png" width="128" />
   <img src="./SourceSpriteFrames/Default/East.png" width="128" />
 </p>
+
