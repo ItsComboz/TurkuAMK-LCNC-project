@@ -3,9 +3,10 @@
 Requires Pillow, NumPy and SciPy, as does trowel_maniac_unifier.py.
 Run: python Tools/pour_guy_unifier.py
 
-Reads SourceSpriteFrames/Default and Walk; writes the same names under SpriteFrames.
-Default supplies the shared palette and per-direction walk transforms. Each walk
-cycle keeps one scale and origin, preserving foot motion and natural body bobbing.
+Reads the local frames listed by PourGuy/README.md: Default, Walk, Attack, Death,
+and Splash. Writes matching filenames under SpriteFrames. Default supplies the
+shared palette and character transforms. Whole actions retain one scale/origin;
+fallen poses stay fallen, and Splash retains its separate droplets and center.
 The review directory contains the original/finished comparison and pixel metrics.
 """
 from __future__ import annotations
@@ -14,10 +15,11 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import uuid
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 from scipy import ndimage
 from scipy.cluster.vq import kmeans
 from scipy.spatial import cKDTree
@@ -32,7 +34,7 @@ BASELINE_Y = 120
 OUTLINE_PIXELS = 2
 ALPHA_THRESHOLD = 160
 GAIN_LIMIT = .06
-WALK_SEQUENCE_GAIN_LIMIT = .3
+SEQUENCE_GAIN_LIMIT = .3
 PALETTE_SIZE = 96
 STROKE = (33, 27, 26)
 MARGIN = 3
@@ -44,6 +46,7 @@ WALK_STATES = {
     "NorthEast": ("RightFirst", "RightSecond", "RightThird", "LeftFirst", "LeftSecond", "LeftThird"),
     "North": ("First", "Second", "Third", "Fourth", "Fifth"),
 }
+ORDINALS = ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth")
 REFERENCE = Path("South.png")
 NEIGHBOURS = np.ones((3, 3), dtype=bool)
 
@@ -52,7 +55,7 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def clean_source(path: Path, threshold: int) -> tuple[Image.Image, tuple[int, ...]]:
+def clean_source(path: Path, threshold: int, minimum_component_pixels: int = 12) -> tuple[Image.Image, tuple[int, ...]]:
     with Image.open(path) as image:
         data = np.array(image.convert("RGBA"))
     mask = data[:, :, 3] >= threshold
@@ -60,7 +63,7 @@ def clean_source(path: Path, threshold: int) -> tuple[Image.Image, tuple[int, ..
     if not count:
         raise ValueError(f"No opaque character in {path}")
     sizes = np.bincount(labels.ravel())
-    keep = sizes >= 12
+    keep = sizes >= minimum_component_pixels
     keep[0] = False
     mask = keep[labels]
     y, x = np.where(mask)
@@ -168,7 +171,8 @@ def finish(canvas: Image.Image, corrected: np.ndarray, palette: np.ndarray, outl
                                       p95PaletteDeltaE=round(float(np.quantile(distance, .95)), 4))
 
 
-def validate(image: Image.Image, height: int, outline: int, palette_colors: np.ndarray, standing: bool = True) -> dict:
+def validate(image: Image.Image, height: int, outline: int, palette_colors: np.ndarray,
+             standing: bool = True, pose_type: str | None = None) -> dict:
     data = np.asarray(image)
     if image.mode != "RGBA" or image.size != (FRAME_SIZE, FRAME_SIZE):
         raise ValueError("Every result must be RGBA128")
@@ -191,20 +195,22 @@ def validate(image: Image.Image, height: int, outline: int, palette_colors: np.n
         raise ValueError("Body height or baseline differs")
     if min(bounds[:2]) < MARGIN or max(bounds[2:]) > FRAME_SIZE - MARGIN:
         raise ValueError("Artwork touches the frame edge")
-    return dict(bounds=list(bounds), baselineY=BASELINE_Y, bodyHeight=bounds[3] - bounds[1],
-                referenceBodyHeight=height, poseType="Default" if standing else "Walk",
+    kind = pose_type or ("Default" if standing else "Walk")
+    return dict(bounds=list(bounds), baselineY=None if kind == "Splash" else BASELINE_Y,
+                bodyHeight=None if kind == "Splash" else bounds[3] - bounds[1], contentHeight=bounds[3] - bounds[1],
+                referenceBodyHeight=None if kind == "Splash" else height, poseType=kind,
                 outlinePixels=outline, outlinePixelCount=int(ring.sum()), opaquePixels=int(mask.sum()),
                 paletteColors=len({tuple(c) for c in data[mask, :3]}))
 
 
-def place_walk(image: Image.Image, bounds: tuple[int, ...], default_record: dict) -> tuple[Image.Image, dict]:
+def place_sequence(image: Image.Image, bounds: tuple[int, ...], default_record: dict) -> tuple[Image.Image, dict]:
     scale = default_record["scale"]
     default_bounds = default_record["sourceBounds"]
     origin = [default_record["placement"][i] - round(default_bounds[i] * scale) for i in range(2)]
     left, top = [origin[i] + round(bounds[i] * scale) for i in range(2)]
     size = (max(1, round(image.width * scale)), max(1, round(image.height * scale)))
     if min(left, top) < MARGIN or left + size[0] > FRAME_SIZE - MARGIN or top + size[1] > FRAME_SIZE - MARGIN:
-        raise ValueError("Walk pose does not fit the Default transform; adjust the common body height")
+        raise ValueError("Action pose does not fit the Default transform; adjust the common body height")
     canvas = Image.new("RGBA", (FRAME_SIZE, FRAME_SIZE))
     canvas.paste(image.resize(size, Image.Resampling.NEAREST), (left, top))
     return canvas, dict(scale=scale, sequenceOrigin=origin, placement=[left, top])
@@ -228,13 +234,13 @@ def process_walk(source: Path, default_records: list[dict], palette: np.ndarray,
             path = source / relative
             source_hashes[path] = digest(path)
             image, bounds = clean_source(path, args.alpha_threshold)
-            canvas, placement = place_walk(image, bounds, default_record)
+            canvas, placement = place_sequence(image, bounds, default_record)
             with Image.open(path) as original:
                 originals[relative] = original.convert("RGBA")
             poses.append((relative, canvas, bounds, placement))
         luminances = [helmet_luminance(canvas) for _, canvas, _, _ in poses]
         sequence_gain = float(np.clip(reference_luminance / max(.001, float(np.median(luminances))),
-                                      1 - WALK_SEQUENCE_GAIN_LIMIT, 1 + WALK_SEQUENCE_GAIN_LIMIT))
+                                      1 - SEQUENCE_GAIN_LIMIT, 1 + SEQUENCE_GAIN_LIMIT))
         for (relative, canvas, bounds, placement), luminance in zip(poses, luminances):
             residual = float(np.clip(reference_luminance / max(.001, luminance * sequence_gain),
                                      1 - args.gain_limit, 1 + args.gain_limit))
@@ -250,24 +256,139 @@ def process_walk(source: Path, default_records: list[dict], palette: np.ndarray,
     return frames, originals, records, source_hashes
 
 
-def write_frames(frames: dict, output: Path, palette: np.ndarray, args, standing: bool) -> None:
+def process_character_action(kind: str, source: Path, default_records: list[dict], palette: np.ndarray,
+                             reference_luminance: float, args) -> tuple[dict, dict, list, dict]:
+    frames, originals, records, hashes = {}, {}, [], {}
+    if not source.is_dir():
+        return frames, originals, records, hashes
+    consumed = set()
+    for direction in DIRECTIONS:
+        paths = [source / direction / f"{state}.png" for state in ORDINALS
+                 if (source / direction / f"{state}.png").is_file()]
+        if not paths:
+            continue
+        default = next(r for r in default_records if r["path"] == f"{direction}.png")
+        poses = []
+        for path in paths:
+            consumed.add(path)
+            hashes[path] = digest(path)
+            image, bounds = clean_source(path, args.alpha_threshold)
+            # This is the same fixed affine transform used by the walk cycle.
+            # No per-pose stretching or centering of a falling body or bucket.
+            canvas, placement = place_sequence(image, bounds, default)
+            key = path.relative_to(source)
+            with Image.open(path) as original:
+                originals[key] = original.convert("RGBA")
+            poses.append((key, canvas, bounds, placement))
+        # A fallen helmet changes orientation and may disappear. Calibrate only
+        # from the opening upright poses, then hold the exposure through death.
+        calibration = poses[:2] if kind == "Death" else poses
+        luminances = [helmet_luminance(canvas) for _, canvas, _, _ in calibration]
+        if not np.all(np.isfinite(luminances)) or min(luminances) <= 0:
+            raise ValueError(f"Cannot calibrate {kind}/{direction} opening poses")
+        sequence_gain = float(np.clip(reference_luminance / float(np.median(luminances)),
+                                      1 - SEQUENCE_GAIN_LIMIT, 1 + SEQUENCE_GAIN_LIMIT))
+        for key, canvas, bounds, placement in poses:
+            gain = sequence_gain
+            if kind != "Death":
+                gain *= float(np.clip(reference_luminance / max(.001, helmet_luminance(canvas) * gain),
+                                      1 - args.gain_limit, 1 + args.gain_limit))
+            corrected = encoded_rgb(linear_rgb(np.asarray(canvas)[:, :, :3]) * gain)
+            result, color_metrics = finish(canvas, corrected, palette, args.outline)
+            frames[key] = result
+            records.append(dict(path=key.as_posix(), sourcePath=key.as_posix(), sourceSha256=hashes[source / key],
+                                sourceBounds=list(bounds), sequenceGain=round(sequence_gain, 6),
+                                exposureGain=round(gain, 6), exposurePolicy="fixed for whole action" if kind == "Death" else "bounded helmet exposure",
+                                **placement, **color_metrics,
+                                **validate(result, args.body_height, args.outline, palette, standing=False, pose_type=kind)))
+    unexpected = set(source.rglob("*.png")) - consumed
+    if unexpected:
+        raise ValueError(f"Unsupported {kind} frames: {sorted(str(p.relative_to(source)) for p in unexpected)}")
+    return frames, originals, records, hashes
+
+
+def process_splash(source: Path, palette: np.ndarray, args) -> tuple[dict, dict, list, dict]:
+    frames, originals, records, hashes = {}, {}, [], {}
+    if not source.is_dir():
+        return frames, originals, records, hashes
+    for state in ORDINALS:
+        path = source / f"{state}.png"
+        if not path.is_file():
+            continue
+        hashes[path] = digest(path)
+        # Keep even tiny disconnected droplets. They are intentional VFX,
+        # unlike isolated alpha noise on a standing character silhouette.
+        image, bounds = clean_source(path, args.alpha_threshold, minimum_component_pixels=1)
+        with Image.open(path) as original:
+            original = original.convert("RGBA")
+            if original.size != (FRAME_SIZE, FRAME_SIZE):
+                raise ValueError(f"Splash uses a fixed 128px effect origin: {path}")
+            originals[Path(path.name)] = original.copy()
+        canvas = Image.new("RGBA", (FRAME_SIZE, FRAME_SIZE))
+        canvas.paste(image, bounds[:2])
+        result, color_metrics = finish(canvas, np.asarray(canvas)[:, :, :3], palette, args.outline)
+        key = Path(path.name)
+        frames[key] = result
+        mask = np.asarray(result)[:, :, 3] > 0
+        records.append(dict(path=key.as_posix(), sourcePath=key.as_posix(), sourceSha256=hashes[path],
+                            sourceBounds=list(bounds), scale=1, sequenceOrigin=[0, 0], placement=list(bounds[:2]),
+                            effectPivot=[.5, .5], connectedComponents=int(ndimage.label(mask, NEIGHBOURS)[1]),
+                            exposureGain=1, exposurePolicy="fixed; preserve splash progression", **color_metrics,
+                            **validate(result, args.body_height, args.outline, palette, standing=False, pose_type="Splash")))
+    unexpected = set(source.rglob("*.png")) - set(hashes)
+    if unexpected:
+        raise ValueError(f"Unsupported Splash frames: {sorted(str(p.relative_to(source)) for p in unexpected)}")
+    return frames, originals, records, hashes
+
+
+def readme_sequences(path: Path) -> tuple[list[dict], set[Path]]:
+    """Read local image ordering/mirroring as data; no document code is executed."""
+    sequences, listed = [], set()
+    current, heading = None, ""
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        if line.startswith("### "):
+            heading = line[4:].strip()
+            current = dict(name=heading, frames=[])
+            sequences.append(current)
+        elif line.startswith("#### "):
+            current = dict(name=heading + " " + line[5:].strip(), frames=[])
+            sequences.append(current)
+        for tag in re.findall(r"<img\b([^>]+)>", line):
+            attrs = dict(re.findall(r'([\w-]+)\s*=\s*"([^"]*)"', tag))
+            src = attrs.get("src", "")
+            if not src.startswith("./SourceSpriteFrames/"):
+                continue
+            relative = Path(src[len("./SourceSpriteFrames/"):])
+            if relative.is_absolute() or ".." in relative.parts:
+                raise ValueError("README image must stay inside SourceSpriteFrames")
+            listed.add(relative)
+            if current is None:
+                raise ValueError("README image has no sequence heading")
+            style = attrs.get("style", "")
+            angle = re.search(r"rotate\(\s*(-?[\d.]+)deg\s*\)", style)
+            current["frames"].append(dict(path=relative.as_posix(), mirror="scaleX(-1)" in style,
+                                          clockwiseDegrees=float(angle.group(1)) if angle else 0))
+    return [s for s in sequences if s["frames"]], listed
+
+
+def write_frames(frames: dict, output: Path, palette: np.ndarray, args, standing: bool, pose_type: str | None = None) -> None:
     folders = {output}
     for relative, image in frames.items():
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         image.save(target)
-        metadata(target)
+        metadata(target, centered=pose_type == "Splash")
         parent = target.parent
         while parent != output:
             folders.add(parent)
             parent = parent.parent
         with Image.open(target) as encoded:
-            validate(encoded, args.body_height, args.outline, palette, standing=standing)
+            validate(encoded, args.body_height, args.outline, palette, standing=standing, pose_type=pose_type)
     for folder in sorted(folders):
         metadata(folder, folder=True)
 
 
-def metadata(path: Path, folder: bool = False) -> None:
+def metadata(path: Path, folder: bool = False, centered: bool = False) -> None:
     """Preserve existing GUIDs; new files match the TrowelManiac import convention."""
     target = Path(str(path) + ".meta")
     if target.exists():
@@ -313,6 +434,8 @@ def metadata(path: Path, folder: bool = False) -> None:
     textureCompression: 0
     overridden: 0
 """
+    if centered and not folder:
+        text = text.replace("alignment: 9", "alignment: 0").replace("spritePivot: {x: 0.5, y: 0.0625}", "spritePivot: {x: 0.5, y: 0.5}")
     target.write_text(header + text, encoding="utf-8")
 
 
@@ -381,13 +504,74 @@ def review_walk(defaults_before: dict, defaults_after: dict, before: dict, after
     sheet.save(review / "walk-comparison.png")
 
 
+def review_action(kind: str, defaults_before: dict, defaults_after: dict,
+                  before: dict, after: dict, review: Path) -> None:
+    if not after:
+        return
+    groups = [(direction, [Path(direction) / f"{state}.png" for state in ORDINALS
+                           if Path(direction) / f"{state}.png" in after]) for direction in DIRECTIONS]
+    if kind == "Splash":
+        groups = [("Splash", [Path(f"{state}.png") for state in ORDINALS if Path(f"{state}.png") in after])]
+    columns = max(len(keys) + (kind != "Splash") for _, keys in groups)
+    cell, row_height = FRAME_SIZE, FRAME_SIZE + 28
+    sheet = Image.new("RGB", (columns * cell * 2, len(groups) * row_height + 24), (63, 66, 73))
+    draw = ImageDraw.Draw(sheet)
+    draw.text((8, 5), "SOURCE | " + kind, fill="white")
+    draw.text((columns * cell + 8, 5), "UNIFIED | same action origin and scale", fill="white")
+    for row, (direction, keys) in enumerate(groups):
+        for side, defaults, frames in [(0, defaults_before, before), (1, defaults_after, after)]:
+            images = [] if kind == "Splash" else [("Default", defaults[Path(f"{direction}.png")])]
+            images += [(key.stem, frames[key]) for key in keys]
+            for column, (name, sprite) in enumerate(images):
+                x, y = side * columns * cell + column * cell, 24 + row * row_height
+                draw.text((x + 4, y), direction + "/" + name, fill="white")
+                sheet.paste(sprite, (x, y + 20), sprite)
+    sheet.save(review / f"{kind.lower()}-comparison.png")
+
+
+def review_readme(sequences: list[dict], frames: dict, review: Path) -> list[dict]:
+    index = []
+    for sequence in sequences:
+        if len(sequence["frames"]) < 2 or any(Path(f["path"]) not in frames for f in sequence["frames"]):
+            continue
+        sprites = []
+        for frame in sequence["frames"]:
+            sprite = frames[Path(frame["path"])]
+            if frame["mirror"]:
+                sprite = ImageOps.mirror(sprite)
+            if frame["clockwiseDegrees"]:
+                # CSS rotates clockwise. Extra canvas prevents a rotated effect
+                # from clipping in the preview; PNG sources retain their origin.
+                sprite = sprite.rotate(-frame["clockwiseDegrees"], resample=Image.Resampling.NEAREST, expand=True)
+            sprites.append(sprite)
+        maximum = max(max(sprite.size) for sprite in sprites)
+        scale = min(3, (384 - 16) // maximum)
+        pages = []
+        for sprite in sprites:
+            page = Image.new("RGB", (384, 384), (63, 66, 73))
+            sprite = sprite.resize((sprite.width * scale, sprite.height * scale), Image.Resampling.NEAREST)
+            page.paste(sprite, ((384 - sprite.width) // 2, (384 - sprite.height) // 2), sprite)
+            pages.append(page)
+        slug = re.sub(r"[^a-z0-9]+", "-", sequence["name"].lower()).strip("-")
+        filename = "readme-" + slug + ".gif"
+        durations = [120] * len(pages)
+        if sequence["name"].lower().startswith("death"):
+            durations[-1] = 800
+        pages[0].save(review / filename, save_all=True, append_images=pages[1:],
+                      duration=durations, loop=0, disposal=2)
+        index.append(dict(name=sequence["name"], preview=filename, frames=sequence["frames"]))
+    return index
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SOURCE)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--review", type=Path, default=REVIEW)
+    parser.add_argument("--readme", type=Path, help="Default: PourGuy README.md beside SourceSpriteFrames")
     parser.add_argument("--walk-source", type=Path, help="Default: Walk beside the Default source directory")
-    parser.add_argument("--skip-walk", action="store_true", help="Only regenerate the five Default frames")
+    parser.add_argument("--skip-walk", action="store_true", help="Skip Walk while processing the other listed actions")
+    parser.add_argument("--only-default", action="store_true", help="Only regenerate the five Default frames")
     parser.add_argument("--body-height", type=int, default=BODY_HEIGHT)
     parser.add_argument("--outline", type=int, choices=(1, 2, 3), default=OUTLINE_PIXELS)
     parser.add_argument("--alpha-threshold", type=int, choices=range(1, 256), default=ALPHA_THRESHOLD, metavar="1..255")
@@ -398,6 +582,8 @@ def main() -> None:
     source, output, review = args.source.resolve(), args.output.resolve(), args.review.resolve()
     if source == output or source in output.parents or output in source.parents:
         parser.error("Source and output must be separate directories")
+    readme = args.readme.resolve() if args.readme else source.parent.parent / "README.md"
+    sequences, listed = readme_sequences(readme)
     # Never recurse into other actions or synthesize additional directions.
     paths = [source / f"{direction}.png" for direction in DIRECTIONS]
     if not paths or not (source / REFERENCE).is_file():
@@ -431,39 +617,70 @@ def main() -> None:
         record.update(validate(result, args.body_height, args.outline, palette))
     walk_source = args.walk_source.resolve() if args.walk_source else source.parent / "Walk"
     walk_output = output.parent / "Walk"
-    walk_frames, walk_originals, walk_records, walk_hashes = ({}, {}, [], {}) if args.skip_walk else process_walk(
+    walk_frames, walk_originals, walk_records, walk_hashes = ({}, {}, [], {}) if args.skip_walk or args.only_default else process_walk(
         walk_source, records, palette, reference_luminance, args)
+    actions = {}
+    if not args.only_default:
+        for kind in ("Attack", "Death"):
+            actions[kind] = process_character_action(kind, source.parent / kind, records, palette, reference_luminance, args)
+        actions["Splash"] = process_splash(source.parent / "Splash", palette, args)
+    registry = {Path("Default") / key: image for key, image in frames.items()}
+    registry.update({Path("Walk") / key: image for key, image in walk_frames.items()})
+    for kind, (action_frames, _, _, _) in actions.items():
+        registry.update({Path(kind) / key: image for key, image in action_frames.items()})
+    expected = {p for p in listed if (not args.only_default or p.parts[0] == "Default")
+                and (not args.skip_walk or p.parts[0] != "Walk")}
+    if set(registry) != expected:
+        raise ValueError(f"README coverage mismatch. Missing: {sorted(map(str, expected - set(registry)))}; "
+                         f"extra: {sorted(map(str, set(registry) - expected))}")
     output.mkdir(parents=True, exist_ok=True)
     review.mkdir(parents=True, exist_ok=True)
     write_frames(frames, output, palette, args, standing=True)
     if walk_frames:
         write_frames(walk_frames, walk_output, palette, args, standing=False)
+    for kind, (action_frames, _, action_records, _) in actions.items():
+        action_output = output.parent / kind
+        write_frames(action_frames, action_output, palette, args, standing=False, pose_type=kind)
+        for record in action_records:
+            record["outputSha256"] = digest(action_output / record["path"])
     for record in records:
         record["outputSha256"] = digest(output / record["path"])
     for record in walk_records:
         record["outputSha256"] = digest(walk_output / record["path"])
     review_images(originals, frames, review)
     review_walk(originals, frames, walk_originals, walk_frames, review)
+    for kind, (action_frames, action_originals, _, _) in actions.items():
+        review_action(kind, originals, frames, action_originals, action_frames, review)
+    preview_index = review_readme(sequences, registry, review)
     report_records = [dict(record, path="Default/" + record["path"], sourcePath="Default/" + record["sourcePath"])
                       for record in records]
     report_records += [dict(record, path="Walk/" + record["path"], sourcePath="Walk/" + record["sourcePath"])
                        for record in walk_records]
-    report = dict(frameCount=len(report_records), originalFrameCount=len(paths) + len(walk_hashes), frameSize=[FRAME_SIZE, FRAME_SIZE],
+    for kind, (_, _, action_records, hashes) in actions.items():
+        report_records += [dict(record, path=kind + "/" + record["path"], sourcePath=kind + "/" + record["sourcePath"])
+                           for record in action_records]
+        source_hashes.update(hashes)
+    report = dict(frameCount=len(report_records), originalFrameCount=len(source_hashes) + len(walk_hashes), frameSize=[FRAME_SIZE, FRAME_SIZE],
                   defaultFrameCount=len(records), walkFrameCount=len(walk_records),
+                  actionFrameCounts={"Default": len(records), "Walk": len(walk_records),
+                                     **{kind: len(data[0]) for kind, data in actions.items()}},
                   bodyHeight=args.body_height, baselineY=BASELINE_Y, outlinePixels=args.outline,
                   outlineColor=list(STROKE), outlineMetric="inward 8-neighbour pixel rings; exclusive outline color",
                   alphaThreshold=args.alpha_threshold, palette=[list(STROKE)] + palette.tolist(),
                   paletteMethod="median-cut seeds, CIELAB refinement; only the five Default sources",
                   referenceHelmetLuminance=reference_luminance,
-                  walkSequenceGainLimit=WALK_SEQUENCE_GAIN_LIMIT,
+                  sequenceGainLimit=SEQUENCE_GAIN_LIMIT,
                   walkPlacementPolicy="One Default-derived scale/origin per direction; original step and bob offsets retained",
                   sourceDirectory=str(source), outputDirectory=str(output),
                   walkSourceDirectory=str(walk_source), walkOutputDirectory=str(walk_output),
+                  readme=str(readme), readmeSha256=digest(readme), readmeFrameCoverage=len(expected),
+                  sequencePreviews=preview_index,
                   unifier="Tools/pour_guy_unifier.py", frames=report_records)
     (review / "manifest.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if any(digest(path) != previous for path, previous in (source_hashes | walk_hashes).items()):
         raise RuntimeError("An original source was modified during the run")
-    print(f"PASS: {len(frames)} Default + {len(walk_frames)} Walk RGBA128 frames; {args.body_height}px reference body height; "
+    counts = ", ".join(f"{count} {kind}" for kind, count in report["actionFrameCounts"].items())
+    print(f"PASS: {counts} RGBA128 frames; {args.body_height}px reference body height; "
           f"baseline {BASELINE_Y}; exact {args.outline}px contour; shared palette; originals unchanged.")
     print("Output:", output)
     if walk_frames:

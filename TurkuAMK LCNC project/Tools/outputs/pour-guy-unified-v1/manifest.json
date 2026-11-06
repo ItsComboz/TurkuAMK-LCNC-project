@@ -1,12 +1,19 @@
 {
-  "frameCount": 31,
-  "originalFrameCount": 31,
+  "frameCount": 88,
+  "originalFrameCount": 88,
   "frameSize": [
     128,
     128
   ],
   "defaultFrameCount": 5,
   "walkFrameCount": 26,
+  "actionFrameCounts": {
+    "Default": 5,
+    "Walk": 26,
+    "Attack": 16,
+    "Death": 36,
+    "Splash": 5
+  },
   "bodyHeight": 111,
   "baselineY": 120,
   "outlinePixels": 2,
@@ -496,12 +503,1671 @@
   ],
   "paletteMethod": "median-cut seeds, CIELAB refinement; only the five Default sources",
   "referenceHelmetLuminance": 0.45438482439896777,
-  "walkSequenceGainLimit": 0.3,
+  "sequenceGainLimit": 0.3,
   "walkPlacementPolicy": "One Default-derived scale/origin per direction; original step and bob offsets retained",
   "sourceDirectory": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\PourGuy\\SourceSpriteFrames\\Default",
   "outputDirectory": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\PourGuy\\SpriteFrames\\Default",
   "walkSourceDirectory": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\PourGuy\\SourceSpriteFrames\\Walk",
   "walkOutputDirectory": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\PourGuy\\SpriteFrames\\Walk",
+  "readme": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\PourGuy\\README.md",
+  "readmeSha256": "566a322b14ec93e36138bd9b415c0b1bb2c169e3629118d440ac2365fb0efdf8",
+  "readmeFrameCoverage": 88,
+  "sequencePreviews": [
+    {
+      "name": "Rotation clockwise",
+      "preview": "readme-rotation-clockwise.gif",
+      "frames": [
+        {
+          "path": "Default/South.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/East.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/North.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/East.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/South.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Rotation counter clockwise",
+      "preview": "readme-rotation-counter-clockwise.gif",
+      "frames": [
+        {
+          "path": "Default/South.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/East.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/North.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/East.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/South.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Walk south",
+      "preview": "readme-walk-south.gif",
+      "frames": [
+        {
+          "path": "Default/South.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/Fourth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/South/Fifth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/South.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Walk south-west",
+      "preview": "readme-walk-south-west.gif",
+      "frames": [
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightThird.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftThird.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightThird.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftThird.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Walk west",
+      "preview": "readme-walk-west.gif",
+      "frames": [
+        {
+          "path": "Default/East.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/LeftFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/LeftSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/LeftFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/LeftSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/East.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Walk north-west",
+      "preview": "readme-walk-north-west.gif",
+      "frames": [
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightThird.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftThird.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightThird.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftSecond.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftThird.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightFirst.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Walk north",
+      "preview": "readme-walk-north.gif",
+      "frames": [
+        {
+          "path": "Default/North.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/Fourth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/North/Fifth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/North.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Walk north-east",
+      "preview": "readme-walk-north-east.gif",
+      "frames": [
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightThird.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftThird.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightThird.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/LeftThird.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/NorthEast/RightFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Walk east",
+      "preview": "readme-walk-east.gif",
+      "frames": [
+        {
+          "path": "Default/East.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/LeftFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/LeftSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/LeftFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/LeftSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/East/RightFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/East.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Walk south-east",
+      "preview": "readme-walk-south-east.gif",
+      "frames": [
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightThird.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftThird.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightThird.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftSecond.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/LeftThird.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Walk/SouthEast/RightFirst.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack south",
+      "preview": "readme-attack-south.gif",
+      "frames": [
+        {
+          "path": "Default/South.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/South/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/South/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/South/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/South/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/South/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/South.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack south Splash",
+      "preview": "readme-attack-south-splash.gif",
+      "frames": [
+        {
+          "path": "Splash/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 90.0
+        },
+        {
+          "path": "Splash/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 90.0
+        },
+        {
+          "path": "Splash/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 90.0
+        },
+        {
+          "path": "Splash/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 90.0
+        },
+        {
+          "path": "Splash/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 90.0
+        }
+      ]
+    },
+    {
+      "name": "Attack south-west",
+      "preview": "readme-attack-south-west.gif",
+      "frames": [
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Fourth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Fourth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack south-west Splash",
+      "preview": "readme-attack-south-west-splash.gif",
+      "frames": [
+        {
+          "path": "Splash/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 135.0
+        },
+        {
+          "path": "Splash/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 135.0
+        },
+        {
+          "path": "Splash/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 135.0
+        },
+        {
+          "path": "Splash/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 135.0
+        },
+        {
+          "path": "Splash/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 135.0
+        }
+      ]
+    },
+    {
+      "name": "Attack west",
+      "preview": "readme-attack-west.gif",
+      "frames": [
+        {
+          "path": "Default/East.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/East.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack west Splash",
+      "preview": "readme-attack-west-splash.gif",
+      "frames": [
+        {
+          "path": "Splash/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Splash/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Splash/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Splash/Fourth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Splash/Fifth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack north-west",
+      "preview": "readme-attack-north-west.gif",
+      "frames": [
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack north-west Splash",
+      "preview": "readme-attack-north-west-splash.gif",
+      "frames": [
+        {
+          "path": "Splash/First.png",
+          "mirror": false,
+          "clockwiseDegrees": -135.0
+        },
+        {
+          "path": "Splash/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": -135.0
+        },
+        {
+          "path": "Splash/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": -135.0
+        },
+        {
+          "path": "Splash/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": -135.0
+        },
+        {
+          "path": "Splash/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": -135.0
+        }
+      ]
+    },
+    {
+      "name": "Attack north",
+      "preview": "readme-attack-north.gif",
+      "frames": [
+        {
+          "path": "Default/North.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/North/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/North/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/North/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/North/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/North/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/North/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/North.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack north Splash",
+      "preview": "readme-attack-north-splash.gif",
+      "frames": [
+        {
+          "path": "Splash/First.png",
+          "mirror": false,
+          "clockwiseDegrees": -90.0
+        },
+        {
+          "path": "Splash/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": -90.0
+        },
+        {
+          "path": "Splash/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": -90.0
+        },
+        {
+          "path": "Splash/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": -90.0
+        },
+        {
+          "path": "Splash/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": -90.0
+        }
+      ]
+    },
+    {
+      "name": "Attack north-east",
+      "preview": "readme-attack-north-east.gif",
+      "frames": [
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/NorthEast/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack north-east Splash",
+      "preview": "readme-attack-north-east-splash.gif",
+      "frames": [
+        {
+          "path": "Splash/First.png",
+          "mirror": false,
+          "clockwiseDegrees": -45.0
+        },
+        {
+          "path": "Splash/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": -45.0
+        },
+        {
+          "path": "Splash/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": -45.0
+        },
+        {
+          "path": "Splash/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": -45.0
+        },
+        {
+          "path": "Splash/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": -45.0
+        }
+      ]
+    },
+    {
+      "name": "Attack east",
+      "preview": "readme-attack-east.gif",
+      "frames": [
+        {
+          "path": "Default/East.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/East/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/East.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack east Splash",
+      "preview": "readme-attack-east-splash.gif",
+      "frames": [
+        {
+          "path": "Splash/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Splash/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Splash/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Splash/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Splash/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack south-east",
+      "preview": "readme-attack-south-east.gif",
+      "frames": [
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Attack/SouthEast/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Attack south-east Splash",
+      "preview": "readme-attack-south-east-splash.gif",
+      "frames": [
+        {
+          "path": "Splash/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 45.0
+        },
+        {
+          "path": "Splash/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 45.0
+        },
+        {
+          "path": "Splash/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 45.0
+        },
+        {
+          "path": "Splash/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 45.0
+        },
+        {
+          "path": "Splash/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 45.0
+        }
+      ]
+    },
+    {
+      "name": "Death south",
+      "preview": "readme-death-south.gif",
+      "frames": [
+        {
+          "path": "Default/South.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/South/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/South/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/South/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/South/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/South/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/South/Sixth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/South/Seventh.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Death south-west",
+      "preview": "readme-death-south-west.gif",
+      "frames": [
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Fourth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Fifth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Sixth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Seventh.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Death west",
+      "preview": "readme-death-west.gif",
+      "frames": [
+        {
+          "path": "Default/East.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Fourth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Fifth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Sixth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Seventh.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Death north-west",
+      "preview": "readme-death-north-west.gif",
+      "frames": [
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/First.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Second.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Third.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Fourth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Fifth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Sixth.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Seventh.png",
+          "mirror": true,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Death north",
+      "preview": "readme-death-north.gif",
+      "frames": [
+        {
+          "path": "Default/North.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/North/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/North/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/North/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/North/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/North/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/North/Sixth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/North/Seventh.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/North/Eighth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Death north-east",
+      "preview": "readme-death-north-east.gif",
+      "frames": [
+        {
+          "path": "Default/NorthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Sixth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/NorthEast/Seventh.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Death east",
+      "preview": "readme-death-east.gif",
+      "frames": [
+        {
+          "path": "Default/East.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Sixth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/East/Seventh.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    },
+    {
+      "name": "Death south-east",
+      "preview": "readme-death-south-east.gif",
+      "frames": [
+        {
+          "path": "Default/SouthEast.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/First.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Second.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Third.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Fourth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Fifth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Sixth.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        },
+        {
+          "path": "Death/SouthEast/Seventh.png",
+          "mirror": false,
+          "clockwiseDegrees": 0
+        }
+      ]
+    }
+  ],
   "unifier": "Tools/pour_guy_unifier.py",
   "frames": [
     {
@@ -531,6 +2197,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 111,
+      "contentHeight": 111,
       "referenceBodyHeight": 111,
       "poseType": "Default",
       "outlinePixels": 2,
@@ -566,6 +2233,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 111,
+      "contentHeight": 111,
       "referenceBodyHeight": 111,
       "poseType": "Default",
       "outlinePixels": 2,
@@ -601,6 +2269,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 111,
+      "contentHeight": 111,
       "referenceBodyHeight": 111,
       "poseType": "Default",
       "outlinePixels": 2,
@@ -636,6 +2305,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 111,
+      "contentHeight": 111,
       "referenceBodyHeight": 111,
       "poseType": "Default",
       "outlinePixels": 2,
@@ -671,6 +2341,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 111,
+      "contentHeight": 111,
       "referenceBodyHeight": 111,
       "poseType": "Default",
       "outlinePixels": 2,
@@ -710,6 +2381,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 116,
+      "contentHeight": 116,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -749,6 +2421,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 116,
+      "contentHeight": 116,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -788,6 +2461,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 116,
+      "contentHeight": 116,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -827,6 +2501,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 116,
+      "contentHeight": 116,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -866,6 +2541,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 116,
+      "contentHeight": 116,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -905,6 +2581,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 110,
+      "contentHeight": 110,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -944,6 +2621,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 112,
+      "contentHeight": 112,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -983,6 +2661,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 113,
+      "contentHeight": 113,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1022,6 +2701,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 112,
+      "contentHeight": 112,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1061,6 +2741,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 113,
+      "contentHeight": 113,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1100,6 +2781,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 111,
+      "contentHeight": 111,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1139,6 +2821,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 111,
+      "contentHeight": 111,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1178,6 +2861,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 115,
+      "contentHeight": 115,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1217,6 +2901,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 109,
+      "contentHeight": 109,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1256,6 +2941,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 108,
+      "contentHeight": 108,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1295,6 +2981,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 109,
+      "contentHeight": 109,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1334,6 +3021,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 112,
+      "contentHeight": 112,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1373,6 +3061,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 110,
+      "contentHeight": 110,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1412,6 +3101,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 112,
+      "contentHeight": 112,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1451,6 +3141,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 114,
+      "contentHeight": 114,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1490,6 +3181,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 110,
+      "contentHeight": 110,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1529,6 +3221,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 116,
+      "contentHeight": 116,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1568,6 +3261,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 114,
+      "contentHeight": 114,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1607,6 +3301,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 114,
+      "contentHeight": 114,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1646,6 +3341,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 114,
+      "contentHeight": 114,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1685,6 +3381,7 @@
       ],
       "baselineY": 120,
       "bodyHeight": 115,
+      "contentHeight": 115,
       "referenceBodyHeight": 111,
       "poseType": "Walk",
       "outlinePixels": 2,
@@ -1692,6 +3389,2363 @@
       "opaquePixels": 5024,
       "paletteColors": 82,
       "outputSha256": "bf2f206aef8c15976f4d1b764629d358a991e1d3467ea9ceabdd854679aebbcd"
+    },
+    {
+      "path": "Attack/South/First.png",
+      "sourcePath": "Attack/South/First.png",
+      "sourceSha256": "1a6d98f805d295ebc7f7d184e74e77bb14501b54a0b1f60409572100b8d3b453",
+      "sourceBounds": [
+        27,
+        19,
+        96,
+        118
+      ],
+      "sequenceGain": 1.174692,
+      "exposureGain": 1.169492,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        25,
+        19
+      ],
+      "meanPaletteDeltaE": 3.7295,
+      "p95PaletteDeltaE": 7.7525,
+      "bounds": [
+        25,
+        19,
+        95,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 101,
+      "contentHeight": 101,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 805,
+      "opaquePixels": 5243,
+      "paletteColors": 93,
+      "outputSha256": "a12dbd4a667e1923216a23d6950d093925cb296f5cd9533ff365319d1b8edb84"
+    },
+    {
+      "path": "Attack/South/Second.png",
+      "sourcePath": "Attack/South/Second.png",
+      "sourceSha256": "d680b7d7987e53d4a9b7b9ea7da1578fb362d06f0970c753c96f779a0ccdd620",
+      "sourceBounds": [
+        25,
+        16,
+        97,
+        118
+      ],
+      "sequenceGain": 1.174692,
+      "exposureGain": 1.187458,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        23,
+        16
+      ],
+      "meanPaletteDeltaE": 3.531,
+      "p95PaletteDeltaE": 7.5265,
+      "bounds": [
+        23,
+        16,
+        96,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 104,
+      "contentHeight": 104,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 853,
+      "opaquePixels": 5356,
+      "paletteColors": 95,
+      "outputSha256": "1ab5d0b4fb76e99d0290057cfc42431bcdc1b29f7e22a51844dac84c2d8cc5c6"
+    },
+    {
+      "path": "Attack/South/Third.png",
+      "sourcePath": "Attack/South/Third.png",
+      "sourceSha256": "0111d834adb63e6863090d4c610cf05e7abfc34b336a199da7207ba5c63a3130",
+      "sourceBounds": [
+        28,
+        13,
+        100,
+        118
+      ],
+      "sequenceGain": 1.174692,
+      "exposureGain": 1.174692,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        27,
+        13
+      ],
+      "meanPaletteDeltaE": 3.4662,
+      "p95PaletteDeltaE": 7.0675,
+      "bounds": [
+        27,
+        13,
+        100,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 107,
+      "contentHeight": 107,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 906,
+      "opaquePixels": 5446,
+      "paletteColors": 92,
+      "outputSha256": "8abb2ee7e86667f590ac45cebfb24ef1e8fb9be645160e0ffaef64c7e00b889b"
+    },
+    {
+      "path": "Attack/SouthEast/First.png",
+      "sourcePath": "Attack/SouthEast/First.png",
+      "sourceSha256": "951c879ecb425715fe7d082e19bf580b912386875f475455c261b4571b1332c8",
+      "sourceBounds": [
+        23,
+        14,
+        93,
+        119
+      ],
+      "sequenceGain": 1.037647,
+      "exposureGain": 1.027912,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        25,
+        15
+      ],
+      "meanPaletteDeltaE": 3.5197,
+      "p95PaletteDeltaE": 7.7462,
+      "bounds": [
+        25,
+        15,
+        93,
+        117
+      ],
+      "baselineY": 120,
+      "bodyHeight": 102,
+      "contentHeight": 102,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 820,
+      "opaquePixels": 4700,
+      "paletteColors": 93,
+      "outputSha256": "6d54817e7b59bafed65d74bcfd38ecbbecaca80f370b88e83d6b8e51b7c28e11"
+    },
+    {
+      "path": "Attack/SouthEast/Second.png",
+      "sourcePath": "Attack/SouthEast/Second.png",
+      "sourceSha256": "68018b37cffaed5499aba86bbf9b3ce9afd92e98d83dacb0f588b34990bddd89",
+      "sourceBounds": [
+        21,
+        14,
+        89,
+        119
+      ],
+      "sequenceGain": 1.037647,
+      "exposureGain": 1.052353,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        23,
+        15
+      ],
+      "meanPaletteDeltaE": 3.5304,
+      "p95PaletteDeltaE": 7.7061,
+      "bounds": [
+        23,
+        15,
+        89,
+        117
+      ],
+      "baselineY": 120,
+      "bodyHeight": 102,
+      "contentHeight": 102,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 770,
+      "opaquePixels": 4711,
+      "paletteColors": 94,
+      "outputSha256": "0f5b9c0dc2d423157bc03fd97def86b99045525c2b227fa9cc8ceb755fafdc29"
+    },
+    {
+      "path": "Attack/SouthEast/Third.png",
+      "sourcePath": "Attack/SouthEast/Third.png",
+      "sourceSha256": "28ebd20264fbbb2471e905235f5a9954df96cf0804767ee2787658f92a433761",
+      "sourceBounds": [
+        18,
+        13,
+        99,
+        119
+      ],
+      "sequenceGain": 1.037647,
+      "exposureGain": 1.044086,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        21,
+        14
+      ],
+      "meanPaletteDeltaE": 3.4782,
+      "p95PaletteDeltaE": 7.7409,
+      "bounds": [
+        21,
+        14,
+        100,
+        117
+      ],
+      "baselineY": 120,
+      "bodyHeight": 103,
+      "contentHeight": 103,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 845,
+      "opaquePixels": 4977,
+      "paletteColors": 95,
+      "outputSha256": "e1b4b3c2408da67ac6398fa5b19654de787e460bdcd9363d0e403d6ec10bbb66"
+    },
+    {
+      "path": "Attack/SouthEast/Fourth.png",
+      "sourcePath": "Attack/SouthEast/Fourth.png",
+      "sourceSha256": "93734e909f62b91a0c274f7ae518f9caa9d0a89763b1aa4301118f8c8e5da78d",
+      "sourceBounds": [
+        15,
+        13,
+        106,
+        119
+      ],
+      "sequenceGain": 1.037647,
+      "exposureGain": 1.031288,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        18,
+        14
+      ],
+      "meanPaletteDeltaE": 3.4745,
+      "p95PaletteDeltaE": 7.756,
+      "bounds": [
+        18,
+        14,
+        107,
+        117
+      ],
+      "baselineY": 120,
+      "bodyHeight": 103,
+      "contentHeight": 103,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 873,
+      "opaquePixels": 5352,
+      "paletteColors": 95,
+      "outputSha256": "2429bd0812a5bbc73f308011ae747a0af3d37487c0fefd87ad3f1b1853ca1667"
+    },
+    {
+      "path": "Attack/East/First.png",
+      "sourcePath": "Attack/East/First.png",
+      "sourceSha256": "ae32301c0b6f08871b5fd15eec1eaad836c4775e6ac279c32d88577bef65677e",
+      "sourceBounds": [
+        29,
+        10,
+        109,
+        122
+      ],
+      "sequenceGain": 1.106783,
+      "exposureGain": 1.077921,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        30,
+        9
+      ],
+      "meanPaletteDeltaE": 3.6138,
+      "p95PaletteDeltaE": 7.4647,
+      "bounds": [
+        30,
+        9,
+        111,
+        122
+      ],
+      "baselineY": 120,
+      "bodyHeight": 113,
+      "contentHeight": 113,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 859,
+      "opaquePixels": 5921,
+      "paletteColors": 93,
+      "outputSha256": "60056085bdc50058f278d27008493d5108d23f297608978941d8e768ec9c03bf"
+    },
+    {
+      "path": "Attack/East/Second.png",
+      "sourcePath": "Attack/East/Second.png",
+      "sourceSha256": "9d5f274760b790fab0e14d60e90c96efb40b5f267f42b04753b4008b54e0a672",
+      "sourceBounds": [
+        20,
+        11,
+        115,
+        122
+      ],
+      "sequenceGain": 1.106783,
+      "exposureGain": 1.106783,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        21,
+        10
+      ],
+      "meanPaletteDeltaE": 3.7563,
+      "p95PaletteDeltaE": 7.6509,
+      "bounds": [
+        21,
+        10,
+        117,
+        122
+      ],
+      "baselineY": 120,
+      "bodyHeight": 112,
+      "contentHeight": 112,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 952,
+      "opaquePixels": 6057,
+      "paletteColors": 93,
+      "outputSha256": "40b8866d1c25ee8c57701acec7214eff4f86bf9d6b7f2c6219f25c05998efac2"
+    },
+    {
+      "path": "Attack/East/Third.png",
+      "sourcePath": "Attack/East/Third.png",
+      "sourceSha256": "97db82950a5123ff10f93702e8b86f659b48ed0394ea9c0721e6f702f0e0fd41",
+      "sourceBounds": [
+        26,
+        12,
+        123,
+        122
+      ],
+      "sequenceGain": 1.106783,
+      "exposureGain": 1.145378,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        27,
+        11
+      ],
+      "meanPaletteDeltaE": 4.1043,
+      "p95PaletteDeltaE": 8.5513,
+      "bounds": [
+        27,
+        11,
+        125,
+        122
+      ],
+      "baselineY": 120,
+      "bodyHeight": 111,
+      "contentHeight": 111,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 1044,
+      "opaquePixels": 5809,
+      "paletteColors": 94,
+      "outputSha256": "765029b0a8ba2fb1d7c7c6a3a5f91997af2cc4123af638d33f523d8742d0392e"
+    },
+    {
+      "path": "Attack/NorthEast/First.png",
+      "sourcePath": "Attack/NorthEast/First.png",
+      "sourceSha256": "e266c309d8c186235582255d66a6d491209b885a57d2642a523e826b52d39d4e",
+      "sourceBounds": [
+        33,
+        9,
+        102,
+        118
+      ],
+      "sequenceGain": 1.023254,
+      "exposureGain": 1.029702,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        34,
+        8
+      ],
+      "meanPaletteDeltaE": 3.3406,
+      "p95PaletteDeltaE": 7.8171,
+      "bounds": [
+        34,
+        8,
+        104,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 111,
+      "contentHeight": 111,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 807,
+      "opaquePixels": 4852,
+      "paletteColors": 94,
+      "outputSha256": "83abc1d47a199c53667217b5f942006d09e16ea29c9d11b3334521bf527e2918"
+    },
+    {
+      "path": "Attack/NorthEast/Second.png",
+      "sourcePath": "Attack/NorthEast/Second.png",
+      "sourceSha256": "c2f0c65dd2d6189b545703efedf889866d0d8cc6e2dd92e976163569cecbc829",
+      "sourceBounds": [
+        25,
+        10,
+        113,
+        118
+      ],
+      "sequenceGain": 1.023254,
+      "exposureGain": 1.023254,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        25,
+        9
+      ],
+      "meanPaletteDeltaE": 3.2569,
+      "p95PaletteDeltaE": 7.527,
+      "bounds": [
+        25,
+        9,
+        115,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 110,
+      "contentHeight": 110,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 910,
+      "opaquePixels": 5218,
+      "paletteColors": 95,
+      "outputSha256": "d506b888a39d9c390b870d701174909a205810174f23436c521cb2ac16d75b11"
+    },
+    {
+      "path": "Attack/NorthEast/Third.png",
+      "sourcePath": "Attack/NorthEast/Third.png",
+      "sourceSha256": "1b99f67503a6ff5a68010e0f8c4df6396fe763eec6f2c7ca733c062f6ccb660c",
+      "sourceBounds": [
+        23,
+        11,
+        112,
+        118
+      ],
+      "sequenceGain": 1.023254,
+      "exposureGain": 1.019686,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        23,
+        10
+      ],
+      "meanPaletteDeltaE": 3.2672,
+      "p95PaletteDeltaE": 7.5558,
+      "bounds": [
+        23,
+        10,
+        114,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 109,
+      "contentHeight": 109,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 991,
+      "opaquePixels": 5150,
+      "paletteColors": 94,
+      "outputSha256": "adbb271508bfcd6edfe95445feb94b8a3c0b56402338af912203dcd8f4577d27"
+    },
+    {
+      "path": "Attack/North/First.png",
+      "sourcePath": "Attack/North/First.png",
+      "sourceSha256": "131bd152a210e2cf96dfb2859f76b0ff72c0390f3626909d2c6ee19ff568f66c",
+      "sourceBounds": [
+        35,
+        14,
+        98,
+        119
+      ],
+      "sequenceGain": 1.082152,
+      "exposureGain": 1.082152,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        34,
+        13
+      ],
+      "meanPaletteDeltaE": 3.013,
+      "p95PaletteDeltaE": 7.1728,
+      "bounds": [
+        34,
+        13,
+        98,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 107,
+      "contentHeight": 107,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 889,
+      "opaquePixels": 4886,
+      "paletteColors": 86,
+      "outputSha256": "d9aaf06796b10fa6200400a469a4cb7fbd705d722396ba5e6d6277a8914a5002"
+    },
+    {
+      "path": "Attack/North/Second.png",
+      "sourcePath": "Attack/North/Second.png",
+      "sourceSha256": "30c48c5e4bc941e443fd508d9513e83b9bc98f9de91fc564f2c234b03365e615",
+      "sourceBounds": [
+        33,
+        11,
+        97,
+        119
+      ],
+      "sequenceGain": 1.082152,
+      "exposureGain": 1.072889,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        32,
+        10
+      ],
+      "meanPaletteDeltaE": 3.0165,
+      "p95PaletteDeltaE": 6.862,
+      "bounds": [
+        32,
+        10,
+        97,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 110,
+      "contentHeight": 110,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 913,
+      "opaquePixels": 4864,
+      "paletteColors": 84,
+      "outputSha256": "938694bf4c8bf41a0dcc2bf14d6815fb34f69c218f11ba17e126904e8058333f"
+    },
+    {
+      "path": "Attack/North/Third.png",
+      "sourcePath": "Attack/North/Third.png",
+      "sourceSha256": "a6950c15fbd4c67b6d7bb407799c1bf28c8be83a6759a8fa33ab74c4c25dadd2",
+      "sourceBounds": [
+        32,
+        9,
+        95,
+        119
+      ],
+      "sequenceGain": 1.082152,
+      "exposureGain": 1.103184,
+      "exposurePolicy": "bounded helmet exposure",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        31,
+        8
+      ],
+      "meanPaletteDeltaE": 3.1573,
+      "p95PaletteDeltaE": 7.5932,
+      "bounds": [
+        31,
+        8,
+        95,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 112,
+      "contentHeight": 112,
+      "referenceBodyHeight": 111,
+      "poseType": "Attack",
+      "outlinePixels": 2,
+      "outlinePixelCount": 914,
+      "opaquePixels": 4952,
+      "paletteColors": 87,
+      "outputSha256": "1fef4cc4eacc439c23c84f4bdc21323db8826ba99866ad694ac5563f4e7d4bb3"
+    },
+    {
+      "path": "Death/South/First.png",
+      "sourcePath": "Death/South/First.png",
+      "sourceSha256": "8db863a2445dee76361d0c383ce257e9bd428ab77c61d1d23273adc640989ac1",
+      "sourceBounds": [
+        31,
+        7,
+        96,
+        122
+      ],
+      "sequenceGain": 1.151515,
+      "exposureGain": 1.151515,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        30,
+        7
+      ],
+      "meanPaletteDeltaE": 3.5732,
+      "p95PaletteDeltaE": 7.5156,
+      "bounds": [
+        30,
+        7,
+        96,
+        124
+      ],
+      "baselineY": 120,
+      "bodyHeight": 117,
+      "contentHeight": 117,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 966,
+      "opaquePixels": 5535,
+      "paletteColors": 95,
+      "outputSha256": "e42b6dbffeee2992d5fc3cc9401e04398bc8cb51c566077cd11d8aa2b536b67d"
+    },
+    {
+      "path": "Death/South/Second.png",
+      "sourcePath": "Death/South/Second.png",
+      "sourceSha256": "be20e45226e3c890a0535acbd903dab4f00cb555c599ee0ce7b3b8fe90dc53b6",
+      "sourceBounds": [
+        30,
+        4,
+        98,
+        122
+      ],
+      "sequenceGain": 1.151515,
+      "exposureGain": 1.151515,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        29,
+        4
+      ],
+      "meanPaletteDeltaE": 3.4574,
+      "p95PaletteDeltaE": 7.3214,
+      "bounds": [
+        29,
+        4,
+        98,
+        124
+      ],
+      "baselineY": 120,
+      "bodyHeight": 120,
+      "contentHeight": 120,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 952,
+      "opaquePixels": 5738,
+      "paletteColors": 93,
+      "outputSha256": "79363dccce2a3dade277d6dc6f7e1363acc238cb1b36133ad9e038f2e00817ee"
+    },
+    {
+      "path": "Death/South/Third.png",
+      "sourcePath": "Death/South/Third.png",
+      "sourceSha256": "fddbe678efca2210d57fc155ec8a003bf8bfaf827562bd27db5f14d303665b11",
+      "sourceBounds": [
+        33,
+        10,
+        102,
+        122
+      ],
+      "sequenceGain": 1.151515,
+      "exposureGain": 1.151515,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        32,
+        10
+      ],
+      "meanPaletteDeltaE": 3.5408,
+      "p95PaletteDeltaE": 7.4124,
+      "bounds": [
+        32,
+        10,
+        102,
+        124
+      ],
+      "baselineY": 120,
+      "bodyHeight": 114,
+      "contentHeight": 114,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 880,
+      "opaquePixels": 5544,
+      "paletteColors": 95,
+      "outputSha256": "06fbf99391c048234cac9143b97b822bb846a19d8064933677c30176eac98970"
+    },
+    {
+      "path": "Death/South/Fourth.png",
+      "sourcePath": "Death/South/Fourth.png",
+      "sourceSha256": "a8d5af8308c7315f8bf68549891228c7d2f1de89e48a019fc3a06643608085eb",
+      "sourceBounds": [
+        28,
+        21,
+        97,
+        121
+      ],
+      "sequenceGain": 1.151515,
+      "exposureGain": 1.151515,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        27,
+        21
+      ],
+      "meanPaletteDeltaE": 3.6227,
+      "p95PaletteDeltaE": 7.6033,
+      "bounds": [
+        27,
+        21,
+        97,
+        123
+      ],
+      "baselineY": 120,
+      "bodyHeight": 102,
+      "contentHeight": 102,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 762,
+      "opaquePixels": 5219,
+      "paletteColors": 95,
+      "outputSha256": "40a602d4b9024a2c0c0aa105c550aabf68a91db1dee1c79aa852448c56b683f1"
+    },
+    {
+      "path": "Death/South/Fifth.png",
+      "sourcePath": "Death/South/Fifth.png",
+      "sourceSha256": "45ec0210a67063e61d6a715e09d7f3db9199ef537f54a508a2ec1f70377900a1",
+      "sourceBounds": [
+        24,
+        31,
+        96,
+        121
+      ],
+      "sequenceGain": 1.151515,
+      "exposureGain": 1.151515,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        22,
+        32
+      ],
+      "meanPaletteDeltaE": 3.7053,
+      "p95PaletteDeltaE": 7.3221,
+      "bounds": [
+        22,
+        32,
+        95,
+        124
+      ],
+      "baselineY": 120,
+      "bodyHeight": 92,
+      "contentHeight": 92,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 693,
+      "opaquePixels": 4815,
+      "paletteColors": 86,
+      "outputSha256": "f1e6348a50c13e5e69f2bdeb2a0cacdf5831e21fb37ca6380f0143782d43605d"
+    },
+    {
+      "path": "Death/South/Sixth.png",
+      "sourcePath": "Death/South/Sixth.png",
+      "sourceSha256": "d6d7b89a7b9c6f35072c7ac2575498684770dcd3525abd177ca60e3468f1d0dc",
+      "sourceBounds": [
+        20,
+        42,
+        100,
+        121
+      ],
+      "sequenceGain": 1.151515,
+      "exposureGain": 1.151515,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        18,
+        43
+      ],
+      "meanPaletteDeltaE": 3.4772,
+      "p95PaletteDeltaE": 7.046,
+      "bounds": [
+        18,
+        43,
+        99,
+        123
+      ],
+      "baselineY": 120,
+      "bodyHeight": 80,
+      "contentHeight": 80,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 653,
+      "opaquePixels": 4381,
+      "paletteColors": 84,
+      "outputSha256": "e4a5d804eacc53635b761fcdd5522a865e5309f0195530e885f417c94164cb2b"
+    },
+    {
+      "path": "Death/South/Seventh.png",
+      "sourcePath": "Death/South/Seventh.png",
+      "sourceSha256": "cdbf08d9d4dae6ee3313ca4c038a3e3d7346845800bc47ec4f43e2c75f020940",
+      "sourceBounds": [
+        19,
+        67,
+        108,
+        122
+      ],
+      "sequenceGain": 1.151515,
+      "exposureGain": 1.151515,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        0
+      ],
+      "placement": [
+        17,
+        68
+      ],
+      "meanPaletteDeltaE": 3.686,
+      "p95PaletteDeltaE": 7.6125,
+      "bounds": [
+        17,
+        68,
+        108,
+        124
+      ],
+      "baselineY": 120,
+      "bodyHeight": 56,
+      "contentHeight": 56,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 573,
+      "opaquePixels": 3584,
+      "paletteColors": 93,
+      "outputSha256": "2b67f6bb2c5676356c9dd24fb2c732ed4bd2401cd155d04dbcc68cd0208beb98"
+    },
+    {
+      "path": "Death/SouthEast/First.png",
+      "sourcePath": "Death/SouthEast/First.png",
+      "sourceSha256": "fbaa5be8b65002f3737b5dd9f68d7f80cc376b1bc76e3427429df6b188ca83dc",
+      "sourceBounds": [
+        33,
+        9,
+        103,
+        121
+      ],
+      "sequenceGain": 1.091027,
+      "exposureGain": 1.091027,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        35,
+        10
+      ],
+      "meanPaletteDeltaE": 3.5866,
+      "p95PaletteDeltaE": 7.8492,
+      "bounds": [
+        35,
+        10,
+        103,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 109,
+      "contentHeight": 109,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 882,
+      "opaquePixels": 4895,
+      "paletteColors": 95,
+      "outputSha256": "7691fbe0147a52ecbf51f6b8f68db8b40ae13434aed65af851027fbdea5a5f77"
+    },
+    {
+      "path": "Death/SouthEast/Second.png",
+      "sourcePath": "Death/SouthEast/Second.png",
+      "sourceSha256": "0cdec2981fe4a7b6d172403cfa99f6f21bb79c27abe115604c02eb77d15a60d6",
+      "sourceBounds": [
+        26,
+        10,
+        100,
+        121
+      ],
+      "sequenceGain": 1.091027,
+      "exposureGain": 1.091027,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        28,
+        11
+      ],
+      "meanPaletteDeltaE": 3.7461,
+      "p95PaletteDeltaE": 8.4165,
+      "bounds": [
+        28,
+        11,
+        100,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 108,
+      "contentHeight": 108,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 816,
+      "opaquePixels": 4833,
+      "paletteColors": 95,
+      "outputSha256": "24d42f61fbb6670daf815bd8c1701512dc3972abf2fa8bf04369d149febc7bda"
+    },
+    {
+      "path": "Death/SouthEast/Third.png",
+      "sourcePath": "Death/SouthEast/Third.png",
+      "sourceSha256": "728e204d30c1ad4e56cb19f2c076e06d3035edcd5b3eb1e1525e448b5b287fe6",
+      "sourceBounds": [
+        25,
+        14,
+        107,
+        121
+      ],
+      "sequenceGain": 1.091027,
+      "exposureGain": 1.091027,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        27,
+        15
+      ],
+      "meanPaletteDeltaE": 3.6596,
+      "p95PaletteDeltaE": 7.7981,
+      "bounds": [
+        27,
+        15,
+        107,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 104,
+      "contentHeight": 104,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 790,
+      "opaquePixels": 4766,
+      "paletteColors": 95,
+      "outputSha256": "2fa0c2007452146ffcab0ef3257608ad66cecf5fc9ba4d8e5d8c7989ce5f5424"
+    },
+    {
+      "path": "Death/SouthEast/Fourth.png",
+      "sourcePath": "Death/SouthEast/Fourth.png",
+      "sourceSha256": "c2427fd2ff2b0de5245e3d69d12785c1695dbb156f2d1e82fd6e3644187775fc",
+      "sourceBounds": [
+        32,
+        20,
+        109,
+        121
+      ],
+      "sequenceGain": 1.091027,
+      "exposureGain": 1.091027,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        34,
+        20
+      ],
+      "meanPaletteDeltaE": 3.6086,
+      "p95PaletteDeltaE": 7.8121,
+      "bounds": [
+        34,
+        20,
+        109,
+        118
+      ],
+      "baselineY": 120,
+      "bodyHeight": 98,
+      "contentHeight": 98,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 756,
+      "opaquePixels": 4839,
+      "paletteColors": 95,
+      "outputSha256": "df432899c3d2ce371136fd09c27cbc97708ddcf11ca5be51ef2fd7ee9038e281"
+    },
+    {
+      "path": "Death/SouthEast/Fifth.png",
+      "sourcePath": "Death/SouthEast/Fifth.png",
+      "sourceSha256": "89fef78a85a05812e04f607930000b1f51b950420cef1eb797a4fe95373e0c64",
+      "sourceBounds": [
+        28,
+        28,
+        108,
+        120
+      ],
+      "sequenceGain": 1.091027,
+      "exposureGain": 1.091027,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        30,
+        28
+      ],
+      "meanPaletteDeltaE": 3.7626,
+      "p95PaletteDeltaE": 8.0228,
+      "bounds": [
+        30,
+        28,
+        108,
+        118
+      ],
+      "baselineY": 120,
+      "bodyHeight": 90,
+      "contentHeight": 90,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 728,
+      "opaquePixels": 4426,
+      "paletteColors": 92,
+      "outputSha256": "4958dfee88b3f7d85ac2f43ebc2a624a430d9edfce034b349bc08eafbb48df35"
+    },
+    {
+      "path": "Death/SouthEast/Sixth.png",
+      "sourcePath": "Death/SouthEast/Sixth.png",
+      "sourceSha256": "e8bf76993be6b6d423fe6007045040142b25cccb216845670e72cc395f6fd89e",
+      "sourceBounds": [
+        21,
+        36,
+        101,
+        121
+      ],
+      "sequenceGain": 1.091027,
+      "exposureGain": 1.091027,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        23,
+        36
+      ],
+      "meanPaletteDeltaE": 3.8572,
+      "p95PaletteDeltaE": 8.2366,
+      "bounds": [
+        23,
+        36,
+        101,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 83,
+      "contentHeight": 83,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 674,
+      "opaquePixels": 4052,
+      "paletteColors": 92,
+      "outputSha256": "a39e874a813035d467784aa6745e563803962c80969f0a03a54a9209af784cba"
+    },
+    {
+      "path": "Death/SouthEast/Seventh.png",
+      "sourcePath": "Death/SouthEast/Seventh.png",
+      "sourceSha256": "b6a08698e084b3f8f59ffd5265ddbde2552742f6cdcb696e4cf5f144b2f20b1c",
+      "sourceBounds": [
+        16,
+        66,
+        111,
+        121
+      ],
+      "sequenceGain": 1.091027,
+      "exposureGain": 1.091027,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 0.9736842105263158,
+      "sequenceOrigin": [
+        3,
+        1
+      ],
+      "placement": [
+        19,
+        65
+      ],
+      "meanPaletteDeltaE": 3.6798,
+      "p95PaletteDeltaE": 8.5082,
+      "bounds": [
+        19,
+        65,
+        111,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 54,
+      "contentHeight": 54,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 586,
+      "opaquePixels": 3450,
+      "paletteColors": 93,
+      "outputSha256": "7dff035fc1411be421666ea5b51c43b1db6b71fc79afbf68a489228f07208f08"
+    },
+    {
+      "path": "Death/East/First.png",
+      "sourcePath": "Death/East/First.png",
+      "sourceSha256": "262a30f3dc43f094c764d89f14cdb9388529058f289619d114345c9a757435e8",
+      "sourceBounds": [
+        42,
+        12,
+        109,
+        121
+      ],
+      "sequenceGain": 1.265042,
+      "exposureGain": 1.265042,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        43,
+        11
+      ],
+      "meanPaletteDeltaE": 3.4963,
+      "p95PaletteDeltaE": 7.5202,
+      "bounds": [
+        43,
+        11,
+        111,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 110,
+      "contentHeight": 110,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 818,
+      "opaquePixels": 4847,
+      "paletteColors": 94,
+      "outputSha256": "e2b351e953360acb027d6550a2c5f65e559c0d2b2d9d5a610ff37e619559487a"
+    },
+    {
+      "path": "Death/East/Second.png",
+      "sourcePath": "Death/East/Second.png",
+      "sourceSha256": "72ddbc74f7a045805fad6128fb42230c21da4cc4181ccd148a6f092f423d4e45",
+      "sourceBounds": [
+        32,
+        11,
+        109,
+        120
+      ],
+      "sequenceGain": 1.265042,
+      "exposureGain": 1.265042,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        33,
+        10
+      ],
+      "meanPaletteDeltaE": 3.6016,
+      "p95PaletteDeltaE": 8.2671,
+      "bounds": [
+        33,
+        10,
+        111,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 110,
+      "contentHeight": 110,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 829,
+      "opaquePixels": 4965,
+      "paletteColors": 94,
+      "outputSha256": "09b62463c802ba4e2c37704f99521ab948f51524876fc6ef6d0c570547b6e1a9"
+    },
+    {
+      "path": "Death/East/Third.png",
+      "sourcePath": "Death/East/Third.png",
+      "sourceSha256": "d29b534b30fb36ec880171932dc82253b7ca11c4d5ca710d06886689e238637c",
+      "sourceBounds": [
+        19,
+        18,
+        111,
+        121
+      ],
+      "sequenceGain": 1.265042,
+      "exposureGain": 1.265042,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        20,
+        17
+      ],
+      "meanPaletteDeltaE": 3.6123,
+      "p95PaletteDeltaE": 8.0661,
+      "bounds": [
+        20,
+        17,
+        113,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 104,
+      "contentHeight": 104,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 921,
+      "opaquePixels": 5056,
+      "paletteColors": 94,
+      "outputSha256": "b11d3968cca7c17ea5a857e3d0b6473ae161ed218abb69d9fd4e4f0cdbc46d2e"
+    },
+    {
+      "path": "Death/East/Fourth.png",
+      "sourcePath": "Death/East/Fourth.png",
+      "sourceSha256": "14b5db8d327d304b29aaf99c3c24b6d2dd777609718d34ff5f5a0ea6d8e1f6e2",
+      "sourceBounds": [
+        35,
+        26,
+        110,
+        121
+      ],
+      "sequenceGain": 1.265042,
+      "exposureGain": 1.265042,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        36,
+        25
+      ],
+      "meanPaletteDeltaE": 3.6487,
+      "p95PaletteDeltaE": 8.3303,
+      "bounds": [
+        36,
+        25,
+        112,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 96,
+      "contentHeight": 96,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 813,
+      "opaquePixels": 4759,
+      "paletteColors": 94,
+      "outputSha256": "9a705b6e20bd5c4f4e4e780fc5ee0f7f31ff8781fee1e6c92940ecbcbf2654a8"
+    },
+    {
+      "path": "Death/East/Fifth.png",
+      "sourcePath": "Death/East/Fifth.png",
+      "sourceSha256": "d2b971d9e8731f3bf6196cef5f6747a65bdf83093205cced1f194b87c07df0e5",
+      "sourceBounds": [
+        23,
+        34,
+        106,
+        121
+      ],
+      "sequenceGain": 1.265042,
+      "exposureGain": 1.265042,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        24,
+        33
+      ],
+      "meanPaletteDeltaE": 3.6856,
+      "p95PaletteDeltaE": 8.4719,
+      "bounds": [
+        24,
+        33,
+        108,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 88,
+      "contentHeight": 88,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 785,
+      "opaquePixels": 4578,
+      "paletteColors": 93,
+      "outputSha256": "a75229232e99e4a2fb73fab51531311a1807ebde4f349ee81af86d9ff44f6953"
+    },
+    {
+      "path": "Death/East/Sixth.png",
+      "sourcePath": "Death/East/Sixth.png",
+      "sourceSha256": "d431511600044f10a9204ea5c9445f59a6c591cf37948cbecef5f8397ba665c6",
+      "sourceBounds": [
+        20,
+        47,
+        106,
+        119
+      ],
+      "sequenceGain": 1.265042,
+      "exposureGain": 1.265042,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        21,
+        46
+      ],
+      "meanPaletteDeltaE": 3.7633,
+      "p95PaletteDeltaE": 8.6857,
+      "bounds": [
+        21,
+        46,
+        108,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 73,
+      "contentHeight": 73,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 676,
+      "opaquePixels": 4137,
+      "paletteColors": 91,
+      "outputSha256": "d59078644e522e2430b0fa945d3f81ccd04b13ac22ffcb0961ade9ca20020740"
+    },
+    {
+      "path": "Death/East/Seventh.png",
+      "sourcePath": "Death/East/Seventh.png",
+      "sourceSha256": "22649e1f8ff9a2d49a1d409821efb19fb7b85ac9dd7684e17f387e74504e2ed8",
+      "sourceBounds": [
+        12,
+        76,
+        116,
+        120
+      ],
+      "sequenceGain": 1.265042,
+      "exposureGain": 1.265042,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.009090909090909,
+      "sequenceOrigin": [
+        1,
+        -1
+      ],
+      "placement": [
+        13,
+        76
+      ],
+      "meanPaletteDeltaE": 3.7751,
+      "p95PaletteDeltaE": 8.9239,
+      "bounds": [
+        13,
+        76,
+        118,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 44,
+      "contentHeight": 44,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 605,
+      "opaquePixels": 3294,
+      "paletteColors": 90,
+      "outputSha256": "c240825310f31f5d44b1facdc5804ece467221175cf17690a75ded51f8dd768e"
+    },
+    {
+      "path": "Death/NorthEast/First.png",
+      "sourcePath": "Death/NorthEast/First.png",
+      "sourceSha256": "d8d4913dd47feeb1e87e88b716c15e427cca7c47193765469f5873fa0fdc1f8f",
+      "sourceBounds": [
+        33,
+        13,
+        97,
+        120
+      ],
+      "sequenceGain": 1.148903,
+      "exposureGain": 1.148903,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        34,
+        12
+      ],
+      "meanPaletteDeltaE": 2.8671,
+      "p95PaletteDeltaE": 6.813,
+      "bounds": [
+        34,
+        12,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 109,
+      "contentHeight": 109,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 781,
+      "opaquePixels": 4659,
+      "paletteColors": 95,
+      "outputSha256": "e44e3130a2538d94488044ef0340d9fcaeba51e6855e5dc08e690bd8e3cc2f0d"
+    },
+    {
+      "path": "Death/NorthEast/Second.png",
+      "sourcePath": "Death/NorthEast/Second.png",
+      "sourceSha256": "0c6f5ac98d4b42fa20f75e5e98abfccb6377b5859044e9966842e847752334cd",
+      "sourceBounds": [
+        27,
+        12,
+        94,
+        119
+      ],
+      "sequenceGain": 1.148903,
+      "exposureGain": 1.148903,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        27,
+        11
+      ],
+      "meanPaletteDeltaE": 2.9037,
+      "p95PaletteDeltaE": 6.8681,
+      "bounds": [
+        27,
+        11,
+        95,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 109,
+      "contentHeight": 109,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 909,
+      "opaquePixels": 4655,
+      "paletteColors": 93,
+      "outputSha256": "c654761d313d308aeb62131441de20e2bd9b7fb66aba23f5d41911c1a7b5aff6"
+    },
+    {
+      "path": "Death/NorthEast/Third.png",
+      "sourcePath": "Death/NorthEast/Third.png",
+      "sourceSha256": "7cb9802bd2c504cbf3a0173c55da74566b7372db204063eab182bc0f66fbedbf",
+      "sourceBounds": [
+        26,
+        29,
+        100,
+        120
+      ],
+      "sequenceGain": 1.148903,
+      "exposureGain": 1.148903,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        26,
+        29
+      ],
+      "meanPaletteDeltaE": 3.0898,
+      "p95PaletteDeltaE": 7.1664,
+      "bounds": [
+        26,
+        29,
+        101,
+        122
+      ],
+      "baselineY": 120,
+      "bodyHeight": 93,
+      "contentHeight": 93,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 728,
+      "opaquePixels": 4282,
+      "paletteColors": 94,
+      "outputSha256": "0d89eef6065da947c70b86bf66653c7e238469b97c1c73f9a02110b92f1877bc"
+    },
+    {
+      "path": "Death/NorthEast/Fourth.png",
+      "sourcePath": "Death/NorthEast/Fourth.png",
+      "sourceSha256": "5c12e9d9191d664d398c8aa0216a08e6ef7ba2417ad4f9e0fa66ffff697ed4aa",
+      "sourceBounds": [
+        23,
+        37,
+        102,
+        121
+      ],
+      "sequenceGain": 1.148903,
+      "exposureGain": 1.148903,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        23,
+        37
+      ],
+      "meanPaletteDeltaE": 3.0968,
+      "p95PaletteDeltaE": 6.9894,
+      "bounds": [
+        23,
+        37,
+        103,
+        123
+      ],
+      "baselineY": 120,
+      "bodyHeight": 86,
+      "contentHeight": 86,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 745,
+      "opaquePixels": 4238,
+      "paletteColors": 91,
+      "outputSha256": "5f9c10ed12dbdc55e739152b2bd6615fd82aeeb81bfb8f6bd34698a4d35cd65e"
+    },
+    {
+      "path": "Death/NorthEast/Fifth.png",
+      "sourcePath": "Death/NorthEast/Fifth.png",
+      "sourceSha256": "58ff337c95740e8fcedc3cc1e934d6a5035422b6733e3c361ec74284c99f7dd6",
+      "sourceBounds": [
+        24,
+        52,
+        105,
+        120
+      ],
+      "sequenceGain": 1.148903,
+      "exposureGain": 1.148903,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        24,
+        52
+      ],
+      "meanPaletteDeltaE": 3.1618,
+      "p95PaletteDeltaE": 7.1779,
+      "bounds": [
+        24,
+        52,
+        106,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 69,
+      "contentHeight": 69,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 654,
+      "opaquePixels": 3797,
+      "paletteColors": 93,
+      "outputSha256": "bbe5e2b6757f2ed6e96f896b748c1a5fb61223be2abf8badecab673e3f798d96"
+    },
+    {
+      "path": "Death/NorthEast/Sixth.png",
+      "sourcePath": "Death/NorthEast/Sixth.png",
+      "sourceSha256": "f62cafdc16209fd6f9ffd38f62dbb1d94c6b8c8a2f03e94baee3aaa1731c4339",
+      "sourceBounds": [
+        18,
+        64,
+        107,
+        120
+      ],
+      "sequenceGain": 1.148903,
+      "exposureGain": 1.148903,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        18,
+        64
+      ],
+      "meanPaletteDeltaE": 3.24,
+      "p95PaletteDeltaE": 7.4565,
+      "bounds": [
+        18,
+        64,
+        109,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 57,
+      "contentHeight": 57,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 624,
+      "opaquePixels": 3562,
+      "paletteColors": 92,
+      "outputSha256": "bab9e3ad921da78dd2348202266d76b7e0df1e4d8074bd04b40cc3b67bca8da8"
+    },
+    {
+      "path": "Death/NorthEast/Seventh.png",
+      "sourcePath": "Death/NorthEast/Seventh.png",
+      "sourceSha256": "f92ec7f94249d311994361f776f9c23f3c92ba7b450e8f9f2b21d9e3eb392394",
+      "sourceBounds": [
+        12,
+        74,
+        114,
+        119
+      ],
+      "sequenceGain": 1.148903,
+      "exposureGain": 1.148903,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        0,
+        -1
+      ],
+      "placement": [
+        12,
+        74
+      ],
+      "meanPaletteDeltaE": 3.3221,
+      "p95PaletteDeltaE": 8.0384,
+      "bounds": [
+        12,
+        74,
+        116,
+        120
+      ],
+      "baselineY": 120,
+      "bodyHeight": 46,
+      "contentHeight": 46,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 600,
+      "opaquePixels": 3474,
+      "paletteColors": 92,
+      "outputSha256": "982ff2109bfe0736254e4d41b8b3e98ef4987304c59d9657732d1baae65b8665"
+    },
+    {
+      "path": "Death/North/First.png",
+      "sourcePath": "Death/North/First.png",
+      "sourceSha256": "204a88e6612dc9b2b6ac42b829044184cb501b23694da1667fb87e61158cf73c",
+      "sourceBounds": [
+        35,
+        12,
+        94,
+        118
+      ],
+      "sequenceGain": 1.180883,
+      "exposureGain": 1.180883,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        34,
+        11
+      ],
+      "meanPaletteDeltaE": 2.998,
+      "p95PaletteDeltaE": 6.7293,
+      "bounds": [
+        34,
+        11,
+        94,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 108,
+      "contentHeight": 108,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 882,
+      "opaquePixels": 4355,
+      "paletteColors": 89,
+      "outputSha256": "9cb35bc5e11ff392c079571827ac553c4f0409a229f8752185242d4395555df8"
+    },
+    {
+      "path": "Death/North/Second.png",
+      "sourcePath": "Death/North/Second.png",
+      "sourceSha256": "346e38e6c75fdd737c1ddea5dba086beb71ba5b9da2c0f0e32794e8ebc9e11a7",
+      "sourceBounds": [
+        32,
+        14,
+        97,
+        117
+      ],
+      "sequenceGain": 1.180883,
+      "exposureGain": 1.180883,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        31,
+        13
+      ],
+      "meanPaletteDeltaE": 3.0933,
+      "p95PaletteDeltaE": 6.5909,
+      "bounds": [
+        31,
+        13,
+        97,
+        118
+      ],
+      "baselineY": 120,
+      "bodyHeight": 105,
+      "contentHeight": 105,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 924,
+      "opaquePixels": 4522,
+      "paletteColors": 93,
+      "outputSha256": "d836474481fde97e3d5cfa17c684c59a6b069d8e627acd41824b592f391f13e4"
+    },
+    {
+      "path": "Death/North/Third.png",
+      "sourcePath": "Death/North/Third.png",
+      "sourceSha256": "58d1c6b590a0dd219e9a6bef57f0ea8830dd667e4a12cc4a08dec70c5c85f69e",
+      "sourceBounds": [
+        34,
+        19,
+        106,
+        118
+      ],
+      "sequenceGain": 1.180883,
+      "exposureGain": 1.180883,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        33,
+        18
+      ],
+      "meanPaletteDeltaE": 3.09,
+      "p95PaletteDeltaE": 6.8646,
+      "bounds": [
+        33,
+        18,
+        106,
+        119
+      ],
+      "baselineY": 120,
+      "bodyHeight": 101,
+      "contentHeight": 101,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 797,
+      "opaquePixels": 4255,
+      "paletteColors": 90,
+      "outputSha256": "cd141d1c31d498b9a8926a226e4870ae71c7cb44036b85bdb8bc6e5c2ce6fa3d"
+    },
+    {
+      "path": "Death/North/Fourth.png",
+      "sourcePath": "Death/North/Fourth.png",
+      "sourceSha256": "a85ae52cb5b48849cb89a6921136331a89e018587e1679e8f763da5a728fbd10",
+      "sourceBounds": [
+        29,
+        30,
+        100,
+        120
+      ],
+      "sequenceGain": 1.180883,
+      "exposureGain": 1.180883,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        28,
+        30
+      ],
+      "meanPaletteDeltaE": 3.1845,
+      "p95PaletteDeltaE": 7.1363,
+      "bounds": [
+        28,
+        30,
+        100,
+        122
+      ],
+      "baselineY": 120,
+      "bodyHeight": 92,
+      "contentHeight": 92,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 764,
+      "opaquePixels": 4185,
+      "paletteColors": 92,
+      "outputSha256": "0f1aa4058be269506db61c7abaefd70d6403b8a6f72f826cf2c89e2d0f0cd228"
+    },
+    {
+      "path": "Death/North/Fifth.png",
+      "sourcePath": "Death/North/Fifth.png",
+      "sourceSha256": "6d8bd2c8d1bc539e7322313ff8977a85c9e1cb7fc58ced13d26f8c157a34dc26",
+      "sourceBounds": [
+        27,
+        42,
+        104,
+        121
+      ],
+      "sequenceGain": 1.180883,
+      "exposureGain": 1.180883,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        25,
+        42
+      ],
+      "meanPaletteDeltaE": 3.1258,
+      "p95PaletteDeltaE": 7.3043,
+      "bounds": [
+        25,
+        42,
+        103,
+        122
+      ],
+      "baselineY": 120,
+      "bodyHeight": 80,
+      "contentHeight": 80,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 756,
+      "opaquePixels": 3837,
+      "paletteColors": 92,
+      "outputSha256": "b988f2ca1eb6f5d32e29ac26fb87da9c7ac305ed2ba5e1c7b5d8b2763bbeceb0"
+    },
+    {
+      "path": "Death/North/Sixth.png",
+      "sourcePath": "Death/North/Sixth.png",
+      "sourceSha256": "991f0e9aec445bfcf9bca70e280ba4827fb0938d15459e3eb4ac3ae48d63473a",
+      "sourceBounds": [
+        29,
+        54,
+        108,
+        121
+      ],
+      "sequenceGain": 1.180883,
+      "exposureGain": 1.180883,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        28,
+        54
+      ],
+      "meanPaletteDeltaE": 3.133,
+      "p95PaletteDeltaE": 6.9924,
+      "bounds": [
+        28,
+        54,
+        108,
+        122
+      ],
+      "baselineY": 120,
+      "bodyHeight": 68,
+      "contentHeight": 68,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 629,
+      "opaquePixels": 3394,
+      "paletteColors": 91,
+      "outputSha256": "1d3a90db5651a583c114a6ba095fc4d44270e598fe18a8e386bb17c00f829f76"
+    },
+    {
+      "path": "Death/North/Seventh.png",
+      "sourcePath": "Death/North/Seventh.png",
+      "sourceSha256": "91f8472448de9d4c8ad9b78a335c728b11edba111f6dae186363e90e6de14a68",
+      "sourceBounds": [
+        24,
+        67,
+        105,
+        121
+      ],
+      "sequenceGain": 1.180883,
+      "exposureGain": 1.180883,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        22,
+        67
+      ],
+      "meanPaletteDeltaE": 3.1246,
+      "p95PaletteDeltaE": 7.268,
+      "bounds": [
+        22,
+        67,
+        104,
+        122
+      ],
+      "baselineY": 120,
+      "bodyHeight": 55,
+      "contentHeight": 55,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 575,
+      "opaquePixels": 2929,
+      "paletteColors": 92,
+      "outputSha256": "575d04fc28a39edcc18550a609c454d37d72b3a81d397a59d0da12fe5da4fdc2"
+    },
+    {
+      "path": "Death/North/Eighth.png",
+      "sourcePath": "Death/North/Eighth.png",
+      "sourceSha256": "c417b08442f7dc58985796b7347ec67529dda1dc9258315d44d1b840d722e2c1",
+      "sourceBounds": [
+        23,
+        80,
+        104,
+        120
+      ],
+      "sequenceGain": 1.180883,
+      "exposureGain": 1.180883,
+      "exposurePolicy": "fixed for whole action",
+      "scale": 1.018348623853211,
+      "sequenceOrigin": [
+        -2,
+        -1
+      ],
+      "placement": [
+        21,
+        80
+      ],
+      "meanPaletteDeltaE": 3.3419,
+      "p95PaletteDeltaE": 7.8255,
+      "bounds": [
+        21,
+        80,
+        103,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 41,
+      "contentHeight": 41,
+      "referenceBodyHeight": 111,
+      "poseType": "Death",
+      "outlinePixels": 2,
+      "outlinePixelCount": 508,
+      "opaquePixels": 2416,
+      "paletteColors": 91,
+      "outputSha256": "b399e47d913c1c3ec56afe5042084b44ca22334178f951ecf2e050c6410968f1"
+    },
+    {
+      "path": "Splash/First.png",
+      "sourcePath": "Splash/First.png",
+      "sourceSha256": "fbf057878fb935814c1ddbd75876bbd9fe3460470c29b12c9bcad8c1aa44204b",
+      "sourceBounds": [
+        28,
+        36,
+        100,
+        92
+      ],
+      "scale": 1,
+      "sequenceOrigin": [
+        0,
+        0
+      ],
+      "placement": [
+        28,
+        36
+      ],
+      "effectPivot": [
+        0.5,
+        0.5
+      ],
+      "connectedComponents": 1,
+      "exposureGain": 1,
+      "exposurePolicy": "fixed; preserve splash progression",
+      "meanPaletteDeltaE": 4.9879,
+      "p95PaletteDeltaE": 6.9915,
+      "bounds": [
+        28,
+        36,
+        100,
+        92
+      ],
+      "baselineY": null,
+      "bodyHeight": null,
+      "contentHeight": 56,
+      "referenceBodyHeight": null,
+      "poseType": "Splash",
+      "outlinePixels": 2,
+      "outlinePixelCount": 630,
+      "opaquePixels": 2188,
+      "paletteColors": 15,
+      "outputSha256": "c6fb11c5eea7eb16046b08eade3c91b9f5697b22a805f934aeba87dc79503b16"
+    },
+    {
+      "path": "Splash/Second.png",
+      "sourcePath": "Splash/Second.png",
+      "sourceSha256": "f9f8471b5dec7408f29592117cd575550499972c8cbfa554e421dfa754300416",
+      "sourceBounds": [
+        18,
+        27,
+        113,
+        101
+      ],
+      "scale": 1,
+      "sequenceOrigin": [
+        0,
+        0
+      ],
+      "placement": [
+        18,
+        27
+      ],
+      "effectPivot": [
+        0.5,
+        0.5
+      ],
+      "connectedComponents": 2,
+      "exposureGain": 1,
+      "exposurePolicy": "fixed; preserve splash progression",
+      "meanPaletteDeltaE": 5.0969,
+      "p95PaletteDeltaE": 7.0253,
+      "bounds": [
+        18,
+        27,
+        113,
+        101
+      ],
+      "baselineY": null,
+      "bodyHeight": null,
+      "contentHeight": 74,
+      "referenceBodyHeight": null,
+      "poseType": "Splash",
+      "outlinePixels": 2,
+      "outlinePixelCount": 853,
+      "opaquePixels": 3033,
+      "paletteColors": 14,
+      "outputSha256": "7b965f84f94eacb1b78fe802a0b18a9d4a8be6efbaa3e40fb6b0be8ce37a94e2"
+    },
+    {
+      "path": "Splash/Third.png",
+      "sourcePath": "Splash/Third.png",
+      "sourceSha256": "d608e6bc1c7a34a7d9c5823038e1d0b9dae9d54063bbb263053ae874e862748c",
+      "sourceBounds": [
+        17,
+        27,
+        110,
+        101
+      ],
+      "scale": 1,
+      "sequenceOrigin": [
+        0,
+        0
+      ],
+      "placement": [
+        17,
+        27
+      ],
+      "effectPivot": [
+        0.5,
+        0.5
+      ],
+      "connectedComponents": 4,
+      "exposureGain": 1,
+      "exposurePolicy": "fixed; preserve splash progression",
+      "meanPaletteDeltaE": 5.1314,
+      "p95PaletteDeltaE": 7.0731,
+      "bounds": [
+        17,
+        27,
+        110,
+        101
+      ],
+      "baselineY": null,
+      "bodyHeight": null,
+      "contentHeight": 74,
+      "referenceBodyHeight": null,
+      "poseType": "Splash",
+      "outlinePixels": 2,
+      "outlinePixelCount": 976,
+      "opaquePixels": 3131,
+      "paletteColors": 12,
+      "outputSha256": "66dc36d360ce956dd96df0c91e4ad058752cf6325c50efaf944882ce70b237ac"
+    },
+    {
+      "path": "Splash/Fourth.png",
+      "sourcePath": "Splash/Fourth.png",
+      "sourceSha256": "3c41ebaa4767f15ebe1c019e849590023c3d82995f678b2b7d0ca5c94fb5669b",
+      "sourceBounds": [
+        23,
+        27,
+        118,
+        101
+      ],
+      "scale": 1,
+      "sequenceOrigin": [
+        0,
+        0
+      ],
+      "placement": [
+        23,
+        27
+      ],
+      "effectPivot": [
+        0.5,
+        0.5
+      ],
+      "connectedComponents": 9,
+      "exposureGain": 1,
+      "exposurePolicy": "fixed; preserve splash progression",
+      "meanPaletteDeltaE": 5.2808,
+      "p95PaletteDeltaE": 7.0426,
+      "bounds": [
+        23,
+        27,
+        118,
+        101
+      ],
+      "baselineY": null,
+      "bodyHeight": null,
+      "contentHeight": 74,
+      "referenceBodyHeight": null,
+      "poseType": "Splash",
+      "outlinePixels": 2,
+      "outlinePixelCount": 1033,
+      "opaquePixels": 2494,
+      "paletteColors": 11,
+      "outputSha256": "1676f3cb6810ab1d3ea0cffc9e0cc47ebf1198ed6d46ddbc90955a3c8d2229a4"
+    },
+    {
+      "path": "Splash/Fifth.png",
+      "sourcePath": "Splash/Fifth.png",
+      "sourceSha256": "f600a954ac4daae483bede1ca7a1320ad77b456e7f63f2681eb0ef2e41eb5b17",
+      "sourceBounds": [
+        8,
+        48,
+        120,
+        92
+      ],
+      "scale": 1,
+      "sequenceOrigin": [
+        0,
+        0
+      ],
+      "placement": [
+        8,
+        48
+      ],
+      "effectPivot": [
+        0.5,
+        0.5
+      ],
+      "connectedComponents": 4,
+      "exposureGain": 1,
+      "exposurePolicy": "fixed; preserve splash progression",
+      "meanPaletteDeltaE": 4.4179,
+      "p95PaletteDeltaE": 7.9636,
+      "bounds": [
+        8,
+        48,
+        120,
+        92
+      ],
+      "baselineY": null,
+      "bodyHeight": null,
+      "contentHeight": 44,
+      "referenceBodyHeight": null,
+      "poseType": "Splash",
+      "outlinePixels": 2,
+      "outlinePixelCount": 800,
+      "opaquePixels": 2818,
+      "paletteColors": 19,
+      "outputSha256": "b9ee6dde0584ec8365d3cd1d4f8fde252effa61235ed45b6559ea6f7ca5a05ca"
     }
   ]
 }
