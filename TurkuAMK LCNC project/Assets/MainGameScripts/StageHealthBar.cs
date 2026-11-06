@@ -185,11 +185,8 @@ public sealed class StageHealthBar : MonoBehaviour
     private void FitBar()
     {
         Vector2 available = ((RectTransform)transform).rect.size;
-        Rect safe = Screen.safeArea;
-        float safeWidth = Screen.width>0 ? available.x*safe.width/Screen.width : available.x;
-        float safeHeight = Screen.height>0 ? available.y*safe.height/Screen.height : available.y;
-        float leftInset = Screen.width>0 ? available.x*safe.xMin/Screen.width : 0;
-        float topInset = Screen.height>0 ? available.y*(Screen.height-safe.yMax)/Screen.height : 0;
+        float safeWidth = available.x;
+        float safeHeight = available.y;
         float padding = Mathf.Min(edgePadding, Mathf.Min(safeWidth,safeHeight)*.04f);
         float aspect = croppedFrame.rect.height/croppedFrame.rect.width;
         float width = Mathf.Max(1, Mathf.Min(barWidth,safeWidth*maximumWidthFraction,
@@ -197,8 +194,8 @@ public sealed class StageHealthBar : MonoBehaviour
         bar.sizeDelta = new Vector2(width,width*aspect);
         // Same quintic ease as the Quit sign, mirrored across the top edge.
         float eased = visibility*visibility*visibility*(visibility*(visibility*6-15)+10);
-        bar.anchoredPosition = new Vector2(leftInset+padding,
-            Mathf.Lerp(bar.sizeDelta.y+padding+16,-topInset-padding,eased));
+        bar.anchoredPosition = new Vector2(padding,
+            Mathf.Lerp(bar.sizeDelta.y+padding+16,-padding,eased));
         opacity.alpha = eased;
         if (runtimeMaterial) runtimeMaterial.SetFloat("_PixelSize",Mathf.Max(1,Mathf.Round(pixelSize*canvas.scaleFactor)));
     }

@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
 
 [MovedFrom(true, null, null, "EnemyMovement")]
-[DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
+[DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D), typeof(MovementSlowdown))]
 public sealed class TrowelManiacMovement : MonoBehaviour
 {
     [Header("Chase")]
@@ -15,8 +15,8 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     [SerializeField] private Transform target;
     [SerializeField] private Camera directionCamera;
     [Header("Physical body (world units, independent of tool/animation)")]
-    [SerializeField] private Vector2 bodySize = new Vector2(.85f, 1.6f);
-    [SerializeField] private Vector2 bodyOffset = new Vector2(0, -.025f);
+    [SerializeField] private Vector2 bodySize = new Vector2(.78625f, 1.48f);
+    [SerializeField] private Vector2 bodyOffset = new Vector2(0, -.085f);
     [SerializeField] private PhysicsMaterial2D bodyMaterial;
     [SerializeField, Min(0)] private float movingThreshold = .03f;
     [SerializeField, Min(0)] private float movementStopDelay = .1f;
@@ -37,6 +37,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     private Rigidbody2D body;
     private CapsuleCollider2D bodyCollider;
     private TrowelManiacAttack attack;
+    private MovementSlowdown slowdown;
     private Vector2 lastPosition, knockbackDirection;
     private float knockbackTimer, nextTargetRefresh;
     private float lastMovingTime = float.NegativeInfinity;
@@ -46,6 +47,8 @@ public sealed class TrowelManiacMovement : MonoBehaviour
         body = GetComponent<Rigidbody2D>();
         bodyCollider = GetComponent<CapsuleCollider2D>();
         attack = GetComponent<TrowelManiacAttack>();
+        slowdown = GetComponent<MovementSlowdown>();
+        if (!slowdown) slowdown = gameObject.AddComponent<MovementSlowdown>();
         if (!directionCamera) directionCamera = Camera.main;
         ConfigureBody();
         lastPosition = body.position;
@@ -130,7 +133,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
         // speed stays normalized; the actor never teleports through obstacles.
         float distanceToStop = Mathf.Max(0, offset.magnitude - stoppingDistance);
         body.linearVelocity = shouldMove
-            ? direction * Mathf.Min(moveSpeed, distanceToStop / Time.fixedDeltaTime) : Vector2.zero;
+            ? direction * Mathf.Min(moveSpeed * slowdown.SpeedMultiplier, distanceToStop / Time.fixedDeltaTime) : Vector2.zero;
         // Only intentional locomotion drives the walk cycle. Contact pushes
         // while standing/attacking do not, and a single stalled tick is ignored.
         if (shouldMove && Vector2.Dot(delta, direction) > movingThreshold * Time.fixedDeltaTime)

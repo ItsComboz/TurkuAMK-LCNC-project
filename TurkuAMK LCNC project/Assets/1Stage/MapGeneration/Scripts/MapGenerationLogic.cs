@@ -89,6 +89,11 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField, Min(0)] private float enemySpawnClearance = .1f;
     [SerializeField, Range(1, 64)] private int enemySpawnAttempts = 16;
 
+    [Header("Boss (south-east reserved area)")]
+    [SerializeField] private GameObject bossPrefab;
+    [SerializeField] private bool spawnBoss = true;
+    [SerializeField, Min(0)] private float bossSpawnJitterTiles = .2f;
+
     public Vector3 PlayerSpawnPosition { get; private set; }
     public int MapSize => mapSize;
     public float TileSpacing => tileSpacing;
@@ -174,6 +179,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
         var itemGeneration = GetComponent<ItemGenerationLogic>();
         if (itemGeneration && itemGeneration.isActiveAndEnabled)
             itemGeneration.GenerateItems(this,specialTileCells,generatedObjectsRoot);
+        SpawnBoss();
         SpawnEnemies(specialTileCells);
     }
 
@@ -571,6 +577,44 @@ public sealed class MapGenerationLogic : MonoBehaviour
         }
         Debug.LogWarning("Player spawn area is obstructed; check the north-west spawn tile.",this);
         return desired;
+    }
+
+    private void SpawnBoss()
+    {
+        if (!spawnBoss || !bossPrefab) return;
+        int inset = PlayableInsetTiles;
+        float center = mapSize - inset - (ReservedAreaSize + 1) * .5f;
+        Vector3 origin = transform.TransformPoint(new Vector3((center - (mapSize - 1) * .5f) * tileSpacing,
+            -(center - (mapSize - 1) * .5f) * tileSpacing, 0));
+        var boss = Instantiate(bossPrefab, origin, GetPrefabRotation(bossPrefab), generatedObjectsRoot);
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(Physics2D.AllLayers);
+        bool placed = false;
+        for (int attempt = 0; attempt < Mathf.Max(1, enemySpawnAttempts); attempt++)
+        {
+            Vector2 jitter = attempt == 0 ? Vector2.zero : Random.insideUnitCircle * bossSpawnJitterTiles * tileSpacing;
+            Vector3 position = origin + transform.TransformVector(jitter);
+            boss.transform.position = position;
+            if (boss.TryGetComponent<Rigidbody2D>(out var body)) body.position = position;
+            Physics2D.SyncTransforms();
+            if (!IsEnemySpawnClear(boss.transform, filter)) continue;
+            placed = true;
+            break;
+        }
+        if (!placed)
+        {
+            Debug.LogWarning("The south-east boss area is obstructed; check the boss prefab footprint.", this);
+            boss.SetActive(false);
+            Destroy(boss);
+            return;
+        }
+        if (boss.TryGetComponent<SlabMihailMovement>(out var movement))
+        {
+            float extent = PlayableHalfExtent;
+            Vector3 minimum = transform.TransformPoint(new Vector3(-extent, -extent, 0));
+            Vector3 maximum = transform.TransformPoint(new Vector3(extent, extent, 0));
+            movement.SetArenaBounds(new Bounds((minimum + maximum) * .5f, maximum - minimum));
+        }
     }
 
     private void SpawnEnemies(bool[,] occupiedCells)

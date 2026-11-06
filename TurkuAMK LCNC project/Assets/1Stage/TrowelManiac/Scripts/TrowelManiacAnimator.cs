@@ -29,7 +29,7 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
 {
     [Header("Visual body")]
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField, Min(.01f)] private float visualScale = 2;
+    [SerializeField, Min(.01f)] private float visualScale = 1.85f;
     [SerializeField] private Vector2 visualOffset = new Vector2(0, -.875f);
     [SerializeField] private int sortingOrder = 1000;
     [Header("Animation")]

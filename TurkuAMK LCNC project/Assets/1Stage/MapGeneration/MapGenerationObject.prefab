@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f847f2c47171348ae664d6b696ab94, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::MapGenerationLogic
   mapSize: 10
   tileSpacing: 11.25
@@ -94,11 +94,43 @@ MonoBehaviour:
   maximumSpecialTiles: 0
   enemyPrefabs:
   - {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+  - {fileID: 7060849532004507243, guid: 26becd7b46a5c5742b749e00881b0e6f, type: 3}
+  - {fileID: 9055864507864156704, guid: a81f685ad29e92940a598cc0e5adc41e, type: 3}
   enemiesPerTileGroup: 1
   tilesPerEnemyGroup: 10
   enemyBorderInsetTiles: 1
   enemySpawnClearance: 0.1
   enemySpawnAttempts: 16
+  bossPrefab: {fileID: 3864808619425443590, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+  spawnBoss: 1
+  bossSpawnJitterTiles: 0.2
+--- !u!114 &1562963113545837088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6150925509833667813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9eb2104697ea9224ea355dd76785c3f4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ItemGenerationLogic
+  pedestalPrefab: {fileID: 7607948283439470124, guid: f1cc5d72858484547960e6ee4e63b34c, type: 3}
+  itemPoolOverride: {fileID: 0}
+  minimumItems: 2
+  maximumItems: 4
+  borderInsetTiles: 1
+  minimumPlayerDistanceTiles: 2
+  minimumItemDistanceTiles: 2.5
+  positionJitterInTiles: 0.2
+  enemyExclusionRadiusTiles: 1
+  placementAttemptsPerCell: 4
+  placementFootprint: {x: 3, y: 3}
+  placementCenterOffset: {x: 0, y: 0.65}
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &6416027867136259237
 GameObject:
   m_ObjectHideFlags: 0
@@ -130,30 +162,3 @@ Transform:
   m_Children: []
   m_Father: {fileID: 319370258011229237}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1562963113545837088
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6150925509833667813}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9eb2104697ea9224ea355dd76785c3f4, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::ItemGenerationLogic
-  pedestalPrefab: {fileID: 7607948283439470124, guid: f1cc5d72858484547960e6ee4e63b34c, type: 3}
-  itemPoolOverride: {fileID: 0}
-  minimumItems: 2
-  maximumItems: 4
-  borderInsetTiles: 1
-  minimumPlayerDistanceTiles: 2
-  minimumItemDistanceTiles: 2.5
-  positionJitterInTiles: 0.2
-  enemyExclusionRadiusTiles: 1
-  placementAttemptsPerCell: 4
-  placementFootprint: {x: 3, y: 3}
-  placementCenterOffset: {x: 0, y: 0.65}
-  obstacleLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295

@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
-/// <summary>A safe-area-aware exit control above stage graphics and the stage entrance title.</summary>
+/// <summary>A responsive exit control above stage graphics and the stage entrance title.</summary>
 [ExecuteAlways, DisallowMultipleComponent, RequireComponent(typeof(Canvas))]
 public sealed class StageQuitButton : MonoBehaviour
 {
@@ -73,6 +73,7 @@ public sealed class StageQuitButton : MonoBehaviour
             if (events.isActiveAndEnabled) return;
         var eventObject = new GameObject("Stage EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
         eventObject.transform.SetParent(root, false);
+        GameUIInput.Ensure(eventObject.GetComponent<EventSystem>());
     }
 
     private void LateUpdate()
@@ -86,18 +87,13 @@ public sealed class StageQuitButton : MonoBehaviour
         float eased = progress * progress * progress * (progress * (progress * 6 - 15) + 10);
 
         Vector2 available = ((RectTransform)transform).rect.size;
-        Rect safe = Screen.safeArea;
-        float safeWidth = Screen.width > 0 ? safe.width / Screen.width : 1;
-        float safeHeight = Screen.height > 0 ? safe.height / Screen.height : 1;
-        float rightInset = Screen.width > 0 ? available.x * (Screen.width - safe.xMax) / Screen.width : 0;
-        float bottomInset = Screen.height > 0 ? available.y * safe.yMin / Screen.height : 0;
-        float width = Mathf.Max(1, Mathf.Min(buttonWidth, available.x * safeWidth * .3f,
-            available.y * safeHeight * .17f * quitSprite.rect.width / quitSprite.rect.height));
+        float width = Mathf.Max(1, Mathf.Min(buttonWidth, available.x * .3f,
+            available.y * .17f * quitSprite.rect.width / quitSprite.rect.height));
         float height = width * quitSprite.rect.height / quitSprite.rect.width;
-        float padding = Mathf.Min(edgePadding, Mathf.Min(available.x * safeWidth, available.y * safeHeight) * .04f);
+        float padding = Mathf.Min(edgePadding, Mathf.Min(available.x, available.y) * .04f);
         buttonRect.sizeDelta = new Vector2(width, height);
-        buttonRect.anchoredPosition = new Vector2(-rightInset - padding,
-            Mathf.Lerp(-height - padding - 16, bottomInset + padding, eased));
+        buttonRect.anchoredPosition = new Vector2(-padding,
+            Mathf.Lerp(-height - padding - 16, padding, eased));
         opacity.alpha = eased;
         opacity.interactable = opacity.blocksRaycasts = button.interactable = progress >= 1 && !transitioning;
         if (runtimeMaterial)
