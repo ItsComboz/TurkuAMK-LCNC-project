@@ -1,0 +1,667 @@
+{
+  "frameCount": 5,
+  "originalFrameCount": 5,
+  "frameSize": [
+    128,
+    128
+  ],
+  "bodyHeight": 111,
+  "baselineY": 120,
+  "outlinePixels": 2,
+  "outlineColor": [
+    33,
+    27,
+    26
+  ],
+  "outlineMetric": "inward 8-neighbour pixel rings; exclusive outline color",
+  "alphaThreshold": 160,
+  "palette": [
+    [
+      33,
+      27,
+      26
+    ],
+    [
+      5,
+      5,
+      7
+    ],
+    [
+      12,
+      6,
+      5
+    ],
+    [
+      16,
+      13,
+      10
+    ],
+    [
+      19,
+      10,
+      7
+    ],
+    [
+      24,
+      14,
+      11
+    ],
+    [
+      28,
+      17,
+      12
+    ],
+    [
+      30,
+      25,
+      23
+    ],
+    [
+      31,
+      12,
+      6
+    ],
+    [
+      32,
+      21,
+      15
+    ],
+    [
+      37,
+      22,
+      16
+    ],
+    [
+      41,
+      25,
+      18
+    ],
+    [
+      42,
+      33,
+      29
+    ],
+    [
+      43,
+      16,
+      7
+    ],
+    [
+      47,
+      29,
+      21
+    ],
+    [
+      52,
+      32,
+      23
+    ],
+    [
+      54,
+      23,
+      10
+    ],
+    [
+      55,
+      45,
+      40
+    ],
+    [
+      58,
+      36,
+      26
+    ],
+    [
+      63,
+      39,
+      29
+    ],
+    [
+      68,
+      26,
+      7
+    ],
+    [
+      68,
+      39,
+      27
+    ],
+    [
+      69,
+      44,
+      32
+    ],
+    [
+      72,
+      61,
+      56
+    ],
+    [
+      75,
+      47,
+      34
+    ],
+    [
+      81,
+      50,
+      35
+    ],
+    [
+      87,
+      34,
+      4
+    ],
+    [
+      88,
+      38,
+      24
+    ],
+    [
+      88,
+      55,
+      38
+    ],
+    [
+      89,
+      76,
+      71
+    ],
+    [
+      98,
+      61,
+      41
+    ],
+    [
+      106,
+      93,
+      87
+    ],
+    [
+      108,
+      36,
+      5
+    ],
+    [
+      112,
+      71,
+      47
+    ],
+    [
+      115,
+      52,
+      32
+    ],
+    [
+      116,
+      59,
+      3
+    ],
+    [
+      116,
+      84,
+      65
+    ],
+    [
+      129,
+      42,
+      1
+    ],
+    [
+      132,
+      117,
+      110
+    ],
+    [
+      135,
+      89,
+      60
+    ],
+    [
+      137,
+      108,
+      88
+    ],
+    [
+      145,
+      65,
+      41
+    ],
+    [
+      145,
+      67,
+      1
+    ],
+    [
+      149,
+      44,
+      1
+    ],
+    [
+      155,
+      101,
+      65
+    ],
+    [
+      157,
+      143,
+      134
+    ],
+    [
+      167,
+      50,
+      0
+    ],
+    [
+      168,
+      89,
+      51
+    ],
+    [
+      169,
+      79,
+      1
+    ],
+    [
+      170,
+      108,
+      21
+    ],
+    [
+      176,
+      81,
+      53
+    ],
+    [
+      182,
+      56,
+      0
+    ],
+    [
+      186,
+      95,
+      1
+    ],
+    [
+      187,
+      114,
+      70
+    ],
+    [
+      188,
+      150,
+      83
+    ],
+    [
+      193,
+      60,
+      0
+    ],
+    [
+      193,
+      86,
+      38
+    ],
+    [
+      202,
+      104,
+      63
+    ],
+    [
+      203,
+      148,
+      37
+    ],
+    [
+      204,
+      86,
+      18
+    ],
+    [
+      205,
+      105,
+      1
+    ],
+    [
+      206,
+      120,
+      5
+    ],
+    [
+      207,
+      66,
+      0
+    ],
+    [
+      208,
+      188,
+      174
+    ],
+    [
+      219,
+      72,
+      0
+    ],
+    [
+      219,
+      135,
+      83
+    ],
+    [
+      224,
+      117,
+      0
+    ],
+    [
+      224,
+      120,
+      71
+    ],
+    [
+      226,
+      89,
+      10
+    ],
+    [
+      228,
+      147,
+      17
+    ],
+    [
+      230,
+      135,
+      3
+    ],
+    [
+      232,
+      77,
+      1
+    ],
+    [
+      233,
+      129,
+      1
+    ],
+    [
+      235,
+      135,
+      79
+    ],
+    [
+      239,
+      173,
+      37
+    ],
+    [
+      241,
+      80,
+      0
+    ],
+    [
+      242,
+      151,
+      2
+    ],
+    [
+      243,
+      138,
+      0
+    ],
+    [
+      244,
+      152,
+      92
+    ],
+    [
+      244,
+      161,
+      3
+    ],
+    [
+      244,
+      172,
+      117
+    ],
+    [
+      246,
+      87,
+      0
+    ],
+    [
+      246,
+      197,
+      73
+    ],
+    [
+      248,
+      82,
+      0
+    ],
+    [
+      248,
+      160,
+      96
+    ],
+    [
+      248,
+      169,
+      2
+    ],
+    [
+      248,
+      219,
+      128
+    ],
+    [
+      249,
+      179,
+      12
+    ],
+    [
+      249,
+      193,
+      44
+    ],
+    [
+      249,
+      214,
+      94
+    ],
+    [
+      250,
+      160,
+      1
+    ],
+    [
+      251,
+      153,
+      0
+    ],
+    [
+      252,
+      215,
+      62
+    ],
+    [
+      253,
+      88,
+      0
+    ],
+    [
+      253,
+      230,
+      114
+    ]
+  ],
+  "paletteMethod": "median-cut seeds, CIELAB refinement; only the five Default sources",
+  "referenceHelmetLuminance": 0.45438482439896777,
+  "sourceDirectory": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\PourGuy\\SourceSpriteFrames\\Default",
+  "outputDirectory": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\PourGuy\\SpriteFrames\\Default",
+  "unifier": "Tools/pour_guy_unifier.py",
+  "frames": [
+    {
+      "path": "South.png",
+      "sourcePath": "South.png",
+      "sourceBounds": [
+        24,
+        10,
+        100,
+        119
+      ],
+      "sourceSha256": "ab5ea9d4019ee290f2a2c62c33f35c3e6e823e8a8e155de1479bd8d879216ea9",
+      "scale": 1.018348623853211,
+      "placement": [
+        22,
+        10
+      ],
+      "headAnchorX": 63.0,
+      "exposureGain": 1.0,
+      "meanPaletteDeltaE": 2.6763,
+      "p95PaletteDeltaE": 6.0963,
+      "bounds": [
+        22,
+        10,
+        99,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 111,
+      "outlinePixels": 2,
+      "outlinePixelCount": 954,
+      "opaquePixels": 5932,
+      "paletteColors": 95,
+      "outputSha256": "c234a6d396aadc6949fdbbf5746bc2f850efc33f6e74fa788acbb61f6b8013e1"
+    },
+    {
+      "path": "SouthEast.png",
+      "sourcePath": "SouthEast.png",
+      "sourceBounds": [
+        24,
+        9,
+        104,
+        123
+      ],
+      "sourceSha256": "449f40b461deff78a78aebd9e8c8bbee3c7e6d9c36ab06e045ef2d4aeb550c55",
+      "scale": 0.9736842105263158,
+      "placement": [
+        26,
+        10
+      ],
+      "headAnchorX": 64.0,
+      "exposureGain": 0.958276,
+      "meanPaletteDeltaE": 2.5664,
+      "p95PaletteDeltaE": 5.9648,
+      "bounds": [
+        26,
+        10,
+        104,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 111,
+      "outlinePixels": 2,
+      "outlinePixelCount": 930,
+      "opaquePixels": 5214,
+      "paletteColors": 93,
+      "outputSha256": "aeec2f65263f09de904ffe495921d5e75c015d3267423fcca1c9d2b1d540f377"
+    },
+    {
+      "path": "East.png",
+      "sourcePath": "East.png",
+      "sourceBounds": [
+        28,
+        11,
+        104,
+        121
+      ],
+      "sourceSha256": "e2a0d5474eabd14e08aacf21c90b642c5e46439f1ef57e0fe787a9c5efb4b020",
+      "scale": 1.009090909090909,
+      "placement": [
+        29,
+        10
+      ],
+      "headAnchorX": 63.5,
+      "exposureGain": 0.954376,
+      "meanPaletteDeltaE": 2.3939,
+      "p95PaletteDeltaE": 5.7038,
+      "bounds": [
+        29,
+        10,
+        106,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 111,
+      "outlinePixels": 2,
+      "outlinePixelCount": 991,
+      "opaquePixels": 5236,
+      "paletteColors": 93,
+      "outputSha256": "66ab38654dbb446f70c045ded03f57f2cda1d1d9643f4908613077e650eda3b3"
+    },
+    {
+      "path": "NorthEast.png",
+      "sourcePath": "NorthEast.png",
+      "sourceBounds": [
+        29,
+        11,
+        99,
+        120
+      ],
+      "sourceSha256": "4cc33028f8feb208ec5ccfb56ad113c9a4333df3f13d780c13e801aef404432e",
+      "scale": 1.018348623853211,
+      "placement": [
+        30,
+        10
+      ],
+      "headAnchorX": 63.0,
+      "exposureGain": 0.987155,
+      "meanPaletteDeltaE": 2.318,
+      "p95PaletteDeltaE": 5.5508,
+      "bounds": [
+        30,
+        10,
+        101,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 111,
+      "outlinePixels": 2,
+      "outlinePixelCount": 976,
+      "opaquePixels": 4856,
+      "paletteColors": 94,
+      "outputSha256": "4bb63799c652711f21038b493d22399550aec8a807fbd0cc8840be66eab1a80a"
+    },
+    {
+      "path": "North.png",
+      "sourcePath": "North.png",
+      "sourceBounds": [
+        31,
+        11,
+        97,
+        120
+      ],
+      "sourceSha256": "35e32e38b1e9e8c1ced57bdcfaec52324a609d7be35c4fde8dbdf3303baac580",
+      "scale": 1.018348623853211,
+      "placement": [
+        30,
+        10
+      ],
+      "headAnchorX": 63.0,
+      "exposureGain": 1.031404,
+      "meanPaletteDeltaE": 2.2977,
+      "p95PaletteDeltaE": 5.4425,
+      "bounds": [
+        30,
+        10,
+        97,
+        121
+      ],
+      "baselineY": 120,
+      "bodyHeight": 111,
+      "outlinePixels": 2,
+      "outlinePixelCount": 946,
+      "opaquePixels": 4995,
+      "paletteColors": 84,
+      "outputSha256": "29975856c953036e42314e563002a1b1d5c4c09b4e875fc958cb5286de09e616"
+    }
+  ]
+}

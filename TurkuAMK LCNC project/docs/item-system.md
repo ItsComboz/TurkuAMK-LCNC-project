@@ -1,49 +1,49 @@
 # 02-11-2026
 
-Asked AI to generate an Item System that can be used to give player character different kinds of boosts.
+- Asked AI to generate an Item System that can be used to give player character different kinds of boosts.
     Output: System is not functionin as expected. Items can be picked up, but no stat changes or other things are being applied correctly.
 
-Aske AI to fix DMG increase not applying.
+- Aske AI to fix DMG increase not applying.
     Output: AI fixed this feature without a problem and now it works.
 
-Asked AI to fix projectile addition items not working at all.
+- Asked AI to fix projectile addition items not working at all.
     Output: AI fixed this feature without a problem and now it works.
 
-Asked AI to add item to deal fire DMG on hit to enemyes and to make sure it can be applied to enemyes and deal DMG
+- Asked AI to add item to deal fire DMG on hit to enemyes and to make sure it can be applied to enemyes and deal DMG
     Output: Fire DMG system that is functional and adjustable, but dosen't apply from projectile hits.
 
-Asked AI to fix projectiles not applying Burn effects.
+- Asked AI to fix projectiles not applying Burn effects.
     Output: Fire DMG now applies correctly.
 
-Asked AI to make items be able to have multiple effects, and not just one at a time.
+- Asked AI to make items be able to have multiple effects, and not just one at a time.
     Output: Items can now have multiple different effects.
 
-Asked AI to fix projectile weapons completly over riding normal attacks, when those where expected as additional effects. 
+- Asked AI to fix projectile weapons completly over riding normal attacks, when those where expected as additional effects. 
     Output: Now Projectiles work as addition, and not over rides. Projectile cooldown dose not follow normal attacks Cooldown currently. 
 
-Asked AI to fix projectiles not following normal Attacks cooldowns.
+- Asked AI to fix projectiles not following normal Attacks cooldowns.
     Output: Attacks are now synced with players normal attacks.
 
-Asked AI to add Max hp and Movement speed boosts as an option of a stat to change
+- Asked AI to add Max hp and Movement speed boosts as an option of a stat to change
     Output: It added these features, but they aren't functional without selecting what Stat to boost, even tho all of them have values set.
 
-Asked AI to change Stat boost to apply all the stats defined in the item and not just what is selected (1 of 3)
+- Asked AI to change Stat boost to apply all the stats defined in the item and not just what is selected (1 of 3)
     Output: Stat Boost now applies all three configured bonuses at once: damage, movement speed, and max health. Max health pickups also restore the added health immediately.
 
-Asked AI to add more options to healing players with items. 
+- Asked AI to add more options to healing players with items. 
     Output: Can now heal max hp or no, and a heal on its own. 
 
-Asked AI to add PoisonDMG and let Fire stack with poison. But stop eather of these effects from stacking on top of itself.
+- Asked AI to add PoisonDMG and let Fire stack with poison. But stop eather of these effects from stacking on top of itself.
     Output: AI added this features and it works as intended
 
-Asked AI to make fire/poison DMG stack on it self as adding dmg count. 1 count of Fire DMG deals 5 dmg, add 2nd fire item that add's 5 fire DMG. Now you would deal 10 fire DMG
+- Asked AI to make fire/poison DMG stack on it self as adding dmg count. 1 count of Fire DMG deals 5 dmg, add 2nd fire item that add's 5 fire DMG. Now you would deal 10 fire DMG
     Output: AI added this feature and it works as inteded with Poison and Fire independently.
 
-Asked AI to add Lifesteal feature with 2 variables that can be changed and prefab to play particle when player gains HP from LifeSteal. Gaining more than 1 lifesteal item adds heal count together.
+- Asked AI to add Lifesteal feature with 2 variables that can be changed and prefab to play particle when player gains HP from LifeSteal. Gaining more than 1 lifesteal item adds heal count together.
     Output: Lifesteal works as intended and dosen't let you over heal.
 
 
-Big promt for item pedestal creation: 
+- Big promt for item pedestal creation: 
     We need a system for item pedestals. Item pedestal will be a prefab that spawns another item randomly from a pool of items. Pool of items should be a prefab list that is set in Unity Editor.
 
     "New Run" / "Run" = New game
@@ -63,11 +63,11 @@ Big promt for item pedestal creation:
     Create prefab(s) and scripts as needed for this feature
         Output: Functional item pedestal scrip with adjustable item pool including drop rates etc. 
 
-Asked AI to fix few bugs regarding projectile shooting breaking after a while
+- Asked AI to fix few bugs regarding projectile shooting breaking after a while
     Output: Solution that fixed the problem permanently
 
 
-Big prompt for displaying a sign of what item dose next to it before picking it up: 
+- Big prompt for displaying a sign of what item dose next to it before picking it up: 
     I want to display a "sign" next to items when standing next to an item showing what the item dose and provides and its name to a player before its being picked up. 
 
     Create functionality that allows this to be displayed via prefabs later. Prioritise showing the sign above the item, if this would hide player prioritise it to be on the left side of the item, if it dosen't fit in camera screen fully on the left, put it on the right side. If possible make this feature take in to account 2 player character for multiplayer in the future. 

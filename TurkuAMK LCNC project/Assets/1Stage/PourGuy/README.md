@@ -58,3 +58,22 @@
   <img src="./SourceSpriteFrames/Default/South.png" width="128" />
 </p>
 
+### Walk south
+
+
+### Rotation counter clockwise
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/South.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/South/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/South/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/South/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/South/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/South/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/South/First.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/South/Second.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/South/Third.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/South/Fourth.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Walk/South/Fifth.png" width="128" style="transform: scaleX(-1);" />
+  <img src="./SourceSpriteFrames/Default/South.png" width="128" />
+</p>
