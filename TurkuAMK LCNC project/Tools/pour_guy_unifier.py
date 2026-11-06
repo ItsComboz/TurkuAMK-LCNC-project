@@ -3,8 +3,9 @@
 Requires Pillow, NumPy and SciPy, as does trowel_maniac_unifier.py.
 Run: python Tools/pour_guy_unifier.py
 
-Reads only SourceSpriteFrames/Default; writes those same five filenames to
-SpriteFrames/Default. Existing runtime sprite sheets are not inputs or overwritten.
+Reads SourceSpriteFrames/Default and Walk; writes the same names under SpriteFrames.
+Default supplies the shared palette and per-direction walk transforms. Each walk
+cycle keeps one scale and origin, preserving foot motion and natural body bobbing.
 The review directory contains the original/finished comparison and pixel metrics.
 """
 from __future__ import annotations
@@ -31,10 +32,18 @@ BASELINE_Y = 120
 OUTLINE_PIXELS = 2
 ALPHA_THRESHOLD = 160
 GAIN_LIMIT = .06
+WALK_SEQUENCE_GAIN_LIMIT = .3
 PALETTE_SIZE = 96
 STROKE = (33, 27, 26)
 MARGIN = 3
 DIRECTIONS = ("South", "SouthEast", "East", "NorthEast", "North")
+WALK_STATES = {
+    "South": ("First", "Second", "Third", "Fourth", "Fifth"),
+    "SouthEast": ("RightFirst", "RightSecond", "RightThird", "LeftFirst", "LeftSecond", "LeftThird"),
+    "East": ("RightFirst", "RightSecond", "LeftFirst", "LeftSecond"),
+    "NorthEast": ("RightFirst", "RightSecond", "RightThird", "LeftFirst", "LeftSecond", "LeftThird"),
+    "North": ("First", "Second", "Third", "Fourth", "Fifth"),
+}
 REFERENCE = Path("South.png")
 NEIGHBOURS = np.ones((3, 3), dtype=bool)
 
@@ -159,7 +168,7 @@ def finish(canvas: Image.Image, corrected: np.ndarray, palette: np.ndarray, outl
                                       p95PaletteDeltaE=round(float(np.quantile(distance, .95)), 4))
 
 
-def validate(image: Image.Image, height: int, outline: int, palette_colors: np.ndarray) -> dict:
+def validate(image: Image.Image, height: int, outline: int, palette_colors: np.ndarray, standing: bool = True) -> dict:
     data = np.asarray(image)
     if image.mode != "RGBA" or image.size != (FRAME_SIZE, FRAME_SIZE):
         raise ValueError("Every result must be RGBA128")
@@ -178,13 +187,84 @@ def validate(image: Image.Image, height: int, outline: int, palette_colors: np.n
     if np.any(data[~mask]):
         raise ValueError("Transparent pixels must have zero RGB")
     bounds = image.getbbox()
-    if bounds[3] != BASELINE_Y + 1 or bounds[3] - bounds[1] != height:
+    if standing and (bounds[3] != BASELINE_Y + 1 or bounds[3] - bounds[1] != height):
         raise ValueError("Body height or baseline differs")
-    if min(bounds[:2]) < MARGIN or bounds[2] > FRAME_SIZE - MARGIN:
+    if min(bounds[:2]) < MARGIN or max(bounds[2:]) > FRAME_SIZE - MARGIN:
         raise ValueError("Artwork touches the frame edge")
-    return dict(bounds=list(bounds), baselineY=BASELINE_Y, bodyHeight=height,
+    return dict(bounds=list(bounds), baselineY=BASELINE_Y, bodyHeight=bounds[3] - bounds[1],
+                referenceBodyHeight=height, poseType="Default" if standing else "Walk",
                 outlinePixels=outline, outlinePixelCount=int(ring.sum()), opaquePixels=int(mask.sum()),
                 paletteColors=len({tuple(c) for c in data[mask, :3]}))
+
+
+def place_walk(image: Image.Image, bounds: tuple[int, ...], default_record: dict) -> tuple[Image.Image, dict]:
+    scale = default_record["scale"]
+    default_bounds = default_record["sourceBounds"]
+    origin = [default_record["placement"][i] - round(default_bounds[i] * scale) for i in range(2)]
+    left, top = [origin[i] + round(bounds[i] * scale) for i in range(2)]
+    size = (max(1, round(image.width * scale)), max(1, round(image.height * scale)))
+    if min(left, top) < MARGIN or left + size[0] > FRAME_SIZE - MARGIN or top + size[1] > FRAME_SIZE - MARGIN:
+        raise ValueError("Walk pose does not fit the Default transform; adjust the common body height")
+    canvas = Image.new("RGBA", (FRAME_SIZE, FRAME_SIZE))
+    canvas.paste(image.resize(size, Image.Resampling.NEAREST), (left, top))
+    return canvas, dict(scale=scale, sequenceOrigin=origin, placement=[left, top])
+
+
+def process_walk(source: Path, default_records: list[dict], palette: np.ndarray,
+                 reference_luminance: float, args) -> tuple[dict, dict, list, dict]:
+    frames, originals, records, source_hashes = {}, {}, [], {}
+    if not source.is_dir():
+        return frames, originals, records, source_hashes
+    expected = {Path(direction) / f"{state}.png" for direction, states in WALK_STATES.items() for state in states}
+    actual = {p.relative_to(source) for p in source.rglob("*.png")}
+    if actual != expected:
+        raise ValueError(f"Unexpected Walk layout. Missing: {sorted(map(str, expected - actual))}; "
+                         f"extra: {sorted(map(str, actual - expected))}")
+    for direction, states in WALK_STATES.items():
+        default_record = next(r for r in default_records if r["path"] == f"{direction}.png")
+        poses = []
+        for state in states:
+            relative = Path(direction) / f"{state}.png"
+            path = source / relative
+            source_hashes[path] = digest(path)
+            image, bounds = clean_source(path, args.alpha_threshold)
+            canvas, placement = place_walk(image, bounds, default_record)
+            with Image.open(path) as original:
+                originals[relative] = original.convert("RGBA")
+            poses.append((relative, canvas, bounds, placement))
+        luminances = [helmet_luminance(canvas) for _, canvas, _, _ in poses]
+        sequence_gain = float(np.clip(reference_luminance / max(.001, float(np.median(luminances))),
+                                      1 - WALK_SEQUENCE_GAIN_LIMIT, 1 + WALK_SEQUENCE_GAIN_LIMIT))
+        for (relative, canvas, bounds, placement), luminance in zip(poses, luminances):
+            residual = float(np.clip(reference_luminance / max(.001, luminance * sequence_gain),
+                                     1 - args.gain_limit, 1 + args.gain_limit))
+            gain = sequence_gain * residual
+            corrected = encoded_rgb(linear_rgb(np.asarray(canvas)[:, :, :3]) * gain)
+            result, color_metrics = finish(canvas, corrected, palette, args.outline)
+            frames[relative] = result
+            records.append(dict(path=relative.as_posix(), sourcePath=relative.as_posix(),
+                                sourceSha256=source_hashes[source / relative], sourceBounds=list(bounds),
+                                sequenceGain=round(sequence_gain, 6), exposureGain=round(gain, 6),
+                                **placement, **color_metrics,
+                                **validate(result, args.body_height, args.outline, palette, standing=False)))
+    return frames, originals, records, source_hashes
+
+
+def write_frames(frames: dict, output: Path, palette: np.ndarray, args, standing: bool) -> None:
+    folders = {output}
+    for relative, image in frames.items():
+        target = output / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        image.save(target)
+        metadata(target)
+        parent = target.parent
+        while parent != output:
+            folders.add(parent)
+            parent = parent.parent
+        with Image.open(target) as encoded:
+            validate(encoded, args.body_height, args.outline, palette, standing=standing)
+    for folder in sorted(folders):
+        metadata(folder, folder=True)
 
 
 def metadata(path: Path, folder: bool = False) -> None:
@@ -272,11 +352,42 @@ def review_images(before: dict, after: dict, review: Path) -> None:
                       duration=220, loop=0, disposal=2)
 
 
+def review_walk(defaults_before: dict, defaults_after: dict, before: dict, after: dict, review: Path) -> None:
+    if not after:
+        return
+    columns, cell, row_height = 7, FRAME_SIZE, FRAME_SIZE + 30
+    sheet = Image.new("RGB", (columns * cell * 2, len(DIRECTIONS) * row_height + 24), (63, 66, 73))
+    draw = ImageDraw.Draw(sheet)
+    draw.text((8, 5), "SOURCE | Default, then supplied walk frames", fill="white")
+    draw.text((columns * cell + 8, 5), "UNIFIED | fixed scale/origin per direction", fill="white")
+    for row, direction in enumerate(DIRECTIONS):
+        default_key = Path(f"{direction}.png")
+        keys = [Path(direction) / f"{state}.png" for state in WALK_STATES[direction]]
+        for side, default, walking in [(0, defaults_before, before), (1, defaults_after, after)]:
+            images = [("Default", default[default_key])] + [(key.stem, walking[key]) for key in keys]
+            for column, (name, sprite) in enumerate(images):
+                x, y = side * columns * cell + column * cell, 24 + row * row_height
+                draw.text((x + 4, y), direction + "/" + name, fill="white")
+                sheet.paste(sprite, (x, y + 20), sprite)
+        pages = []
+        # Literal source poses only: no additional mirrored asset directions.
+        for sprite in [defaults_after[default_key]] + [after[key] for key in keys] + [defaults_after[default_key]]:
+            page = Image.new("RGB", (384, 384), (63, 66, 73))
+            scaled = sprite.resize(page.size, Image.Resampling.NEAREST)
+            page.paste(scaled, (0, 0), scaled)
+            pages.append(page)
+        pages[0].save(review / f"walk-{direction.lower()}-preview.gif", save_all=True,
+                      append_images=pages[1:], duration=[250] + [120] * len(keys) + [250], loop=0, disposal=2)
+    sheet.save(review / "walk-comparison.png")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SOURCE)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--review", type=Path, default=REVIEW)
+    parser.add_argument("--walk-source", type=Path, help="Default: Walk beside the Default source directory")
+    parser.add_argument("--skip-walk", action="store_true", help="Only regenerate the five Default frames")
     parser.add_argument("--body-height", type=int, default=BODY_HEIGHT)
     parser.add_argument("--outline", type=int, choices=(1, 2, 3), default=OUTLINE_PIXELS)
     parser.add_argument("--alpha-threshold", type=int, choices=range(1, 256), default=ALPHA_THRESHOLD, metavar="1..255")
@@ -318,40 +429,45 @@ def main() -> None:
         frames[Path(record["path"])] = result
         record.update(color_metrics)
         record.update(validate(result, args.body_height, args.outline, palette))
+    walk_source = args.walk_source.resolve() if args.walk_source else source.parent / "Walk"
+    walk_output = output.parent / "Walk"
+    walk_frames, walk_originals, walk_records, walk_hashes = ({}, {}, [], {}) if args.skip_walk else process_walk(
+        walk_source, records, palette, reference_luminance, args)
     output.mkdir(parents=True, exist_ok=True)
     review.mkdir(parents=True, exist_ok=True)
-    folders = {output}
-    for relative, image in frames.items():
-        target = output / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        image.save(target)
-        metadata(target)
-        parent = target.parent
-        while parent != output:
-            folders.add(parent)
-            parent = parent.parent
-        # Validate the encoded PNG, not just the in-memory intermediate.
-        with Image.open(target) as encoded:
-            validate(encoded, args.body_height, args.outline, palette)
-    for folder in sorted(folders):
-        metadata(folder, folder=True)
+    write_frames(frames, output, palette, args, standing=True)
+    if walk_frames:
+        write_frames(walk_frames, walk_output, palette, args, standing=False)
     for record in records:
         record["outputSha256"] = digest(output / record["path"])
+    for record in walk_records:
+        record["outputSha256"] = digest(walk_output / record["path"])
     review_images(originals, frames, review)
-    report = dict(frameCount=len(records), originalFrameCount=len(paths), frameSize=[FRAME_SIZE, FRAME_SIZE],
+    review_walk(originals, frames, walk_originals, walk_frames, review)
+    report_records = [dict(record, path="Default/" + record["path"], sourcePath="Default/" + record["sourcePath"])
+                      for record in records]
+    report_records += [dict(record, path="Walk/" + record["path"], sourcePath="Walk/" + record["sourcePath"])
+                       for record in walk_records]
+    report = dict(frameCount=len(report_records), originalFrameCount=len(paths) + len(walk_hashes), frameSize=[FRAME_SIZE, FRAME_SIZE],
+                  defaultFrameCount=len(records), walkFrameCount=len(walk_records),
                   bodyHeight=args.body_height, baselineY=BASELINE_Y, outlinePixels=args.outline,
                   outlineColor=list(STROKE), outlineMetric="inward 8-neighbour pixel rings; exclusive outline color",
                   alphaThreshold=args.alpha_threshold, palette=[list(STROKE)] + palette.tolist(),
                   paletteMethod="median-cut seeds, CIELAB refinement; only the five Default sources",
                   referenceHelmetLuminance=reference_luminance,
+                  walkSequenceGainLimit=WALK_SEQUENCE_GAIN_LIMIT,
+                  walkPlacementPolicy="One Default-derived scale/origin per direction; original step and bob offsets retained",
                   sourceDirectory=str(source), outputDirectory=str(output),
-                  unifier="Tools/pour_guy_unifier.py", frames=records)
+                  walkSourceDirectory=str(walk_source), walkOutputDirectory=str(walk_output),
+                  unifier="Tools/pour_guy_unifier.py", frames=report_records)
     (review / "manifest.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    if any(digest(path) != previous for path, previous in source_hashes.items()):
+    if any(digest(path) != previous for path, previous in (source_hashes | walk_hashes).items()):
         raise RuntimeError("An original source was modified during the run")
-    print(f"PASS: {len(paths)} originals -> {len(frames)} RGBA128 frames; {args.body_height}px body height; "
+    print(f"PASS: {len(frames)} Default + {len(walk_frames)} Walk RGBA128 frames; {args.body_height}px reference body height; "
           f"baseline {BASELINE_Y}; exact {args.outline}px contour; shared palette; originals unchanged.")
     print("Output:", output)
+    if walk_frames:
+        print("Walk output:", walk_output)
     print("Review:", review / "comparison.png")
 
 
