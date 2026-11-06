@@ -1,7 +1,9 @@
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-[RequireComponent(typeof(TimpuriMovement))]
-public class TimpuriAttack : MonoBehaviour
+[MovedFrom(true, null, null, "TimpuriAttack")]
+[DisallowMultipleComponent, RequireComponent(typeof(NailGunnerMovement))]
+public class NailGunnerAttack : MonoBehaviour
 {
     [Header("Attack")]
     [SerializeField, Min(0f)] private float attackRange = 8f;
@@ -16,15 +18,16 @@ public class TimpuriAttack : MonoBehaviour
     [SerializeField, Min(0.01f)] private float projectileHitRadius = 0.5f;
 
     private Transform player;
-    private TimpuriMovement movement;
+    private NailGunnerMovement movement;
     private SpriteRenderer spriteRenderer;
     private float windupTimer;
     private float nextAttackTime;
     private bool windingUp;
+    public bool IsWindingUp => windingUp;
 
     private void Start()
     {
-        movement = GetComponent<TimpuriMovement>();
+        movement = GetComponent<NailGunnerMovement>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
@@ -36,7 +39,8 @@ public class TimpuriAttack : MonoBehaviour
 
     private void Update()
     {
-        if (player == null || !player.gameObject.activeInHierarchy)
+        player = movement.Target;
+        if (movement.IsDead || movement.IsKnockedBack || player == null || !player.gameObject.activeInHierarchy)
         {
             CancelWindup();
             return;
@@ -63,7 +67,9 @@ public class TimpuriAttack : MonoBehaviour
             return;
         }
 
-        Vector2 direction = (Vector2)player.position - (Vector2)transform.position;
+        var targetCollider = player.GetComponent<Collider2D>();
+        Vector2 targetCenter = targetCollider ? (Vector2)targetCollider.bounds.center : (Vector2)player.position;
+        Vector2 direction = targetCenter - (Vector2)transform.position;
         if (direction.sqrMagnitude == 0f)
         {
             direction = Vector2.right;
@@ -79,11 +85,11 @@ public class TimpuriAttack : MonoBehaviour
     {
         if (spriteRenderer == null || spriteRenderer.sprite == null)
         {
-            Debug.LogError("TimpuriAttack needs a SpriteRenderer with a sprite to create its projectile.", this);
+            Debug.LogError("NailGunnerAttack needs a SpriteRenderer with a sprite to create its projectile.", this);
             return;
         }
 
-        GameObject projectileObject = new GameObject("Timpuri Projectile");
+        GameObject projectileObject = new GameObject("NailGunner Projectile");
         projectileObject.transform.position =
             transform.position + (Vector3)(direction * projectileScale);
         projectileObject.transform.localScale = Vector3.one * projectileScale;
@@ -94,18 +100,19 @@ public class TimpuriAttack : MonoBehaviour
         projectileRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
         projectileRenderer.sortingOrder = spriteRenderer.sortingOrder + 1;
 
-        TimpuriProjectile projectile = projectileObject.AddComponent<TimpuriProjectile>();
+        NailGunnerProjectile projectile = projectileObject.AddComponent<NailGunnerProjectile>();
         projectile.Initialize(
             direction,
             player,
             projectileSpeed,
             projectileDamage,
             projectileLifetime,
-            projectileHitRadius
+            projectileHitRadius,
+            transform
         );
     }
 
-    private void CancelWindup()
+    public void CancelWindup()
     {
         if (!windingUp)
         {
@@ -113,6 +120,8 @@ public class TimpuriAttack : MonoBehaviour
         }
 
         windingUp = false;
-        movement.SetAttacking(false);
+        if (movement) movement.SetAttacking(false);
     }
+
+    private void OnDisable() => CancelWindup();
 }

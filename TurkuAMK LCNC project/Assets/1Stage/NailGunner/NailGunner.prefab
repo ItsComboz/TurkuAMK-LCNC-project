@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1372436686363334280}
   - component: {fileID: 642830572605080177}
   m_Layer: 0
-  m_Name: Circle
+  m_Name: Visual
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: -2413806693520163455, guid: dc100eef43826c848bed2ccc7f3ea193, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -107,9 +107,11 @@ GameObject:
   - component: {fileID: 6274206366898778000}
   - component: {fileID: 1034013334314874739}
   - component: {fileID: 5377829049404148038}
+  - component: {fileID: 3516147057965909911}
+  - component: {fileID: 8316325996295087564}
   m_Layer: 0
-  m_Name: Timpuri
-  m_TagString: Untagged
+  m_Name: NailGunner
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -140,7 +142,7 @@ CircleCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -160,7 +162,7 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -189,9 +191,9 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!114 &1985850081414963435
 MonoBehaviour:
@@ -202,10 +204,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 9055864507864156704}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d651dd903bc740b4da1be046a2894281, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  m_Script: {fileID: 11500000, guid: d6bf03f9413f4b25b385607388f3f221, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::NailGunnerHealth
   maxHealth: 100
+  damageFlashDuration: 0.12
+  damageFlashColor: {r: 1, g: 0.35, b: 0.25, a: 1}
+  corpseHoldDuration: 0.15
+  corpseFadeDuration: 0.5
 --- !u!114 &6274206366898778000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,8 +222,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7485d05a16dc88a429818ae08eec9070, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::NailGunnerMovement
   moveSpeed: 2
   stoppingDistance: 8
   detectionRange: 6
@@ -227,6 +233,9 @@ MonoBehaviour:
   retreatCooldown: 0.5
   knockbackDuration: 0.4
   knockbackSpeed: 8
+  bodyRadius: 0.5
+  bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
+  targetRefreshInterval: 0.3
 --- !u!114 &1034013334314874739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,8 +246,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 445924fca0220444ebc3371786e0217e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::NailGunnerAttack
   attackRange: 8
   windupDuration: 2
   attackCooldown: 3
@@ -257,5 +266,34 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c52764dea8a547099429011da5ffec9f, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::MovementSlowdown
+--- !u!210 &3516147057965909911
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9055864507864156704}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
+--- !u!114 &8316325996295087564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9055864507864156704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 826e466bf17152bab29d42083da7ae5d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ActorDepthSorting
+  groundOffset: {x: 0, y: -0.5}
+  sortingCamera: {fileID: 0}
+  baseSortingOrder: 1000
+  depthPrecision: 0.01

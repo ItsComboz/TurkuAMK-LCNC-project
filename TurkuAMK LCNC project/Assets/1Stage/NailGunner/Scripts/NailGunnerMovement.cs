@@ -1,7 +1,9 @@
 using UnityEngine;
+using UnityEngine.Scripting.APIUpdating;
 
-[RequireComponent(typeof(Rigidbody2D), typeof(EnemyHealth), typeof(MovementSlowdown))]
-public class TimpuriMovement : MonoBehaviour
+[MovedFrom(true, null, null, "TimpuriMovement")]
+[DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(NailGunnerHealth), typeof(MovementSlowdown))]
+public class NailGunnerMovement : MonoBehaviour
 {
     [Header("Movement")]
     public float moveSpeed = 2f;
@@ -11,13 +13,22 @@ public class TimpuriMovement : MonoBehaviour
     public float retreatDistance = 0.5f;
     public float retreatSpeed = 4f;
     public float retreatCooldown = 0.5f;
+    [Header("Knockback")]
+    public float knockbackDuration = 0.2f;
+    public float knockbackSpeed = 8f;
+    [Header("Physical body")]
+    [SerializeField, Min(.05f)] private float bodyRadius = .5f;
+    [SerializeField] private PhysicsMaterial2D bodyMaterial;
+    [SerializeField, Min(.05f)] private float targetRefreshInterval = .3f;
+
+    public Transform Target => player;
+    public bool IsDead { get; private set; }
+    public bool IsKnockedBack => knockbackTimer > 0;
     private Transform player;
     private Rigidbody2D rb;
     private Vector2 startingPosition;
     private MovementSlowdown movementSlowdown;
-    [Header("Knockback")]
-    public float knockbackDuration = 0.2f;
-    public float knockbackSpeed = 8f;
+    private float nextTargetRefresh;
 
     private Vector2 knockbackDirection;
     private float knockbackTimer;
@@ -34,24 +45,50 @@ public class TimpuriMovement : MonoBehaviour
         {
             movementSlowdown = gameObject.AddComponent<MovementSlowdown>();
         }
-        rb.gravityScale = 0f;
-        startingPosition = rb.position;
+        ConfigureBody();
         gameObject.tag = "Enemy";
     }
 
     void Start()
     {
-        GameObject playerObject =
-            GameObject.FindGameObjectWithTag("Player");
+        // Map generation may retry the initial placement after Awake.
+        startingPosition = rb.position;
+    }
 
-        if (playerObject != null)
+    private void OnValidate() => ConfigureBody();
+    private void ConfigureBody()
+    {
+        var circle = GetComponent<CircleCollider2D>();
+        if (circle) { circle.isTrigger = false; circle.radius = Mathf.Max(.05f, bodyRadius); circle.sharedMaterial = bodyMaterial; }
+        var body = GetComponent<Rigidbody2D>();
+        if (!body) return;
+        body.gravityScale = 0;
+        body.constraints = RigidbodyConstraints2D.FreezeRotation;
+        body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+        body.interpolation = RigidbodyInterpolation2D.Interpolate;
+    }
+
+    private void Update()
+    {
+        if (IsDead || Time.time < nextTargetRefresh) return;
+        nextTargetRefresh = Time.time + targetRefreshInterval;
+        player = null;
+        float nearest = float.PositiveInfinity;
+        foreach (var candidate in GameObject.FindGameObjectsWithTag("Player"))
         {
-            player = playerObject.transform;
+            var health = candidate.GetComponent<PlayerHealthFunctionality>();
+            if (health && health.CurrentHealth <= 0) continue;
+            float distance = ((Vector2)candidate.transform.position - rb.position).sqrMagnitude;
+            if (distance >= nearest) continue;
+            nearest = distance;
+            player = candidate.transform;
         }
     }
 
     void FixedUpdate()
     {
+        rb.linearVelocity = Vector2.zero;
+        if (IsDead) { rb.linearVelocity = Vector2.zero; return; }
         if (knockbackTimer > 0f)
         {
             rb.MovePosition(
@@ -129,6 +166,9 @@ public class TimpuriMovement : MonoBehaviour
     }
     public void Knockback(Vector2 direction)
     {
+        if (IsDead) return;
+        var attack = GetComponent<NailGunnerAttack>();
+        if (attack) attack.CancelWindup();
         if (direction.sqrMagnitude < 0.0001f)
         {
             direction = player != null
@@ -142,11 +182,19 @@ public class TimpuriMovement : MonoBehaviour
         }
 
         knockbackDirection = direction.normalized;
-         knockbackTimer = knockbackDuration;
+        knockbackTimer = knockbackDuration;
     }
 
     public void SetAttacking(bool attacking)
     {
         isAttacking = attacking;
     }
+
+    public void BeginDeath()
+    {
+        IsDead = true;
+        player = null;
+        rb.linearVelocity = Vector2.zero;
+    }
+    private void OnDisable() { if (rb) rb.linearVelocity = Vector2.zero; }
 }
