@@ -8,13 +8,14 @@ public sealed class StageHealthBar : MonoBehaviour
     [Header("Artwork and player")]
     [SerializeField] private Sprite healthFrame;
     [SerializeField] private Material pixelArtMaterial;
+    [SerializeField, Range(.5f, 3)] private float outlineWidth = 1;
+    [SerializeField] private Color outlineColor = Color.black;
     [Tooltip("Optional override. Otherwise use the camera's player, then the first available player.")]
     [SerializeField] private PlayerHealthFunctionality playerHealth;
     [Header("Placement (1920 x 1080 reference canvas)")]
     [SerializeField, Min(1)] private float barWidth = 420;
     [SerializeField, Min(0)] private float edgePadding = 32;
     [SerializeField, Range(.1f, 1)] private float maximumWidthFraction = .45f;
-    [SerializeField, Range(1, 12)] private float pixelSize = 2;
     [Header("Slide from/to the top edge")]
     [SerializeField, Min(.01f)] private float entranceDuration = .5f;
     [SerializeField, Min(.01f)] private float exitDuration = .25f;
@@ -95,6 +96,8 @@ public sealed class StageHealthBar : MonoBehaviour
         artwork.sprite = croppedFrame;
         artwork.preserveAspect = true;
         if (runtimeMaterial) artwork.material = runtimeMaterial;
+        if (pixelArtMaterial)
+            artwork.gameObject.AddComponent<PixelArtOutline>().Configure(pixelArtMaterial, outlineWidth, outlineColor);
         observedPlayer = null;
         displayedHealth = 1;
         fillVelocity = nextPlayerSearch = 0;
@@ -197,7 +200,7 @@ public sealed class StageHealthBar : MonoBehaviour
         bar.anchoredPosition = new Vector2(padding,
             Mathf.Lerp(bar.sizeDelta.y+padding+16,-padding,eased));
         opacity.alpha = eased;
-        if (runtimeMaterial) runtimeMaterial.SetFloat("_PixelSize",Mathf.Max(1,Mathf.Round(pixelSize*canvas.scaleFactor)));
+        if (runtimeMaterial) runtimeMaterial.SetFloat("_PixelSize", GamePixelGridSettings.ScreenPixelSize);
     }
 
     private void OnDisable()

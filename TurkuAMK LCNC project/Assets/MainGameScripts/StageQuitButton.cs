@@ -15,7 +15,6 @@ public sealed class StageQuitButton : MonoBehaviour
     [SerializeField, Min(1)] private float buttonWidth = 240;
     [SerializeField, Min(0)] private float edgePadding = 32;
     [SerializeField, Min(.01f)] private float entranceDuration = .5f;
-    [SerializeField, Range(1, 12)] private float pixelSize = 2;
 
     private RectTransform root, buttonRect;
     private Button button;
@@ -97,7 +96,7 @@ public sealed class StageQuitButton : MonoBehaviour
         opacity.alpha = eased;
         opacity.interactable = opacity.blocksRaycasts = button.interactable = progress >= 1 && !transitioning;
         if (runtimeMaterial)
-            runtimeMaterial.SetFloat("_PixelSize", Mathf.Max(1, Mathf.Round(pixelSize * GetComponent<Canvas>().scaleFactor)));
+            runtimeMaterial.SetFloat("_PixelSize", GamePixelGridSettings.ScreenPixelSize);
     }
 
     public void ReturnToMainMenu()

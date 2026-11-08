@@ -14,6 +14,9 @@ public sealed class MasterVolumeControl : MonoBehaviour
     [Header("Artwork")]
     [SerializeField] private Sprite frameSprite;
     [SerializeField] private Sprite handleSprite;
+    [SerializeField] private Material pixelArtMaterial;
+    [SerializeField, Range(.5f, 3)] private float outlineWidth = 1;
+    [SerializeField] private Color outlineColor = Color.black;
     [Tooltip("Inner opening in VolumeBar.png, in source pixels with a bottom-left origin.")]
     [SerializeField] private Rect fillPixels = new Rect(423, 339, 1155, 104);
     [Tooltip("Handle height relative to the track opening, independent of the handle texture resolution.")]
@@ -35,6 +38,7 @@ public sealed class MasterVolumeControl : MonoBehaviour
     private Slider slider;
     private EventSystem fallbackEvents;
     private bool settingsDirty;
+    private Material runtimePixelMaterial;
     private float saveAfter;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -71,6 +75,8 @@ public sealed class MasterVolumeControl : MonoBehaviour
             Debug.LogError("Assign the volume frame and handle sprites.", this);
             return;
         }
+        if (pixelArtMaterial)
+            runtimePixelMaterial = new Material(pixelArtMaterial) { hideFlags = HideFlags.HideAndDontSave };
         canvas = GetComponent<Canvas>() ? GetComponent<Canvas>() : gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = short.MaxValue;
@@ -102,6 +108,8 @@ public sealed class MasterVolumeControl : MonoBehaviour
 
         var frame = Image("Volume frame", bar, Color.white);
         Stretch(frame.rectTransform); frame.sprite = frameSprite;
+        if (pixelArtMaterial)
+            frame.gameObject.AddComponent<PixelArtOutline>().Configure(pixelArtMaterial, outlineWidth, outlineColor);
         var input = Image("Volume slider", bar, Color.clear);
         input.raycastTarget = true;
         input.rectTransform.anchorMin = openingMin; input.rectTransform.anchorMax = openingMax;
@@ -121,6 +129,8 @@ public sealed class MasterVolumeControl : MonoBehaviour
         handle = grip.rectTransform;
         handle.anchorMin = handle.anchorMax = new Vector2(1, .5f);
         grip.sprite = handleSprite;
+        if (pixelArtMaterial)
+            grip.gameObject.AddComponent<PixelArtOutline>().Configure(pixelArtMaterial, outlineWidth, outlineColor);
         grip.raycastTarget = true;
         slider.handleRect = handle;
         slider.targetGraphic = grip;
@@ -188,6 +198,8 @@ public sealed class MasterVolumeControl : MonoBehaviour
 
     private void Fit()
     {
+        if (runtimePixelMaterial)
+            runtimePixelMaterial.SetFloat("_PixelSize", GamePixelGridSettings.ScreenPixelSize);
         safeArea.anchorMin = Vector2.zero;
         safeArea.anchorMax = Vector2.one;
         safeArea.offsetMin = safeArea.offsetMax = Vector2.zero;
@@ -208,10 +220,11 @@ public sealed class MasterVolumeControl : MonoBehaviour
         return rect;
     }
 
-    private static Image Image(string objectName, Transform parent, Color color)
+    private Image Image(string objectName, Transform parent, Color color)
     {
         var image = Rect(objectName, parent).gameObject.AddComponent<Image>();
         image.color = color;
+        if (runtimePixelMaterial) image.material = runtimePixelMaterial;
         image.raycastTarget = false;
         return image;
     }
@@ -229,6 +242,7 @@ public sealed class MasterVolumeControl : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (runtimePixelMaterial) Destroy(runtimePixelMaterial);
         if (instance != this) return;
         SceneManager.sceneLoaded -= OnSceneLoaded;
         instance = null;

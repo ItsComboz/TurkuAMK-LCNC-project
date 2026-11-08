@@ -122,7 +122,7 @@ public sealed class ItemProjectile : MonoBehaviour
             && damageable.IsAlive)
         {
             hasHit = true;
-            int damageDealt = damageable.TakeItemDamage(damage, transform.position);
+            int damageDealt = damageable.TakeItemDamage(damage, transform.position, applyKnockback: false);
             if (owner != null)
             {
                 owner.RegisterDamageDealt(damageDealt);

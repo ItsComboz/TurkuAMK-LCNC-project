@@ -53,7 +53,6 @@ public sealed class MainMenuBackground : MonoBehaviour
 
     [Header("Pixel-art rendering")]
     [SerializeField] private Material pixelArtMaterial;
-    [SerializeField, Range(1, 12)] private float pixelSize = 4;
 
     [Header("Ambient animation")]
     [SerializeField, Range(0f, 1f)] private float motionStrength = 1f;
@@ -401,7 +400,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         if (generatorAudio && generatorVisual)
             generatorAudio.transform.position = generatorVisual.position;
         if (runtimePixelMaterial)
-            runtimePixelMaterial.SetFloat(PixelSizeId, Mathf.Max(1, Mathf.Round(pixelSize * GetComponent<Canvas>().scaleFactor)));
+            runtimePixelMaterial.SetFloat(PixelSizeId, GamePixelGridSettings.ScreenPixelSize);
         float buttonsTop = FitButtons(available);
         if (logoImage && logoIntro)
         {

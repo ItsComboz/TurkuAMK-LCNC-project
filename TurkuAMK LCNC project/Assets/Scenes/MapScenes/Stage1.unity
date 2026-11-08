@@ -301,7 +301,6 @@ MonoBehaviour:
   introAudio: {fileID: 900101002}
   musicAudio: {fileID: 900102002}
   pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}
-  pixelSize: 4
   titleWidth: 1200
   dropDuration: 0.45
   titleFadeDuration: 0.4
@@ -326,7 +325,6 @@ MonoBehaviour:
   buttonWidth: 240
   edgePadding: 32
   entranceDuration: 0.5
-  pixelSize: 2
 --- !u!114 &900100006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -341,11 +339,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageHealthBar
   healthFrame: {fileID: 21300000, guid: fdb9781c467f5deabde19e21e636ec09, type: 3}
   pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}
+  outlineWidth: 1
+  outlineColor: {r: 0, g: 0, b: 0, a: 1}
   playerHealth: {fileID: 0}
   barWidth: 420
   edgePadding: 32
   maximumWidthFraction: 0.45
-  pixelSize: 2
   entranceDuration: 0.5
   exitDuration: 0.25
   artworkPixels:

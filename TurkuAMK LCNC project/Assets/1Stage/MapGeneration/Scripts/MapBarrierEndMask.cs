@@ -11,6 +11,8 @@ public sealed class MapBarrierEndMask : MonoBehaviour
     public const float NorthPostCollarBottomPixels = 586;
     public const float SidePostBoundaryOffsetPixels = 13;
     public const float SouthWallPanelJoinPixels = 130;
+    public const float BarrierSpriteHeightPixels = 1024;
+    public const float SideSpriteHeightPixels = 1144;
     private const float BottomPixels = -31;
     private const float TopPixels = 993;
     private const float CollarBottomPixels = 570;

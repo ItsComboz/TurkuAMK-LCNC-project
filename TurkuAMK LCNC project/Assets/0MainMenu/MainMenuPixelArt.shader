@@ -5,6 +5,9 @@ Shader "UI/MainMenuPixelArt"
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
         _PixelSize ("Screen Pixel Size", Float) = 4
+        _OutlineWidth ("Outline Width in Screen Pixels", Float) = 0
+        _OutlineColor ("Outline Color", Color) = (0,0,0,1)
+        _SpriteUVRect ("Sprite UV Bounds", Vector) = (0,0,1,1)
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
         _StencilOp ("Stencil Operation", Float) = 0
@@ -64,6 +67,18 @@ Shader "UI/MainMenuPixelArt"
             fixed4 _TextureSampleAdd;
             float4 _ClipRect;
             float _PixelSize;
+            float _OutlineWidth;
+            fixed4 _OutlineColor;
+            float4 _SpriteUVRect;
+
+            fixed4 SampleOutlinedSprite(float2 uv)
+            {
+                float inside = step(_SpriteUVRect.x, uv.x) * step(_SpriteUVRect.y, uv.y)
+                    * step(uv.x, _SpriteUVRect.z) * step(uv.y, _SpriteUVRect.w);
+                fixed4 texel = tex2D(_MainTex, uv) + _TextureSampleAdd;
+                texel.a *= inside;
+                return texel;
+            }
 
             Interpolated vert(Input input)
             {
@@ -86,8 +101,31 @@ Shader "UI/MainMenuPixelArt"
                 float size = max(1, _PixelSize);
                 float2 center = (floor(input.position.xy / size) + .5) * size;
                 float2 offset = center - input.position.xy;
-                float2 uv = input.uv + ddx(input.uv) * offset.x + ddy(input.uv) * offset.y;
-                fixed4 color = (tex2D(_MainTex, uv) + _TextureSampleAdd) * input.color;
+                float2 dx = ddx(input.uv);
+                float2 dy = ddy(input.uv);
+                float2 uv = input.uv + dx * offset.x + dy * offset.y;
+                fixed4 texel = tex2D(_MainTex, uv) + _TextureSampleAdd;
+                if (_OutlineWidth > 0)
+                {
+                    texel = SampleOutlinedSprite(uv);
+                    float silhouette = texel.a;
+                    // Dilate the pixelated silhouette by one thin screen-space rim. Offset
+                    // screen positions before snapping so the rim does not grow to a whole cell.
+                    [unroll] for (int y = -1; y <= 1; y++)
+                    [unroll] for (int x = -1; x <= 1; x++)
+                    {
+                        float2 neighbour = input.position.xy + float2(x, y) * _OutlineWidth;
+                        float2 cell = (floor(neighbour / size) + .5) * size;
+                        float2 delta = cell - input.position.xy;
+                        float2 neighbourUV = input.uv + dx * delta.x + dy * delta.y;
+                        silhouette = max(silhouette, SampleOutlinedSprite(neighbourUV).a);
+                    }
+                    float rim = max(0, silhouette - texel.a) * _OutlineColor.a;
+                    float alpha = texel.a + rim;
+                    texel.rgb = (texel.rgb * texel.a + _OutlineColor.rgb * rim) / max(alpha, .0001);
+                    texel.a = alpha;
+                }
+                fixed4 color = texel * input.color;
                 #ifdef UNITY_UI_CLIP_RECT
                 color.a *= UnityGet2DClipping(input.localPosition.xy, _ClipRect);
                 #endif

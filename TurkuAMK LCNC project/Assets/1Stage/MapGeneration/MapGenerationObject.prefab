@@ -73,10 +73,22 @@ MonoBehaviour:
   northBarrierSortingOrder: 20
   southBarrierSortingOrder: 30000
   sideBarrierSprite: {fileID: 4918482037015577244, guid: f1620684bcf98c34ab910519d7c8ed98, type: 3}
+  sideBarrierMaterial: {fileID: 2100000, guid: 56260222ee22497482ce6985b59c1700, type: 2}
   sideBarrierScale: 1
   sideBarrierCollarBottomPixels: 286
   sideBarrierCollisionWidthPixels: 172
+  sideBarrierWallFaceCenterPixels: 117
+  sideBarrierPostFaceCenterPixels: 90
+  sideBarrierFixedLowerHeightPixels: 530
+  northBarrierPostFaceOffsetPixels: -18
   sideBarrierSortingOrder: 30
+  barrierSurfaceMaterial: {fileID: 2100000, guid: 56260222ee22497482ce6985b59c1700, type: 2}
+  sideBarrierStoneTint: {r: 0.84, g: 0.86, b: 0.9, a: 1}
+  barrierGroundBlendHeightTiles: 0.025
+  barrierGroundBlendStrength: 0.95
+  barrierGroundGrainSize: 0.07
+  sideBarrierEdgeProfile: {fileID: 2800000, guid: c1c476fa9f1e4cafb567620cb574604f, type: 3}
+  sideBarrierSoilEdgeWidthPixels: 14
   generateForest: 1
   forestSprite: {fileID: -3512015384158745719, guid: a26a313b19a60d441b032c241dc5e26e, type: 3}
   forestHeightTiles: 1.25
@@ -86,6 +98,11 @@ MonoBehaviour:
   forestSidePaddingTiles: 2
   forestSortingOrder: -10
   forestBackdropColor: {r: 0.25, g: 0.21, b: 0.13, a: 1}
+  generateGrassBackground: 1
+  grassBackgroundSprite: {fileID: 21300000, guid: b5c5528ef86745e2ac07b1554b7c2636, type: 3}
+  grassBackgroundTileSizeTiles: 0.33333334
+  grassBackgroundTint: {r: 1, g: 1, b: 1, a: 1}
+  grassBackgroundSortingOrder: -32759
   reservedAreaSize: 3
   northWestAreaPrefab: {fileID: 0}
   southEastAreaPrefab: {fileID: 0}

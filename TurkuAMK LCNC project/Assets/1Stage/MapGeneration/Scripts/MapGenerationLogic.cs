@@ -48,13 +48,32 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
     [Header("East / west barriers")]
     [SerializeField] private Sprite sideBarrierSprite;
+    [SerializeField] private Material sideBarrierMaterial;
     [Tooltip("Preferred uniform size; a small uniform adjustment fits complete overlapping sections between the corners.")]
     [SerializeField, Min(.1f)] private float sideBarrierScale = 1;
     [Tooltip("Height from the post's foot to the LOWER edge of its white collar, in source pixels.")]
     [SerializeField, Min(1)] private float sideBarrierCollarBottomPixels = 286;
     [Tooltip("Width of the column's ground footprint in the source side sprite, including its outline.")]
     [SerializeField, Min(1)] private float sideBarrierCollisionWidthPixels = 172;
+    [Tooltip("Centre of the narrow wall face, measured from the left of the imported SideBarrier sprite rect.")]
+    [SerializeField] private float sideBarrierWallFaceCenterPixels = 117;
+    [Tooltip("Centre of the post's front face in the same source coordinates.")]
+    [SerializeField] private float sideBarrierPostFaceCenterPixels = 90;
+    [Tooltip("Keep the lower post and all of its rebar intact; only the bare wall above this height is aligned.")]
+    [SerializeField, Min(0)] private float sideBarrierFixedLowerHeightPixels = 530;
+    [Tooltip("Centre of the horizontal post's front face relative to its pivot, in Barrier source pixels.")]
+    [SerializeField] private float northBarrierPostFaceOffsetPixels = -18;
     [SerializeField] private int sideBarrierSortingOrder = 30;
+
+    [Header("Concrete finish and ground contact")]
+    [SerializeField] private Material barrierSurfaceMaterial;
+    [SerializeField] private Color sideBarrierStoneTint = new Color(.84f, .86f, .90f, 1);
+    [SerializeField, Min(.005f)] private float barrierGroundBlendHeightTiles = .025f;
+    [SerializeField, Range(0, 1)] private float barrierGroundBlendStrength = .95f;
+    [SerializeField, Min(.01f)] private float barrierGroundGrainSize = .07f;
+    [SerializeField] private Texture2D sideBarrierEdgeProfile;
+    [Tooltip("Width of the soil-coloured rim in original source pixels. Does not cut the wall silhouette.")]
+    [SerializeField, Range(1, 40)] private float sideBarrierSoilEdgeWidthPixels = 14;
 
     [Header("Forest behind the north wall")]
     [SerializeField] private bool generateForest = true;
@@ -66,6 +85,14 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField, Min(0)] private float forestSidePaddingTiles = 2f;
     [SerializeField] private int forestSortingOrder = -10;
     [SerializeField] private Color forestBackdropColor = new Color(.25f, .21f, .13f, 1);
+
+    [Header("Grass outside the arena")]
+    [SerializeField] private bool generateGrassBackground = true;
+    [SerializeField] private Sprite grassBackgroundSprite;
+    [Tooltip("Width of one repeating texture, relative to a map tile. Does not affect the arena ground.")]
+    [SerializeField, Min(.01f)] private float grassBackgroundTileSizeTiles = 1f / 3f;
+    [SerializeField] private Color grassBackgroundTint = Color.white;
+    [SerializeField] private int grassBackgroundSortingOrder = -32759;
 
     [Header("Reserved spawn area prefabs")]
     [Tooltip("Square areas around the player and boss spawns, in tiles. Reduced on small maps.")]
@@ -181,6 +208,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
         barrierLayoutDirty = false;
         PlacePlayersAtSpawn();
         PlaceBackgroundForest();
+        PlaceBackgroundGrass();
         var itemGeneration = GetComponent<ItemGenerationLogic>();
         if (itemGeneration && itemGeneration.isActiveAndEnabled)
             itemGeneration.GenerateItems(this,specialTileCells,generatedObjectsRoot);
@@ -213,13 +241,15 @@ public sealed class MapGenerationLogic : MonoBehaviour
         root.SetParent(generatedObjectsRoot, false);
         float width = PlayableHalfExtent * 2;
         float scale = tileSpacing * Mathf.Max(.1f, barrierHeightTiles) / barrierWallSprite.bounds.size.y;
-        float pixelSize = scale / barrierWallSprite.pixelsPerUnit;
+        // Landmarks use the original art's pixels, independently of texture import resolution.
+        float pixelSize = scale * barrierWallSprite.bounds.size.y / MapBarrierEndMask.BarrierSpriteHeightPixels;
         // The complete original sprite stays intact at every post, including both ends.
         float firstPostX = -width * .5f + MapBarrierEndMask.LeftPostExtentPixels * pixelSize;
         float lastPostX = width * .5f - MapBarrierEndMask.RightPostExtentPixels * pixelSize;
-        float nativeStep = (barrierWallSprite.rect.width - Mathf.Max(0, barrierSeamOverlapPixels))
-            / barrierWallSprite.pixelsPerUnit * scale;
+        float nativeStep = barrierWallSprite.bounds.size.x * scale - Mathf.Max(0, barrierSeamOverlapPixels) * pixelSize;
         float sideScale = scale * Mathf.Max(.1f, sideBarrierScale);
+        float sideSourcePixelSize = sideBarrierSprite
+            ? sideBarrierSprite.bounds.size.y / MapBarrierEndMask.SideSpriteHeightPixels : 0;
         float firstSideFootY = -width * .5f - MapBarrierEndMask.PostFootDepthPixels * pixelSize;
         float topSideJoinY = width * .5f + MapBarrierEndMask.NorthPostCollarBottomPixels * pixelSize;
         int sideSections = 1;
@@ -227,7 +257,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
         if (sideBarrierSprite)
         {
             float tipHeight = sideBarrierSprite.bounds.max.y;
-            float nativeStepY = Mathf.Max(.01f, tipHeight - sideBarrierCollarBottomPixels / sideBarrierSprite.pixelsPerUnit);
+            float nativeStepY = Mathf.Max(.01f, tipHeight - sideBarrierCollarBottomPixels * sideSourcePixelSize);
             float span = topSideJoinY - firstSideFootY;
             int intervals = Mathf.Max(0, Mathf.RoundToInt((span / sideScale - tipHeight) / nativeStepY));
             sideSections = intervals + 1;
@@ -235,7 +265,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
             sideStep = nativeStepY * sideScale;
         }
         float sidePostOffset = sideBarrierSprite
-            ? MapBarrierEndMask.SidePostBoundaryOffsetPixels / sideBarrierSprite.pixelsPerUnit * sideScale : 0;
+            ? MapBarrierEndMask.SidePostBoundaryOffsetPixels * sideSourcePixelSize * sideScale : 0;
         float thickness = tileSpacing * Mathf.Clamp(barrierCollisionThicknessTiles, .01f, .5f);
 
         foreach (bool north in new[] { true, false })
@@ -272,6 +302,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
                 var renderer = CreateBoundarySprite(row, "Wall " + i, barrierWallSprite,
                     new Vector2(rowFirst + i * bayWidth, 0), Vector2.one * scale, i);
                 renderer.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                ConfigureBarrierSurface(renderer, 1, row.localPosition.y, Color.white);
             }
         }
         // Close the playable rectangle so characters cannot walk around a wall's end.
@@ -297,9 +328,23 @@ public sealed class MapGenerationLogic : MonoBehaviour
                     new Vector2(localX, firstSideFootY + i * sideStep), Vector2.one * sideScale, sideSections - i);
                 renderer.flipX = side > 0;
                 renderer.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                float tipShift = sideBarrierPostFaceCenterPixels - sideBarrierWallFaceCenterPixels;
+                if (i == sideSections - 1)
+                {
+                    // North corner posts belong to the horizontal wall and have a different footprint.
+                    float cornerX = (side < 0 ? firstPostX : lastPostX) + northBarrierPostFaceOffsetPixels * pixelSize;
+                    float targetX = (cornerX - edge.transform.localPosition.x) * (side < 0 ? 1 : -1);
+                    float sourcePixelScale = sideBarrierSprite.rect.height / MapBarrierEndMask.SideSpriteHeightPixels;
+                    tipShift = targetX / (sideScale * sideSourcePixelSize)
+                        - (sideBarrierWallFaceCenterPixels - sideBarrierSprite.pivot.x / sourcePixelScale);
+                }
+                var join = renderer.gameObject.AddComponent<MapSideBarrierJoin>();
+                join.Configure(renderer, sideBarrierSprite,
+                    tipShift, sideBarrierFixedLowerHeightPixels, MapBarrierEndMask.SideSpriteHeightPixels, sideBarrierMaterial);
+                ConfigureBarrierSurface(join.SurfaceRenderer, 2, 0, sideBarrierStoneTint);
             }
             collision.offset = new Vector2(localX, 0);
-            collision.size = new Vector2(Mathf.Max(thickness, sideBarrierCollisionWidthPixels / sideBarrierSprite.pixelsPerUnit * sideScale),
+            collision.size = new Vector2(Mathf.Max(thickness, sideBarrierCollisionWidthPixels * sideSourcePixelSize * sideScale),
                 width + thickness);
         }
     }
@@ -313,9 +358,26 @@ public sealed class MapGenerationLogic : MonoBehaviour
         piece.transform.localScale = new Vector3(scale.x, scale.y, 1);
         var renderer = piece.AddComponent<SpriteRenderer>();
         renderer.sprite = sprite;
-        renderer.sharedMaterial = barrierMaterial;
+        renderer.sharedMaterial = barrierSurfaceMaterial ? barrierSurfaceMaterial : barrierMaterial;
         renderer.sortingOrder = order;
         return renderer;
+    }
+
+    private void ConfigureBarrierSurface(Renderer renderer, int kind, float footHeight, Color tint)
+    {
+        Sprite soil = null;
+        if (centerTiles != null)
+            foreach (var prefab in centerTiles)
+            {
+                if (!prefab) continue;
+                var ground = prefab.GetComponentInChildren<SpriteRenderer>();
+                if (ground && ground.sprite) { soil = ground.sprite; break; }
+            }
+        MapBarrierSurface.Apply(renderer, transform, soil, tileSpacing / 3, PlayableHalfExtent, kind, footHeight,
+            tileSpacing * barrierGroundBlendHeightTiles, barrierGroundBlendStrength, barrierGroundGrainSize, tint,
+            sideBarrierEdgeProfile,
+            new Vector4(sideBarrierSoilEdgeWidthPixels, 209, MapBarrierEndMask.SideSpriteHeightPixels,
+                MapBarrierEndMask.SideSpriteHeightPixels - sideBarrierCollarBottomPixels));
     }
 
     private void PlaceBackgroundForest()
@@ -327,6 +389,15 @@ public sealed class MapGenerationLogic : MonoBehaviour
         root.gameObject.AddComponent<MapForestBackground>().Configure(forestSprite, barrierMaterial,
             tileSpacing * Mathf.Max(.1f, forestHeightTiles), forestOverlapFraction, forestDepthOverlapFraction,
             PlayableHalfExtent + Mathf.Max(0, forestSidePaddingTiles) * tileSpacing, forestSortingOrder, forestBackdropColor);
+    }
+
+    private void PlaceBackgroundGrass()
+    {
+        if (!generateGrassBackground || !grassBackgroundSprite || !barrierMaterial) return;
+        var root = new GameObject("Generated Grass Background").transform;
+        root.SetParent(generatedObjectsRoot, false);
+        root.gameObject.AddComponent<MapGrassBackground>().Configure(grassBackgroundSprite, barrierMaterial,
+            tileSpacing * Mathf.Max(.01f, grassBackgroundTileSizeTiles), grassBackgroundTint, grassBackgroundSortingOrder);
     }
 
     private void PlaceSpecialTiles(bool[,] occupiedCells)
