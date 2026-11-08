@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2478258673516694977}
   - component: {fileID: 8606200939956275843}
   m_Layer: 0
-  m_Name: TemporaryConcreteSlab
+  m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 1913658242781299565}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: -0.825, z: 0}
+  m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 35997184711701408}
@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -89,8 +89,8 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
-  m_SpriteSortPoint: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
 --- !u!1 &3864808619425443590
 GameObject:
@@ -207,7 +207,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c52764dea8a547099429011da5ffec9f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementSlowdown
 --- !u!114 &8305552513924705490
 MonoBehaviour:
@@ -219,7 +219,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8abbd67ee15a7c343a445b17ec7d50a9, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlabMihailMovement
   moveSpeed: 1.25
   acceleration: 3
@@ -248,7 +248,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8b8b1d8480064ec0b8d9868c4f74b1aa, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlabMihailAttack
   firstAttackDelay: 1.5
   attackCooldown: 2.2
@@ -279,15 +279,34 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 56ef843016c347b3a6759d9e3d39691c, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlabMihailAnimator
-  spriteRenderer: {fileID: 0}
-  idleSprite: {fileID: 0}
+  spriteRenderer: {fileID: 8606200939956275843}
+  idleSprite: {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+  directions:
+  - direction: 0
+    sprite: {fileID: 21300000, guid: ed03ac2cef0252f1ac243ac15a3ee198, type: 3}
+  - direction: 1
+    sprite: {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
+  - direction: 2
+    sprite: {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
+  - direction: 3
+    sprite: {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
+  - direction: 4
+    sprite: {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+  - direction: 5
+    sprite: {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
+  - direction: 6
+    sprite: {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+  - direction: 7
+    sprite: {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
+  directionCamera: {fileID: 0}
+  directionHysteresis: 7
   walkFrames: []
   attackFrames: []
   framesPerSecond: 6
-  visualOffset: {x: 0, y: 0.425}
-  visualSize: {x: 1.8, y: 2.5}
+  visualOffset: {x: 0, y: -0.825}
+  visualScale: 2.5
   jumpHeight: 1.8
 --- !u!114 &1621666651950583729
 MonoBehaviour:
@@ -299,7 +318,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fbc4200892b46c9840db99aa49eaea7, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlabMihailHealth
   maxHealth: 650
   damageFlashDuration: 0.12
@@ -329,7 +348,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 826e466bf17152bab29d42083da7ae5d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActorDepthSorting
   groundOffset: {x: 0, y: -0.825}
   sortingCamera: {fileID: 0}

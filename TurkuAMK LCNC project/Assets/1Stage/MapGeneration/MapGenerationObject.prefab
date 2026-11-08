@@ -51,6 +51,7 @@ MonoBehaviour:
   boundaryInsetTiles: 1
   playerSpawnPoint: {fileID: 8736225219036638407}
   spawnInsetTiles: 2
+  playerSpawnHeight: 0.85
   spawnSafeRadiusTiles: 1
   playerSpawnSpacing: 2
   spawnSearchStepInTiles: 0.2
@@ -103,6 +104,8 @@ MonoBehaviour:
   enemySpawnAttempts: 16
   bossPrefab: {fileID: 3864808619425443590, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
   spawnBoss: 1
+  bossSpawnInsetTiles: 2
+  bossSpawnHeight: 0.5
   bossSpawnJitterTiles: 0.2
 --- !u!114 &1562963113545837088
 MonoBehaviour:
@@ -156,7 +159,7 @@ Transform:
   m_GameObject: {fileID: 6416027867136259237}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -28.125, y: 28.125, z: 0}
+  m_LocalPosition: {x: -28.125, y: 27.5625, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

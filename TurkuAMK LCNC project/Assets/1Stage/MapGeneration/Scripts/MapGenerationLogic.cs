@@ -14,10 +14,12 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField] private float tileSpacing = 1f;
     [Tooltip("Outer grid rows reserved for the boundary, excluded from the playable ground.")]
     [SerializeField, Min(0)] private int boundaryInsetTiles = 1;
-    [Header("Player spawn (north-west interior)")]
+    [Header("Player spawn (left edge)")]
     [FormerlySerializedAs("playerToCenter")]
     [SerializeField] private Transform playerSpawnPoint;
     [SerializeField, Min(1)] private int spawnInsetTiles = 2;
+    [Tooltip("Height along the playable left edge: 0 = bottom, 1 = top.")]
+    [SerializeField, Range(0, 1)] private float playerSpawnHeight = .85f;
     [SerializeField, Min(0)] private int spawnSafeRadiusTiles = 1;
     [SerializeField, Min(0)] private float playerSpawnSpacing = 2;
     [SerializeField, Range(.05f, .3f)] private float spawnSearchStepInTiles = .2f;
@@ -65,8 +67,8 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField] private int forestSortingOrder = -10;
     [SerializeField] private Color forestBackdropColor = new Color(.25f, .21f, .13f, 1);
 
-    [Header("Reserved area prefabs")]
-    [Tooltip("Square corner areas in tiles. Reduced on small maps so the two areas fit.")]
+    [Header("Reserved spawn area prefabs")]
+    [Tooltip("Square areas around the player and boss spawns, in tiles. Reduced on small maps.")]
     [SerializeField, Min(1)] private int reservedAreaSize = 3;
     [Tooltip("Optional complete start area. Empty: generate normal ground tiles instead.")]
     [SerializeField] private GameObject northWestAreaPrefab;
@@ -89,9 +91,12 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField, Min(0)] private float enemySpawnClearance = .1f;
     [SerializeField, Range(1, 64)] private int enemySpawnAttempts = 16;
 
-    [Header("Boss (south-east reserved area)")]
+    [Header("Boss (right edge)")]
     [SerializeField] private GameObject bossPrefab;
     [SerializeField] private bool spawnBoss = true;
+    [SerializeField, Min(0)] private int bossSpawnInsetTiles = 2;
+    [Tooltip("Height along the playable right edge: 0 = bottom, 0.5 = centre, 1 = top.")]
+    [SerializeField, Range(0, 1)] private float bossSpawnHeight = .5f;
     [SerializeField, Min(0)] private float bossSpawnJitterTiles = .2f;
 
     public Vector3 PlayerSpawnPosition { get; private set; }
@@ -488,8 +493,33 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
     public Vector2Int GetPlayerSpawnCell()
     {
+        Vector2 position = GetPlayerSpawnCoordinates();
+        return new Vector2Int(Mathf.RoundToInt(position.x), Mathf.RoundToInt(position.y));
+    }
+
+    private Vector2 GetPlayerSpawnCoordinates()
+    {
         int inset = Mathf.Clamp(spawnInsetTiles, PlayableInsetTiles, (mapSize-1)/2);
-        return new Vector2Int(inset, mapSize-1-inset);
+        return new Vector2(inset, Mathf.Lerp(PlayableInsetTiles, mapSize - 1 - PlayableInsetTiles,
+            Mathf.Clamp01(playerSpawnHeight)));
+    }
+
+    public Vector2 GetBossSpawnCoordinates()
+    {
+        int edge = PlayableInsetTiles;
+        int inset = Mathf.Clamp(bossSpawnInsetTiles, 0, Mathf.Max(0, (mapSize - 2 * edge - 1) / 2));
+        return new Vector2(mapSize - 1 - edge - inset,
+            Mathf.Lerp(edge, mapSize - 1 - edge, Mathf.Clamp01(bossSpawnHeight)));
+    }
+
+    private Vector2Int GetReservedAreaStart(bool playerArea)
+    {
+        Vector2 centre = playerArea ? GetPlayerSpawnCoordinates() : GetBossSpawnCoordinates();
+        int minimum = PlayableInsetTiles;
+        int maximum = mapSize - PlayableInsetTiles - ReservedAreaSize;
+        float half = (ReservedAreaSize - 1) * .5f;
+        return new Vector2Int(Mathf.Clamp(Mathf.RoundToInt(centre.x - half), minimum, maximum),
+            Mathf.Clamp(Mathf.RoundToInt(centre.y - half), minimum, maximum));
     }
 
     private void PlaceReservedAreaPrefabs(bool[,] occupiedCells)
@@ -504,12 +534,13 @@ public sealed class MapGenerationLogic : MonoBehaviour
         if (!prefab) return;
 
         int size = ReservedAreaSize;
-        int startX = northWest ? PlayableInsetTiles : mapSize - PlayableInsetTiles - size;
-        int startY = northWest ? mapSize - PlayableInsetTiles - size : PlayableInsetTiles;
+        Vector2Int start = GetReservedAreaStart(northWest);
+        int startX = start.x;
+        int startY = start.y;
         for (int x = startX; x < startX + size; x++)
         for (int y = startY; y < startY + size; y++)
         {
-            // A 1x1 map has only one corner; do not overlap the two area prefabs.
+            // A tiny map may share both spawn areas; never overlap their prefabs.
             if (occupiedCells[x, y]) return;
         }
 
@@ -523,7 +554,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
     private void PlacePlayersAtSpawn()
     {
-        Vector2Int cell = GetPlayerSpawnCell();
+        Vector2 cell = GetPlayerSpawnCoordinates();
         Vector3 position = GetTilePosition(cell.x,cell.y);
         PlayerSpawnPosition = position;
         if (playerSpawnPoint) playerSpawnPoint.position = position;
@@ -575,17 +606,15 @@ public sealed class MapGenerationLogic : MonoBehaviour
                 if (overlap && !overlap.transform.IsChildOf(player)) { blocked=true; break; }
             if (!blocked) return candidate;
         }
-        Debug.LogWarning("Player spawn area is obstructed; check the north-west spawn tile.",this);
+        Debug.LogWarning("Player spawn area is obstructed; check the left-side spawn tile.",this);
         return desired;
     }
 
     private void SpawnBoss()
     {
         if (!spawnBoss || !bossPrefab) return;
-        int inset = PlayableInsetTiles;
-        float center = mapSize - inset - (ReservedAreaSize + 1) * .5f;
-        Vector3 origin = transform.TransformPoint(new Vector3((center - (mapSize - 1) * .5f) * tileSpacing,
-            -(center - (mapSize - 1) * .5f) * tileSpacing, 0));
+        Vector2 cell = GetBossSpawnCoordinates();
+        Vector3 origin = GetTilePosition(cell.x, cell.y);
         var boss = Instantiate(bossPrefab, origin, GetPrefabRotation(bossPrefab), generatedObjectsRoot);
         var filter = new ContactFilter2D { useTriggers = false };
         filter.SetLayerMask(Physics2D.AllLayers);
@@ -603,7 +632,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
         }
         if (!placed)
         {
-            Debug.LogWarning("The south-east boss area is obstructed; check the boss prefab footprint.", this);
+            Debug.LogWarning("The right-side boss spawn is obstructed; check the boss prefab footprint.", this);
             boss.SetActive(false);
             Destroy(boss);
             return;
@@ -651,7 +680,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
         if (eligibleCells.Count == 0)
         {
-            Debug.LogWarning("No eligible map tiles are available outside the reserved corners and player safety area.", this);
+            Debug.LogWarning("No eligible map tiles are available outside the reserved spawn areas.", this);
             return;
         }
 
@@ -722,10 +751,12 @@ public sealed class MapGenerationLogic : MonoBehaviour
     {
         if (!IsPlayableCell(x, y)) return true;
         int size = ReservedAreaSize;
-        int inset = PlayableInsetTiles;
-        bool inNorthWestArea = x < inset + size && y >= mapSize - inset - size;
-        bool inSouthEastArea = x >= mapSize - inset - size && y < inset + size;
-        return inNorthWestArea || inSouthEastArea || IsInPlayerSafeZone(x, y);
+        Vector2Int playerArea = GetReservedAreaStart(true);
+        Vector2Int bossArea = GetReservedAreaStart(false);
+        bool inPlayerArea = x >= playerArea.x && x < playerArea.x + size && y >= playerArea.y && y < playerArea.y + size;
+        bool inBossArea = (spawnBoss || southEastAreaPrefab != null) && x >= bossArea.x && x < bossArea.x + size
+            && y >= bossArea.y && y < bossArea.y + size;
+        return inPlayerArea || inBossArea || IsInPlayerSafeZone(x, y);
     }
 
     public bool IsPlayableCell(int x, int y)
@@ -736,7 +767,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
     private bool IsInPlayerSafeZone(int x, int y)
     {
-        Vector2Int spawn = GetPlayerSpawnCell();
+        Vector2 spawn = GetPlayerSpawnCoordinates();
         return Mathf.Abs(x-spawn.x) <= spawnSafeRadiusTiles && Mathf.Abs(y-spawn.y) <= spawnSafeRadiusTiles;
     }
 
