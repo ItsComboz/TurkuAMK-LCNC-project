@@ -32,3 +32,7 @@ Asked AI to add Prefab slot for those areas to fix issue above.
 
 Asked AI to remove now unnesessary prefab slots for "North West Corner tiles" and "South East Corner tiles" and generation for them.
     Output: I wrote "South West corner tiles" by acsident, and AI understood to confirm if I ment South East Corner tiles. Which is very impressive understanding. AI removed those now unneeded features flawlesly
+
+# 08-11-2026
+
+- Ask Codex to add grass to the green background.

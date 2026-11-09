@@ -17,7 +17,6 @@ public sealed class PlayerDeathSequence : MonoBehaviour
     [SerializeField, Range(0,1)] private float deathVolume = .85f;
     [Header("Stage-style title")]
     [SerializeField, Min(1)] private float titleWidth = 1200;
-    [SerializeField, Range(1,12)] private float pixelSize = 4;
     [SerializeField, Min(.01f)] private float dropDuration = .45f;
     [SerializeField, Range(0,1)] private float backgroundDimAmount = .2f;
     [Header("Audio and return timing (unscaled seconds)")]
@@ -165,7 +164,7 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         titleRect.sizeDelta = new Vector2(width,width*ratio);
         Vector2 start = new Vector2(center.x,available.y/2+width*ratio/2+40);
         titleRect.anchoredPosition = Vector2.Lerp(start,center,progress);
-        if (runtimeMaterial) runtimeMaterial.SetFloat("_PixelSize",Mathf.Max(1,Mathf.Round(pixelSize*canvas.scaleFactor)));
+        if (runtimeMaterial) runtimeMaterial.SetFloat("_PixelSize", GamePixelGridSettings.ScreenPixelSize);
     }
 
     private void OnDisable()

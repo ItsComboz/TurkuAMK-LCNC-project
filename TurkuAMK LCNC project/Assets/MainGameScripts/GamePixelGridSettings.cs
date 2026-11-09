@@ -1,0 +1,33 @@
+using UnityEngine;
+
+/// <summary>One screen-space pixel grid shared by world rendering and UI artwork.</summary>
+[CreateAssetMenu(menuName = "Horsing Around/Pixel Grid Settings")]
+public sealed class GamePixelGridSettings : ScriptableObject
+{
+    private const string ResourceName = "GamePixelGridSettings";
+
+    [Header("Shared artwork resolution")]
+    [SerializeField, Range(1, 12)] private float referencePixelSize = 4;
+    [SerializeField] private Vector2 referenceResolution = new Vector2(1920, 1080);
+    [Tooltip("Matches the main menu CanvasScaler: 0 = width, 1 = height.")]
+    [SerializeField, Range(0, 1)] private float matchWidthOrHeight = .5f;
+
+    private static GamePixelGridSettings instance;
+
+    public static float ScreenPixelSize => GetScreenPixelSize(Screen.width, Screen.height);
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetState() => instance = null;
+
+    public static float GetScreenPixelSize(int width, int height)
+    {
+        if (!instance) instance = Resources.Load<GamePixelGridSettings>(ResourceName);
+        Vector2 reference = instance ? instance.referenceResolution : new Vector2(1920, 1080);
+        float size = instance ? instance.referencePixelSize : 4;
+        float match = instance ? Mathf.Clamp01(instance.matchWidthOrHeight) : .5f;
+        // Same logarithmic interpolation as CanvasScaler.ScaleWithScreenSize.
+        float scale = Mathf.Pow(Mathf.Max(1, width) / Mathf.Max(1, reference.x), 1 - match)
+            * Mathf.Pow(Mathf.Max(1, height) / Mathf.Max(1, reference.y), match);
+        return Mathf.Max(1, Mathf.Round(size * scale));
+    }
+}

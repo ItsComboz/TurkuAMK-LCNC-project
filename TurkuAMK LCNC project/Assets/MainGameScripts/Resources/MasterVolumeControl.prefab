@@ -50,6 +50,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MasterVolumeControl
   frameSprite: {fileID: -7306361860716753752, guid: 8a521a752d71edc42afcb13998c847b3, type: 3}
   handleSprite: {fileID: -4090206002199757963, guid: 52fa95d82476378498e9213e45ad18bc, type: 3}
+  pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}
+  outlineWidth: 1
+  outlineColor: {r: 0, g: 0, b: 0, a: 1}
   fillPixels:
     serializedVersion: 2
     x: 423

@@ -656,7 +656,6 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}
-  pixelSize: 4
   motionStrength: 1
   previewInEditor: 0
   generatorAudio: {fileID: 900002002}

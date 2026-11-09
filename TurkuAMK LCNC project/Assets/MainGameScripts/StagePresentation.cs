@@ -10,7 +10,6 @@ public sealed class StagePresentation : MonoBehaviour
     [SerializeField] private AudioSource introAudio;
     [SerializeField] private AudioSource musicAudio;
     [SerializeField] private Material pixelArtMaterial;
-    [SerializeField, Range(1, 12)] private float pixelSize = 4;
     [SerializeField, Min(1)] private float titleWidth = 1200;
     [SerializeField, Min(.01f)] private float dropDuration = .45f;
     [SerializeField, Min(.01f)] private float titleFadeDuration = .4f;
@@ -119,7 +118,7 @@ public sealed class StagePresentation : MonoBehaviour
         Vector2 start = new Vector2(center.x, available.y / 2 + width * ratio / 2 + 40);
         title.rectTransform.anchoredPosition = Vector2.Lerp(start, center, dropProgress);
         if (runtimeMaterial)
-            runtimeMaterial.SetFloat("_PixelSize", Mathf.Max(1, Mathf.Round(pixelSize * GetComponent<Canvas>().scaleFactor)));
+            runtimeMaterial.SetFloat("_PixelSize", GamePixelGridSettings.ScreenPixelSize);
     }
 
     /// <summary>Let SceneTransition fade the current audio without the entrance sequence raising its volume again.</summary>
