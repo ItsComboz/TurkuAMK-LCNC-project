@@ -168,6 +168,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: mapSize
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: spawnBoss
       value: 1
       objectReference: {fileID: 0}
@@ -792,8 +796,12 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 1.87
       objectReference: {fileID: 0}
     - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_LocalPosition.y

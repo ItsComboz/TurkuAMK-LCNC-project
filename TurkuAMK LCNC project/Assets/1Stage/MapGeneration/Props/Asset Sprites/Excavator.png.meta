@@ -1,40 +1,28 @@
 fileFormatVersion: 2
-guid: bf1325cc548e78543a9bd38840581f26
+guid: 12f454b14565751458f9e97787f793ae
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4716372059142620356
-    second: ConstructionContainer_0
+      213: 3141885074528466778
+    second: Excavator_0
   - first:
-      213: -4042452487281420827
-    second: ConstructionContainer_1
+      213: 1287797553095490769
+    second: Excavator_1
   - first:
-      213: 7698629556792313559
-    second: ConstructionContainer_2
+      213: -6802820490426653262
+    second: Excavator_2
   - first:
-      213: -2991170358601324088
-    second: ConstructionContainer_3
+      213: 7225508330659379956
+    second: Excavator_3
   - first:
-      213: -8258692930001156724
-    second: ConstructionContainer_4
+      213: 5953747205301688618
+    second: Excavator_4
   - first:
-      213: -7326172764629365504
-    second: ConstructionContainer_5
+      213: 8914780399389383539
+    second: Excavator_5
   - first:
-      213: 1396845883570956228
-    second: ConstructionContainer_6
-  - first:
-      213: 3058692499548950228
-    second: ConstructionContainer_7
-  - first:
-      213: 3513256929313926621
-    second: ConstructionContainer_8
-  - first:
-      213: -7251698415940971891
-    second: ConstructionContainer_9
-  - first:
-      213: -3421303252644498757
-    second: ConstructionContainer_10
+      213: 7957414708353832243
+    second: Excavator_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -128,17 +116,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ConstructionContainer_0
+      name: Excavator_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1389
-        height: 1100
+        x: 32
+        y: 9
+        width: 1721
+        height: 842
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -147,20 +148,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4c406cd366be37140800000000000000
-      internalID: 4716372059142620356
+      spriteID: a57fe5034d73a9b20800000000000000
+      internalID: 3141885074528466778
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ConstructionContainer_1
+      name: Excavator_1
       rect:
         serializedVersion: 2
-        x: 902
-        y: 1049
-        width: 68
-        height: 55
+        x: 772
+        y: 795
+        width: 19
+        height: 19
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -169,150 +170,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5e5523271e256e7c0800000000000000
-      internalID: -4042452487281420827
+      spriteID: 1dcbfde2d0d2fd110800000000000000
+      internalID: 1287797553095490769
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ConstructionContainer_2
+      name: Excavator_2
       rect:
         serializedVersion: 2
-        x: 1346
-        y: 482
-        width: 7
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7d6cde5fac607da60800000000000000
-      internalID: 7698629556792313559
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ConstructionContainer_3
-      rect:
-        serializedVersion: 2
-        x: 306
-        y: 105
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8c9e3e0286a3d76d0800000000000000
-      internalID: -2991170358601324088
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ConstructionContainer_4
-      rect:
-        serializedVersion: 2
-        x: 405
-        y: 95
-        width: 45
-        height: 22
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c85404e598a336d80800000000000000
-      internalID: -8258692930001156724
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ConstructionContainer_5
-      rect:
-        serializedVersion: 2
-        x: 1311
-        y: 81
-        width: 9
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 00d0021bfa4345a90800000000000000
-      internalID: -7326172764629365504
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ConstructionContainer_6
-      rect:
-        serializedVersion: 2
-        x: 1319
-        y: 83
-        width: 8
-        height: 11
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4c7a6382ee7926310800000000000000
-      internalID: 1396845883570956228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ConstructionContainer_7
-      rect:
-        serializedVersion: 2
-        x: 491
-        y: 71
-        width: 6
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4de44c86f98a27a20800000000000000
-      internalID: 3058692499548950228
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ConstructionContainer_8
-      rect:
-        serializedVersion: 2
-        x: 612
-        y: 17
+        x: 1548
+        y: 515
         width: 7
         height: 9
       alignment: 0
@@ -323,20 +192,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dddaf6c209891c030800000000000000
-      internalID: 3513256929313926621
+      spriteID: 2b5ee5d8ec68791a0800000000000000
+      internalID: -6802820490426653262
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ConstructionContainer_9
+      name: Excavator_3
       rect:
         serializedVersion: 2
-        x: 642
-        y: 13
-        width: 20
-        height: 27
+        x: 1588
+        y: 515
+        width: 6
+        height: 7
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -345,19 +214,41 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d82539b36bacc5b90800000000000000
-      internalID: -7251698415940971891
+      spriteID: 4faf39a5b89264460800000000000000
+      internalID: 7225508330659379956
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ConstructionContainer_10
+      name: Excavator_4
       rect:
         serializedVersion: 2
-        x: 1156
-        y: 0
-        width: 21
+        x: 1603
+        y: 455
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a295b76f985ff9250800000000000000
+      internalID: 5953747205301688618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Excavator_5
+      rect:
+        serializedVersion: 2
+        x: 1653
+        y: 385
+        width: 15
         height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -367,8 +258,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bb27c3d81d61580d0800000000000000
-      internalID: -3421303252644498757
+      spriteID: 37b183c6a89a7bb70800000000000000
+      internalID: 8914780399389383539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Excavator_6
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 25
+        width: 36
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33516ed548a6e6e60800000000000000
+      internalID: 7957414708353832243
       vertices: []
       indices: 
       edges: []
@@ -387,17 +300,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      ConstructionContainer_0: 4716372059142620356
-      ConstructionContainer_1: -4042452487281420827
-      ConstructionContainer_10: -3421303252644498757
-      ConstructionContainer_2: 7698629556792313559
-      ConstructionContainer_3: -2991170358601324088
-      ConstructionContainer_4: -8258692930001156724
-      ConstructionContainer_5: -7326172764629365504
-      ConstructionContainer_6: 1396845883570956228
-      ConstructionContainer_7: 3058692499548950228
-      ConstructionContainer_8: 3513256929313926621
-      ConstructionContainer_9: -7251698415940971891
+      Excavator_0: 3141885074528466778
+      Excavator_1: 1287797553095490769
+      Excavator_2: -6802820490426653262
+      Excavator_3: 7225508330659379956
+      Excavator_4: 5953747205301688618
+      Excavator_5: 8914780399389383539
+      Excavator_6: 7957414708353832243
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

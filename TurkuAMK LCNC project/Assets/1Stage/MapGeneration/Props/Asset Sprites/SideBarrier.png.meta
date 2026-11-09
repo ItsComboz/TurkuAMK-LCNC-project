@@ -1,16 +1,10 @@
 fileFormatVersion: 2
-guid: 4aedced52ce184443aff9451985b2e75
+guid: f1620684bcf98c34ab910519d7c8ed98
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3826689799148405531
-    second: BuildingUnderConstruction_0
-  - first:
-      213: 654884761500821617
-    second: BuildingUnderConstruction_1
-  - first:
-      213: -5193102958549370014
-    second: BuildingUnderConstruction_2
+      213: 4918482037015577244
+    second: SideBarrier_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -40,10 +34,10 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 2048
+  maxTextureSize: 256
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -54,10 +48,10 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 1
-  spriteMeshType: 1
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 50
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -80,10 +74,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 256
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -93,10 +87,23 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 2048
+    maxTextureSize: 256
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 256
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -108,67 +115,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BuildingUnderConstruction_0
+      name: SideBarrier_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 1435
-        height: 1058
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 504
+        y: 72
+        width: 209
+        height: 1144
+      alignment: 9
+      pivot: {x: 0.4401914, y: 0.0034965035}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b130adff8122b1530800000000000000
-      internalID: 3826689799148405531
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BuildingUnderConstruction_1
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 771
-        width: 8
-        height: 37
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 178a21a883e961900800000000000000
-      internalID: 654884761500821617
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BuildingUnderConstruction_2
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 135
-        width: 5
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 26b72a99f546ee7b0800000000000000
-      internalID: -5193102958549370014
+      spriteID: c92047a7a55f14440800000000000000
+      internalID: 4918482037015577244
       vertices: []
       indices: 
       edges: []
@@ -187,9 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BuildingUnderConstruction_0: 3826689799148405531
-      BuildingUnderConstruction_1: 654884761500821617
-      BuildingUnderConstruction_2: -5193102958549370014
+      SideBarrier_0: 4918482037015577244
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,28 +1,22 @@
 fileFormatVersion: 2
-guid: 12f454b14565751458f9e97787f793ae
+guid: 596cff3ddbcd79c4c918a34d77f50530
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3141885074528466778
-    second: Excavator_0
+      213: -2118638396662729844
+    second: Wheelbarrow 2_0
   - first:
-      213: 1287797553095490769
-    second: Excavator_1
+      213: 4546248795103383301
+    second: Wheelbarrow 2_1
   - first:
-      213: -6802820490426653262
-    second: Excavator_2
+      213: 1154854155569077659
+    second: Wheelbarrow 2_2
   - first:
-      213: 7225508330659379956
-    second: Excavator_3
+      213: -8522274450691009758
+    second: Wheelbarrow 2_3
   - first:
-      213: 5953747205301688618
-    second: Excavator_4
-  - first:
-      213: 8914780399389383539
-    second: Excavator_5
-  - first:
-      213: 7957414708353832243
-    second: Excavator_6
+      213: -6304421869819699345
+    second: Wheelbarrow 2_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -116,17 +110,30 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Excavator_0
+      name: Wheelbarrow 2_0
       rect:
         serializedVersion: 2
-        x: 32
-        y: 9
-        width: 1721
-        height: 842
+        x: 0
+        y: 23
+        width: 1201
+        height: 1142
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -135,20 +142,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a57fe5034d73a9b20800000000000000
-      internalID: 3141885074528466778
+      spriteID: c833a6f6a951992e0800000000000000
+      internalID: -2118638396662729844
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Excavator_1
+      name: Wheelbarrow 2_1
       rect:
         serializedVersion: 2
-        x: 772
-        y: 795
-        width: 19
-        height: 19
+        x: 641
+        y: 1026
+        width: 383
+        height: 166
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -157,85 +164,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 1dcbfde2d0d2fd110800000000000000
-      internalID: 1287797553095490769
+      spriteID: 50f4fac2135871f30800000000000000
+      internalID: 4546248795103383301
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Excavator_2
+      name: Wheelbarrow 2_2
       rect:
         serializedVersion: 2
-        x: 1548
-        y: 515
-        width: 7
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2b5ee5d8ec68791a0800000000000000
-      internalID: -6802820490426653262
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Excavator_3
-      rect:
-        serializedVersion: 2
-        x: 1588
-        y: 515
-        width: 6
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4faf39a5b89264460800000000000000
-      internalID: 7225508330659379956
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Excavator_4
-      rect:
-        serializedVersion: 2
-        x: 1603
-        y: 455
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a295b76f985ff9250800000000000000
-      internalID: 5953747205301688618
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Excavator_5
-      rect:
-        serializedVersion: 2
-        x: 1653
-        y: 385
-        width: 15
+        x: 906
+        y: 970
+        width: 18
         height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -245,20 +186,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 37b183c6a89a7bb70800000000000000
-      internalID: 8914780399389383539
+      spriteID: b9d141e5cbdd60010800000000000000
+      internalID: 1154854155569077659
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Excavator_6
+      name: Wheelbarrow 2_3
       rect:
         serializedVersion: 2
-        x: 820
-        y: 25
-        width: 36
-        height: 28
+        x: 520
+        y: 945
+        width: 6
+        height: 6
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -267,8 +208,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 33516ed548a6e6e60800000000000000
-      internalID: 7957414708353832243
+      spriteID: 223dc204a8ccab980800000000000000
+      internalID: -8522274450691009758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wheelbarrow 2_4
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 899
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f513f26b13288a0800000000000000
+      internalID: -6304421869819699345
       vertices: []
       indices: 
       edges: []
@@ -287,13 +250,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Excavator_0: 3141885074528466778
-      Excavator_1: 1287797553095490769
-      Excavator_2: -6802820490426653262
-      Excavator_3: 7225508330659379956
-      Excavator_4: 5953747205301688618
-      Excavator_5: 8914780399389383539
-      Excavator_6: 7957414708353832243
+      Wheelbarrow 2_0: -2118638396662729844
+      Wheelbarrow 2_1: 4546248795103383301
+      Wheelbarrow 2_2: 1154854155569077659
+      Wheelbarrow 2_3: -8522274450691009758
+      Wheelbarrow 2_4: -6304421869819699345
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

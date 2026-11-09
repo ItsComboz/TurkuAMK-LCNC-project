@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f1620684bcf98c34ab910519d7c8ed98
+guid: a26a313b19a60d441b032c241dc5e26e
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 4918482037015577244
-    second: SideBarrier_0
+      213: -3512015384158745719
+    second: BackgroundForest_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -34,7 +34,7 @@ TextureImporter:
   cubemapConvolution: 0
   seamlessCubemap: 0
   textureFormat: 1
-  maxTextureSize: 256
+  maxTextureSize: 4096
   textureSettings:
     serializedVersion: 2
     filterMode: 0
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 50
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 256
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -87,7 +87,20 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   - serializedVersion: 4
     buildTarget: Standalone
-    maxTextureSize: 256
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -102,23 +115,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SideBarrier_0
+      name: BackgroundForest_0
       rect:
         serializedVersion: 2
-        x: 504
-        y: 72
-        width: 209
-        height: 1144
+        x: 0
+        y: 149
+        width: 2172
+        height: 400
       alignment: 9
-      pivot: {x: 0.4401913876, y: 0.0034965035}
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c92047a7a55f14440800000000000000
-      internalID: 4918482037015577244
+      spriteID: 98bc2859d90d24fc0800000000000000
+      internalID: -3512015384158745719
       vertices: []
       indices: 
       edges: []
@@ -137,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      SideBarrier_0: 4918482037015577244
+      BackgroundForest_0: -3512015384158745719
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -36,3 +36,8 @@ Asked AI to remove now unnesessary prefab slots for "North West Corner tiles" an
 # 08-11-2026
 
 - Ask Codex to add grass to the green background.
+
+
+## 09-11-2026
+
+Asked AI to generate 2D Assets to keep building assets for Map generation.
