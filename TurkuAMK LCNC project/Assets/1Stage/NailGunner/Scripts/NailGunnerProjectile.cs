@@ -23,7 +23,7 @@ public sealed class NailGunnerProjectile : MonoBehaviour
         owner = projectileOwner;
         initialized = true;
         transform.right = direction;
-        gameObject.AddComponent<ActorDepthSorting>();
+        gameObject.AddComponent<ActorDepthSorting>().SetGroundOffset(Vector2.zero);
     }
 
     private void Update()

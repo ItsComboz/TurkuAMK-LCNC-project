@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 157827527415903136}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: dc100eef43826c848bed2ccc7f3ea193, type: 3}
+  m_Sprite: {fileID: 21300000, guid: d5bb7ea20f4bdab4aa118568e2663bde, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -252,10 +252,12 @@ MonoBehaviour:
   windupDuration: 2
   attackCooldown: 3
   projectileDamage: 10
+  projectileSprite: {fileID: 21300000, guid: 3bd6f0345ab98cf41875aa9e5de59f92, type: 3}
   projectileSpeed: 4
   projectileLifetime: 8
-  projectileScale: 0.25
-  projectileHitRadius: 0.5
+  projectileScale: 0.65
+  projectileSpawnOffset: 0.55
+  projectileHitRadius: 0.1
 --- !u!114 &5377829049404148038
 MonoBehaviour:
   m_ObjectHideFlags: 0

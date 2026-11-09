@@ -12,10 +12,12 @@ public class NailGunnerAttack : MonoBehaviour
     [SerializeField, Min(0)] private int projectileDamage = 10;
 
     [Header("Projectile")]
+    [SerializeField] private Sprite projectileSprite;
     [SerializeField, Min(0.01f)] private float projectileSpeed = 2f;
     [SerializeField, Min(0.01f)] private float projectileLifetime = 8f;
-    [SerializeField, Min(0.01f)] private float projectileScale = 0.25f;
-    [SerializeField, Min(0.01f)] private float projectileHitRadius = 0.5f;
+    [SerializeField, Min(0.01f)] private float projectileScale = 0.65f;
+    [SerializeField, Min(0f)] private float projectileSpawnOffset = 0.55f;
+    [SerializeField, Min(0.01f)] private float projectileHitRadius = 0.1f;
 
     private Transform player;
     private NailGunnerMovement movement;
@@ -83,20 +85,21 @@ public class NailGunnerAttack : MonoBehaviour
 
     private void FireProjectile(Vector2 direction)
     {
-        if (spriteRenderer == null || spriteRenderer.sprite == null)
+        if (projectileSprite == null || spriteRenderer == null)
         {
-            Debug.LogError("NailGunnerAttack needs a SpriteRenderer with a sprite to create its projectile.", this);
+            Debug.LogError("Assign NailGunner's projectile sprite and visual SpriteRenderer before firing.", this);
             return;
         }
 
         GameObject projectileObject = new GameObject("NailGunner Projectile");
         projectileObject.transform.position =
-            transform.position + (Vector3)(direction * projectileScale);
+            transform.position + (Vector3)(direction * projectileSpawnOffset);
         projectileObject.transform.localScale = Vector3.one * projectileScale;
 
         SpriteRenderer projectileRenderer = projectileObject.AddComponent<SpriteRenderer>();
-        projectileRenderer.sprite = spriteRenderer.sprite;
-        projectileRenderer.color = new Color(1f, 0.65f, 0.2f);
+        projectileRenderer.sprite = projectileSprite;
+        projectileRenderer.sharedMaterial = spriteRenderer.sharedMaterial;
+        projectileRenderer.color = Color.white;
         projectileRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
         projectileRenderer.sortingOrder = spriteRenderer.sortingOrder + 1;
 
