@@ -172,28 +172,24 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: spawnBoss
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: spawnInsetTiles
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: playerSpawnHeight
-      value: 0.99
-      objectReference: {fileID: 0}
-    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: playerSpawnSpacing
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: bossSpawnInsetTiles
-      value: 1
+      propertyPath: playerSpawnOffsetFromNorthWestAreaTiles.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6150925509833667813, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_Name
       value: MapGenerationObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 8736225219036638407, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8736225219036638407, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

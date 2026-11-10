@@ -41,3 +41,14 @@ Asked AI to remove now unnesessary prefab slots for "North West Corner tiles" an
 ## 09-11-2026
 
 Asked AI to generate 2D Assets to keep building assets for Map generation.
+
+## 10-11-2026
+
+Asked AI to remove previously added Map Border feature, as it wasn't what we wanted.
+    Output: AI removed sayd feature and old border system still works that I actually want to use
+
+Asked AI to move boss spawn area to South Easy corner since it was in the midle east wall for some reason
+    Output: AI moved reserved area to be the bottom right corner as instructed
+
+Asked AI to let player spawnlocation to be adjustable relative to Player Spawn area prefabs.
+    Output: Player Spawns now at an adjustable position, but adjustement seems to be bit wonky so fine tooning can be bit iffy...
