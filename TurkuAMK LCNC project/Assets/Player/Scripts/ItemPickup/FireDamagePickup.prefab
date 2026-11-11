@@ -69,6 +69,15 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
 --- !u!212 &21230000
@@ -89,6 +98,11 @@ SpriteRenderer:
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
   m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -102,7 +116,7 @@ SpriteRenderer:
   m_ScaleInLightmap: 1
   m_ReceiveGI: 0
   m_PreserveUVs: 0
-  m_IgnoreNormalsForCharting: 0
+  m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
   m_SelectedEditorRenderState: 0
@@ -110,9 +124,10 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 100
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 6854d46d815d4ca40824701e2d2a0314, type: 3}
   m_Color: {r: 1, g: 0.25, b: 0.1, a: 1}
@@ -124,6 +139,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!114 &11430000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156,3 +172,12 @@ MonoBehaviour:
   poisonEffectDuration: 3
   poisonEffectParticles: {fileID: 0}
   pickupColor: {r: 1, g: 0.25, b: 0.1, a: 1}
+  itemDisplayName: 
+  previewProximityRadius: 2.5
+  previewSignPrefab: {fileID: 0}
+  previewSignFootprint: {x: 2.6, y: 1.3}
+  previewSignSpacing: 0.15
+  previewTitleFontSize: 3.2
+  previewTitleMinFontSize: 1.2
+  previewEffectsFontSize: 2.2
+  previewEffectsMinFontSize: 0.8

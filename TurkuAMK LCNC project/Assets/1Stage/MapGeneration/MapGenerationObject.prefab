@@ -44,13 +44,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f847f2c47171348ae664d6b696ab94, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapGenerationLogic
   mapSize: 10
   tileSpacing: 11.25
   boundaryInsetTiles: 1
   playerSpawnPoint: {fileID: 8736225219036638407}
-  playerSpawnOffsetFromNorthWestAreaTiles: {x: 0, y: 0}
+  playerSpawnOffsetFromNorthWestAreaTiles: {x: 0, y: 0.5}
   spawnSafeRadiusTiles: 1
   playerSpawnSpacing: 2
   spawnSearchStepInTiles: 0.2
@@ -58,17 +58,17 @@ MonoBehaviour:
   - {fileID: 3998684440839811598, guid: 7294d7daee1f4804aa8c41de6632ce21, type: 3}
   - {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
   northTiles:
-  - {fileID: 5882216050530287842, guid: 0c875e7dbd8e074499d6fc7f63ae840d, type: 3}
+  - {fileID: 4488233126385164049, guid: 669b513328c9cd64ab170c56d0fe4d93, type: 3}
   eastTiles:
-  - {fileID: 5882216050530287842, guid: 0c875e7dbd8e074499d6fc7f63ae840d, type: 3}
+  - {fileID: 2996483594021833730, guid: cd650145e382b4942b5a0b675b369a33, type: 3}
   southTiles:
-  - {fileID: 5882216050530287842, guid: 0c875e7dbd8e074499d6fc7f63ae840d, type: 3}
+  - {fileID: 7641745117441387998, guid: 7294d7daee1f4804aa8c41de6632ce21, type: 3}
   westTiles:
-  - {fileID: 5882216050530287842, guid: 0c875e7dbd8e074499d6fc7f63ae840d, type: 3}
+  - {fileID: 4121187223494795287, guid: d215a0853df69324185e2056cd253961, type: 3}
   northEastCornerTiles:
-  - {fileID: 5882216050530287842, guid: 0c875e7dbd8e074499d6fc7f63ae840d, type: 3}
+  - {fileID: 2937663234252218556, guid: d9222db562a8db84e861f788efde3e19, type: 3}
   southWestCornerTiles:
-  - {fileID: 5882216050530287842, guid: 0c875e7dbd8e074499d6fc7f63ae840d, type: 3}
+  - {fileID: 522686350056434948, guid: 75d989a7b5fe23040a8a8af3fc8ae04a, type: 3}
   generateForest: 1
   forestSprite: {fileID: -3512015384158745719, guid: a26a313b19a60d441b032c241dc5e26e, type: 3}
   forestHeightTiles: 1.25
@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9eb2104697ea9224ea355dd76785c3f4, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemGenerationLogic
   pedestalPrefab: {fileID: 7607948283439470124, guid: f1cc5d72858484547960e6ee4e63b34c, type: 3}
   itemPoolOverride: {fileID: 0}

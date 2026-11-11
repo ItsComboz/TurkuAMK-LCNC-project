@@ -52,3 +52,10 @@ Asked AI to move boss spawn area to South Easy corner since it was in the midle 
 
 Asked AI to let player spawnlocation to be adjustable relative to Player Spawn area prefabs.
     Output: Player Spawns now at an adjustable position, but adjustement seems to be bit wonky so fine tooning can be bit iffy...
+
+# 08-11-2026
+
+Asked AI to generate more Assets for Player Spawn area. 
+
+Asked AI to generate chain link fences for walls of the playable area
+    Output: Spent an hour to get the kind of assets I wanted.....
