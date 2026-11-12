@@ -791,6 +791,10 @@ PrefabInstance:
       propertyPath: moveSpeed
       value: 20
       objectReference: {fileID: 0}
+    - target: {fileID: 3585119870529619516, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: maxHealth
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_LocalScale.x
       value: 1

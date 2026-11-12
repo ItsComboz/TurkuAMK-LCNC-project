@@ -83,6 +83,8 @@ public sealed class SlabMihailMovement : MonoBehaviour
 
         var rigidbody = GetComponent<Rigidbody2D>();
         if (!rigidbody) return;
+        // Mihail is moved by this script and must not be displaced by player physics.
+        rigidbody.bodyType = RigidbodyType2D.Kinematic;
         rigidbody.gravityScale = 0;
         rigidbody.constraints = RigidbodyConstraints2D.FreezeRotation;
         rigidbody.collisionDetectionMode = CollisionDetectionMode2D.Continuous;

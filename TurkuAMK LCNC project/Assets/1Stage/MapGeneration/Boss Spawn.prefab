@@ -3417,6 +3417,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1032254073050694607, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+      propertyPath: m_Mass
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 2478258673516694977, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3432,6 +3436,38 @@ PrefabInstance:
     - target: {fileID: 3864808619425443590, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
       propertyPath: m_Name
       value: SlabMihail
+      objectReference: {fileID: 0}
+    - target: {fileID: 4736231202297669643, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+      propertyPath: m_Size.x
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4736231202297669643, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+      propertyPath: m_Size.y
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4736231202297669643, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.025
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305552513924705490, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+      propertyPath: acceleration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305552513924705490, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+      propertyPath: defaultLungeDistance
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305552513924705490, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+      propertyPath: defaultLungeDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305552513924705490, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+      propertyPath: defaultSlamJumpDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8305552513924705490, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
+      propertyPath: defaultSlamRecoveryDuration
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
