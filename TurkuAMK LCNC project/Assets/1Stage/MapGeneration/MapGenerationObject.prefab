@@ -55,8 +55,10 @@ MonoBehaviour:
   playerSpawnSpacing: 2
   spawnSearchStepInTiles: 0.2
   centerTiles:
-  - {fileID: 3998684440839811598, guid: 7294d7daee1f4804aa8c41de6632ce21, type: 3}
+  - {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
   - {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
+  - {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
+  - {fileID: 4248201892132435764, guid: 9c36e5e28e93e274089c9c368c557b04, type: 3}
   northTiles:
   - {fileID: 4488233126385164049, guid: 669b513328c9cd64ab170c56d0fe4d93, type: 3}
   eastTiles:
@@ -88,9 +90,9 @@ MonoBehaviour:
   northWestAreaPrefab: {fileID: 6467542487147549450, guid: ba4e3df6e6375fe49846557cf4e0d209, type: 3}
   southEastAreaPrefab: {fileID: 886721550106769134, guid: b5bb7159107bb964fba098d0ba9653eb, type: 3}
   specialTiles:
-  - {fileID: 365277882547375133, guid: d86a6acacb2c2bb4e9151b545844de40, type: 3}
+  - {fileID: 6810622937021491363, guid: 73c6577275f9a9f468a1aa1d81f40e07, type: 3}
   - {fileID: 1608274887272952705, guid: 19471aa4f9e3b394983fe11ad369f749, type: 3}
-  maximumSpecialTiles: 0
+  maximumSpecialTiles: 20
   enemyPrefabs:
   - {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
   - {fileID: 7060849532004507243, guid: 26becd7b46a5c5742b749e00881b0e6f, type: 3}
