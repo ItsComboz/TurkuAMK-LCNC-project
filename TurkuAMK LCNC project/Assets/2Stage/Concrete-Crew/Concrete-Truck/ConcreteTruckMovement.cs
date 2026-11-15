@@ -3,6 +3,9 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D), typeof(ConcreteTruckMinionSpawner))]
 public class ConcreteTruckMovement : MonoBehaviour
 {
+    private const int MinionCollisionDamage = 30;
+    private const float MinionKnockbackSpeed = 12f;
+
     private enum MovementState
     {
         Circling,
@@ -47,9 +50,13 @@ public class ConcreteTruckMovement : MonoBehaviour
     private readonly Collider2D[] targetHits = new Collider2D[16];
     private readonly System.Collections.Generic.HashSet<PlayerHealthFunctionality> damagedPlayers =
         new System.Collections.Generic.HashSet<PlayerHealthFunctionality>();
+    private readonly System.Collections.Generic.HashSet<TrowelManiacHealth> damagedMinions =
+        new System.Collections.Generic.HashSet<TrowelManiacHealth>();
 
     private Rigidbody2D body;
     private Collider2D bodyCollider;
+    private Animator visualAnimator;
+    private Transform visualTransform;
     private bool loggedMissingMinionSpawner;
     private ContactFilter2D obstacleFilter;
     private MovementState state;
@@ -62,11 +69,19 @@ public class ConcreteTruckMovement : MonoBehaviour
     private Vector2 chargeDirection;
     private Vector2 lastMovementDirection;
     private bool loggedMissingTrail;
+    private bool isMovingThisStep;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         bodyCollider = GetComponent<Collider2D>();
+        visualAnimator = GetComponentInChildren<Animator>();
+        if (visualAnimator)
+        {
+            visualTransform = visualAnimator.transform;
+            visualAnimator.SetInteger("Direction", 0);
+            visualAnimator.speed = 0;
+        }
         if (!minionSpawner)
         {
             minionSpawner = GetComponent<ConcreteTruckMinionSpawner>();
@@ -98,9 +113,14 @@ public class ConcreteTruckMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
+        isMovingThisStep = false;
         if (!target || !target.gameObject.activeInHierarchy)
         {
             body.linearVelocity = Vector2.zero;
+            if (visualAnimator)
+            {
+                visualAnimator.speed = 0;
+            }
             return;
         }
 
@@ -134,17 +154,36 @@ public class ConcreteTruckMovement : MonoBehaviour
                 break;
 
             case MovementState.Charging:
+            {
                 chargeTimeRemaining -= Time.fixedDeltaTime;
-                chargeDistanceRemaining -= MoveWithObstacleAvoidance(
+                float movedDistance = MoveWithObstacleAvoidance(
                     chargeDirection,
                     chargeSpeed * Time.fixedDeltaTime,
                     chargeDirection);
-                DamagePlayersInContact();
+                chargeDistanceRemaining -= movedDistance;
+                if (movedDistance > .001f)
+                {
+                    DamagePlayersInContact();
+                }
                 if (chargeDistanceRemaining <= 0 || chargeTimeRemaining <= 0)
                 {
                     BeginCircling();
                 }
                 break;
+            }
+        }
+
+        if (visualAnimator)
+        {
+            visualAnimator.speed = isMovingThisStep ? 1 : 0;
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (visualTransform)
+        {
+            visualTransform.rotation = Quaternion.identity;
         }
     }
 
@@ -195,6 +234,7 @@ public class ConcreteTruckMovement : MonoBehaviour
         chargeDistanceRemaining = chargeDistance;
         chargeTimeRemaining = maximumChargeDuration;
         damagedPlayers.Clear();
+        damagedMinions.Clear();
     }
 
     private void MoveAroundTarget()
@@ -224,23 +264,48 @@ public class ConcreteTruckMovement : MonoBehaviour
         desiredDirection.Normalize();
         float bestDistance = GetClearDistance(desiredDirection, distance);
         Vector2 bestDirection = desiredDirection;
+        float bestProgress = bestDistance * (1f + Mathf.Max(0, Vector2.Dot(desiredDirection, bestDirection)));
         if (bestDistance < distance)
         {
             Vector2 tangent = preferredTangent.sqrMagnitude > .0001f
                 ? preferredTangent.normalized
                 : new Vector2(-desiredDirection.y, desiredDirection.x);
-            Vector2 alternate = -tangent;
-            float tangentDistance = GetClearDistance(tangent, distance);
-            float alternateDistance = GetClearDistance(alternate, distance);
-            if (tangentDistance > bestDistance)
+            if (Mathf.Abs(Vector2.Dot(tangent, desiredDirection)) < .99f)
             {
-                bestDistance = tangentDistance;
-                bestDirection = tangent;
+                ConsiderMovementDirection(
+                    tangent,
+                    desiredDirection,
+                    distance,
+                    ref bestDistance,
+                    ref bestDirection,
+                    ref bestProgress);
+                ConsiderMovementDirection(
+                    -tangent,
+                    desiredDirection,
+                    distance,
+                    ref bestDistance,
+                    ref bestDirection,
+                    ref bestProgress);
             }
-            if (alternateDistance > bestDistance)
+
+            for (int angle = 30; angle <= 150; angle += 30)
             {
-                bestDistance = alternateDistance;
-                bestDirection = alternate;
+                Vector2 positiveDirection = RotateDirection(desiredDirection, angle);
+                Vector2 negativeDirection = RotateDirection(desiredDirection, -angle);
+                ConsiderMovementDirection(
+                    positiveDirection,
+                    desiredDirection,
+                    distance,
+                    ref bestDistance,
+                    ref bestDirection,
+                    ref bestProgress);
+                ConsiderMovementDirection(
+                    negativeDirection,
+                    desiredDirection,
+                    distance,
+                    ref bestDistance,
+                    ref bestDirection,
+                    ref bestProgress);
             }
         }
 
@@ -252,10 +317,52 @@ public class ConcreteTruckMovement : MonoBehaviour
         Vector2 movement = bestDirection * bestDistance;
         Vector2 newPosition = body.position + movement;
         body.MovePosition(newPosition);
+        isMovingThisStep = true;
         lastMovementDirection = bestDirection;
+        if (visualAnimator)
+        {
+            visualAnimator.SetInteger("Direction", GetVisualDirection(bestDirection));
+        }
         RotateToward(bestDirection);
         LeaveConcreteTrail(newPosition, bestDirection, bestDistance);
         return bestDistance;
+    }
+
+    private static int GetVisualDirection(Vector2 direction)
+    {
+        int directionIndex = Mathf.RoundToInt(
+            Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg / 45f);
+        return (directionIndex % 8 + 8) % 8;
+    }
+
+    private void ConsiderMovementDirection(
+        Vector2 direction,
+        Vector2 desiredDirection,
+        float distance,
+        ref float bestDistance,
+        ref Vector2 bestDirection,
+        ref float bestProgress)
+    {
+        float clearDistance = GetClearDistance(direction, distance);
+        float progress = clearDistance * (1f + Mathf.Max(0, Vector2.Dot(desiredDirection, direction)));
+        if (progress <= bestProgress)
+        {
+            return;
+        }
+
+        bestDistance = clearDistance;
+        bestDirection = direction;
+        bestProgress = progress;
+    }
+
+    private static Vector2 RotateDirection(Vector2 direction, float angle)
+    {
+        float radians = angle * Mathf.Deg2Rad;
+        float sine = Mathf.Sin(radians);
+        float cosine = Mathf.Cos(radians);
+        return new Vector2(
+            direction.x * cosine - direction.y * sine,
+            direction.x * sine + direction.y * cosine);
     }
 
     private void RotateToward(Vector2 direction)
@@ -342,7 +449,7 @@ public class ConcreteTruckMovement : MonoBehaviour
                 continue;
             }
 
-            if (minionSpawner && minionSpawner.CrushSpawnedMinion(hitCollider))
+            if (minionSpawner && DamageSpawnedMinion(hitCollider))
             {
                 continue;
             }
@@ -363,25 +470,55 @@ public class ConcreteTruckMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        CrushMinion(collision.collider);
+        DamageMinion(collision.collider);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        CrushMinion(other);
+        DamageMinion(other);
     }
 
-    private void CrushMinion(Collider2D other)
+    private void DamageMinion(Collider2D other)
     {
         if (DestroyDefenderWall(other))
         {
             return;
         }
 
-        if (minionSpawner)
+        if (isMovingThisStep)
         {
-            minionSpawner.CrushSpawnedMinion(other);
+            DamageSpawnedMinion(other);
         }
+    }
+
+    private bool DamageSpawnedMinion(Collider2D other)
+    {
+        if (!minionSpawner || !minionSpawner.IsSpawnedMinion(other))
+        {
+            return false;
+        }
+
+        TrowelManiacHealth health = other.GetComponentInParent<TrowelManiacHealth>();
+        if (!health)
+        {
+            return minionSpawner.DamageSpawnedMinion(
+                other,
+                MinionCollisionDamage,
+                body.position,
+                MinionKnockbackSpeed);
+        }
+
+        if (!damagedMinions.Add(health))
+        {
+            return true;
+        }
+
+        minionSpawner.DamageSpawnedMinion(
+            other,
+            MinionCollisionDamage,
+            body.position,
+            MinionKnockbackSpeed);
+        return true;
     }
 
     private static bool DestroyDefenderWall(Collider2D other)

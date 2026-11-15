@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 200100}
   - component: {fileID: 200200}
   - component: {fileID: 200300}
+  - component: {fileID: 200500}
   m_Layer: 0
   m_Name: ConcreteMortarFragment
   m_TagString: Untagged
@@ -56,7 +57,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 2a767488c92045ecab53f14d2eb1794f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -64,7 +65,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!114 &200300
 MonoBehaviour:
@@ -90,6 +91,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44a395a6b0d64c4fa3b2013e446ae0f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  color: {r: 0.3, g: 0.24, b: 0.18, a: 1}
+  color: {r: 1, g: 1, b: 1, a: 1}
   size: 0.2
   sortingOrder: 5
+--- !u!95 &200500
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 200000}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a89322be4f3e4beaa780744ccb858539, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

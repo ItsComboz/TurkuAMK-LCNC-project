@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5666033292874313382}
   - component: {fileID: 3555402124306635538}
   - component: {fileID: 2486251341250616721}
+  - component: {fileID: 1031303582350562838}
   - component: {fileID: -2435892895785025799}
   m_Layer: 0
   m_Name: Concrete-Mixer
@@ -143,8 +144,35 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1031303582350562838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2160094010559049511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d651dd903bc740b4da1be046a2894281, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrowelManiacHealth
+  maxHealth: 100
+  knockbackOnHit: 1
+  damageFlashDuration: 0.12
+  damageFlashColor: {r: 1, g: 0.35, b: 0.25, a: 1}
+  corpseHoldDuration: 0.15
+  corpseFadeDuration: 0.5
 --- !u!114 &-2435892895785025799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,6 +215,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4017694560411473355}
   - component: {fileID: 3380948945476391977}
+  - component: {fileID: 3380948945476391978}
   m_Layer: 0
   m_Name: Triangle
   m_TagString: Untagged
@@ -258,7 +287,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7482667652216324306, guid: 75f5f34dc1b5347e0b8351032682f224, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e6be6e4c866a4051b9d6bf597c23db10, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -269,3 +298,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &3380948945476391978
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5533932273751426932}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 89c1d09f7c224a13a2dcd343fd06742a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

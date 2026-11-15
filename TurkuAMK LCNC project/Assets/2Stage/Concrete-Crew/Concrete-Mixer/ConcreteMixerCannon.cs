@@ -32,13 +32,58 @@ public sealed class ConcreteMixerCannon : MonoBehaviour
 
     private float nextTargetRefresh;
     private float nextFireTime;
+    private float knockbackTimeRemaining;
+    private Rigidbody2D body;
+    private RigidbodyConstraints2D constraintsBeforeKnockback;
+    private bool knockbackActive;
     private bool loggedMissingShell;
     private bool loggedMissingFragment;
+
+    private void Awake()
+    {
+        body = GetComponent<Rigidbody2D>();
+    }
 
     private void Start()
     {
         nextFireTime = Time.time + initialFireDelay;
         RefreshTarget();
+    }
+
+    private void FixedUpdate()
+    {
+        if (!knockbackActive)
+        {
+            return;
+        }
+
+        knockbackTimeRemaining = Mathf.Max(0, knockbackTimeRemaining - Time.fixedDeltaTime);
+        if (knockbackTimeRemaining > 0)
+        {
+            return;
+        }
+
+        body.linearVelocity = Vector2.zero;
+        body.constraints = constraintsBeforeKnockback;
+        knockbackActive = false;
+    }
+
+    public void Knockback(Vector2 direction, float speed)
+    {
+        if (!body || body.bodyType != RigidbodyType2D.Dynamic || direction.sqrMagnitude < .0001f)
+        {
+            return;
+        }
+
+        if (!knockbackActive)
+        {
+            constraintsBeforeKnockback = body.constraints;
+        }
+
+        body.constraints = constraintsBeforeKnockback & ~RigidbodyConstraints2D.FreezePosition;
+        body.linearVelocity = direction.normalized * Mathf.Max(0, speed);
+        knockbackTimeRemaining = .2f;
+        knockbackActive = true;
     }
 
     private void Update()

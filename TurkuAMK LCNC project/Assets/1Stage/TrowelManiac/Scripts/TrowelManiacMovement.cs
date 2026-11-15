@@ -33,6 +33,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     public Camera DirectionCamera => directionCamera;
     public Vector2 BodyCenter => bodyCollider ? bodyCollider.bounds.center : body.position;
     public Vector2 TargetCenter => target ? GetColliderCenter(target) : body.position;
+    public float DefaultKnockbackSpeed => knockbackSpeed;
 
     private Rigidbody2D body;
     private CapsuleCollider2D bodyCollider;
@@ -40,6 +41,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     private Vector2 lastPosition, knockbackDirection;
     private float knockbackTimer, nextTargetRefresh;
     private float lastMovingTime = float.NegativeInfinity;
+    private float activeKnockbackSpeed;
 
     private void Awake()
     {
@@ -101,7 +103,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
         {
             IsMoving = false;
             float strength = IsDead ? Mathf.SmoothStep(0, 1, knockbackTimer / Mathf.Max(.01f, knockbackDuration)) : 1;
-            Vector2 knockbackStep = knockbackDirection * knockbackSpeed * strength * Time.fixedDeltaTime;
+            Vector2 knockbackStep = knockbackDirection * activeKnockbackSpeed * strength * Time.fixedDeltaTime;
             body.linearVelocity = ConcreteDefenderWallAvoidance.GetSafeDisplacement(body, knockbackStep)
                 / Time.fixedDeltaTime;
             knockbackTimer = Mathf.Max(0, knockbackTimer - Time.fixedDeltaTime);
@@ -167,13 +169,24 @@ public sealed class TrowelManiacMovement : MonoBehaviour
 
     public void Knockback(Vector2 direction)
     {
+        Knockback(direction, knockbackSpeed);
+    }
+
+    public void Knockback(Vector2 direction, float speed)
+    {
         if (IsDead || direction.sqrMagnitude < .0001f) return;
         if (attack) attack.CancelAttack();
         knockbackDirection = direction.normalized;
+        activeKnockbackSpeed = Mathf.Max(0, speed);
         knockbackTimer = knockbackDuration;
     }
 
     public void BeginDeath(Vector2 direction, bool applyKnockback)
+    {
+        BeginDeath(direction, applyKnockback, knockbackSpeed);
+    }
+
+    public void BeginDeath(Vector2 direction, bool applyKnockback, float speed)
     {
         if (IsDead) return;
         IsDead = true;
@@ -183,7 +196,8 @@ public sealed class TrowelManiacMovement : MonoBehaviour
         body.linearVelocity = Vector2.zero;
         knockbackTimer = applyKnockback && direction.sqrMagnitude > .0001f ? knockbackDuration : 0;
         knockbackDirection = direction.normalized;
-        if (knockbackTimer > 0) body.linearVelocity = knockbackDirection * knockbackSpeed;
+        activeKnockbackSpeed = Mathf.Max(0, speed);
+        if (knockbackTimer > 0) body.linearVelocity = knockbackDirection * activeKnockbackSpeed;
     }
 
     private void OnDisable()

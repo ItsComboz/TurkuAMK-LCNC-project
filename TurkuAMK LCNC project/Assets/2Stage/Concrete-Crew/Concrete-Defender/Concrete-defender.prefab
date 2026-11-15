@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3989035268911752978}
   - component: {fileID: 3989035268911752979}
   - component: {fileID: 3989035268911752980}
+  - component: {fileID: -3383527570097036551}
   m_Layer: 0
   m_Name: Concrete-defender
   m_TagString: Untagged
@@ -111,9 +112,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   mixer: {fileID: 0}
-  defenseRadius: 5
-  guardDistance: 1.5
-  mixerClearance: 0.05
+  defenseRadius: 11
+  guardDistance: 5
+  mixerClearance: 0.8
+  wallClearance: 0.5
   moveSpeed: 3
   targetRefreshInterval: 0.25
   wallSegmentPrefab: {fileID: 0}
@@ -127,6 +129,24 @@ MonoBehaviour:
   attackDamage: 15
   attackCooldown: 1
   attackOffset: 0.35
+--- !u!114 &-3383527570097036551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3020643609534945555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d651dd903bc740b4da1be046a2894281, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TrowelManiacHealth
+  maxHealth: 100
+  knockbackOnHit: 1
+  damageFlashDuration: 0.12
+  damageFlashColor: {r: 1, g: 0.35, b: 0.25, a: 1}
+  corpseHoldDuration: 0.15
+  corpseFadeDuration: 0.5
 --- !u!1 &6145177857826795886
 GameObject:
   m_ObjectHideFlags: 0
@@ -137,6 +157,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1085751537675516788}
   - component: {fileID: 5247577303405309044}
+  - component: {fileID: 5247577303405309045}
   m_Layer: 0
   m_Name: Circle
   m_TagString: Untagged
@@ -208,7 +229,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1c9cae01d7b84f0aae2e7dcd8d73a244, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -219,3 +240,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &5247577303405309045
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6145177857826795886}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 050f2ed69c23439a85f652d1ef6af7f6, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

@@ -10,10 +10,11 @@ public sealed class ConcreteTruckMinionSpawner : MonoBehaviour
     [SerializeField] private GameObject concreteDefenderPrefab;
     [SerializeField, Min(.1f)] private float spawnRadius = 7f;
     [SerializeField, Range(0, 89)] private float spawnAngleVariation = 60f;
-    [SerializeField, Min(0)] private float defenderMixerClearance = .5f;
+    [SerializeField, Min(0)] private float defenderMixerClearance = 1f;
 
     private readonly GameObject[] minionSlots = new GameObject[MinionSlotCount];
     private bool loggedMissingPrefab;
+    private bool loggedMissingMinionHealth;
 
     public int ActiveMinionCount
     {
@@ -49,7 +50,7 @@ public sealed class ConcreteTruckMinionSpawner : MonoBehaviour
             if (!loggedMissingPrefab)
             {
                 Debug.LogError(
-                    "Assign Concrete Mixer, Concrete Defender, and Shovel Guy prefabs to ConcreteTruckMinionSpawner.",
+                    "Assign Concrete Mixer, Concrete Defender, and Trowel Maniac prefabs to ConcreteTruckMinionSpawner.",
                     this);
                 loggedMissingPrefab = true;
             }
@@ -205,7 +206,11 @@ public sealed class ConcreteTruckMinionSpawner : MonoBehaviour
         return false;
     }
 
-    public bool CrushSpawnedMinion(Collider2D other)
+    public bool DamageSpawnedMinion(
+        Collider2D other,
+        int damage,
+        Vector2 hitOrigin,
+        float knockbackSpeed)
     {
         if (!other)
         {
@@ -220,8 +225,51 @@ public sealed class ConcreteTruckMinionSpawner : MonoBehaviour
                 continue;
             }
 
-            minionSlots[i] = null;
-            Destroy(minion);
+            TrowelManiacHealth health = minion.GetComponent<TrowelManiacHealth>();
+            if (!health)
+            {
+                if (!loggedMissingMinionHealth)
+                {
+                    Debug.LogError(
+                        "A spawned minion is missing TrowelManiacHealth; truck contact cannot damage it.",
+                        minion);
+                    loggedMissingMinionHealth = true;
+                }
+                return true;
+            }
+
+            bool wasAlive = health.IsAlive;
+            if (wasAlive)
+            {
+                health.TakeDamage(damage, hitOrigin, knockbackSpeed);
+            }
+
+            ConcreteDefenderMovement defender = minion.GetComponent<ConcreteDefenderMovement>();
+            ConcreteMixerCannon mixer = minion.GetComponent<ConcreteMixerCannon>();
+            if (health.IsAlive)
+            {
+                Vector2 knockbackDirection = (Vector2)minion.transform.position - hitOrigin;
+                if (defender)
+                {
+                    defender.Knockback(knockbackDirection, knockbackSpeed);
+                }
+                if (mixer)
+                {
+                    mixer.Knockback(knockbackDirection, knockbackSpeed);
+                }
+            }
+            else if (wasAlive)
+            {
+                if (defender)
+                {
+                    defender.enabled = false;
+                }
+                if (mixer)
+                {
+                    mixer.enabled = false;
+                }
+            }
+
             return true;
         }
 

@@ -6,9 +6,10 @@ public sealed class ConcreteDefenderMovement : MonoBehaviour
 {
     [Header("Mixer defense")]
     [SerializeField] private Transform mixer;
-    [SerializeField, Min(.1f)] private float defenseRadius = 5f;
-    [SerializeField, Min(0)] private float guardDistance = 1.5f;
-    [SerializeField, Min(0)] private float mixerClearance = .05f;
+    [SerializeField, Min(.1f)] private float defenseRadius = 11f;
+    [SerializeField, Min(0)] private float guardDistance = 5f;
+    [SerializeField, Min(0)] private float mixerClearance = .8f;
+    [SerializeField, Min(0)] private float wallClearance = .5f;
     [SerializeField, Min(.05f)] private float moveSpeed = 3f;
     [SerializeField, Min(.05f)] private float targetRefreshInterval = .25f;
 
@@ -18,13 +19,13 @@ public sealed class ConcreteDefenderMovement : MonoBehaviour
     [SerializeField, Min(.1f)] private float wallRadius = 2.5f;
     [SerializeField, Min(.1f)] private float wallSegmentLength = 1.8f;
     [SerializeField, Min(.1f)] private float wallThickness = .35f;
-    [SerializeField, Min(0)] private float wallBuildInterval = .75f;
+    [SerializeField, Min(0)] private float wallBuildInterval = 5f;
     [SerializeField] private Color wallColor = new Color(.42f, .4f, .36f, 1f);
 
     [Header("Melee")]
     [SerializeField, Min(.1f)] private float attackRange = 1.2f;
     [SerializeField, Min(0)] private int attackDamage = 15;
-    [SerializeField, Min(.05f)] private float attackCooldown = 1f;
+    [SerializeField, Min(.05f)] private float attackCooldown = 2f;
     [SerializeField, Min(0)] private float attackOffset = .35f;
 
     private readonly Collider2D[] attackHits = new Collider2D[32];
@@ -35,9 +36,12 @@ public sealed class ConcreteDefenderMovement : MonoBehaviour
     private Rigidbody2D body;
     private float nextTargetRefresh;
     private float nextWallBuildTime;
+    private float knockbackTimeRemaining;
+    private float knockbackSpeed;
     private int nextWallIndex;
     private Vector2 guardDirection = Vector2.right;
     private Vector2 attackDirection = Vector2.right;
+    private Vector2 knockbackDirection;
     private bool loggedMissingMixer;
 
     private void Awake()
@@ -86,6 +90,13 @@ public sealed class ConcreteDefenderMovement : MonoBehaviour
             return;
         }
 
+        if (knockbackTimeRemaining > 0)
+        {
+            knockbackTimeRemaining = Mathf.Max(0, knockbackTimeRemaining - Time.fixedDeltaTime);
+            MoveToward(body.position + knockbackDirection * knockbackSpeed * Time.fixedDeltaTime);
+            return;
+        }
+
         Vector2 mixerPosition = mixer.position;
         Vector2 playerPosition;
         if (TryFindNearbyPlayer(mixerPosition, out playerPosition))
@@ -113,6 +124,18 @@ public sealed class ConcreteDefenderMovement : MonoBehaviour
         }
 
         MoveToward(mixerPosition + guardDirection * guardDistance);
+    }
+
+    public void Knockback(Vector2 direction, float speed)
+    {
+        if (direction.sqrMagnitude < .0001f)
+        {
+            return;
+        }
+
+        knockbackDirection = direction.normalized;
+        knockbackSpeed = Mathf.Max(0, speed);
+        knockbackTimeRemaining = .2f;
     }
 
     private void FindMixer()
@@ -165,13 +188,19 @@ public sealed class ConcreteDefenderMovement : MonoBehaviour
         float distance = difference.magnitude;
         if (distance <= .05f)
         {
-            Vector2 finalStep = ConcreteDefenderWallAvoidance.GetSafeDisplacement(body, difference);
+            Vector2 finalStep = ConcreteDefenderWallAvoidance.GetSafeDisplacement(
+                body,
+                difference,
+                wallClearance);
             body.MovePosition(body.position + finalStep);
             return;
         }
 
         Vector2 desiredStep = difference / distance * Mathf.Min(moveSpeed * Time.fixedDeltaTime, distance);
-        Vector2 safeStep = ConcreteDefenderWallAvoidance.GetSafeDisplacement(body, desiredStep);
+        Vector2 safeStep = ConcreteDefenderWallAvoidance.GetSafeDisplacement(
+            body,
+            desiredStep,
+            wallClearance);
         body.MovePosition(body.position + safeStep);
     }
 
