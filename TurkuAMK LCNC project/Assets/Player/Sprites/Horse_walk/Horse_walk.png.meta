@@ -1,0 +1,592 @@
+fileFormatVersion: 2
+guid: d112655de6b8e134f88aaf65e748fa95
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6107512360443038297
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_0
+  - first:
+      213: 8631564957868618611
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_1
+  - first:
+      213: -3037870077018111051
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_2
+  - first:
+      213: 7833628090580384624
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_3
+  - first:
+      213: 1950044154124103431
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_4
+  - first:
+      213: -6801778783212658379
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_5
+  - first:
+      213: -5009542922626766854
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_6
+  - first:
+      213: -1015099166331392962
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_7
+  - first:
+      213: -7704704345679894781
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_8
+  - first:
+      213: -6572811036565705834
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_9
+  - first:
+      213: -8066748658586972591
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_10
+  - first:
+      213: -853728526266382774
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_11
+  - first:
+      213: -6522729512558748948
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_12
+  - first:
+      213: -222223015695581050
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_13
+  - first:
+      213: 4842278828172235642
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_14
+  - first:
+      213: 1571138310253745507
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_15
+  - first:
+      213: -3742287127061974040
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_16
+  - first:
+      213: -9173864818746064763
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_17
+  - first:
+      213: 3219311598423898273
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_18
+  - first:
+      213: 482603498112916184
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_19
+  - first:
+      213: -8346442555262552815
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_20
+  - first:
+      213: -1470620655420161925
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_21
+  - first:
+      213: 8586235800138710535
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_22
+  - first:
+      213: 6629370548711977511
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_23
+  - first:
+      213: 3632100670778905093
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_24
+  - first:
+      213: 1147311436079341064
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_25
+  - first:
+      213: -6985666290358000717
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_26
+  - first:
+      213: -7085595793354888620
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_27
+  - first:
+      213: -8495528427226714191
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_28
+  - first:
+      213: 10130597934149124
+    second: ChatGPT Image Nov 15, 2026, 09_08_15 PM_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Horse_walk_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 941
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 361a1699589922541a00f7833301bbf3
+      internalID: -1877545012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_1
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 941
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de8e1b4f724a8b54693430b17321035b
+      internalID: 1791388791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_2
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 941
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 892ea5be48a39ce4ca31ce063395bb82
+      internalID: 853796371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_3
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 941
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f2ab29b831a44d41b532877a69f8d1c
+      internalID: 1092073363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 628
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94e0ca744353c9242b4bdec541579537
+      internalID: -1140407897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_5
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 628
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c56402af6a22b74aa12c492d83d9671
+      internalID: -1456867327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_6
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 628
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff2ef06bb98055d4e89cfe338f32124d
+      internalID: 938955382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_7
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 628
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 512e825b4634be942abffd983d6a4134
+      internalID: 760027492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 315
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 939e6d2a6c868004d8a4243bb9eeb4b6
+      internalID: 187388761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_9
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 315
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1182b0657ee2fbb4f966e50c8755e5a7
+      internalID: -291187471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_10
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 315
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dc0a8968e831264f800432439ab6f61
+      internalID: -483681217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_11
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 315
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d2ed5038b83f404abf9de0d82eb9823
+      internalID: -989493887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6fb598a2cd7cca46828b177bd518776
+      internalID: 1155017909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_13
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 2
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bbbe82ee3a45fa4a88f7d6205cd4b13
+      internalID: -1635855527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_14
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 2
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 139452e96f70c024b8cdba74c3a584d3
+      internalID: -1462376824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walk_15
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 2
+        width: 313
+        height: 313
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72d107bfacb2fe24c8b2ea8363ef0de4
+      internalID: 1293087371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 641401a78a8029b458cd0ecf7bb8a7dc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":4.0},"gridSpriteSize":{"x":313.0,"y":313.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Horse_walk_0: -1877545012
+      Horse_walk_1: 1791388791
+      Horse_walk_10: -483681217
+      Horse_walk_11: -989493887
+      Horse_walk_12: 1155017909
+      Horse_walk_13: -1635855527
+      Horse_walk_14: -1462376824
+      Horse_walk_15: 1293087371
+      Horse_walk_2: 853796371
+      Horse_walk_3: 1092073363
+      Horse_walk_4: -1140407897
+      Horse_walk_5: -1456867327
+      Horse_walk_6: 938955382
+      Horse_walk_7: 760027492
+      Horse_walk_8: 187388761
+      Horse_walk_9: -291187471
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,226 @@
+[
+  {
+    "direction": "Down",
+    "frame": 0,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkDown_00.png"
+  },
+  {
+    "direction": "Down",
+    "frame": 1,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkDown_01.png"
+  },
+  {
+    "direction": "Down",
+    "frame": 2,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkDown_02.png"
+  },
+  {
+    "direction": "Down",
+    "frame": 3,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkDown_03.png"
+  },
+  {
+    "direction": "Down",
+    "frame": 4,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkDown_04.png"
+  },
+  {
+    "direction": "Down",
+    "frame": 5,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkDown_05.png"
+  },
+  {
+    "direction": "Down",
+    "frame": 6,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkDown_06.png"
+  },
+  {
+    "direction": "Down",
+    "frame": 7,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkDown_07.png"
+  },
+  {
+    "direction": "Up",
+    "frame": 0,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkUp_00.png"
+  },
+  {
+    "direction": "Up",
+    "frame": 1,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkUp_01.png"
+  },
+  {
+    "direction": "Up",
+    "frame": 2,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkUp_02.png"
+  },
+  {
+    "direction": "Up",
+    "frame": 3,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkUp_03.png"
+  },
+  {
+    "direction": "Up",
+    "frame": 4,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkUp_04.png"
+  },
+  {
+    "direction": "Up",
+    "frame": 5,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkUp_05.png"
+  },
+  {
+    "direction": "Up",
+    "frame": 6,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkUp_06.png"
+  },
+  {
+    "direction": "Up",
+    "frame": 7,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkUp_07.png"
+  },
+  {
+    "direction": "Left",
+    "frame": 0,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkLeft_00.png"
+  },
+  {
+    "direction": "Left",
+    "frame": 1,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkLeft_01.png"
+  },
+  {
+    "direction": "Left",
+    "frame": 2,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkLeft_02.png"
+  },
+  {
+    "direction": "Left",
+    "frame": 3,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkLeft_03.png"
+  },
+  {
+    "direction": "Left",
+    "frame": 4,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkLeft_04.png"
+  },
+  {
+    "direction": "Left",
+    "frame": 5,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkLeft_05.png"
+  },
+  {
+    "direction": "Left",
+    "frame": 6,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkLeft_06.png"
+  },
+  {
+    "direction": "Left",
+    "frame": 7,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkLeft_07.png"
+  },
+  {
+    "direction": "Right",
+    "frame": 0,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkRight_00.png"
+  },
+  {
+    "direction": "Right",
+    "frame": 1,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkRight_01.png"
+  },
+  {
+    "direction": "Right",
+    "frame": 2,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkRight_02.png"
+  },
+  {
+    "direction": "Right",
+    "frame": 3,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkRight_03.png"
+  },
+  {
+    "direction": "Right",
+    "frame": 4,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkRight_04.png"
+  },
+  {
+    "direction": "Right",
+    "frame": 5,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkRight_05.png"
+  },
+  {
+    "direction": "Right",
+    "frame": 6,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkRight_06.png"
+  },
+  {
+    "direction": "Right",
+    "frame": 7,
+    "width": 128,
+    "height": 128,
+    "file": "Horse_WalkRight_07.png"
+  }
+]

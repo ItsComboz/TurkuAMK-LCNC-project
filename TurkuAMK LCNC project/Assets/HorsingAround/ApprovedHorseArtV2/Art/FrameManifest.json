@@ -1,0 +1,205 @@
+{
+  "source": "Approved composite: generated_image:511 top half + generated_image:512 bottom half, same combination approved by user",
+  "directions": [
+    "Down",
+    "Up",
+    "Left",
+    "Right"
+  ],
+  "walk_frames_per_direction": 4,
+  "idle_frame_index": 3,
+  "frames": [
+    {
+      "file": "Horse_Down_00.png",
+      "source_box": [
+        64,
+        37,
+        258,
+        286
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Down_01.png",
+      "source_box": [
+        381,
+        37,
+        577,
+        287
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Down_02.png",
+      "source_box": [
+        690,
+        37,
+        885,
+        286
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Down_03.png",
+      "source_box": [
+        1004,
+        37,
+        1197,
+        286
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "idle"
+    },
+    {
+      "file": "Horse_Up_00.png",
+      "source_box": [
+        64,
+        341,
+        245,
+        596
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Up_01.png",
+      "source_box": [
+        376,
+        341,
+        559,
+        596
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Up_02.png",
+      "source_box": [
+        689,
+        341,
+        871,
+        596
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Up_03.png",
+      "source_box": [
+        1005,
+        341,
+        1189,
+        596
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "idle"
+    },
+    {
+      "file": "Horse_Left_00.png",
+      "source_box": [
+        56,
+        635,
+        249,
+        884
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Left_01.png",
+      "source_box": [
+        372,
+        635,
+        566,
+        883
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Left_02.png",
+      "source_box": [
+        684,
+        635,
+        882,
+        885
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Left_03.png",
+      "source_box": [
+        997,
+        635,
+        1181,
+        885
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "idle"
+    },
+    {
+      "file": "Horse_Right_00.png",
+      "source_box": [
+        58,
+        928,
+        251,
+        1184
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Right_01.png",
+      "source_box": [
+        377,
+        929,
+        567,
+        1182
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Right_02.png",
+      "source_box": [
+        681,
+        929,
+        884,
+        1186
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "walk"
+    },
+    {
+      "file": "Horse_Right_03.png",
+      "source_box": [
+        1009,
+        930,
+        1201,
+        1187
+      ],
+      "pixels": 256,
+      "visible_height": 224,
+      "purpose": "idle"
+    }
+  ]
+}

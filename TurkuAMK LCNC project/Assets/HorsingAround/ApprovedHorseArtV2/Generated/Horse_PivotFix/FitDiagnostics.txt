@@ -1,0 +1,1 @@
+Old height=0.804688, old bottom=0.078125, PPU=278.369, pivot=0.058462, padding(bottom/top)=22/0, measurement=source alpha

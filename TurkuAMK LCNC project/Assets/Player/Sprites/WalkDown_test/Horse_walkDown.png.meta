@@ -1,0 +1,516 @@
+fileFormatVersion: 2
+guid: df965fc3d266b744caaa083fd7c18581
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6176911707422380134
+    second: Horse_walkDown_0
+  - first:
+      213: -3894418066367932848
+    second: Horse_walkDown_1
+  - first:
+      213: -369727004321005520
+    second: Horse_walkDown_2
+  - first:
+      213: 2314196446233578787
+    second: Horse_walkDown_3
+  - first:
+      213: 620226100767821548
+    second: Horse_walkDown_4
+  - first:
+      213: -7500618265197563848
+    second: Horse_walkDown_5
+  - first:
+      213: -6017132970785938851
+    second: Horse_walkDown_6
+  - first:
+      213: 2247044563331437960
+    second: Horse_walkDown_7
+  - first:
+      213: 242882983963583354
+    second: Horse_walkDown_8
+  - first:
+      213: 1022567807625685146
+    second: Horse_walkDown_9
+  - first:
+      213: 868385863890061267
+    second: Horse_walkDown_10
+  - first:
+      213: 1530385316220776696
+    second: Horse_walkDown_11
+  - first:
+      213: 3139522647774136662
+    second: Horse_walkDown_12
+  - first:
+      213: -3623965847441001611
+    second: Horse_walkDown_13
+  - first:
+      213: -7222551973600236064
+    second: Horse_walkDown_14
+  - first:
+      213: -1806050515357761669
+    second: Horse_walkDown_15
+  - first:
+      213: 6272906954126822254
+    second: Horse_walkDown_16
+  - first:
+      213: -2634914013079026563
+    second: Horse_walkDown_17
+  - first:
+      213: 6184323358794805569
+    second: Horse_walkDown_18
+  - first:
+      213: 2931694962851603050
+    second: Horse_walkDown_19
+  - first:
+      213: -1973036795218421276
+    second: Horse_walkDown_20
+  - first:
+      213: -8125873274887794830
+    second: Horse_walkDown_21
+  - first:
+      213: -5777377285430383316
+    second: Horse_walkDown_22
+  - first:
+      213: -2550731106665061
+    second: Horse_walkDown_23
+  - first:
+      213: 1979413843306568649
+    second: Horse_walkDown_24
+  - first:
+      213: -766458319132909784
+    second: Horse_walkDown_25
+  - first:
+      213: -7098303583931902162
+    second: Horse_walkDown_26
+  - first:
+      213: 2617922340960652015
+    second: Horse_walkDown_27
+  - first:
+      213: -4200314062631166260
+    second: Horse_walkDown_28
+  - first:
+      213: -559215321643923335
+    second: Horse_walkDown_29
+  - first:
+      213: 8522996728131400660
+    second: Horse_walkDown_30
+  - first:
+      213: -7320734068418634004
+    second: Horse_walkDown_31
+  - first:
+      213: 743188547484843974
+    second: Horse_walkDown_32
+  - first:
+      213: 4715481995733315786
+    second: Horse_walkDown_33
+  - first:
+      213: 1506392691366045706
+    second: Horse_walkDown_34
+  - first:
+      213: -6563728428893220002
+    second: Horse_walkDown_35
+  - first:
+      213: 2145439908355832383
+    second: Horse_walkDown_36
+  - first:
+      213: 3795366502250691184
+    second: Horse_walkDown_37
+  - first:
+      213: 5065635196451493698
+    second: Horse_walkDown_38
+  - first:
+      213: -6799556810369260468
+    second: Horse_walkDown_39
+  - first:
+      213: -2838616793653690520
+    second: Horse_walkDown_40
+  - first:
+      213: 5963407817326112091
+    second: Horse_walkDown_41
+  - first:
+      213: 8239480737305394389
+    second: Horse_walkDown_42
+  - first:
+      213: 5758745121295245853
+    second: Horse_walkDown_43
+  - first:
+      213: 8519487875485979654
+    second: Horse_walkDown_44
+  - first:
+      213: -5651567106096138774
+    second: Horse_walkDown_45
+  - first:
+      213: -6538247619859367630
+    second: Horse_walkDown_46
+  - first:
+      213: -2849835461140135075
+    second: Horse_walkDown_47
+  - first:
+      213: -2357928562215081514
+    second: Horse_walkDown_48
+  - first:
+      213: -5133714850535818245
+    second: Horse_walkDown_49
+  - first:
+      213: 4211595784613862279
+    second: Horse_walkDown_50
+  - first:
+      213: -1156866615989085459
+    second: Horse_walkDown_51
+  - first:
+      213: -782200172360916625
+    second: Horse_walkDown_52
+  - first:
+      213: -4510378711746294088
+    second: Horse_walkDown_53
+  - first:
+      213: -523302888776590607
+    second: Horse_walkDown_54
+  - first:
+      213: -4307610855870385295
+    second: Horse_walkDown_55
+  - first:
+      213: -142880613211089170
+    second: Horse_walkDown_56
+  - first:
+      213: -6050810895465916885
+    second: Horse_walkDown_57
+  - first:
+      213: 7050212535792202443
+    second: Horse_walkDown_58
+  - first:
+      213: -934193132271438296
+    second: Horse_walkDown_59
+  - first:
+      213: -1943505193682756049
+    second: Horse_walkDown_60
+  - first:
+      213: -6976914897199751768
+    second: Horse_walkDown_61
+  - first:
+      213: 6919182488489159067
+    second: Horse_walkDown_62
+  - first:
+      213: -536887128120281651
+    second: Horse_walkDown_63
+  - first:
+      213: 259024109510935088
+    second: Horse_walkDown_64
+  - first:
+      213: 6878385379257004158
+    second: Horse_walkDown_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 512
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Horse_walkDown_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 384
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f232e5783374aa0800000000000000
+      internalID: -6176911707422380134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walkDown_1
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 384
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0569643f66f34f9c0800000000000000
+      internalID: -3894418066367932848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walkDown_2
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 384
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030c39b9f377edaf0800000000000000
+      internalID: -369727004321005520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walkDown_3
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 512
+        width: 384
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32d493e186dad1020800000000000000
+      internalID: 2314196446233578787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walkDown_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 384
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee01b04a5c7b9800800000000000000
+      internalID: 620226100767821548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walkDown_5
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 384
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830b7138d6378e790800000000000000
+      internalID: -7500618265197563848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walkDown_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 384
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5263067179de7ca0800000000000000
+      internalID: -6017132970785938851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Horse_walkDown_7
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 384
+        height: 512
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885d7dfff1b1f2f10800000000000000
+      internalID: 2247044563331437960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7bf424507386c444cb6662a103822010
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":2.0},"gridSpriteSize":{"x":384.0,"y":512.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Horse_walkDown_0: -6176911707422380134
+      Horse_walkDown_1: -3894418066367932848
+      Horse_walkDown_2: -369727004321005520
+      Horse_walkDown_3: 2314196446233578787
+      Horse_walkDown_4: 620226100767821548
+      Horse_walkDown_5: -7500618265197563848
+      Horse_walkDown_6: -6017132970785938851
+      Horse_walkDown_7: 2247044563331437960
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

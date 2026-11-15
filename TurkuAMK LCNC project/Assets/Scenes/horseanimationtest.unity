@@ -225,7 +225,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 2
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -256,6 +256,121 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1807568690
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1807568693}
+  - component: {fileID: 1807568692}
+  - component: {fileID: 1807568691}
+  m_Layer: 0
+  m_Name: Horse_walk_0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!95 &1807568691
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807568690}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7e54a491b76cae14d9646fee5cbbf213, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!212 &1807568692
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807568690}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: -1877545012, guid: d112655de6b8e134f88aaf65e748fa95, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 2.4453125, y: 2.4453125}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!4 &1807568693
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1807568690}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.1265342, y: 0.36118752, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2035215947
 GameObject:
   m_ObjectHideFlags: 0
@@ -269,6 +384,8 @@ GameObject:
   - component: {fileID: 2035215948}
   - component: {fileID: 2035215951}
   - component: {fileID: 2035215952}
+  - component: {fileID: 2035215953}
+  - component: {fileID: 2035215954}
   m_Layer: 0
   m_Name: Horse
   m_TagString: Untagged
@@ -286,7 +403,7 @@ Animator:
   m_GameObject: {fileID: 2035215947}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 7c236f34de0ec2046a69e42c61600ff4, type: 2}
+  m_Controller: {fileID: 22100000, guid: 4ef5f263abaaf844780f8bb1d23e47b7, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -347,7 +464,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1542769555642182621, guid: 2f9b338447eb6ca4fa3b08c004f63595, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 855c6be07e826dc47920d5194c7dd860, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -399,9 +516,60 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HorseMovement
   moveSpeed: 3
+--- !u!114 &2035215953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035215947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27b60913663050b449f3433141b5c6b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorsingAround.AnimationKit.HAPlayerAnimationLink
+  targetAnimator: {fileID: 2035215948}
+  targetRenderer: {fileID: 2035215949}
+  driveParameters: 1
+  minimumMovementSpeed: 0.025
+  installed: 1
+  previousController: {fileID: 9100000, guid: 7c236f34de0ec2046a69e42c61600ff4, type: 2}
+  previousSprite: {fileID: -1542769555642182621, guid: 2f9b338447eb6ca4fa3b08c004f63595, type: 3}
+  previousAnimatorEnabled: 1
+  previousRootMotion: 0
+  previousFlipX: 0
+  previousFlipY: 0
+  existingDriver: {fileID: 0}
+  previousDriverAnimator: {fileID: 0}
+  previousDriverRenderer: {fileID: 0}
+  changedDriverReferences: 0
+  previousDriverEnabled: 0
+  addedAnimator: 0
+  generatedFolder: Assets/HorsingAround/PlayerAnimationKit/Generated/Horse 1
+--- !u!114 &2035215954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2035215947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33830982517831346ba2ee7382b67fee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorsingAround.ApprovedArtV2.HAApprovedArtBackup
+  targetAnimator: {fileID: 2035215948}
+  targetRenderer: {fileID: 2035215949}
+  previousController: {fileID: 9100000, guid: dcc287191643613449dd7fb06b6ff308, type: 2}
+  installedController: {fileID: 22100000, guid: 4ef5f263abaaf844780f8bb1d23e47b7, type: 2}
+  previousSprite: {fileID: 21300000, guid: 183e11e5387cf004593892cc7861a1ae, type: 3}
+  previousFlipX: 0
+  previousFlipY: 0
+  generatedFolder: Assets/HorsingAround/ApprovedHorseArtV2/Generated/Horse_PivotFix
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 307058782}
   - {fileID: 2035215950}
+  - {fileID: 1807568693}

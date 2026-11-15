@@ -179,7 +179,7 @@ BlendTree:
   m_Name: Walk directions
   m_Childs:
   - serializedVersion: 2
-    m_Motion: {fileID: 7400000, guid: fe426234e655c134cba1d943e57a0c7a, type: 2}
+    m_Motion: {fileID: 7400000, guid: 2e071059863321043afef0569e5b2416, type: 2}
     m_Threshold: 0
     m_Position: {x: 0, y: -1}
     m_TimeScale: 1

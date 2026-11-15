@@ -1,0 +1,6 @@
+Backups before removing standing frames from Walk:
+
+Assets/HorsingAround/ApprovedHorseArtV2/Generated/Horse_PivotFix/Clips/Approved_WalkDown.anim <- Assets/HorsingAround/ApprovedHorseArtV2/WalkFixBackups/BeforeWalkFix/Approved_WalkDown.anim
+Assets/HorsingAround/ApprovedHorseArtV2/Generated/Horse_PivotFix/Clips/Approved_WalkUp.anim <- Assets/HorsingAround/ApprovedHorseArtV2/WalkFixBackups/BeforeWalkFix/Approved_WalkUp.anim
+Assets/HorsingAround/ApprovedHorseArtV2/Generated/Horse_PivotFix/Clips/Approved_WalkLeft.anim <- Assets/HorsingAround/ApprovedHorseArtV2/WalkFixBackups/BeforeWalkFix/Approved_WalkLeft.anim
+Assets/HorsingAround/ApprovedHorseArtV2/Generated/Horse_PivotFix/Clips/Approved_WalkRight.anim <- Assets/HorsingAround/ApprovedHorseArtV2/WalkFixBackups/BeforeWalkFix/Approved_WalkRight.anim
