@@ -180,10 +180,12 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
         List<Vector2Int> possibleAnchors = new List<Vector2Int>();
 
-        // Keep special tiles inside the border so they do not replace edge tiles.
-        for (int x = 1; x < mapSize - 2; x++)
+        // Keep the complete 2x2 room inside the playable area and away from
+        // the playable edge, so special rooms never replace border tiles.
+        int inset = PlayableInsetTiles;
+        for (int x = inset + 1; x < mapSize - inset - 2; x++)
         {
-            for (int y = 1; y < mapSize - 2; y++)
+            for (int y = inset + 1; y < mapSize - inset - 2; y++)
             {
                 if (IsProtectedCell(x, y)
                     || IsProtectedCell(x + 1, y)

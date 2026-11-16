@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07f847f2c47171348ae664d6b696ab94, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapGenerationLogic
-  mapSize: 10
+  mapSize: 6
   tileSpacing: 11.25
   boundaryInsetTiles: 1
   playerSpawnPoint: {fileID: 8736225219036638407}
@@ -91,7 +91,8 @@ MonoBehaviour:
   southEastAreaPrefab: {fileID: 886721550106769134, guid: b5bb7159107bb964fba098d0ba9653eb, type: 3}
   specialTiles:
   - {fileID: 6810622937021491363, guid: 73c6577275f9a9f468a1aa1d81f40e07, type: 3}
-  - {fileID: 1608274887272952705, guid: 19471aa4f9e3b394983fe11ad369f749, type: 3}
+  - {fileID: 400746100966673571, guid: d585e23a7940b114e926a7e2b05208d2, type: 3}
+  - {fileID: 2353682761211082229, guid: 0c8605919857b8b47b6178c61c87ea52, type: 3}
   maximumSpecialTiles: 20
   enemyPrefabs:
   - {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
