@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8223157417084181411}
   - component: {fileID: 3254987192906858648}
   m_Layer: 0
-  m_Name: Stage 1 Ground 2 1
+  m_Name: Stage 1 Ground 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
