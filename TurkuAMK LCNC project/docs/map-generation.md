@@ -64,3 +64,5 @@ Asked AI to generate chain link fences for walls of the playable area
 # 16-11-2026
 Asked AI to fix issue with Special rooms generating on top of Border tiles. 
     Output: Now Special item rooms won't break map borders
+
+

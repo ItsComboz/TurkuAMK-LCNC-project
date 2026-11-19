@@ -82,6 +82,19 @@ public sealed class MapGenerationLogic : MonoBehaviour
     public float TileSpacing => tileSpacing;
     public int PlayableInsetTiles => Mathf.Clamp(boundaryInsetTiles, 0, (mapSize - 1) / 2);
     public float PlayableHalfExtent => (mapSize - 2 * PlayableInsetTiles) * tileSpacing * .5f;
+    public IReadOnlyList<Vector3> SpecialRoomPositions => specialRoomPositions;
+
+    private readonly List<Vector3> specialRoomPositions = new List<Vector3>();
+
+    public Vector3 SouthEastAreaPosition
+    {
+        get
+        {
+            Vector2Int start = GetReservedAreaStart(false);
+            float offset = (ReservedAreaSize - 1) * .5f;
+            return GetTilePosition(start.x + offset, start.y + offset);
+        }
+    }
 
     private int ReservedAreaSize => Mathf.Clamp(reservedAreaSize, 1, Mathf.Max(1, (mapSize - 2 * PlayableInsetTiles) / 2));
     private readonly HashSet<string> missingCategoryWarnings = new HashSet<string>();
@@ -114,6 +127,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
         }
 
         missingCategoryWarnings.Clear();
+        specialRoomPositions.Clear();
         ClearGeneratedObjects();
 
         GameObject generatedRootObject = new GameObject("Generated Map");
@@ -229,6 +243,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
             Vector3 position = GetTilePosition(anchor.x + .5f, anchor.y + .5f);
             Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+            specialRoomPositions.Add(position);
             placedCount++;
         }
     }
@@ -576,6 +591,13 @@ public sealed class MapGenerationLogic : MonoBehaviour
             (y - (mapSize - 1) * 0.5f) * tileSpacing,
             0f);
         return transform.TransformPoint(localPosition);
+    }
+
+    public Vector2 GetMapNormalizedPosition(Vector3 worldPosition)
+    {
+        Vector3 local = transform.InverseTransformPoint(worldPosition);
+        float extent = Mathf.Max(.01f, (mapSize - 1) * tileSpacing);
+        return new Vector2(Mathf.Clamp01(local.x / extent + .5f), Mathf.Clamp01(local.y / extent + .5f));
     }
 
     private Quaternion GetPrefabRotation(GameObject prefab)
