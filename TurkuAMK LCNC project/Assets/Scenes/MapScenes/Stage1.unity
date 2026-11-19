@@ -415,11 +415,11 @@ MonoBehaviour:
   showMinimap: 1
   minimapBackground: {fileID: 0}
   minimapBackgroundColor: {r: 0.08, g: 0.06, b: 0.045, a: 0.92}
-  specialRoomIcon: {fileID: 7482667652216324306, guid: 45ed1fcb28609de4b818f7720faecce9, type: 3}
+  specialRoomIcon: {fileID: -412304200709030471, guid: d0d09c3beccd8204487c4f902c0d33c8, type: 3}
   specialRoomIconColor: {r: 0.8050314, g: 0.47834328, b: 0.12910868, a: 1}
-  southEastAreaIcon: {fileID: 7482667652216324306, guid: 45ed1fcb28609de4b818f7720faecce9, type: 3}
+  southEastAreaIcon: {fileID: 3710231689767350744, guid: d39ca94e60635844f90060b2c1aad40c, type: 3}
   southEastAreaIconColor: {r: 0.8627452, g: 0.1921569, b: 0.1960784, a: 1}
-  playerIcon: {fileID: 5659346504992246117, guid: 8c2f32e2d63e88b4c9e6c0a6a7be4645, type: 3}
+  playerIcon: {fileID: 1317161217871934249, guid: f88cb0e87f0889044a888831b06cb08b, type: 3}
   minimapSize: {x: 250, y: 250}
   minimapPosition: {x: 75, y: -125}
   minimapAnchor: {x: 0, y: 1}
