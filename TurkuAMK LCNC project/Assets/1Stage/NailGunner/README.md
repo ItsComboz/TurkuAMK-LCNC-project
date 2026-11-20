@@ -175,3 +175,20 @@
   <img src="./SourceSpriteFrames/Attack/East/First.png" width="128" />
   <img src="./SourceSpriteFrames/Default/East.png" width="128" />
 </p>
+
+### Attack south-east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/SouthEast/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="128" />
+</p>
