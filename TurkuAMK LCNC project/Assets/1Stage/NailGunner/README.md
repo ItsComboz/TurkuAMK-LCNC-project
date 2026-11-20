@@ -56,6 +56,23 @@
   <img src="./SourceSpriteFrames/Default/South.png" width="128" />
 </p>
 
+### Attack south
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/South.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/South/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/South.png" width="128" />
+</p>
+
 ### Attack west
 
 <p align="center">
