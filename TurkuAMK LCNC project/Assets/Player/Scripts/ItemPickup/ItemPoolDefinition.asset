@@ -16,9 +16,9 @@ MonoBehaviour:
   rareDropRatePercent: 49.8
   legendaryDropRatePercent: 50.2
   commonItems:
-  - {fileID: 110000, guid: 1074e5b7cd904eec8e9ae9e31abe34e5, type: 3}
+  - {fileID: 8674653338171758342, guid: 4b8682607a2a2584aa6046824d23ce50, type: 3}
   rareItems:
-  - {fileID: 120000, guid: 202cf6acfe3b4ebc9e79588af3275781, type: 3}
+  - {fileID: 8674653338171758342, guid: 4b8682607a2a2584aa6046824d23ce50, type: 3}
   legendaryItems:
-  - {fileID: 130000, guid: 1d96da745c9b4b1f98f119b45f48c570, type: 3}
+  - {fileID: 8674653338171758342, guid: 4b8682607a2a2584aa6046824d23ce50, type: 3}
   defaultItem: {fileID: 110000, guid: 1074e5b7cd904eec8e9ae9e31abe34e5, type: 3}

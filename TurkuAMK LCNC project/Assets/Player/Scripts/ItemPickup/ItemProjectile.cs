@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(SpriteRenderer))]
@@ -7,6 +8,12 @@ public sealed class ItemProjectile : MonoBehaviour
 
     [SerializeField, Min(0.1f)] private float lifetime = 4f;
     [SerializeField] private Color projectileColor = new Color(1f, 0.75f, 0.2f, 1f);
+    [Header("Impact")]
+    [Tooltip("One-shot particle effect spawned when this projectile hits an enemy or solid object.")]
+    [SerializeField] private ParticleSystem enemyImpactEffect;
+    [Header("Area of Effect")]
+    [SerializeField] private bool areaOfEffect;
+    [SerializeField, Min(0.01f)] private float areaOfEffectRadius = 1f;
 
     private Rigidbody2D body;
     private Vector2 direction;
@@ -81,6 +88,10 @@ public sealed class ItemProjectile : MonoBehaviour
         }
 
         direction = travelDirection.normalized;
+        // Projectile artwork is authored facing right, so rotate its visual
+        // to match the direction it travels (right=0, up=90, left=180, down=-90).
+        float rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0f, 0f, rotation);
         damage = projectileDamage;
         speed = projectileSpeed;
         fireDamagePerTick = burnDamagePerTick;
@@ -122,33 +133,17 @@ public sealed class ItemProjectile : MonoBehaviour
             && damageable.IsAlive)
         {
             hasHit = true;
-            int damageDealt = damageable.TakeItemDamage(damage, transform.position, applyKnockback: false);
-            if (owner != null)
+            Vector2 impactPosition = transform.position;
+            if (areaOfEffect)
             {
-                owner.RegisterDamageDealt(damageDealt);
+                ApplyAreaDamage(impactPosition, damageable, damageableComponent);
+            }
+            else
+            {
+                ApplyDamageToTarget(damageable, damageableComponent, impactPosition);
             }
 
-            if (damageable.IsAlive && fireDamagePerTick > 0)
-            {
-                FireDamageEffect.TryApply(
-                    damageableComponent,
-                    fireDamagePerTick,
-                    fireTickInterval,
-                    fireEffectDuration,
-                    fireEffectParticles,
-                    owner);
-            }
-
-            if (damageable.IsAlive && poisonDamagePerTick > 0)
-            {
-                PoisonDamageEffect.TryApply(
-                    damageableComponent,
-                    poisonDamagePerTick,
-                    poisonTickInterval,
-                    poisonEffectDuration,
-                    poisonEffectParticles,
-                    owner);
-            }
+            PlayImpactEffect();
 
             Destroy(gameObject);
             return;
@@ -157,7 +152,86 @@ public sealed class ItemProjectile : MonoBehaviour
         if (!other.isTrigger)
         {
             hasHit = true;
+            PlayImpactEffect();
             Destroy(gameObject);
         }
+    }
+
+    private void ApplyAreaDamage(Vector2 impactPosition, IItemDamageable initialTarget, Component initialComponent)
+    {
+        // Capture every collider before applying knockback. Applying the first
+        // target's knockback can move it and must not change the AoE query.
+        Collider2D[] hits = Physics2D.OverlapCircleAll(
+            impactPosition,
+            Mathf.Max(0.01f, areaOfEffectRadius),
+            Physics2D.AllLayers);
+        var affectedTargets = new HashSet<IItemDamageable>();
+        ApplyDamageToTarget(initialTarget, initialComponent, impactPosition, affectedTargets);
+
+        foreach (Collider2D hit in hits)
+        {
+            if (!ItemDamageableUtility.TryGet(hit, out IItemDamageable target, out Component targetComponent)
+                || !target.IsAlive)
+            {
+                continue;
+            }
+
+            ApplyDamageToTarget(target, targetComponent, impactPosition, affectedTargets);
+        }
+    }
+
+    private void ApplyDamageToTarget(
+        IItemDamageable target,
+        Component targetComponent,
+        Vector2 impactPosition,
+        HashSet<IItemDamageable> affectedTargets = null)
+    {
+        if (affectedTargets != null && !affectedTargets.Add(target))
+        {
+            return;
+        }
+
+        int damageDealt = target.TakeItemDamage(damage, impactPosition, applyKnockback: true);
+        if (owner != null)
+        {
+            owner.RegisterDamageDealt(damageDealt);
+        }
+
+        if (target.IsAlive && fireDamagePerTick > 0)
+        {
+            FireDamageEffect.TryApply(
+                targetComponent,
+                fireDamagePerTick,
+                fireTickInterval,
+                fireEffectDuration,
+                fireEffectParticles,
+                owner);
+        }
+
+        if (target.IsAlive && poisonDamagePerTick > 0)
+        {
+            PoisonDamageEffect.TryApply(
+                targetComponent,
+                poisonDamagePerTick,
+                poisonTickInterval,
+                poisonEffectDuration,
+                poisonEffectParticles,
+                owner);
+        }
+    }
+
+    private void PlayImpactEffect()
+    {
+        if (!enemyImpactEffect)
+        {
+            return;
+        }
+
+        ParticleSystem effect = Instantiate(enemyImpactEffect, transform.position, Quaternion.identity);
+        effect.Play(true);
+
+        ParticleSystem.MainModule main = effect.main;
+        float effectLifetime = Mathf.Max(0.1f, main.duration + main.startLifetime.constantMax + 0.1f);
+        Destroy(effect.gameObject, effectLifetime);
     }
 }
