@@ -56,6 +56,21 @@
   <img src="./SourceSpriteFrames/Default/South.png" width="128" />
 </p>
 
+### Walk east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/East.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/East/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/East/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/East/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/East/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/East/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/East/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/East/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/East/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/East.png" width="128" />
+</p>
+
 ### Attack south
 
 <p align="center">

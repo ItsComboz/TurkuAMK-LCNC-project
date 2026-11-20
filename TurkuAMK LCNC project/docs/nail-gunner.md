@@ -22,3 +22,7 @@
 - Generated Default Frames over multiple round of prompting ChatGPT. The model had a difficulty in understanding how the  hands of the character should be positioned in different camera angles and what accesories should be visible. Picked the best frames and scaled them in canva and then ran Zopfli optimization.
 
 - Started generating attack frames. The model is having a hard time following the same art style.
+
+# 20-11-2026
+
+- Generated attack, and death frames. Also started walk frames. Same rodeo as always.
