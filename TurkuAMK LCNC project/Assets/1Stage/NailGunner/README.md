@@ -55,3 +55,37 @@
   <img src="./SourceSpriteFrames/Default/SouthWest.png" width="128" />
   <img src="./SourceSpriteFrames/Default/South.png" width="128" />
 </p>
+
+### Attack east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/West.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/West/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/West.png" width="128" />
+</p>
+
+### Attack east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/East.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/Second.png" width="128" />
+  <img src="./SourceSpriteFrames/Attack/East/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/East.png" width="128" />
+</p>
