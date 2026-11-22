@@ -177,7 +177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: maximumSpecialTiles
-      value: 5
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: centerTiles.Array.size
@@ -843,6 +843,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1423529570945606139, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: projectileSeparationDegrees
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 2088515285697434037, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_SortingOrder
       value: 1000

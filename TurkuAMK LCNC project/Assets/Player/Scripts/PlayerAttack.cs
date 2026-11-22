@@ -9,6 +9,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Min(0.01f)] private float hitboxLifetime = 0.2f;
     [SerializeField, Min(0f)] private float attackCooldown = 0.5f;
     [SerializeField, Min(0)] private int attackDamage = 10;
+    [SerializeField, Range(0f, 180f), Tooltip("Angle between projectile paths. The pattern is centered on the attack direction and capped at 180 degrees.")]
+    private float projectileSeparationDegrees = 15f;
 
     private float nextAttackTime;
     private float attackPoseUntil;
@@ -82,7 +84,7 @@ public class PlayerAttack : MonoBehaviour
         attackPoseUntil = Time.time + hitboxLifetime;
         if (itemSystem != null && itemSystem.HasProjectileWeapon)
         {
-            itemSystem.TryFireProjectile(direction);
+            FireProjectiles(direction);
         }
 
         Vector3 attackOrigin = playerCollider != null
@@ -134,5 +136,33 @@ public class PlayerAttack : MonoBehaviour
         }
 
         Destroy(hitbox, hitboxLifetime);
+    }
+
+    private void FireProjectiles(Vector2 direction)
+    {
+        int projectileCount = itemSystem.ProjectileCount;
+        if (projectileCount <= 0)
+        {
+            return;
+        }
+
+        const float maximumProjectileSpread = 180f;
+        float configuredSeparation = Mathf.Max(0f, projectileSeparationDegrees);
+        float maximumSeparation = projectileCount > 1
+            ? maximumProjectileSpread / (projectileCount - 1)
+            : configuredSeparation;
+        float separation = Mathf.Min(configuredSeparation, maximumSeparation);
+        float totalSpread = separation * (projectileCount - 1);
+        float firstOffset = -totalSpread * 0.5f;
+
+        for (int i = 0; i < projectileCount; i++)
+        {
+            float offset = firstOffset + separation * i;
+            float radians = offset * Mathf.Deg2Rad;
+            Vector2 projectileDirection = new Vector2(
+                direction.x * Mathf.Cos(radians) - direction.y * Mathf.Sin(radians),
+                direction.x * Mathf.Sin(radians) + direction.y * Mathf.Cos(radians));
+            itemSystem.TryFireProjectile(projectileDirection);
+        }
     }
 }

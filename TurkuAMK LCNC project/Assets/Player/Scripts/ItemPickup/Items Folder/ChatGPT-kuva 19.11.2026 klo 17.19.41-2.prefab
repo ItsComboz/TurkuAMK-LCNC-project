@@ -29,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 1}
+  m_LocalScale: {x: 0.15, y: 0.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -160,8 +160,7 @@ MonoBehaviour:
   healingBonus: 0
   lifeStealPercent: 0
   projectilePrefab: {fileID: 6470522389435382067, guid: 2177d7b0df200604c8202f3030b63243, type: 3}
-  projectileDamage: 20
-  projectileSpeed: 8
+  projectileSpeed: 15
   projectileDuration: 0
   fireDamagePerTick: 5
   fireTickInterval: 0.5
@@ -171,7 +170,6 @@ MonoBehaviour:
   poisonTickInterval: 0.5
   poisonEffectDuration: 3
   poisonEffectParticles: {fileID: 0}
-  pickupColor: {r: 0.3, g: 0.9, b: 0.35, a: 1}
   itemDisplayName: Simple Lighter
   previewProximityRadius: 2.5
   previewSignPrefab: {fileID: 0}

@@ -9,7 +9,7 @@ public class ItemSystem : MonoBehaviour
     private PlayerHealthFunctionality health;
     private Collider2D playerCollider;
     private GameObject projectilePrefab;
-    private int projectileDamage;
+    private int projectileCount;
     private float projectileSpeed;
     private int projectileGeneration;
     private int fireDamagePerTick;
@@ -22,7 +22,8 @@ public class ItemSystem : MonoBehaviour
     private ParticleSystem poisonEffectParticles;
     private float lifeStealPercent;
 
-    public bool HasProjectileWeapon => projectilePrefab != null;
+    public bool HasProjectileWeapon => projectilePrefab != null && projectileCount > 0;
+    public int ProjectileCount => projectileCount;
 
     private void Awake()
     {
@@ -41,7 +42,6 @@ public class ItemSystem : MonoBehaviour
         float lifeStealPercentBonus)
     {
         if (damageBonus <= 0
-            || movementSpeedBonus <= 0f
             || float.IsNaN(movementSpeedBonus)
             || float.IsInfinity(movementSpeedBonus)
             || maxHealthBonus <= 0f
@@ -54,7 +54,7 @@ public class ItemSystem : MonoBehaviour
             || float.IsNaN(lifeStealPercentBonus)
             || float.IsInfinity(lifeStealPercentBonus))
         {
-            Debug.LogError("Stat boosts require positive damage, movement speed, and max health bonuses; healing and LifeSteal percent must be non-negative.", this);
+            Debug.LogError("Stat boosts require positive damage and max health bonuses; movement speed must be finite; healing and LifeSteal percent must be non-negative.", this);
             return false;
         }
 
@@ -68,7 +68,6 @@ public class ItemSystem : MonoBehaviour
         float updatedMaxHealth = health.MaxHealth + maxHealthBonus;
         float updatedLifeStealPercent = lifeStealPercent + lifeStealPercentBonus;
         if (attack.AttackDamage > int.MaxValue - damageBonus
-            || movement.moveSpeed < 0f
             || float.IsNaN(updatedMoveSpeed)
             || float.IsInfinity(updatedMoveSpeed)
             || float.IsInfinity(updatedMaxHealth)
@@ -104,7 +103,6 @@ public class ItemSystem : MonoBehaviour
 
     public bool EquipProjectileWeapon(
         GameObject prefab,
-        int damage,
         float speed,
         float duration)
     {
@@ -114,14 +112,20 @@ public class ItemSystem : MonoBehaviour
             return false;
         }
 
-        if (damage <= 0 || speed <= 0f || duration < 0f)
+        if (speed <= 0f || duration < 0f)
         {
-            Debug.LogError("Projectile damage and speed must be positive; duration cannot be negative.", this);
+            Debug.LogError("Projectile speed must be positive; duration cannot be negative.", this);
+            return false;
+        }
+
+        if (projectileCount == int.MaxValue)
+        {
+            Debug.LogError("The number of projectile weapons cannot exceed the integer limit.", this);
             return false;
         }
 
         projectilePrefab = prefab;
-        projectileDamage = damage;
+        projectileCount++;
         projectileSpeed = speed;
         int generation = ++projectileGeneration;
 
@@ -228,6 +232,12 @@ public class ItemSystem : MonoBehaviour
             return false;
         }
 
+        if (attack == null)
+        {
+            Debug.LogError("Projectile attacks require a PlayerAttack component.", this);
+            return false;
+        }
+
         direction.Normalize();
 
         Vector3 spawnOrigin = playerCollider != null
@@ -241,12 +251,13 @@ public class ItemSystem : MonoBehaviour
             Debug.LogError("The equipped projectile prefab lost its ItemProjectile component.", instance);
             Destroy(instance);
             projectilePrefab = null;
+            projectileCount = 0;
             return false;
         }
 
         projectile.Initialize(
             direction,
-            projectileDamage,
+            attack.AttackDamage,
             projectileSpeed,
             fireDamagePerTick,
             fireTickInterval,
@@ -266,6 +277,7 @@ public class ItemSystem : MonoBehaviour
         if (generation == projectileGeneration)
         {
             projectilePrefab = null;
+            projectileCount = 0;
         }
     }
 }

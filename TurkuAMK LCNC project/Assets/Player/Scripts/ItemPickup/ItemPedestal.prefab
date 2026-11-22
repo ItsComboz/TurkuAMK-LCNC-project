@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPedestal
   itemPool: {fileID: 11400000, guid: 9ea13b5e3a8e4de986c1158fa53f0c77, type: 2}
-  itemLocalOffset: {x: 0, y: 0, z: 0}
+  itemLocalOffset: {x: 0, y: 0.25, z: 0}
   itemBobHeight: 0.1
   itemBobFrequency: 1
 --- !u!1001 &6579257497183973654

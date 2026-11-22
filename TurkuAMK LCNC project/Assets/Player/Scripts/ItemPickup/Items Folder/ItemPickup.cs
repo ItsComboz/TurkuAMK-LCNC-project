@@ -19,14 +19,14 @@ public sealed class ItemPickup : MonoBehaviour
 
     [SerializeField] private ItemEffectType effects = ItemEffectType.StatBoost;
     [SerializeField, Min(1)] private int damageBonus = 5;
-    [SerializeField, Min(0.01f)] private float movementSpeedBonus = 1f;
+    [SerializeField, Tooltip("Movement speed added when picked up. Negative values slow the player down, but never below the player's minimum movement speed.")]
+    private float movementSpeedBonus = 1f;
     [SerializeField, Min(1f)] private float maxHealthBonus = 25f;
     [SerializeField] private bool healAddedMaxHealth = true;
     [SerializeField, Min(0f)] private float healingBonus;
     [SerializeField, Min(0f), Tooltip("LifeSteal percentage of damage dealt. LifeSteal pickups add their percentages together.")]
     private float lifeStealPercent;
     [SerializeField] private GameObject projectilePrefab;
-    [SerializeField, Min(1)] private int projectileDamage = 20;
     [SerializeField, Min(0.1f)] private float projectileSpeed = 8f;
     [SerializeField, Min(0f), Tooltip("Set to 0 for a permanent projectile weapon.")]
     private float projectileDuration;
@@ -38,7 +38,6 @@ public sealed class ItemPickup : MonoBehaviour
     [SerializeField, Min(0.01f)] private float poisonTickInterval = 0.5f;
     [SerializeField, Min(0.01f)] private float poisonEffectDuration = 3f;
     [SerializeField] private ParticleSystem poisonEffectParticles;
-    [SerializeField] private Color pickupColor = new Color(0.3f, 0.9f, 0.35f, 1f);
     [SerializeField, Tooltip("Name shown on the item preview. If empty, the pickup prefab name is used.")]
     private string itemDisplayName;
     [SerializeField, Min(0.1f), Tooltip("World-space distance at which the preview sign appears.")]
@@ -97,7 +96,6 @@ public sealed class ItemPickup : MonoBehaviour
             spriteRenderer.sprite = defaultSprite;
         }
 
-        spriteRenderer.color = pickupColor;
         spriteRenderer.sortingOrder = Mathf.Max(spriteRenderer.sortingOrder, 1);
 
         GameObject sensorObject = new GameObject("Item Preview Proximity");
@@ -185,11 +183,10 @@ public sealed class ItemPickup : MonoBehaviour
         if ((effects & ItemEffectType.ProjectileWeapon) != 0
             && (projectilePrefab == null
                 || projectilePrefab.GetComponent<ItemProjectile>() == null
-                || projectileDamage <= 0
                 || projectileSpeed <= 0f
                 || projectileDuration < 0f))
         {
-            Debug.LogError("Projectile weapon effects require a valid projectile prefab and positive damage and speed.", this);
+            Debug.LogError("Projectile weapon effects require a valid projectile prefab and positive speed.", this);
             return;
         }
 
@@ -222,7 +219,6 @@ public sealed class ItemPickup : MonoBehaviour
         if ((effects & ItemEffectType.ProjectileWeapon) != 0
             && !itemSystem.EquipProjectileWeapon(
                 projectilePrefab,
-                projectileDamage,
                 projectileSpeed,
                 projectileDuration))
         {
@@ -256,7 +252,6 @@ public sealed class ItemPickup : MonoBehaviour
     private bool IsStatBoostConfigurationValid()
     {
         return damageBonus > 0
-            && movementSpeedBonus > 0f
             && !float.IsNaN(movementSpeedBonus)
             && !float.IsInfinity(movementSpeedBonus)
             && maxHealthBonus > 0
@@ -366,7 +361,7 @@ public sealed class ItemPickup : MonoBehaviour
         if ((effects & ItemEffectType.StatBoost) != 0)
         {
             AppendEffect(description, $"Damage +{damageBonus}");
-            AppendEffect(description, $"Movement speed +{movementSpeedBonus:0.##}");
+            AppendEffect(description, $"Movement speed {(movementSpeedBonus >= 0f ? "+" : string.Empty)}{movementSpeedBonus:0.##}");
             AppendEffect(description, $"Max health +{maxHealthBonus:0.##}{(healAddedMaxHealth ? " (healed)" : string.Empty)}");
             if (healingBonus > 0f)
             {
@@ -386,7 +381,7 @@ public sealed class ItemPickup : MonoBehaviour
                 : $"{projectileDuration:0.##}s";
             AppendEffect(
                 description,
-                $"Adds projectile on attack ({projectileDamage} damage, speed {projectileSpeed:0.##}, {duration})");
+                $"Adds projectile on attack (player attack damage, speed {projectileSpeed:0.##}, {duration})");
         }
 
         if ((effects & ItemEffectType.FireDamage) != 0)

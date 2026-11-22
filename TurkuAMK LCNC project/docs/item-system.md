@@ -92,3 +92,15 @@ Asked AI to fix a bug where projectiles don't apply knockBack to enemyes.
 
 Asked AI to give option to make projectiles AOE instead of single target.
     Output: Projectiles now do AOE effect and applies everything correctly.
+
+
+# 22-11-2026
+
+Asked AI to change projectile weapons to be a cone in front of player that can be adjusted how far apart they are if player gets more than 1 projectile weapon at once. 
+    Output: Projectiles now evenly space out in front of the players attack direction with 15* degrees of separation, if there is more projectile weapons than fits in the 180* in front of the player game will start to condence them closer together to fit properly
+
+Asked AI to change projectile weapons to use Player Current DMG for projectiles DMG output
+    Output: Projectiles DMG now scales with players current DMG
+
+Asked AI to change player movement speed stat to be negative in items for future tweaking/creating of items. Also adds movement speed lower limit so items can't take players to 0 or negative movement speed.
+    Output: Item movement speed bonuses can now be negative. Player movement speed is clamped to an adjustable positive minimum of 0.1 by default, preventing the player from becoming unable to move or moving with a negative speed.

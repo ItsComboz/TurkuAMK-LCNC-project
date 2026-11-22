@@ -160,7 +160,6 @@ MonoBehaviour:
   healingBonus: 50
   lifeStealPercent: 0
   projectilePrefab: {fileID: 0}
-  projectileDamage: 20
   projectileSpeed: 8
   projectileDuration: 0
   fireDamagePerTick: 5
@@ -171,7 +170,6 @@ MonoBehaviour:
   poisonTickInterval: 0.5
   poisonEffectDuration: 3
   poisonEffectParticles: {fileID: 0}
-  pickupColor: {r: 0.3, g: 0.9, b: 0.35, a: 1}
   itemDisplayName: Lunch Time!
   previewProximityRadius: 2.5
   previewSignPrefab: {fileID: 0}
