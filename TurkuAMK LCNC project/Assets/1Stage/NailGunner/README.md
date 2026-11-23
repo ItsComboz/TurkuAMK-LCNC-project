@@ -79,6 +79,21 @@
   <img src="./SourceSpriteFrames/Default/South.png" width="128" />
 </p>
 
+### Walk south-west
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/SouthWest.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/SouthWest.png" width="128" />
+</p>
+
 ### Walk west
 
 <p align="center">
@@ -153,6 +168,22 @@
   <img src="./SourceSpriteFrames/Walk/East/LeftFirst.png" width="128" />
   <img src="./SourceSpriteFrames/Walk/East/LeftSecond.png" width="128" />
   <img src="./SourceSpriteFrames/Default/East.png" width="128" />
+</p>
+
+### Walk south-east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="128" />
 </p>
 
 ### Attack south
