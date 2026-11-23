@@ -94,6 +94,21 @@
   <img src="./SourceSpriteFrames/Default/West.png" width="128" />
 </p>
 
+### Walk north-west
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/NorthWest.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/RightFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/RightSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/LeftFirst.png" width="128" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/LeftSecond.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/NorthWest.png" width="128" />
+</p>
+
 ### Walk north
 
 <p align="center">
