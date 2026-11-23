@@ -26,3 +26,7 @@
 # 20-11-2026
 
 - Generated attack, and death frames. Also started walk frames. Same rodeo as always.
+
+# 22-11-2026
+
+- Generate walk frames trough usual steps.
