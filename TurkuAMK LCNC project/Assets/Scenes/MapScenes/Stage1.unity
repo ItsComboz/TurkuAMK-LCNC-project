@@ -177,7 +177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: maximumSpecialTiles
-      value: 20
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: centerTiles.Array.size

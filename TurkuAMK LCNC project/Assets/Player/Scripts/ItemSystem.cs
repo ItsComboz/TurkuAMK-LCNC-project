@@ -70,10 +70,9 @@ public class ItemSystem : MonoBehaviour
         float healingBonus,
         float lifeStealPercentBonus)
     {
-        if (damageBonus <= 0
+        if (damageBonus < 0
             || float.IsNaN(movementSpeedBonus)
             || float.IsInfinity(movementSpeedBonus)
-            || maxHealthBonus <= 0f
             || float.IsNaN(maxHealthBonus)
             || float.IsInfinity(maxHealthBonus)
             || healingBonus < 0f
@@ -83,7 +82,7 @@ public class ItemSystem : MonoBehaviour
             || float.IsNaN(lifeStealPercentBonus)
             || float.IsInfinity(lifeStealPercentBonus))
         {
-            Debug.LogError("Stat boosts require positive damage and max health bonuses; movement speed must be finite; healing and LifeSteal percent must be non-negative.", this);
+            Debug.LogError("Attack damage must be non-negative; movement speed and max health bonuses must be finite; healing and LifeSteal percent must be non-negative.", this);
             return false;
         }
 
@@ -96,7 +95,7 @@ public class ItemSystem : MonoBehaviour
         float updatedMoveSpeed = movement.moveSpeed + movementSpeedBonus;
         float updatedMaxHealth = health.MaxHealth + maxHealthBonus;
         float updatedLifeStealPercent = lifeStealPercent + lifeStealPercentBonus;
-        if (attack.AttackDamage > int.MaxValue - damageBonus
+        if ((damageBonus > 0 && attack.AttackDamage > int.MaxValue - damageBonus)
             || float.IsNaN(updatedMoveSpeed)
             || float.IsInfinity(updatedMoveSpeed)
             || float.IsInfinity(updatedMaxHealth)
@@ -107,7 +106,10 @@ public class ItemSystem : MonoBehaviour
             return false;
         }
 
-        attack.AddAttackDamage(damageBonus);
+        if (damageBonus > 0)
+        {
+            attack.AddAttackDamage(damageBonus);
+        }
         movement.AddMoveSpeed(movementSpeedBonus);
         health.IncreaseMaxHealth(maxHealthBonus, healAddedHealth);
         if (healingBonus > 0)

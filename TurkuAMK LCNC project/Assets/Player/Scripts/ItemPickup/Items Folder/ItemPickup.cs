@@ -18,10 +18,12 @@ public sealed class ItemPickup : MonoBehaviour
     private static Sprite defaultSprite;
 
     [SerializeField] private ItemEffectType effects = ItemEffectType.StatBoost;
-    [SerializeField, Min(1)] private int damageBonus = 5;
+    [SerializeField, Min(0), Tooltip("Attack damage added when picked up. Set to 0 when the item should only grant other stats.")]
+    private int damageBonus = 5;
     [SerializeField, Tooltip("Movement speed added when picked up. Negative values slow the player down, but never below the player's minimum movement speed.")]
     private float movementSpeedBonus = 1f;
-    [SerializeField, Min(1f)] private float maxHealthBonus = 25f;
+    [SerializeField, Tooltip("Max health added when picked up. Can be 0 or negative, but the player's max health cannot go below 1.")]
+    private float maxHealthBonus = 25f;
     [SerializeField] private bool healAddedMaxHealth = true;
     [SerializeField, Min(0f)] private float healingBonus;
     [SerializeField, Min(0f), Tooltip("LifeSteal percentage of damage dealt. LifeSteal pickups add their percentages together.")]
@@ -207,7 +209,7 @@ public sealed class ItemPickup : MonoBehaviour
         if ((effects & ItemEffectType.StatBoost) != 0
             && !IsStatBoostConfigurationValid())
         {
-            Debug.LogError("Stat boost effects require positive damage, movement speed, and max health bonuses.", this);
+            Debug.LogError("Stat boost effects require positive damage; movement speed and max health bonuses must be finite.", this);
             return;
         }
 
@@ -251,10 +253,11 @@ public sealed class ItemPickup : MonoBehaviour
 
     private bool IsStatBoostConfigurationValid()
     {
-        return damageBonus > 0
+        return damageBonus >= 0
             && !float.IsNaN(movementSpeedBonus)
             && !float.IsInfinity(movementSpeedBonus)
-            && maxHealthBonus > 0
+            && !float.IsNaN(maxHealthBonus)
+            && !float.IsInfinity(maxHealthBonus)
             && healingBonus >= 0
             && lifeStealPercent >= 0f
             && !float.IsNaN(lifeStealPercent)
@@ -362,7 +365,7 @@ public sealed class ItemPickup : MonoBehaviour
         {
             AppendEffect(description, $"Damage +{damageBonus}");
             AppendEffect(description, $"Movement speed {(movementSpeedBonus >= 0f ? "+" : string.Empty)}{movementSpeedBonus:0.##}");
-            AppendEffect(description, $"Max health +{maxHealthBonus:0.##}{(healAddedMaxHealth ? " (healed)" : string.Empty)}");
+            AppendEffect(description, $"Max health {(maxHealthBonus >= 0f ? "+" : string.Empty)}{maxHealthBonus:0.##}{(healAddedMaxHealth && maxHealthBonus > 0f ? " (healed)" : string.Empty)}");
             if (healingBonus > 0f)
             {
                 AppendEffect(description, $"Heal {healingBonus:0.##} health");

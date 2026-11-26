@@ -12,14 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c46040e5a5034504b00b8a050e990520, type: 3}
   m_Name: ItemPoolDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ItemPoolDefinition
-  commonDropRatePercent: 0
-  rareDropRatePercent: 49.8
-  legendaryDropRatePercent: 50.2
+  commonDropRatePercent: 50
+  rareDropRatePercent: 35
+  legendaryDropRatePercent: 15
   commonItems:
-  - {fileID: 8674653338171758342, guid: 4b8682607a2a2584aa6046824d23ce50, type: 3}
+  - {fileID: 2716524146424586676, guid: 05ce602a1dabc2c4d8364d6644abc665, type: 3}
+  - {fileID: 5923370553488775453, guid: 345125cb38be2004f981ac05410ecf61, type: 3}
+  - {fileID: 3393696317046079775, guid: ef6884c861a332e458d65fcc267e26c0, type: 3}
+  - {fileID: 6280287085888288481, guid: a899e410618282e4b8a27862fadcaa93, type: 3}
+  - {fileID: 8929720726096984235, guid: 3e6aaa3cb38875d4f8d870b767005511, type: 3}
+  - {fileID: 2029174872005526108, guid: 6c73bde042485164a87577e7716ac216, type: 3}
   rareItems:
-  - {fileID: 8674653338171758342, guid: 4b8682607a2a2584aa6046824d23ce50, type: 3}
+  - {fileID: 1506162280727373488, guid: ed1ef10b1a138794da173722d362d5b4, type: 3}
+  - {fileID: 8892357306378772515, guid: 7871f140c98ab8540be0a8442634a26b, type: 3}
+  - {fileID: 3298092007286498989, guid: a17f5a78515d7e443bb7926a8de94971, type: 3}
+  - {fileID: 1208315335405730614, guid: 6a9e13efbb0da4d43905d85465e3f258, type: 3}
   legendaryItems:
   - {fileID: 8674653338171758342, guid: 4b8682607a2a2584aa6046824d23ce50, type: 3}
   - {fileID: 3710992675762483099, guid: ee7829fa7e1027b46b739be589a673a8, type: 3}
-  defaultItem: {fileID: 3710992675762483099, guid: ee7829fa7e1027b46b739be589a673a8, type: 3}
+  defaultItem: {fileID: 2716524146424586676, guid: 05ce602a1dabc2c4d8364d6644abc665, type: 3}

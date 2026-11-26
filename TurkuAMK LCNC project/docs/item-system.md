@@ -110,3 +110,11 @@ Asked AI to change player movement speed stat to be negative in items for future
 
 Currently picking up a different type of projectile over rides the old projectile completly when intension was to add the new one. Asked AI to fix this feature.
     Output: ItemSystem now stores projectiles individually and uses them correctly.
+
+# 26-11-2026
+
+Asked AI to change player Bonus HP from items to be able to be 0 or negative.
+    Output: Bonus HP can now be set to 0 or negative. Also AI changed Player Max HP function that it can't go below 0 to avoid edge cases. I didn't ask it to do it, but it understood to do it...?
+
+Asked AI to also change Attack boost to be set to 0 if needed.
+    Output: Attack DMG can now be set to 0 if needed.
