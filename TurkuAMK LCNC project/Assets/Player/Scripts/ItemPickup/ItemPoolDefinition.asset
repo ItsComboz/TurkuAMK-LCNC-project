@@ -21,4 +21,5 @@ MonoBehaviour:
   - {fileID: 8674653338171758342, guid: 4b8682607a2a2584aa6046824d23ce50, type: 3}
   legendaryItems:
   - {fileID: 8674653338171758342, guid: 4b8682607a2a2584aa6046824d23ce50, type: 3}
-  defaultItem: {fileID: 8674653338171758342, guid: 4b8682607a2a2584aa6046824d23ce50, type: 3}
+  - {fileID: 3710992675762483099, guid: ee7829fa7e1027b46b739be589a673a8, type: 3}
+  defaultItem: {fileID: 3710992675762483099, guid: ee7829fa7e1027b46b739be589a673a8, type: 3}

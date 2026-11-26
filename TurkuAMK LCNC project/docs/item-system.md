@@ -104,3 +104,9 @@ Asked AI to change projectile weapons to use Player Current DMG for projectiles 
 
 Asked AI to change player movement speed stat to be negative in items for future tweaking/creating of items. Also adds movement speed lower limit so items can't take players to 0 or negative movement speed.
     Output: Item movement speed bonuses can now be negative. Player movement speed is clamped to an adjustable positive minimum of 0.1 by default, preventing the player from becoming unable to move or moving with a negative speed.
+
+
+# 25-11-2026
+
+Currently picking up a different type of projectile over rides the old projectile completly when intension was to add the new one. Asked AI to fix this feature.
+    Output: ItemSystem now stores projectiles individually and uses them correctly.

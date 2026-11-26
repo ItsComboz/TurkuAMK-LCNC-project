@@ -162,7 +162,7 @@ public class PlayerAttack : MonoBehaviour
             Vector2 projectileDirection = new Vector2(
                 direction.x * Mathf.Cos(radians) - direction.y * Mathf.Sin(radians),
                 direction.x * Mathf.Sin(radians) + direction.y * Mathf.Cos(radians));
-            itemSystem.TryFireProjectile(projectileDirection);
+            itemSystem.TryFireProjectile(projectileDirection, i);
         }
     }
 }
