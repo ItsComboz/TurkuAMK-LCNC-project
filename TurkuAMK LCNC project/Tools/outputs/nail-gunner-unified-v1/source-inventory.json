@@ -1,0 +1,1920 @@
+[
+  {
+    "path": "Default/South.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      31,
+      2,
+      94,
+      123
+    ],
+    "area": 5106
+  },
+  {
+    "path": "Default/SouthWest.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      31,
+      3,
+      91,
+      125
+    ],
+    "area": 4591
+  },
+  {
+    "path": "Default/West.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      31,
+      3,
+      93,
+      127
+    ],
+    "area": 4932
+  },
+  {
+    "path": "Default/NorthWest.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      28,
+      4,
+      89,
+      125
+    ],
+    "area": 4726
+  },
+  {
+    "path": "Default/North.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      34,
+      2,
+      94,
+      124
+    ],
+    "area": 4950
+  },
+  {
+    "path": "Default/NorthEast.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      36,
+      4,
+      98,
+      125
+    ],
+    "area": 4503
+  },
+  {
+    "path": "Default/East.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      4,
+      96,
+      126
+    ],
+    "area": 4946
+  },
+  {
+    "path": "Default/SouthEast.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      34,
+      3,
+      95,
+      125
+    ],
+    "area": 4709
+  },
+  {
+    "path": "Walk/South/RightFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      30,
+      5,
+      95,
+      125
+    ],
+    "area": 4942
+  },
+  {
+    "path": "Walk/South/RightSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      28,
+      5,
+      97,
+      125
+    ],
+    "area": 4959
+  },
+  {
+    "path": "Walk/South/LeftFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      29,
+      5,
+      96,
+      125
+    ],
+    "area": 5041
+  },
+  {
+    "path": "Walk/South/LeftSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      29,
+      5,
+      96,
+      125
+    ],
+    "area": 4996
+  },
+  {
+    "path": "Walk/SouthWest/RightFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      35,
+      11,
+      98,
+      122
+    ],
+    "area": 4259
+  },
+  {
+    "path": "Walk/SouthWest/RightSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      11,
+      96,
+      122
+    ],
+    "area": 4266
+  },
+  {
+    "path": "Walk/SouthWest/LeftFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      7,
+      91,
+      122
+    ],
+    "area": 4113
+  },
+  {
+    "path": "Walk/SouthWest/LeftSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      30,
+      10,
+      91,
+      122
+    ],
+    "area": 4139
+  },
+  {
+    "path": "Walk/West/RightFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      34,
+      7,
+      97,
+      121
+    ],
+    "area": 4448
+  },
+  {
+    "path": "Walk/West/RightSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      37,
+      6,
+      100,
+      122
+    ],
+    "area": 4503
+  },
+  {
+    "path": "Walk/West/LeftFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      36,
+      7,
+      102,
+      122
+    ],
+    "area": 4589
+  },
+  {
+    "path": "Walk/West/LeftSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      6,
+      93,
+      122
+    ],
+    "area": 4345
+  },
+  {
+    "path": "Walk/NorthWest/RightFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      32,
+      8,
+      85,
+      121
+    ],
+    "area": 3806
+  },
+  {
+    "path": "Walk/NorthWest/RightSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      37,
+      9,
+      91,
+      121
+    ],
+    "area": 3623
+  },
+  {
+    "path": "Walk/NorthWest/LeftFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      34,
+      8,
+      88,
+      119
+    ],
+    "area": 3713
+  },
+  {
+    "path": "Walk/NorthWest/LeftSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      32,
+      7,
+      93,
+      121
+    ],
+    "area": 3885
+  },
+  {
+    "path": "Walk/North/RightFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      39,
+      6,
+      87,
+      126
+    ],
+    "area": 3922
+  },
+  {
+    "path": "Walk/North/RightSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      41,
+      6,
+      92,
+      124
+    ],
+    "area": 3780
+  },
+  {
+    "path": "Walk/North/LeftFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      40,
+      6,
+      92,
+      126
+    ],
+    "area": 4009
+  },
+  {
+    "path": "Walk/North/LeftSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      38,
+      6,
+      89,
+      126
+    ],
+    "area": 4056
+  },
+  {
+    "path": "Walk/NorthEast/RightFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      45,
+      9,
+      95,
+      113
+    ],
+    "area": 3316
+  },
+  {
+    "path": "Walk/NorthEast/RightSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      39,
+      10,
+      96,
+      116
+    ],
+    "area": 3648
+  },
+  {
+    "path": "Walk/NorthEast/LeftFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      46,
+      10,
+      98,
+      117
+    ],
+    "area": 3522
+  },
+  {
+    "path": "Walk/NorthEast/LeftSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      37,
+      9,
+      92,
+      115
+    ],
+    "area": 3455
+  },
+  {
+    "path": "Walk/East/RightFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      37,
+      7,
+      99,
+      120
+    ],
+    "area": 4377
+  },
+  {
+    "path": "Walk/East/RightSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      35,
+      7,
+      100,
+      121
+    ],
+    "area": 4885
+  },
+  {
+    "path": "Walk/East/LeftFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      37,
+      7,
+      101,
+      121
+    ],
+    "area": 4650
+  },
+  {
+    "path": "Walk/East/LeftSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      24,
+      7,
+      101,
+      120
+    ],
+    "area": 4818
+  },
+  {
+    "path": "Walk/SouthEast/RightFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      35,
+      5,
+      95,
+      122
+    ],
+    "area": 4752
+  },
+  {
+    "path": "Walk/SouthEast/RightSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      35,
+      5,
+      93,
+      122
+    ],
+    "area": 4170
+  },
+  {
+    "path": "Walk/SouthEast/LeftFirst.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      36,
+      6,
+      93,
+      122
+    ],
+    "area": 4331
+  },
+  {
+    "path": "Walk/SouthEast/LeftSecond.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      32,
+      5,
+      96,
+      122
+    ],
+    "area": 4771
+  },
+  {
+    "path": "Attack/South/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      35,
+      5,
+      95,
+      121
+    ],
+    "area": 4709
+  },
+  {
+    "path": "Attack/South/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      34,
+      5,
+      93,
+      121
+    ],
+    "area": 4591
+  },
+  {
+    "path": "Attack/South/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      36,
+      5,
+      93,
+      120
+    ],
+    "area": 4489
+  },
+  {
+    "path": "Attack/South/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      36,
+      5,
+      94,
+      121
+    ],
+    "area": 4533
+  },
+  {
+    "path": "Attack/South/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      36,
+      5,
+      93,
+      121
+    ],
+    "area": 4483
+  },
+  {
+    "path": "Attack/SouthWest/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      7,
+      90,
+      123
+    ],
+    "area": 4280
+  },
+  {
+    "path": "Attack/SouthWest/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      31,
+      7,
+      89,
+      123
+    ],
+    "area": 4202
+  },
+  {
+    "path": "Attack/SouthWest/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      30,
+      7,
+      90,
+      123
+    ],
+    "area": 4243
+  },
+  {
+    "path": "Attack/SouthWest/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      30,
+      7,
+      89,
+      123
+    ],
+    "area": 4204
+  },
+  {
+    "path": "Attack/SouthWest/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      30,
+      7,
+      89,
+      123
+    ],
+    "area": 4221
+  },
+  {
+    "path": "Attack/West/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      27,
+      3,
+      95,
+      124
+    ],
+    "area": 4941
+  },
+  {
+    "path": "Attack/West/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      25,
+      3,
+      94,
+      124
+    ],
+    "area": 4979
+  },
+  {
+    "path": "Attack/West/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      23,
+      3,
+      95,
+      124
+    ],
+    "area": 5024
+  },
+  {
+    "path": "Attack/West/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      21,
+      3,
+      94,
+      124
+    ],
+    "area": 5076
+  },
+  {
+    "path": "Attack/West/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      21,
+      3,
+      95,
+      124
+    ],
+    "area": 5072
+  },
+  {
+    "path": "Attack/NorthWest/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      29,
+      3,
+      93,
+      123
+    ],
+    "area": 4843
+  },
+  {
+    "path": "Attack/NorthWest/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      29,
+      3,
+      94,
+      123
+    ],
+    "area": 4998
+  },
+  {
+    "path": "Attack/NorthWest/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      27,
+      3,
+      93,
+      123
+    ],
+    "area": 4978
+  },
+  {
+    "path": "Attack/NorthWest/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      24,
+      3,
+      93,
+      123
+    ],
+    "area": 4943
+  },
+  {
+    "path": "Attack/NorthWest/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      24,
+      3,
+      94,
+      123
+    ],
+    "area": 4933
+  },
+  {
+    "path": "Attack/North/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      35,
+      2,
+      94,
+      124
+    ],
+    "area": 4978
+  },
+  {
+    "path": "Attack/North/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      36,
+      2,
+      94,
+      124
+    ],
+    "area": 4889
+  },
+  {
+    "path": "Attack/North/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      38,
+      2,
+      96,
+      124
+    ],
+    "area": 4775
+  },
+  {
+    "path": "Attack/North/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      41,
+      2,
+      99,
+      124
+    ],
+    "area": 4713
+  },
+  {
+    "path": "Attack/North/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      39,
+      2,
+      98,
+      123
+    ],
+    "area": 4630
+  },
+  {
+    "path": "Attack/NorthEast/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      39,
+      7,
+      102,
+      124
+    ],
+    "area": 4388
+  },
+  {
+    "path": "Attack/NorthEast/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      38,
+      7,
+      103,
+      124
+    ],
+    "area": 4443
+  },
+  {
+    "path": "Attack/NorthEast/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      36,
+      7,
+      102,
+      124
+    ],
+    "area": 4529
+  },
+  {
+    "path": "Attack/NorthEast/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      39,
+      7,
+      102,
+      124
+    ],
+    "area": 4413
+  },
+  {
+    "path": "Attack/NorthEast/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      38,
+      7,
+      102,
+      124
+    ],
+    "area": 4400
+  },
+  {
+    "path": "Attack/East/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      34,
+      4,
+      104,
+      124
+    ],
+    "area": 5290
+  },
+  {
+    "path": "Attack/East/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      4,
+      107,
+      124
+    ],
+    "area": 5443
+  },
+  {
+    "path": "Attack/East/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      4,
+      107,
+      124
+    ],
+    "area": 5443
+  },
+  {
+    "path": "Attack/East/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      4,
+      110,
+      124
+    ],
+    "area": 5502
+  },
+  {
+    "path": "Attack/East/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      4,
+      114,
+      124
+    ],
+    "area": 5560
+  },
+  {
+    "path": "Attack/SouthEast/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      37,
+      9,
+      97,
+      121
+    ],
+    "area": 4324
+  },
+  {
+    "path": "Attack/SouthEast/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      37,
+      11,
+      99,
+      121
+    ],
+    "area": 4408
+  },
+  {
+    "path": "Attack/SouthEast/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      38,
+      9,
+      101,
+      121
+    ],
+    "area": 4376
+  },
+  {
+    "path": "Attack/SouthEast/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      33,
+      10,
+      104,
+      121
+    ],
+    "area": 4544
+  },
+  {
+    "path": "Attack/SouthEast/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      34,
+      10,
+      105,
+      121
+    ],
+    "area": 4447
+  },
+  {
+    "path": "Death/South/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      38,
+      9,
+      98,
+      119
+    ],
+    "area": 4618
+  },
+  {
+    "path": "Death/South/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      31,
+      17,
+      94,
+      119
+    ],
+    "area": 4511
+  },
+  {
+    "path": "Death/South/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      28,
+      22,
+      90,
+      118
+    ],
+    "area": 4446
+  },
+  {
+    "path": "Death/South/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      27,
+      35,
+      92,
+      118
+    ],
+    "area": 4021
+  },
+  {
+    "path": "Death/South/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      24,
+      35,
+      105,
+      120
+    ],
+    "area": 4596
+  },
+  {
+    "path": "Death/South/Sixth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      14,
+      46,
+      113,
+      118
+    ],
+    "area": 4334
+  },
+  {
+    "path": "Death/South/Seventh.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      9,
+      62,
+      115,
+      118
+    ],
+    "area": 3690
+  },
+  {
+    "path": "Death/SouthWest/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      31,
+      11,
+      96,
+      122
+    ],
+    "area": 3823
+  },
+  {
+    "path": "Death/SouthWest/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      23,
+      16,
+      103,
+      122
+    ],
+    "area": 3868
+  },
+  {
+    "path": "Death/SouthWest/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      8,
+      25,
+      109,
+      121
+    ],
+    "area": 3647
+  },
+  {
+    "path": "Death/SouthWest/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      13,
+      37,
+      114,
+      122
+    ],
+    "area": 3389
+  },
+  {
+    "path": "Death/SouthWest/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      12,
+      47,
+      116,
+      121
+    ],
+    "area": 2975
+  },
+  {
+    "path": "Death/SouthWest/Sixth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      17,
+      63,
+      112,
+      121
+    ],
+    "area": 2455
+  },
+  {
+    "path": "Death/SouthWest/Seventh.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      18,
+      77,
+      114,
+      121
+    ],
+    "area": 2105
+  },
+  {
+    "path": "Death/West/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      34,
+      14,
+      90,
+      116
+    ],
+    "area": 3391
+  },
+  {
+    "path": "Death/West/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      31,
+      17,
+      95,
+      116
+    ],
+    "area": 3404
+  },
+  {
+    "path": "Death/West/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      25,
+      26,
+      91,
+      116
+    ],
+    "area": 3125
+  },
+  {
+    "path": "Death/West/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      31,
+      35,
+      89,
+      117
+    ],
+    "area": 3129
+  },
+  {
+    "path": "Death/West/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      39,
+      44,
+      104,
+      117
+    ],
+    "area": 2860
+  },
+  {
+    "path": "Death/West/Sixth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      31,
+      64,
+      108,
+      118
+    ],
+    "area": 2737
+  },
+  {
+    "path": "Death/West/Seventh.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      14,
+      83,
+      115,
+      122
+    ],
+    "area": 2598
+  },
+  {
+    "path": "Death/NorthWest/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      32,
+      10,
+      88,
+      122
+    ],
+    "area": 4131
+  },
+  {
+    "path": "Death/NorthWest/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      30,
+      15,
+      97,
+      122
+    ],
+    "area": 4134
+  },
+  {
+    "path": "Death/NorthWest/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      23,
+      21,
+      93,
+      122
+    ],
+    "area": 3868
+  },
+  {
+    "path": "Death/NorthWest/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      19,
+      38,
+      97,
+      122
+    ],
+    "area": 3733
+  },
+  {
+    "path": "Death/NorthWest/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      13,
+      51,
+      100,
+      122
+    ],
+    "area": 3552
+  },
+  {
+    "path": "Death/NorthWest/Sixth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      17,
+      59,
+      111,
+      122
+    ],
+    "area": 3268
+  },
+  {
+    "path": "Death/NorthWest/Seventh.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      8,
+      68,
+      117,
+      122
+    ],
+    "area": 3413
+  },
+  {
+    "path": "Death/North/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      32,
+      11,
+      95,
+      122
+    ],
+    "area": 4742
+  },
+  {
+    "path": "Death/North/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      32,
+      18,
+      108,
+      122
+    ],
+    "area": 4871
+  },
+  {
+    "path": "Death/North/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      22,
+      21,
+      103,
+      122
+    ],
+    "area": 4713
+  },
+  {
+    "path": "Death/North/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      14,
+      32,
+      101,
+      122
+    ],
+    "area": 4473
+  },
+  {
+    "path": "Death/North/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      18,
+      46,
+      98,
+      122
+    ],
+    "area": 3798
+  },
+  {
+    "path": "Death/North/Sixth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      19,
+      61,
+      98,
+      122
+    ],
+    "area": 2988
+  },
+  {
+    "path": "Death/North/Seventh.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      23,
+      77,
+      106,
+      122
+    ],
+    "area": 2216
+  },
+  {
+    "path": "Death/NorthEast/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      36,
+      13,
+      97,
+      115
+    ],
+    "area": 3743
+  },
+  {
+    "path": "Death/NorthEast/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      30,
+      15,
+      94,
+      116
+    ],
+    "area": 3956
+  },
+  {
+    "path": "Death/NorthEast/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      28,
+      23,
+      97,
+      115
+    ],
+    "area": 3833
+  },
+  {
+    "path": "Death/NorthEast/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      26,
+      37,
+      106,
+      119
+    ],
+    "area": 3628
+  },
+  {
+    "path": "Death/NorthEast/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      19,
+      36,
+      105,
+      110
+    ],
+    "area": 3462
+  },
+  {
+    "path": "Death/NorthEast/Sixth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      17,
+      42,
+      112,
+      108
+    ],
+    "area": 3129
+  },
+  {
+    "path": "Death/NorthEast/Seventh.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      10,
+      49,
+      108,
+      110
+    ],
+    "area": 3149
+  },
+  {
+    "path": "Death/East/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      41,
+      9,
+      98,
+      119
+    ],
+    "area": 4338
+  },
+  {
+    "path": "Death/East/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      32,
+      11,
+      98,
+      119
+    ],
+    "area": 4315
+  },
+  {
+    "path": "Death/East/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      24,
+      14,
+      97,
+      119
+    ],
+    "area": 4355
+  },
+  {
+    "path": "Death/East/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      24,
+      21,
+      101,
+      118
+    ],
+    "area": 4402
+  },
+  {
+    "path": "Death/East/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      6,
+      30,
+      117,
+      122
+    ],
+    "area": 4753
+  },
+  {
+    "path": "Death/East/Sixth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      9,
+      44,
+      121,
+      122
+    ],
+    "area": 4438
+  },
+  {
+    "path": "Death/East/Seventh.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      6,
+      53,
+      122,
+      122
+    ],
+    "area": 4406
+  },
+  {
+    "path": "Death/SouthEast/First.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      22,
+      6,
+      95,
+      125
+    ],
+    "area": 4781
+  },
+  {
+    "path": "Death/SouthEast/Second.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      23,
+      15,
+      94,
+      126
+    ],
+    "area": 4384
+  },
+  {
+    "path": "Death/SouthEast/Third.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      21,
+      24,
+      95,
+      126
+    ],
+    "area": 4243
+  },
+  {
+    "path": "Death/SouthEast/Fourth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      25,
+      44,
+      104,
+      126
+    ],
+    "area": 3863
+  },
+  {
+    "path": "Death/SouthEast/Fifth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      22,
+      62,
+      109,
+      126
+    ],
+    "area": 3404
+  },
+  {
+    "path": "Death/SouthEast/Sixth.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      18,
+      73,
+      114,
+      126
+    ],
+    "area": 3315
+  },
+  {
+    "path": "Death/SouthEast/Seventh.png",
+    "size": [
+      128,
+      128
+    ],
+    "bounds": [
+      9,
+      83,
+      117,
+      127
+    ],
+    "area": 3216
+  },
+  {
+    "path": "Projectile/Projectile.png",
+    "size": [
+      302,
+      125
+    ],
+    "bounds": [
+      3,
+      3,
+      300,
+      122
+    ],
+    "area": 19769
+  }
+]
