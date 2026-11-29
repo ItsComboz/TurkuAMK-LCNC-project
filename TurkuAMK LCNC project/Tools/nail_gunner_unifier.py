@@ -349,7 +349,7 @@ def main():
         raise ValueError(f"Source coverage differs: missing {expected - actual}; unexpected {actual - expected}")
     readme = source.parent / "README.md"
     readme_hash = digest(readme)
-    listed = {Path(p) for p in re.findall(r'src="\./SourceSpriteFrames/([^"]+\.png)"', readme.read_text())}
+    listed = {Path(p) for p in re.findall(r'src="\./(?:SourceSpriteFrames|SpriteFrames)/([^"]+\.png)"', readme.read_text())}
     if listed != expected - {Path("Projectile/Projectile.png")}:
         raise ValueError("README frame coverage differs from character sources")
     original_hashes = {p: digest(p) for p in source.rglob("*") if p.is_file()}
