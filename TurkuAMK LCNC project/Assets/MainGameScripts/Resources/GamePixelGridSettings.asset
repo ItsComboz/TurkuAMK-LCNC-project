@@ -15,3 +15,4 @@ MonoBehaviour:
   referencePixelSize: 4
   referenceResolution: {x: 1920, y: 1080}
   matchWidthOrHeight: 0.5
+  stage1ArtResolution: 192

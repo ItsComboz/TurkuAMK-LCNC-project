@@ -80,6 +80,11 @@ MonoBehaviour:
   attackCooldown: 1
   attackDamage: 10
   projectileSeparationDegrees: 15
+  hitSound: {fileID: 8300000, guid: 0b775403ef1256edaca13008c01bd8c3, type: 3}
+  hitSoundVolume: 0.5
+  hitSoundPitchVariation: 0.035
+  hitSoundStartTime: 0.31
+  minimumHitSoundInterval: 0.08
 --- !u!114 &3585119870529619516
 MonoBehaviour:
   m_ObjectHideFlags: 0

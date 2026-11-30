@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
+public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable, IHealthBarSource
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 100;
@@ -17,6 +17,8 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
     [SerializeField, Range(0, 3)] private float corpseBlurPixels = 2.5f;
 
     public int CurrentHealth { get; private set; }
+    public float HealthRatio => Mathf.Clamp01((float)CurrentHealth / Mathf.Max(1, maxHealth));
+    public event System.Action<float> HealthRatioChanged;
     public bool IsAlive => CurrentHealth > 0;
     private SpriteRenderer[] sprites;
     private Color[] colors;
@@ -36,6 +38,7 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
         if (!IsAlive || damage <= 0) return 0;
         int dealt = Mathf.Min(CurrentHealth, damage);
         CurrentHealth -= dealt;
+        HealthRatioChanged?.Invoke(HealthRatio);
         if (feedback != null) StopCoroutine(feedback);
         if (!IsAlive)
         {

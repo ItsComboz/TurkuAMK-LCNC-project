@@ -6,6 +6,9 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public sealed class MapMinimap : MonoBehaviour
 {
+    [Header("Collected item rooms")]
+    [SerializeField] private Color collectedRoomColor = new Color(.45f, .45f, .45f, 1);
+
     private RectTransform mapRect;
     private MapGenerationLogic map;
     private Sprite specialRoomIcon;
@@ -14,6 +17,7 @@ public sealed class MapMinimap : MonoBehaviour
     private Vector2 iconSize;
     private Color specialRoomColor;
     private Color southEastAreaColor;
+    private Material collectedRoomMaterial;
     private readonly List<RectTransform> specialRoomMarkers = new List<RectTransform>();
     private readonly List<RectTransform> playerMarkers = new List<RectTransform>();
     private readonly List<PlayerHealthFunctionality> players = new List<PlayerHealthFunctionality>();
@@ -24,7 +28,7 @@ public sealed class MapMinimap : MonoBehaviour
 
     public void Configure(Vector2 size, Vector2 position, Vector2 anchor, Sprite background,
         Color backgroundColor, Sprite specialIcon, Color specialColor, Sprite southEastIcon,
-        Color southEastColor, Sprite playerMarkerIcon, Vector2 markerSize)
+        Color southEastColor, Sprite playerMarkerIcon, Vector2 markerSize, Color collectedColor, Material artworkMaterial)
     {
         var rect = (RectTransform)transform;
         rect.anchorMin = rect.anchorMax = anchor;
@@ -42,6 +46,14 @@ public sealed class MapMinimap : MonoBehaviour
         southEastAreaIcon = southEastIcon;
         playerIcon = playerMarkerIcon;
         specialRoomColor = specialColor;
+        collectedRoomColor = collectedColor;
+        if (artworkMaterial)
+        {
+            collectedRoomMaterial = new Material(artworkMaterial) { hideFlags = HideFlags.HideAndDontSave };
+            collectedRoomMaterial.SetFloat("_Saturation", 0);
+            collectedRoomMaterial.SetFloat("_PixelSize", 1);
+            collectedRoomMaterial.SetFloat("_OutlineWidth", 0);
+        }
         southEastAreaColor = southEastColor;
         iconSize = markerSize;
         mapRect = rect;
@@ -61,7 +73,13 @@ public sealed class MapMinimap : MonoBehaviour
 
         EnsureSpecialMarkers();
         for (int i = 0; i < specialRoomMarkers.Count; i++)
+        {
             SetMarkerPosition(specialRoomMarkers[i], map.SpecialRoomPositions[i]);
+            bool collected = map.IsSpecialRoomCollected(i);
+            var image = specialRoomMarkers[i].GetComponent<Image>();
+            image.color = collected ? collectedRoomColor : specialRoomColor;
+            image.material = collected ? collectedRoomMaterial : null;
+        }
 
         RefreshPlayers();
         for (int i = 0; i < playerMarkers.Count; i++)
@@ -138,7 +156,19 @@ public sealed class MapMinimap : MonoBehaviour
     private void SetMarkerPosition(RectTransform marker, Vector3 worldPosition)
     {
         Vector2 normalized = map.GetMapNormalizedPosition(worldPosition);
-        marker.anchorMin = marker.anchorMax = normalized;
+        Vector2 halfMarker = marker.sizeDelta * .5f;
+        Vector2 size = mapRect.rect.size;
+        Vector2 inset = new Vector2(Mathf.Clamp01(halfMarker.x / Mathf.Max(1, size.x)),
+            Mathf.Clamp01(halfMarker.y / Mathf.Max(1, size.y)));
+        marker.anchorMin = marker.anchorMax = new Vector2(
+            Mathf.Lerp(inset.x, 1 - inset.x, normalized.x), Mathf.Lerp(inset.y, 1 - inset.y, normalized.y));
         marker.anchoredPosition = Vector2.zero;
+    }
+
+    private void OnDestroy()
+    {
+        if (!collectedRoomMaterial) return;
+        if (Application.isPlaying) Destroy(collectedRoomMaterial);
+        else DestroyImmediate(collectedRoomMaterial);
     }
 }

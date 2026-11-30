@@ -11,11 +11,22 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Min(0)] private int attackDamage = 10;
     [SerializeField, Range(0f, 180f), Tooltip("Angle between projectile paths. The pattern is centered on the attack direction and capped at 180 degrees.")]
     private float projectileSeparationDegrees = 15f;
+    [Header("Melee impact sound")]
+    [SerializeField] private AudioClip hitSound;
+    [SerializeField, Range(0f, 1f)] private float hitSoundVolume = .5f;
+    [SerializeField, Range(0f, .1f)] private float hitSoundPitchVariation = .035f;
+    [Tooltip("Skip the clip's quiet lead-in so its impact lines up with the melee hit.")]
+    [SerializeField, Min(0f)] private float hitSoundStartTime = .31f;
+    [Tooltip("Prevents very fast attacks from retriggering the impact sound excessively.")]
+    [SerializeField, Min(0f)] private float minimumHitSoundInterval = .08f;
 
     private float nextAttackTime;
     private float attackPoseUntil;
     private ItemSystem itemSystem;
     private Collider2D playerCollider;
+    private AudioSource hitAudioSource;
+    private float nextHitSoundTime;
+    private readonly System.Random audioRandom = new System.Random();
     public Vector2 AttackDirection { get; private set; } = Vector2.down;
     public int AttackDamage => attackDamage;
     public bool IsAttacking => Time.time < attackPoseUntil;
@@ -26,6 +37,39 @@ public class PlayerAttack : MonoBehaviour
     {
         itemSystem = GetComponent<ItemSystem>();
         playerCollider = GetComponent<Collider2D>();
+        if (hitSound) CreateHitAudioSource();
+    }
+
+    private void CreateHitAudioSource()
+    {
+        hitAudioSource = new GameObject("Melee impact audio").AddComponent<AudioSource>();
+        hitAudioSource.transform.SetParent(transform, false);
+        hitAudioSource.playOnAwake = false;
+        hitAudioSource.loop = false;
+        hitAudioSource.spatialBlend = 0;
+        hitAudioSource.dopplerLevel = 0;
+        hitAudioSource.priority = 96;
+        hitAudioSource.ignoreListenerVolume = false;
+        hitAudioSource.ignoreListenerPause = false;
+    }
+
+    private void PlayHitSound()
+    {
+        if (!hitSound || hitSoundVolume <= 0 || Time.timeScale <= 0 || Time.unscaledTime < nextHitSoundTime) return;
+        if (!hitAudioSource) CreateHitAudioSource();
+        nextHitSoundTime = Time.unscaledTime + minimumHitSoundInterval;
+        hitAudioSource.clip = hitSound;
+        hitAudioSource.volume = hitSoundVolume;
+        hitAudioSource.pitch = 1f + ((float)audioRandom.NextDouble() * 2f - 1f) * hitSoundPitchVariation;
+        // One voice per player: a new impact restarts its tail rather than stacking loud hits.
+        hitAudioSource.Play();
+        hitAudioSource.timeSamples = Mathf.Clamp(Mathf.RoundToInt(hitSoundStartTime * hitSound.frequency), 0,
+            Mathf.Max(0, hitSound.samples - 1));
+    }
+
+    private void OnDisable()
+    {
+        if (hitAudioSource) hitAudioSource.Stop();
     }
 
     public bool AddAttackDamage(int damage)
@@ -112,6 +156,7 @@ public class PlayerAttack : MonoBehaviour
         damagedEnemies.Clear();
         Physics2D.OverlapCollider(hitboxCollider, contactFilter, overlappingColliders);
 
+        bool successfulHit = false;
         foreach (Collider2D overlappingCollider in overlappingColliders)
         {
             if (ItemDamageableUtility.TryGet(
@@ -122,6 +167,7 @@ public class PlayerAttack : MonoBehaviour
                 && damagedEnemies.Add(damageableComponent))
             {
                 int damageDealt = damageable.TakeItemDamage(attackDamage, attackOrigin);
+                if (damageDealt > 0) successfulHit = true;
                 if (itemSystem != null)
                 {
                     itemSystem.RegisterDamageDealt(damageDealt);
@@ -135,6 +181,7 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
+        if (successfulHit) PlayHitSound();
         Destroy(hitbox, hitboxLifetime);
     }
 

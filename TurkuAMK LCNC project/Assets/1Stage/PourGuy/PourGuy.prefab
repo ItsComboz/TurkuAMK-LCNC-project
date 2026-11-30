@@ -111,6 +111,7 @@ GameObject:
   - component: {fileID: 454844420601340299}
   - component: {fileID: 7882297638402931555}
   - component: {fileID: 4631460869152740166}
+  - component: {fileID: 910700001}
   m_Layer: 0
   m_Name: PourGuy
   m_TagString: Enemy
@@ -683,3 +684,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPushResistance
   playerPushAmount: 0.2
   maximumPlayerPushSpeed: 10
+--- !u!114 &910700001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7060849532004507243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c343fcf9fe4ac3ba7af679277f98d7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  size: {x: 1.2, y: 0.12}
+  backgroundColor: {r: 0.12, g: 0.04, b: 0.04, a: 1}
+  fillColor: {r: 1, g: 0, b: 0, a: 1}
+  backgroundSortingOrder: 32000
+  fillSortingOrder: 32001
+  headAnchor: {fileID: 0}
+  bodyRenderer: {fileID: 0}
+  headGap: 0.18
+  offset: {x: 0, y: 0}
+  drainDuration: 0.2

@@ -4,6 +4,7 @@ Shader "UI/MainMenuPixelArt"
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
+        _Saturation ("Saturation", Range(0,1)) = 1
         _PixelSize ("Screen Pixel Size", Float) = 4
         _OutlineWidth ("Outline Width in Screen Pixels", Float) = 0
         _OutlineColor ("Outline Color", Color) = (0,0,0,1)
@@ -64,6 +65,7 @@ Shader "UI/MainMenuPixelArt"
             sampler2D _MainTex;
             float4 _MainTex_ST;
             fixed4 _Color;
+            float _Saturation;
             fixed4 _TextureSampleAdd;
             float4 _ClipRect;
             float _PixelSize;
@@ -126,6 +128,7 @@ Shader "UI/MainMenuPixelArt"
                     texel.a = alpha;
                 }
                 fixed4 color = texel * input.color;
+                color.rgb = lerp(dot(color.rgb, float3(.299, .587, .114)).xxx, color.rgb, _Saturation);
                 #ifdef UNITY_UI_CLIP_RECT
                 color.a *= UnityGet2DClipping(input.localPosition.xy, _ClipRect);
                 #endif

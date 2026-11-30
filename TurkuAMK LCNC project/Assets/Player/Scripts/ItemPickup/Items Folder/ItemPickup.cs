@@ -58,6 +58,8 @@ public sealed class ItemPickup : MonoBehaviour
     [SerializeField, Min(0.1f), Tooltip("Minimum auto-fit font size for the effect description.")]
     private float previewEffectsMinFontSize = 0.8f;
 
+    public event System.Action<ItemPickup> Collected;
+
     private bool collected;
     private Collider2D pickupCollider;
     private readonly Dictionary<ItemSystem, int> nearbyPlayers = new Dictionary<ItemSystem, int>();
@@ -248,6 +250,7 @@ public sealed class ItemPickup : MonoBehaviour
         }
 
         collected = true;
+        Collected?.Invoke(this);
         Destroy(gameObject);
     }
 

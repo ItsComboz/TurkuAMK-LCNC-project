@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 /// <summary>One screen-space pixel grid shared by world rendering and UI artwork.</summary>
 [CreateAssetMenu(menuName = "Horsing Around/Pixel Grid Settings")]
@@ -11,6 +12,9 @@ public sealed class GamePixelGridSettings : ScriptableObject
     [SerializeField] private Vector2 referenceResolution = new Vector2(1920, 1080);
     [Tooltip("Matches the main menu CanvasScaler: 0 = width, 1 = height.")]
     [SerializeField, Range(0, 1)] private float matchWidthOrHeight = .5f;
+    [Header("Stage1 resolution")]
+    [Tooltip("128 = original grid, 192 = intermediate detail, 256 = twice the original detail. Main menu stays unchanged.")]
+    [SerializeField, Range(128, 256)] private int stage1ArtResolution = 192;
 
     private static GamePixelGridSettings instance;
 
@@ -24,6 +28,8 @@ public sealed class GamePixelGridSettings : ScriptableObject
         if (!instance) instance = Resources.Load<GamePixelGridSettings>(ResourceName);
         Vector2 reference = instance ? instance.referenceResolution : new Vector2(1920, 1080);
         float size = instance ? instance.referencePixelSize : 4;
+        if (SceneManager.GetActiveScene().path == GameFlow.FirstStageScenePath)
+            size *= 128f / (instance ? instance.stage1ArtResolution : 192);
         float match = instance ? Mathf.Clamp01(instance.matchWidthOrHeight) : .5f;
         // Same logarithmic interpolation as CanvasScaler.ScaleWithScreenSize.
         float scale = Mathf.Pow(Mathf.Max(1, width) / Mathf.Max(1, reference.x), 1 - match)

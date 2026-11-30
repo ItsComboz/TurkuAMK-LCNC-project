@@ -85,6 +85,17 @@ public sealed class MapGenerationLogic : MonoBehaviour
     public IReadOnlyList<Vector3> SpecialRoomPositions => specialRoomPositions;
 
     private readonly List<Vector3> specialRoomPositions = new List<Vector3>();
+    private readonly List<ItemPedestal[]> specialRoomPedestals = new List<ItemPedestal[]>();
+
+    public bool IsSpecialRoomCollected(int index)
+    {
+        if (index < 0 || index >= specialRoomPedestals.Count) return false;
+        ItemPedestal[] pedestals = specialRoomPedestals[index];
+        if (pedestals.Length == 0) return false;
+        foreach (var pedestal in pedestals)
+            if (!pedestal || !pedestal.HasCollectedItem) return false;
+        return true;
+    }
 
     public Vector3 SouthEastAreaPosition
     {
@@ -128,6 +139,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
         missingCategoryWarnings.Clear();
         specialRoomPositions.Clear();
+        specialRoomPedestals.Clear();
         ClearGeneratedObjects();
 
         GameObject generatedRootObject = new GameObject("Generated Map");
@@ -242,7 +254,8 @@ public sealed class MapGenerationLogic : MonoBehaviour
             occupiedCells[anchor.x + 1, anchor.y + 1] = true;
 
             Vector3 position = GetTilePosition(anchor.x + .5f, anchor.y + .5f);
-            Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+            var room = Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+            specialRoomPedestals.Add(room.GetComponentsInChildren<ItemPedestal>(true));
             specialRoomPositions.Add(position);
             placedCount++;
         }

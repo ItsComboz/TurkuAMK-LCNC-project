@@ -8,7 +8,10 @@ public sealed class ItemPedestal : MonoBehaviour
     [SerializeField, Min(0f)] private float itemBobHeight = 0.1f;
     [SerializeField, Min(0f)] private float itemBobFrequency = 1f;
 
+    public bool HasCollectedItem { get; private set; }
+
     private Transform spawnedItem;
+    private ItemPickup observedPickup;
     private Vector3 spawnedItemBaseLocalPosition;
 
     /// <summary>Call while the pedestal is inactive, before Awake rolls its item.</summary>
@@ -37,6 +40,15 @@ public sealed class ItemPedestal : MonoBehaviour
             transform.rotation,
             transform).transform;
         spawnedItemBaseLocalPosition = spawnedItem.localPosition;
+        observedPickup = spawnedItem.GetComponent<ItemPickup>();
+        if (observedPickup) observedPickup.Collected += OnItemCollected;
+    }
+
+    private void OnItemCollected(ItemPickup item) => HasCollectedItem = true;
+
+    private void OnDestroy()
+    {
+        if (observedPickup) observedPickup.Collected -= OnItemCollected;
     }
 
     private void Update()

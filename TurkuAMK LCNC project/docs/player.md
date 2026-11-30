@@ -35,8 +35,10 @@ Output: Feature was fixed and now works properly in all 4 directions of attack
 
 # 29-11-2026
 
-- Generate new default frames for player via usual process
+- Generate new default frames for player via usual process.
 
 # 30-11-2026
 
-- Take note on
+- Generate player death animation frames via usual process.
+
+- Find and add hit audio (AI-Assisted)

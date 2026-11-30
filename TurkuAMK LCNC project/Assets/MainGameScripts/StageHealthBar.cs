@@ -1,19 +1,17 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Safe-area health HUD for the player followed by the stage camera.</summary>
+/// <summary>Responsive health and minimap HUD for the player followed by the stage camera.</summary>
 [ExecuteAlways, DisallowMultipleComponent, RequireComponent(typeof(Canvas))]
 public sealed class StageHealthBar : MonoBehaviour
 {
     [Header("Artwork and player")]
     [SerializeField] private Sprite healthFrame;
     [SerializeField] private Material pixelArtMaterial;
-    [SerializeField, Range(.5f, 3)] private float outlineWidth = 1;
-    [SerializeField] private Color outlineColor = Color.black;
     [Tooltip("Optional override. Otherwise use the camera's player, then the first available player.")]
     [SerializeField] private PlayerHealthFunctionality playerHealth;
     [Header("Placement (1920 x 1080 reference canvas)")]
-    [SerializeField, Min(1)] private float barWidth = 420;
+    [SerializeField, Min(1)] private float barWidth = 402;
     [SerializeField, Min(0)] private float edgePadding = 32;
     [SerializeField, Range(.1f, 1)] private float maximumWidthFraction = .45f;
     [Header("Slide from/to the top edge")]
@@ -32,6 +30,15 @@ public sealed class StageHealthBar : MonoBehaviour
     [SerializeField] private Color emptyColor = new Color(.12f, .075f, .055f, 1);
     [Header("Minimap")]
     [SerializeField] private bool showMinimap = true;
+    [SerializeField] private Sprite minimapFrame;
+    [Tooltip("Small minimap-only size adjustment, on top of the shared artwork scale.")]
+    [SerializeField, Range(.8f, 1.5f)] private float minimapScale = 1.04f;
+    [Tooltip("Visible frame, excluding transparent source padding (bottom-left source pixels).")]
+    [SerializeField] private Rect minimapArtworkPixels = new Rect(93, 78, 1068, 1096);
+    [Tooltip("Opening inside the frame, in the same source-pixel coordinates.")]
+    [SerializeField] private Rect minimapOpeningPixels = new Rect(214, 198, 826, 852);
+    [SerializeField, Min(0)] private float minimapGap = 12;
+    [SerializeField] private Color collectedRoomIconColor = new Color(.45f, .45f, .45f, 1);
     [SerializeField] private Sprite minimapBackground;
     [SerializeField] private Color minimapBackgroundColor = new Color(.08f, .06f, .045f, .92f);
     [SerializeField] private Sprite specialRoomIcon;
@@ -39,23 +46,24 @@ public sealed class StageHealthBar : MonoBehaviour
     [SerializeField] private Sprite southEastAreaIcon;
     [SerializeField] private Color southEastAreaIconColor = Color.white;
     [SerializeField] private Sprite playerIcon;
-    [SerializeField] private Vector2 minimapSize = new Vector2(280, 280);
-    [Tooltip("Reference-canvas position relative to the selected anchor. Top-right uses negative X/Y offsets.")]
-    [SerializeField] private Vector2 minimapPosition = new Vector2(-32, -32);
-    [SerializeField] private Vector2 minimapAnchor = new Vector2(1, 1);
-    [SerializeField] private Vector2 minimapIconSize = new Vector2(28, 28);
+    [SerializeField] private Vector2 minimapIconSize = new Vector2(18, 18);
 
     public bool IsHidden => !root || !isActiveAndEnabled || visibility <= 0;
+    public float FrameScreenHeight => bar && canvas ? bar.rect.height * canvas.scaleFactor : 0;
+    public float RestingScreenPadding => bar && canvas ? bar.anchoredPosition.x * canvas.scaleFactor : 0;
 
     private RectTransform root, bar, fillRect;
     private Image fill;
     private Canvas canvas;
     private Material runtimeMaterial;
     private Sprite croppedFrame;
+    private Sprite croppedMinimapFrame;
+    private RectTransform minimapRoot;
     private CameraFollow cameraFollow;
     private PlayerHealthFunctionality observedPlayer;
     private float displayedHealth = 1, fillVelocity, nextPlayerSearch;
     private CanvasGroup opacity;
+    private CanvasGroup minimapOpacity;
     private float visibility;
     private bool exiting;
     private bool initializedForPlay;
@@ -88,12 +96,39 @@ public sealed class StageHealthBar : MonoBehaviour
 
         if (showMinimap)
         {
+            minimapRoot = new GameObject("Minimap frame", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
+            minimapRoot.gameObject.layer = gameObject.layer;
+            minimapRoot.SetParent(root, false);
+            minimapRoot.anchorMin = minimapRoot.anchorMax = minimapRoot.pivot = new Vector2(0, 1);
+            minimapOpacity = minimapRoot.GetComponent<CanvasGroup>();
+            minimapOpacity.interactable = minimapOpacity.blocksRaycasts = false;
             var minimap = new GameObject("Stage minimap", typeof(RectTransform), typeof(Image), typeof(MapMinimap));
             minimap.layer = gameObject.layer;
-            minimap.transform.SetParent(root, false);
-            minimap.GetComponent<MapMinimap>().Configure(minimapSize, minimapPosition, minimapAnchor,
+            minimap.transform.SetParent(minimapRoot, false);
+            minimap.GetComponent<MapMinimap>().Configure(Vector2.one, Vector2.zero, new Vector2(.5f, .5f),
                 minimapBackground, minimapBackgroundColor, specialRoomIcon, specialRoomIconColor,
-                southEastAreaIcon, southEastAreaIconColor, playerIcon, minimapIconSize);
+                southEastAreaIcon, southEastAreaIconColor, playerIcon, minimapIconSize, collectedRoomIconColor, pixelArtMaterial);
+            var content = minimap.GetComponent<RectTransform>();
+            content.anchorMin = Vector2.zero; content.anchorMax = Vector2.one;
+            if (minimapFrame)
+            {
+                Rect frameCrop = minimapArtworkPixels;
+                Rect frameSource = minimapFrame.rect;
+                frameCrop = Rect.MinMaxRect(Mathf.Clamp(frameCrop.xMin, 0, frameSource.width - 1),
+                    Mathf.Clamp(frameCrop.yMin, 0, frameSource.height - 1),
+                    Mathf.Clamp(frameCrop.xMax, 1, frameSource.width), Mathf.Clamp(frameCrop.yMax, 1, frameSource.height));
+                croppedMinimapFrame = Sprite.Create(minimapFrame.texture,
+                    new Rect(frameSource.position + frameCrop.position, frameCrop.size), new Vector2(.5f, .5f),
+                    minimapFrame.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+                croppedMinimapFrame.hideFlags = HideFlags.HideAndDontSave;
+                content.anchorMin = (minimapOpeningPixels.min - frameCrop.min) / frameCrop.size;
+                content.anchorMax = (minimapOpeningPixels.max - frameCrop.min) / frameCrop.size;
+                var frameImage = CreateImage("Map border artwork", minimapRoot, Color.white);
+                frameImage.sprite = croppedMinimapFrame;
+                if (runtimeMaterial) frameImage.material = runtimeMaterial;
+            }
+            content.offsetMin = content.offsetMax = Vector2.zero;
+            minimap.AddComponent<RectMask2D>();
         }
 
         bar = new GameObject("Player health", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
@@ -120,8 +155,6 @@ public sealed class StageHealthBar : MonoBehaviour
         artwork.sprite = croppedFrame;
         artwork.preserveAspect = true;
         if (runtimeMaterial) artwork.material = runtimeMaterial;
-        if (pixelArtMaterial)
-            artwork.gameObject.AddComponent<PixelArtOutline>().Configure(pixelArtMaterial, outlineWidth, outlineColor);
         observedPlayer = null;
         displayedHealth = 1;
         fillVelocity = nextPlayerSearch = 0;
@@ -216,14 +249,28 @@ public sealed class StageHealthBar : MonoBehaviour
         float safeHeight = available.y;
         float padding = Mathf.Min(edgePadding, Mathf.Min(safeWidth,safeHeight)*.04f);
         float aspect = croppedFrame.rect.height/croppedFrame.rect.width;
+        float mapAspect = croppedMinimapFrame ? croppedMinimapFrame.rect.height / croppedMinimapFrame.rect.width : 1;
+        // Start from matching artwork scales, then apply the small minimap-only adjustment.
+        float mapWidthRatio = minimapScale * (croppedMinimapFrame ? croppedMinimapFrame.rect.width / croppedFrame.rect.width : 1);
+        float heightPerWidth = aspect + (minimapRoot ? mapAspect * mapWidthRatio : 0);
         float width = Mathf.Max(1, Mathf.Min(barWidth,safeWidth*maximumWidthFraction,
-            safeWidth-2*padding, (safeHeight-2*padding)/aspect));
+            safeWidth-2*padding, (safeHeight-2*padding-(minimapRoot ? minimapGap : 0))/heightPerWidth));
         bar.sizeDelta = new Vector2(width,width*aspect);
+        if (minimapRoot)
+        {
+            minimapRoot.sizeDelta = new Vector2(width * mapWidthRatio, width * mapWidthRatio * mapAspect);
+        }
         // Same quintic ease as the Quit sign, mirrored across the top edge.
         float eased = visibility*visibility*visibility*(visibility*(visibility*6-15)+10);
+        float combinedHeight = bar.sizeDelta.y + (minimapRoot ? minimapGap + minimapRoot.sizeDelta.y : 0);
         bar.anchoredPosition = new Vector2(padding,
-            Mathf.Lerp(bar.sizeDelta.y+padding+16,-padding,eased));
+            Mathf.Lerp(combinedHeight+padding+16,-padding,eased));
         opacity.alpha = eased;
+        if (minimapRoot)
+        {
+            minimapRoot.anchoredPosition = bar.anchoredPosition + Vector2.down * (bar.sizeDelta.y + minimapGap);
+            minimapOpacity.alpha = eased;
+        }
         if (runtimeMaterial) runtimeMaterial.SetFloat("_PixelSize", GamePixelGridSettings.ScreenPixelSize);
     }
 
@@ -233,12 +280,16 @@ public sealed class StageHealthBar : MonoBehaviour
         Release(root ? root.gameObject : null);
         Release(runtimeMaterial);
         Release(croppedFrame);
+        Release(croppedMinimapFrame);
         root = bar = fillRect = null;
+        minimapRoot = null;
         fill = null;
         runtimeMaterial = null;
         croppedFrame = null;
+        croppedMinimapFrame = null;
         observedPlayer = null;
         opacity = null;
+        minimapOpacity = null;
     }
 
     private void Release(Object item)
