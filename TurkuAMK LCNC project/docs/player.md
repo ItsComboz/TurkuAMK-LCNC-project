@@ -42,3 +42,6 @@ Output: Feature was fixed and now works properly in all 4 directions of attack
 - Generate player death animation frames via usual process.
 
 - Find and add hit audio (AI-Assisted)
+
+- Generate player walk frames via usual process.
+

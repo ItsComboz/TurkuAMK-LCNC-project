@@ -130,7 +130,7 @@ public class PlayerHealthFunctionality : MonoBehaviour
         var animation = GetComponent<PlayerAnimator>();
         if (movement) movement.enabled = false;
         if (attack) attack.enabled = false;
-        if (animation) animation.enabled = false;
+        float deathAnimationDuration = animation ? animation.BeginDeath() : 0;
         foreach (var animator in GetComponentsInChildren<Animator>()) animator.enabled = false;
         foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
         var body = GetComponent<Rigidbody2D>();
@@ -141,6 +141,6 @@ public class PlayerHealthFunctionality : MonoBehaviour
             body.simulated = false;
         }
         var deathSequence = GetComponent<PlayerDeathSequence>();
-        if (!deathSequence || !deathSequence.Play()) Destroy(gameObject);
+        if (!deathSequence || !deathSequence.Play()) Destroy(gameObject, deathAnimationDuration);
     }
 }
