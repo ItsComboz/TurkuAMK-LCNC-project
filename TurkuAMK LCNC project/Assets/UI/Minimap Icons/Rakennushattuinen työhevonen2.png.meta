@@ -1,0 +1,509 @@
+fileFormatVersion: 2
+guid: f88cb0e87f0889044a888831b06cb08b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7931913790792495444
+    second: "Rakennushattuinen ty\xF6hevonen2_0"
+  - first:
+      213: -904631703414556122
+    second: "Rakennushattuinen ty\xF6hevonen2_1"
+  - first:
+      213: 6242588772835269185
+    second: "Rakennushattuinen ty\xF6hevonen2_2"
+  - first:
+      213: -4957877374763211465
+    second: "Rakennushattuinen ty\xF6hevonen2_3"
+  - first:
+      213: 1317161217871934249
+    second: "Rakennushattuinen ty\xF6hevonen2_4"
+  - first:
+      213: 8693010691874515910
+    second: "Rakennushattuinen ty\xF6hevonen2_5"
+  - first:
+      213: -3073284371833987220
+    second: "Rakennushattuinen ty\xF6hevonen2_6"
+  - first:
+      213: 3940314202615444517
+    second: "Rakennushattuinen ty\xF6hevonen2_7"
+  - first:
+      213: -7447093225580958737
+    second: "Rakennushattuinen ty\xF6hevonen2_8"
+  - first:
+      213: -5858974608937272372
+    second: "Rakennushattuinen ty\xF6hevonen2_9"
+  - first:
+      213: -6086706850144567788
+    second: "Rakennushattuinen ty\xF6hevonen2_10"
+  - first:
+      213: 8226577024787888215
+    second: "Rakennushattuinen ty\xF6hevonen2_11"
+  - first:
+      213: -8071844809361888288
+    second: "Rakennushattuinen ty\xF6hevonen2_12"
+  - first:
+      213: 5485228135227310071
+    second: "Rakennushattuinen ty\xF6hevonen2_13"
+  - first:
+      213: 2448827566597793219
+    second: "Rakennushattuinen ty\xF6hevonen2_14"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 666
+        height: 648
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae8aceae6e2ce190800000000000000
+      internalID: -7931913790792495444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_1"
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 611
+        width: 33
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62a3b69324a1273f0800000000000000
+      internalID: -904631703414556122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_2"
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 635
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14a10bb0a6122a650800000000000000
+      internalID: 6242588772835269185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_3"
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 617
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 735ea4dabc4123bb0800000000000000
+      internalID: -4957877374763211465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_4"
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 547
+        width: 59
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9237d27262f774210800000000000000
+      internalID: 1317161217871934249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_5"
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 603
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb6addaa27c3a870800000000000000
+      internalID: 8693010691874515910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_6"
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 595
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f531395208955d0800000000000000
+      internalID: -3073284371833987220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_7"
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 595
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524f15ef3eecea630800000000000000
+      internalID: 3940314202615444517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_8"
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 571
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb6700fa2c96a890800000000000000
+      internalID: -7447093225580958737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_9"
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 539
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccbb246a2adb0bea0800000000000000
+      internalID: -5858974608937272372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_10"
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 519
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e32395e5ca78ba0800000000000000
+      internalID: -6086706850144567788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_11"
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 523
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7583fdfb73caa2270800000000000000
+      internalID: 8226577024787888215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_12"
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 509
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb67ef89eb0bff80800000000000000
+      internalID: -8071844809361888288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_13"
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 339
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ffb3305de17f1c40800000000000000
+      internalID: 5485228135227310071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Rakennushattuinen ty\xF6hevonen2_14"
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 15
+        width: 220
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c5ee3782bbfbf120800000000000000
+      internalID: 2448827566597793219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Rakennushattuinen ty\xF6hevonen2_0": -7931913790792495444
+      "Rakennushattuinen ty\xF6hevonen2_1": -904631703414556122
+      "Rakennushattuinen ty\xF6hevonen2_10": -6086706850144567788
+      "Rakennushattuinen ty\xF6hevonen2_11": 8226577024787888215
+      "Rakennushattuinen ty\xF6hevonen2_12": -8071844809361888288
+      "Rakennushattuinen ty\xF6hevonen2_13": 5485228135227310071
+      "Rakennushattuinen ty\xF6hevonen2_14": 2448827566597793219
+      "Rakennushattuinen ty\xF6hevonen2_2": 6242588772835269185
+      "Rakennushattuinen ty\xF6hevonen2_3": -4957877374763211465
+      "Rakennushattuinen ty\xF6hevonen2_4": 1317161217871934249
+      "Rakennushattuinen ty\xF6hevonen2_5": 8693010691874515910
+      "Rakennushattuinen ty\xF6hevonen2_6": -3073284371833987220
+      "Rakennushattuinen ty\xF6hevonen2_7": 3940314202615444517
+      "Rakennushattuinen ty\xF6hevonen2_8": -7447093225580958737
+      "Rakennushattuinen ty\xF6hevonen2_9": -5858974608937272372
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

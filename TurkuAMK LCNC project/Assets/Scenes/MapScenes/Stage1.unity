@@ -129,11 +129,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 319370258011229237, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.5535
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 319370258011229237, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.51509
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 319370258011229237, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_LocalPosition.z
@@ -168,28 +168,76 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: spawnBoss
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: spawnInsetTiles
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: playerSpawnHeight
-      value: 0.99
+      propertyPath: mapSize
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: playerSpawnSpacing
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: bossSpawnInsetTiles
-      value: 1
+      propertyPath: maximumSpecialTiles
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: centerTiles.Array.size
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[2]'
+      value: 
+      objectReference: {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[3]'
+      value: 
+      objectReference: {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[4]'
+      value: 
+      objectReference: {fileID: 6199103674365860985, guid: a439f95c3649aed46ac41a8977e8c9ab, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[5]'
+      value: 
+      objectReference: {fileID: 1650268007692720436, guid: 19e64c93075697447b7784582b608a53, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[6]'
+      value: 
+      objectReference: {fileID: 3751967611565149596, guid: a886a879ffce9df4ab8b9298385ece2d, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[7]'
+      value: 
+      objectReference: {fileID: 7972220755827839975, guid: 7bcd400948b0b7240bd063a308838527, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[8]'
+      value: 
+      objectReference: {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[9]'
+      value: 
+      objectReference: {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[10]'
+      value: 
+      objectReference: {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[11]'
+      value: 
+      objectReference: {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: playerSpawnOffsetFromNorthWestAreaTiles.x
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6150925509833667813, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_Name
       value: MapGenerationObject
+      objectReference: {fileID: 0}
+    - target: {fileID: 8736225219036638407, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8736225219036638407, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -364,6 +412,18 @@ MonoBehaviour:
   warningColor: {r: 0.94, g: 0.62, b: 0.12, a: 1}
   criticalColor: {r: 0.76, g: 0.12, b: 0.08, a: 1}
   emptyColor: {r: 0.12, g: 0.075, b: 0.055, a: 1}
+  showMinimap: 1
+  minimapBackground: {fileID: 0}
+  minimapBackgroundColor: {r: 0.08, g: 0.06, b: 0.045, a: 0.92}
+  specialRoomIcon: {fileID: -412304200709030471, guid: d0d09c3beccd8204487c4f902c0d33c8, type: 3}
+  specialRoomIconColor: {r: 0.8050314, g: 0.47834328, b: 0.12910868, a: 1}
+  southEastAreaIcon: {fileID: 3710231689767350744, guid: d39ca94e60635844f90060b2c1aad40c, type: 3}
+  southEastAreaIconColor: {r: 0.8627452, g: 0.1921569, b: 0.1960784, a: 1}
+  playerIcon: {fileID: -7931913790792495444, guid: f88cb0e87f0889044a888831b06cb08b, type: 3}
+  minimapSize: {x: 250, y: 250}
+  minimapPosition: {x: 75, y: -125}
+  minimapAnchor: {x: 0, y: 1}
+  minimapIconSize: {x: 28, y: 28}
 --- !u!1 &900101000
 GameObject:
   m_ObjectHideFlags: 0
@@ -729,7 +789,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 10.45
+  orthographic size: 10
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -783,6 +843,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1423529570945606139, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: projectileSeparationDegrees
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 2088515285697434037, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_SortingOrder
       value: 1000
@@ -791,9 +855,25 @@ PrefabInstance:
       propertyPath: moveSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 3464294789336467373, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: minimumMoveSpeed
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 3585119870529619516, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: maxHealth
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 1.87
       objectReference: {fileID: 0}
     - target: {fileID: 4119024896749216474, guid: 644d7a21e3b03a043ace83df4ec7449b, type: 3}
       propertyPath: m_LocalPosition.y

@@ -35,6 +35,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [SerializeField, Min(.1f)] private float sludgeSpawnDistance = 1.1f;
 
     private SlabMihailMovement movement;
+    private SlabMihailHealth health;
     private Coroutine attackRoutine;
     private float nextAttackTime;
     private int previousPattern = -1;
@@ -42,10 +43,11 @@ public sealed class SlabMihailAttack : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<SlabMihailMovement>();
+        health = GetComponent<SlabMihailHealth>();
         if (!sludgePrefab) Debug.LogWarning("SlabMihailAttack has no concrete sludge prefab assigned.", this);
     }
 
-    private void Start() => nextAttackTime = Time.time + firstAttackDelay;
+    private void Start() => nextAttackTime = Time.time + ScaledDuration(firstAttackDelay);
 
     private void Update()
     {
@@ -79,7 +81,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
             case Pattern.Sludge: yield return SludgeAttack(); break;
         }
 
-        nextAttackTime = Time.time + attackCooldown;
+        nextAttackTime = Time.time + ScaledDuration(attackCooldown);
         attackRoutine = null;
     }
 
@@ -90,11 +92,13 @@ public sealed class SlabMihailAttack : MonoBehaviour
         if (direction == Vector2.zero) yield break;
 
         movement.BeginSlamWindup();
+        float windup = ScaledDuration(lungeWindup);
+        float duration = ScaledDuration(lungeDuration);
         SlabMihailTelegraph.Line(movement.BodyCenter, movement.BodyCenter + direction * lungeDistance,
-            new Color(1f, .25f, .12f, .9f), lungeWindup);
-        yield return new WaitForSeconds(lungeWindup);
+            new Color(1f, .25f, .12f, .9f), windup);
+        yield return new WaitForSeconds(windup);
 
-        if (!movement.BeginLunge(direction, lungeDistance, lungeDuration))
+        if (!movement.BeginLunge(direction, lungeDistance, duration))
         {
             movement.CancelAttackMovement();
             yield break;
@@ -116,11 +120,14 @@ public sealed class SlabMihailAttack : MonoBehaviour
         Vector2 landingPoint = movement.ClampToArena(SlabMihailMovement.GetColliderCenter(target));
 
         movement.BeginSlamWindup();
+        float windup = ScaledDuration(slamWindup);
+        float jumpDuration = ScaledDuration(slamJumpDuration);
+        float recovery = ScaledDuration(slamRecovery);
         SlabMihailTelegraph.Circle(landingPoint, slamRadius, new Color(1f, .55f, .08f, .9f),
-            slamWindup + slamJumpDuration);
-        yield return new WaitForSeconds(slamWindup);
+            windup + jumpDuration);
+        yield return new WaitForSeconds(windup);
 
-        if (!movement.BeginSlam(landingPoint, slamJumpDuration, slamRecovery))
+        if (!movement.BeginSlam(landingPoint, jumpDuration, recovery))
         {
             movement.CancelAttackMovement();
             yield break;
@@ -143,9 +150,10 @@ public sealed class SlabMihailAttack : MonoBehaviour
 
         movement.BeginSlamWindup();
         Vector2 origin = movement.BodyCenter;
+        float windup = ScaledDuration(sludgeWindup);
         SlabMihailTelegraph.Line(origin, origin + direction * 3.5f,
-            new Color(.65f, .85f, .55f, .9f), sludgeWindup);
-        yield return new WaitForSeconds(sludgeWindup);
+            new Color(.65f, .85f, .55f, .9f), windup);
+        yield return new WaitForSeconds(windup);
 
         if (!movement.IsDead)
         {
@@ -162,6 +170,12 @@ public sealed class SlabMihailAttack : MonoBehaviour
         if (!target) return Vector2.zero;
         Vector2 offset = SlabMihailMovement.GetColliderCenter(target) - movement.BodyCenter;
         return offset.sqrMagnitude > .0001f ? offset.normalized : Vector2.zero;
+    }
+
+    private float ScaledDuration(float baseDuration)
+    {
+        float multiplier = health ? Mathf.Max(1f, health.AttackSpeedMultiplier) : 1f;
+        return Mathf.Max(.02f, baseDuration / multiplier);
     }
 
     private static void DamagePlayersInCircle(Vector2 center, float radius, int damage,

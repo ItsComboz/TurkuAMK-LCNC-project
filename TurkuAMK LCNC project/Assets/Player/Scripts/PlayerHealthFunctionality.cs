@@ -33,17 +33,21 @@ public class PlayerHealthFunctionality : MonoBehaviour
     public bool IncreaseMaxHealth(float amount, bool healAddedHealth)
     {
         float updatedMaxHealth = maxHealth + amount;
-        if (amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)
+        if (float.IsNaN(amount) || float.IsInfinity(amount)
             || float.IsInfinity(updatedMaxHealth))
         {
-            Debug.LogError("Max health increase must be positive and finite.", this);
+            Debug.LogError("Max health change must be finite.", this);
             return false;
         }
 
-        maxHealth = updatedMaxHealth;
-        if (healAddedHealth)
+        maxHealth = Mathf.Max(1f, updatedMaxHealth);
+        if (amount > 0f && healAddedHealth)
         {
             currentHealth += amount;
+        }
+        else if (amount < 0f)
+        {
+            currentHealth = Mathf.Min(currentHealth, maxHealth);
         }
 
         return true;

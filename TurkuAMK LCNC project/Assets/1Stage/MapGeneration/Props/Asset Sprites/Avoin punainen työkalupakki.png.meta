@@ -1,0 +1,951 @@
+fileFormatVersion: 2
+guid: 8c2f32e2d63e88b4c9e6c0a6a7be4645
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5659346504992246117
+    second: "Avoin punainen ty\xF6kalupakki_0"
+  - first:
+      213: 7706192911034153269
+    second: "Avoin punainen ty\xF6kalupakki_1"
+  - first:
+      213: 5454415811480286135
+    second: "Avoin punainen ty\xF6kalupakki_2"
+  - first:
+      213: 1894654685811025299
+    second: "Avoin punainen ty\xF6kalupakki_3"
+  - first:
+      213: 5736668827894862867
+    second: "Avoin punainen ty\xF6kalupakki_4"
+  - first:
+      213: 8106845371836343848
+    second: "Avoin punainen ty\xF6kalupakki_5"
+  - first:
+      213: 6200192255368303304
+    second: "Avoin punainen ty\xF6kalupakki_6"
+  - first:
+      213: -1266129766861144769
+    second: "Avoin punainen ty\xF6kalupakki_7"
+  - first:
+      213: 6482410903675740706
+    second: "Avoin punainen ty\xF6kalupakki_8"
+  - first:
+      213: 3122582000046038614
+    second: "Avoin punainen ty\xF6kalupakki_9"
+  - first:
+      213: -3388205286439642122
+    second: "Avoin punainen ty\xF6kalupakki_10"
+  - first:
+      213: 4836283927783880103
+    second: "Avoin punainen ty\xF6kalupakki_11"
+  - first:
+      213: 1945481511935168219
+    second: "Avoin punainen ty\xF6kalupakki_12"
+  - first:
+      213: 9148026666472372017
+    second: "Avoin punainen ty\xF6kalupakki_13"
+  - first:
+      213: -7045021466582898571
+    second: "Avoin punainen ty\xF6kalupakki_14"
+  - first:
+      213: -8075903381393556624
+    second: "Avoin punainen ty\xF6kalupakki_15"
+  - first:
+      213: -8714094490327659172
+    second: "Avoin punainen ty\xF6kalupakki_16"
+  - first:
+      213: -4468680276633331406
+    second: "Avoin punainen ty\xF6kalupakki_17"
+  - first:
+      213: -3241628742635143659
+    second: "Avoin punainen ty\xF6kalupakki_18"
+  - first:
+      213: 3330647652388993809
+    second: "Avoin punainen ty\xF6kalupakki_19"
+  - first:
+      213: -2502791936129092156
+    second: "Avoin punainen ty\xF6kalupakki_20"
+  - first:
+      213: 802090745752253148
+    second: "Avoin punainen ty\xF6kalupakki_21"
+  - first:
+      213: 2605043554708625305
+    second: "Avoin punainen ty\xF6kalupakki_22"
+  - first:
+      213: 8982215811511630306
+    second: "Avoin punainen ty\xF6kalupakki_23"
+  - first:
+      213: 5770179412992033979
+    second: "Avoin punainen ty\xF6kalupakki_24"
+  - first:
+      213: -8740246020427506277
+    second: "Avoin punainen ty\xF6kalupakki_25"
+  - first:
+      213: 4114392793721362351
+    second: "Avoin punainen ty\xF6kalupakki_26"
+  - first:
+      213: -6849239941698152704
+    second: "Avoin punainen ty\xF6kalupakki_27"
+  - first:
+      213: -7552401050135753947
+    second: "Avoin punainen ty\xF6kalupakki_28"
+  - first:
+      213: -7736444515559151368
+    second: "Avoin punainen ty\xF6kalupakki_29"
+  - first:
+      213: 7818092804589001087
+    second: "Avoin punainen ty\xF6kalupakki_30"
+  - first:
+      213: 2796358614938649411
+    second: "Avoin punainen ty\xF6kalupakki_31"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1239
+        height: 1230
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56949ea69a90a8e40800000000000000
+      internalID: 5659346504992246117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_1"
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 1162
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 539f2d89f95e1fa60800000000000000
+      internalID: 7706192911034153269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_2"
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 939
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b37e84284af1bb40800000000000000
+      internalID: 5454415811480286135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_3"
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 947
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 395abcff56a2b4a10800000000000000
+      internalID: 1894654685811025299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_4"
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 869
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 314dab0a7edbc9f40800000000000000
+      internalID: 5736668827894862867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_5"
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 813
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826235de9ec418070800000000000000
+      internalID: 8106845371836343848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_6"
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 764
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c21b5891028b0650800000000000000
+      internalID: 6200192255368303304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_7"
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 757
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d71be6fadcd6ee0800000000000000
+      internalID: -1266129766861144769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_8"
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 533
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22226b12f5626f950800000000000000
+      internalID: 6482410903675740706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_9"
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 304
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ed5cee8c3a55b20800000000000000
+      internalID: 3122582000046038614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_10"
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 296
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb1aa35e3daaf0d0800000000000000
+      internalID: -3388205286439642122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_11"
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 271
+        width: 15
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a53d7ccb9eed1340800000000000000
+      internalID: 4836283927783880103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_12"
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 247
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bde4cf3a02dbffa10800000000000000
+      internalID: 1945481511935168219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_13"
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 224
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137f2eae8c154fe70800000000000000
+      internalID: 9148026666472372017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_14"
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 208
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57823516d4e0b3e90800000000000000
+      internalID: -7045021466582898571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_15"
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 208
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b39af99a0acef80800000000000000
+      internalID: -8075903381393556624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_16"
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 194
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5dc4d4fa31511780800000000000000
+      internalID: -8714094490327659172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_17"
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 176
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239d978e6fe0cf1c0800000000000000
+      internalID: -4468680276633331406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_18"
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 159
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51e398d55db6303d0800000000000000
+      internalID: -3241628742635143659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_19"
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 162
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11b72a0b466d83e20800000000000000
+      internalID: 3330647652388993809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_20"
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 176
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c530549efb444dd0800000000000000
+      internalID: -2502791936129092156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_21"
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 128
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2f03a9849912b00800000000000000
+      internalID: 802090745752253148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_22"
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 79
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99714d69f49f62420800000000000000
+      internalID: 2605043554708625305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_23"
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 30
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e93c05d0bd37ac70800000000000000
+      internalID: 8982215811511630306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_24"
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 31
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb489a9ba9bc31050800000000000000
+      internalID: 5770179412992033979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_25"
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 34
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d95ee5d8864b680800000000000000
+      internalID: -8740246020427506277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_26"
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 31
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa750386272491930800000000000000
+      internalID: 4114392793721362351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_27"
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 15
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0071aa5df8c92f0a0800000000000000
+      internalID: -6849239941698152704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_28"
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 15
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52b0f5d524b703790800000000000000
+      internalID: -7552401050135753947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_29"
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 15
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f8e399d3b0a2a490800000000000000
+      internalID: -7736444515559151368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_30"
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 17
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f799096dbf17f7c60800000000000000
+      internalID: 7818092804589001087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Avoin punainen ty\xF6kalupakki_31"
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 0
+        width: 76
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34385043859aec620800000000000000
+      internalID: 2796358614938649411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Avoin punainen ty\xF6kalupakki_0": 5659346504992246117
+      "Avoin punainen ty\xF6kalupakki_1": 7706192911034153269
+      "Avoin punainen ty\xF6kalupakki_10": -3388205286439642122
+      "Avoin punainen ty\xF6kalupakki_11": 4836283927783880103
+      "Avoin punainen ty\xF6kalupakki_12": 1945481511935168219
+      "Avoin punainen ty\xF6kalupakki_13": 9148026666472372017
+      "Avoin punainen ty\xF6kalupakki_14": -7045021466582898571
+      "Avoin punainen ty\xF6kalupakki_15": -8075903381393556624
+      "Avoin punainen ty\xF6kalupakki_16": -8714094490327659172
+      "Avoin punainen ty\xF6kalupakki_17": -4468680276633331406
+      "Avoin punainen ty\xF6kalupakki_18": -3241628742635143659
+      "Avoin punainen ty\xF6kalupakki_19": 3330647652388993809
+      "Avoin punainen ty\xF6kalupakki_2": 5454415811480286135
+      "Avoin punainen ty\xF6kalupakki_20": -2502791936129092156
+      "Avoin punainen ty\xF6kalupakki_21": 802090745752253148
+      "Avoin punainen ty\xF6kalupakki_22": 2605043554708625305
+      "Avoin punainen ty\xF6kalupakki_23": 8982215811511630306
+      "Avoin punainen ty\xF6kalupakki_24": 5770179412992033979
+      "Avoin punainen ty\xF6kalupakki_25": -8740246020427506277
+      "Avoin punainen ty\xF6kalupakki_26": 4114392793721362351
+      "Avoin punainen ty\xF6kalupakki_27": -6849239941698152704
+      "Avoin punainen ty\xF6kalupakki_28": -7552401050135753947
+      "Avoin punainen ty\xF6kalupakki_29": -7736444515559151368
+      "Avoin punainen ty\xF6kalupakki_3": 1894654685811025299
+      "Avoin punainen ty\xF6kalupakki_30": 7818092804589001087
+      "Avoin punainen ty\xF6kalupakki_31": 2796358614938649411
+      "Avoin punainen ty\xF6kalupakki_4": 5736668827894862867
+      "Avoin punainen ty\xF6kalupakki_5": 8106845371836343848
+      "Avoin punainen ty\xF6kalupakki_6": 6200192255368303304
+      "Avoin punainen ty\xF6kalupakki_7": -1266129766861144769
+      "Avoin punainen ty\xF6kalupakki_8": 6482410903675740706
+      "Avoin punainen ty\xF6kalupakki_9": 3122582000046038614
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

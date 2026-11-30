@@ -1,0 +1,1692 @@
+fileFormatVersion: 2
+guid: 5f10cfc816bf0cc48a013337728e4ac4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3247565366008017844
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_0"
+  - first:
+      213: 6101358561141596611
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_1"
+  - first:
+      213: 3927037749237298864
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_2"
+  - first:
+      213: -3023814038401183716
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_3"
+  - first:
+      213: 4309075373418046765
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_4"
+  - first:
+      213: -7950916634395505063
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_5"
+  - first:
+      213: 1583279623609777443
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_6"
+  - first:
+      213: -7863828287369254083
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_7"
+  - first:
+      213: 915227923598551478
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_8"
+  - first:
+      213: 8188959838084316164
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_9"
+  - first:
+      213: 2658331778939404374
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_10"
+  - first:
+      213: -1813172527050080526
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_11"
+  - first:
+      213: -5780436722370155826
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_12"
+  - first:
+      213: 155690919961221434
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_13"
+  - first:
+      213: -7216175609122504279
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_14"
+  - first:
+      213: 792635082140590961
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_15"
+  - first:
+      213: 1831855078105648288
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_16"
+  - first:
+      213: -3900019565375278753
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_17"
+  - first:
+      213: 5361050209648787730
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_18"
+  - first:
+      213: 9037586628425493976
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_19"
+  - first:
+      213: 5847956979744762716
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_20"
+  - first:
+      213: 5271860775729036085
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_21"
+  - first:
+      213: -7098861698362709702
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_22"
+  - first:
+      213: 7046954626020534417
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_23"
+  - first:
+      213: -8741194911377228158
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_24"
+  - first:
+      213: -4767343662531692850
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_25"
+  - first:
+      213: -3897660725575589086
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_26"
+  - first:
+      213: -2005935657614605099
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_27"
+  - first:
+      213: -4799164372195139303
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_28"
+  - first:
+      213: -8864281017737076120
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_29"
+  - first:
+      213: -3018503708371360881
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_30"
+  - first:
+      213: -7566405877844647246
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_31"
+  - first:
+      213: -6017511249691707558
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_32"
+  - first:
+      213: 5036548743576394617
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_33"
+  - first:
+      213: 7011438313083113982
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_34"
+  - first:
+      213: -7609419740914712818
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_35"
+  - first:
+      213: -6151237365564995205
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_36"
+  - first:
+      213: -8784866491594299466
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_37"
+  - first:
+      213: -2611707783492153142
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_38"
+  - first:
+      213: -3916125461817305958
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_39"
+  - first:
+      213: -1824547562083098558
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_40"
+  - first:
+      213: 8555301958516752155
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_41"
+  - first:
+      213: -1949024464028838299
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_42"
+  - first:
+      213: -8875297843512098384
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_43"
+  - first:
+      213: 391922127382046963
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_44"
+  - first:
+      213: -6701738380290477956
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_45"
+  - first:
+      213: 5469134432484011482
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_46"
+  - first:
+      213: 1207090147121746589
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_47"
+  - first:
+      213: 2003257944003838710
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_48"
+  - first:
+      213: 4484470568316458704
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_49"
+  - first:
+      213: -6744466961342860234
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_50"
+  - first:
+      213: 3911930585414772107
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_51"
+  - first:
+      213: 1800248452936122171
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_52"
+  - first:
+      213: -2283804483299244332
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_53"
+  - first:
+      213: -7538624497771435155
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_54"
+  - first:
+      213: 9065463136313026493
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_55"
+  - first:
+      213: 4841762234605829031
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_56"
+  - first:
+      213: -1088560907667012776
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_57"
+  - first:
+      213: -5507934283452670183
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_58"
+  - first:
+      213: -8882547824220902075
+    second: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_59"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_0"
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 0
+        width: 1689
+        height: 853
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c0b3681845ee2d0800000000000000
+      internalID: -3247565366008017844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_1"
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 700
+        width: 67
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c12224f8416ca450800000000000000
+      internalID: 6101358561141596611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_2"
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 619
+        width: 204
+        height: 256
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b6b6dec604af7630800000000000000
+      internalID: 3927037749237298864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_3"
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 785
+        width: 102
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10124627214906d0800000000000000
+      internalID: -3023814038401183716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_4"
+      rect:
+        serializedVersion: 2
+        x: 1314
+        y: 795
+        width: 10
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2567feb839eccb30800000000000000
+      internalID: 4309075373418046765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_5"
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 811
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e8c10627ba8a190800000000000000
+      internalID: -7950916634395505063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_6"
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 805
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32dff59dd60f8f510800000000000000
+      internalID: 1583279623609777443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_7"
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 717
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3befa446d11ed290800000000000000
+      internalID: -7863828287369254083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_8"
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 695
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b92c9a82fa83bc00800000000000000
+      internalID: 915227923598551478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_9"
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 700
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40cb4f4f59705a170800000000000000
+      internalID: 8188959838084316164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_10"
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 683
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 650c0d22baa44e420800000000000000
+      internalID: 2658331778939404374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_11"
+      rect:
+        serializedVersion: 2
+        x: 441
+        y: 690
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2febea8713156d6e0800000000000000
+      internalID: -1813172527050080526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_12"
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 684
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecae0845d63c7cfa0800000000000000
+      internalID: -5780436722370155826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_13"
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 647
+        width: 9
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a39da0b1110292200800000000000000
+      internalID: 155690919961221434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_14"
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 602
+        width: 30
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a14a65348efadb90800000000000000
+      internalID: -7216175609122504279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_15"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 390
+        width: 79
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 173a08b5861000b00800000000000000
+      internalID: 792635082140590961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_16"
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 420
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac8b7aec7e0c6910800000000000000
+      internalID: 1831855078105648288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_17"
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 331
+        width: 9
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f51bbb45ed850e9c0800000000000000
+      internalID: -3900019565375278753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_18"
+      rect:
+        serializedVersion: 2
+        x: 1741
+        y: 424
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2114629f2c6466a40800000000000000
+      internalID: 5361050209648787730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_19"
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 346
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dd2f16c725fb6d70800000000000000
+      internalID: 9037586628425493976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_20"
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 338
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5be377a3ed182150800000000000000
+      internalID: 5847956979744762716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_21"
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 327
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53bf4aaa179692940800000000000000
+      internalID: 5271860775729036085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_22"
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 233
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a39e67f85e6cb7d90800000000000000
+      internalID: -7098861698362709702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_23"
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 239
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 198ef3065efcbc160800000000000000
+      internalID: 7046954626020534417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_24"
+      rect:
+        serializedVersion: 2
+        x: 1693
+        y: 231
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e78ea7a8901b680800000000000000
+      internalID: -8741194911377228158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_25"
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 198
+        width: 11
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6b698823ef6ddb0800000000000000
+      internalID: -4767343662531692850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_26"
+      rect:
+        serializedVersion: 2
+        x: 1667
+        y: 223
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2236315883ab8e9c0800000000000000
+      internalID: -3897660725575589086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_27"
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 184
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d48795b52c7924e0800000000000000
+      internalID: -2005935657614605099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_28"
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 162
+        width: 147
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91129983e61f56db0800000000000000
+      internalID: -4799164372195139303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_29"
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 147
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8622b8c116fbbf480800000000000000
+      internalID: -8864281017737076120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_30"
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 132
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f836355bede1c16d0800000000000000
+      internalID: -3018503708371360881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_31"
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 135
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b264a051f9bef690800000000000000
+      internalID: -7566405877844647246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_32"
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 136
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57753a86618d7ca0800000000000000
+      internalID: -6017511249691707558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_33"
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 127
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b9fc2c56a65e540800000000000000
+      internalID: 5036548743576394617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_34"
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 98
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef112ef5ff1ad4160800000000000000
+      internalID: 7011438313083113982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_35"
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 120
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ffee3ef09e56690800000000000000
+      internalID: -7609419740914712818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_36"
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 96
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b798368e43a62aaa0800000000000000
+      internalID: -6151237365564995205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_37"
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 114
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b72a495872e51680800000000000000
+      internalID: -8784866491594299466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_38"
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 80
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0d3dbbb9951cbd0800000000000000
+      internalID: -2611707783492153142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_39"
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 55
+        width: 27
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94548814a027a9c0800000000000000
+      internalID: -3916125461817305958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_40"
+      rect:
+        serializedVersion: 2
+        x: 564
+        y: 69
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2406b3eb8a7eda6e0800000000000000
+      internalID: -1824547562083098558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_41"
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 84
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f3897adc98ab670800000000000000
+      internalID: 8555301958516752155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_42"
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 67
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566d30b839ca3f4e0800000000000000
+      internalID: -1949024464028838299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_43"
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 55
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1cba972ab94d480800000000000000
+      internalID: -8875297843512098384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_44"
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 63
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f8e83e2913607500800000000000000
+      internalID: 391922127382046963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_45"
+      rect:
+        serializedVersion: 2
+        x: 710
+        y: 51
+        width: 13
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c703f215374aef2a0800000000000000
+      internalID: -6701738380290477956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_46"
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 63
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add21152ac446eb40800000000000000
+      internalID: 5469134432484011482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_47"
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 55
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92d017e71270c010800000000000000
+      internalID: 1207090147121746589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_48"
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 63
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f204d18c700dcb10800000000000000
+      internalID: 2003257944003838710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_49"
+      rect:
+        serializedVersion: 2
+        x: 1717
+        y: 64
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d6523ed83a0c3e30800000000000000
+      internalID: 4484470568316458704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_50"
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 46
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 634fcc94807d662a0800000000000000
+      internalID: -6744466961342860234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_51"
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 47
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8522a12428f94630800000000000000
+      internalID: 3911930585414772107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_52"
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 39
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3f34b80e64cbf810800000000000000
+      internalID: 1800248452936122171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_53"
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 15
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6018c2ceb4e40e0800000000000000
+      internalID: -2283804483299244332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_54"
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 11
+        width: 37
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ba64be5fc616790800000000000000
+      internalID: -7538624497771435155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_55"
+      rect:
+        serializedVersion: 2
+        x: 1191
+        y: 21
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7265c01befecd70800000000000000
+      internalID: 9065463136313026493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_56"
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 23
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7abf4908915613340800000000000000
+      internalID: 4841762234605829031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_57"
+      rect:
+        serializedVersion: 2
+        x: 1455
+        y: 15
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85381263f97a4e0f0800000000000000
+      internalID: -1088560907667012776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_58"
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 17
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f9b9493f2ef83b0800000000000000
+      internalID: -5507934283452670183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_59"
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 27
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54de4ecc0d9dab480800000000000000
+      internalID: -8882547824220902075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_0": -3247565366008017844
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_1": 6101358561141596611
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_10": 2658331778939404374
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_11": -1813172527050080526
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_12": -5780436722370155826
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_13": 155690919961221434
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_14": -7216175609122504279
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_15": 792635082140590961
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_16": 1831855078105648288
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_17": -3900019565375278753
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_18": 5361050209648787730
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_19": 9037586628425493976
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_2": 3927037749237298864
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_20": 5847956979744762716
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_21": 5271860775729036085
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_22": -7098861698362709702
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_23": 7046954626020534417
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_24": -8741194911377228158
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_25": -4767343662531692850
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_26": -3897660725575589086
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_27": -2005935657614605099
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_28": -4799164372195139303
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_29": -8864281017737076120
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_3": -3023814038401183716
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_30": -3018503708371360881
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_31": -7566405877844647246
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_32": -6017511249691707558
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_33": 5036548743576394617
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_34": 7011438313083113982
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_35": -7609419740914712818
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_36": -6151237365564995205
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_37": -8784866491594299466
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_38": -2611707783492153142
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_39": -3916125461817305958
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_4": 4309075373418046765
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_40": -1824547562083098558
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_41": 8555301958516752155
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_42": -1949024464028838299
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_43": -8875297843512098384
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_44": 391922127382046963
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_45": -6701738380290477956
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_46": 5469134432484011482
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_47": 1207090147121746589
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_48": 2003257944003838710
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_49": 4484470568316458704
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_5": -7950916634395505063
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_50": -6744466961342860234
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_51": 3911930585414772107
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_52": 1800248452936122171
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_53": -2283804483299244332
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_54": -7538624497771435155
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_55": 9065463136313026493
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_56": 4841762234605829031
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_57": -1088560907667012776
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_58": -5507934283452670183
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_59": -8882547824220902075
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_6": 1583279623609777443
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_7": -7863828287369254083
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_8": 915227923598551478
+      "Oikealle lent\xE4v\xE4 tulipallo\u30105\u2020_\u3011_9": 8188959838084316164
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

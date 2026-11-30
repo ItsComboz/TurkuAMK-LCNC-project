@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 157827527415903136}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: -0.75, z: 0}
+  m_LocalScale: {x: 2.1, y: 2.1, z: 2.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2359606276358441526}
@@ -58,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: dc100eef43826c848bed2ccc7f3ea193, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ee0df3d74cba5c1a961e07641e01a905, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -109,6 +109,7 @@ GameObject:
   - component: {fileID: 5377829049404148038}
   - component: {fileID: 3516147057965909911}
   - component: {fileID: 8316325996295087564}
+  - component: {fileID: 5549324536275152040}
   m_Layer: 0
   m_Name: NailGunner
   m_TagString: Enemy
@@ -132,8 +133,8 @@ Transform:
   - {fileID: 1372436686363334280}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!58 &6732566694194436810
-CircleCollider2D:
+--- !u!70 &6732566694194436810
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -167,7 +168,8 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 0.5
+  m_Size: {x: 0.78, y: 1.45}
+  m_Direction: 0
 --- !u!50 &7074323708877984598
 Rigidbody2D:
   serializedVersion: 5
@@ -212,6 +214,9 @@ MonoBehaviour:
   damageFlashColor: {r: 1, g: 0.35, b: 0.25, a: 1}
   corpseHoldDuration: 0.15
   corpseFadeDuration: 0.5
+  knockbackOnDeath: 1
+  corpseFadeMaterial: {fileID: 2100000, guid: 32a9fd6ee8845116b956e7ff6ce01ac2, type: 2}
+  corpseBlurPixels: 2.5
 --- !u!114 &6274206366898778000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224,18 +229,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7485d05a16dc88a429818ae08eec9070, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NailGunnerMovement
-  moveSpeed: 2
-  stoppingDistance: 8
-  detectionRange: 6
-  maxChaseDistance: 10
-  retreatDistance: 2
-  retreatSpeed: 3
-  retreatCooldown: 0.5
-  knockbackDuration: 0.4
-  knockbackSpeed: 8
-  bodyRadius: 0.5
+  moveSpeed: 2.2
+  stoppingDistance: 6
+  detectionRange: 3
+  maxChaseDistance: 18
+  retreatDistance: 1.4
+  retreatSpeed: 2.6
+  retreatCooldown: 0.6
+  knockbackDuration: 0.2
+  knockbackSpeed: 6
+  distanceHysteresis: 0.5
+  maximumRetreatDuration: 1.1
+  bodySize: {x: 0.78, y: 1.45}
+  bodyOffset: {x: 0, y: 0}
   bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
-  targetRefreshInterval: 0.3
+  targetRefreshInterval: 0.25
+  targetSwitchMargin: 0.5
+  movingThreshold: 0.03
+  movementStopDelay: 0.1
 --- !u!114 &1034013334314874739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,13 +260,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NailGunnerAttack
   attackRange: 8
-  windupDuration: 2
-  attackCooldown: 3
+  windupDuration: 0.65
+  releaseDuration: 0.1
+  recoveryDuration: 0.32
+  interruptedCooldown: 0.35
+  rangeGrace: 1
+  panicDistance: 1.5
+  approachShotMargin: 0.5
+  aimLockFraction: 0.75
+  attackCooldown: 2
   projectileDamage: 10
-  projectileSpeed: 4
-  projectileLifetime: 8
-  projectileScale: 0.25
-  projectileHitRadius: 0.5
+  projectileSprite: {fileID: 21300000, guid: fab3ccfcdf745dc58f9a32a62512ae5a, type: 3}
+  projectileSpeed: 12
+  projectileLifetime: 4
+  projectileScale: 0.24
+  projectileSpawnOffset: 0.03
+  projectileHitRadius: 0.04
+  obstructionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!114 &5377829049404148038
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -293,7 +316,203 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 826e466bf17152bab29d42083da7ae5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActorDepthSorting
-  groundOffset: {x: 0, y: -0.5}
+  groundOffset: {x: 0, y: -0.75}
   sortingCamera: {fileID: 0}
   baseSortingOrder: 1000
   depthPrecision: 0.01
+--- !u!114 &5549324536275152040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9055864507864156704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a85c3e8595835d2c8d2a26250f1ff4e4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::NailGunnerAnimator
+  spriteRenderer: {fileID: 642830572605080177}
+  visualScale: 2.1
+  visualOffset: {x: 0, y: -0.75}
+  directionCamera: {fileID: 0}
+  directionHysteresis: 7
+  walkFramesPerSecond: 8
+  deathFramesPerSecond: 10
+  directions:
+  - direction: 0
+    idle: {fileID: 21300000, guid: 548f74b126035f5283c2b2ff9229a11f, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 20a80b1df27c57fba87251f6f97c70b3, type: 3}
+    - {fileID: 21300000, guid: 8ca32c4fcf2b522a9a94126ee319aec8, type: 3}
+    - {fileID: 21300000, guid: 63ebff2e8f185fc0a53ab18111511ade, type: 3}
+    - {fileID: 21300000, guid: 24406e49084c544ab6ef949fa0538fa4, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 086b098d8a2f5b5d8d413b151199a1ec, type: 3}
+    - {fileID: 21300000, guid: 9eda7b2c13035293907970a4128b6f69, type: 3}
+    - {fileID: 21300000, guid: 5b17d2cc89c75852a5fd69544aa467c4, type: 3}
+    - {fileID: 21300000, guid: 9507399565225680979131595c216dfc, type: 3}
+    - {fileID: 21300000, guid: 050375ccdc315cc4a8c275117f7abaca, type: 3}
+    death:
+    - {fileID: 21300000, guid: 38862349f9b45b84933e4e5e55e28518, type: 3}
+    - {fileID: 21300000, guid: d174cba637f35509a9352ba5ff8ddaa7, type: 3}
+    - {fileID: 21300000, guid: 1fde5b3de09d58acae0d8ee29dec582e, type: 3}
+    - {fileID: 21300000, guid: 2e2f3c690f6d5798af389b3eff21a602, type: 3}
+    - {fileID: 21300000, guid: ac0a18db14f75b02b9ae7a33b164e0aa, type: 3}
+    - {fileID: 21300000, guid: 2313fb16401455129a103bd63bd7b886, type: 3}
+    - {fileID: 21300000, guid: 1bc4f7fbd1025b45b97e7341fba52031, type: 3}
+    muzzlePixel: {x: 64, y: 36}
+  - direction: 1
+    idle: {fileID: 21300000, guid: 21a1bfc9ff765990bdcf37a6e38b3001, type: 3}
+    walk:
+    - {fileID: 21300000, guid: b6f6323316c9542fab3e7e559099001d, type: 3}
+    - {fileID: 21300000, guid: fd9a496a04f65b0b8ed3321b20d462f8, type: 3}
+    - {fileID: 21300000, guid: 11da2a08bb9c52b5811efd2daab64bb6, type: 3}
+    - {fileID: 21300000, guid: 295a3dcdfc3f5231b3c20e9b9e20f7b6, type: 3}
+    attack:
+    - {fileID: 21300000, guid: dd141925adab527fa14232f997a4f3d4, type: 3}
+    - {fileID: 21300000, guid: 6f256b874ba8517fbd2b00f8a3c8fbe5, type: 3}
+    - {fileID: 21300000, guid: 4ed0b3d49681569b9a5e4d47ae5201df, type: 3}
+    - {fileID: 21300000, guid: a20887007c9a530ba94d66ce7f8e6534, type: 3}
+    - {fileID: 21300000, guid: fb919779698c553985baec056d644ac7, type: 3}
+    death:
+    - {fileID: 21300000, guid: 6c263dfdb8bb52149e8c41317891b90c, type: 3}
+    - {fileID: 21300000, guid: 4bcd678654125b639dc90eefeb652679, type: 3}
+    - {fileID: 21300000, guid: 0b91f818492b5d678027b1ce46675fc9, type: 3}
+    - {fileID: 21300000, guid: 0cf39bacd5085eacb5fe55cabf4e2fdb, type: 3}
+    - {fileID: 21300000, guid: 882490bb20f85f76bc3b2aee8d597555, type: 3}
+    - {fileID: 21300000, guid: f57a2a6ffcdf5c1aa75587b9ddfa6441, type: 3}
+    - {fileID: 21300000, guid: 23cfaeb24aec5502aeccedb9e17561d4, type: 3}
+    muzzlePixel: {x: 104, y: 37}
+  - direction: 2
+    idle: {fileID: 21300000, guid: 468d86a591605233b0974ac6d3ff442b, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 89cd6c7995db5645bce4784b8697177b, type: 3}
+    - {fileID: 21300000, guid: e175f72875c253dca0bc4a8cea73d392, type: 3}
+    - {fileID: 21300000, guid: 4a2bdfeb8d755616b00cabe268d8cbcb, type: 3}
+    - {fileID: 21300000, guid: 992204bc664f519b8803066b2cb46490, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 025af6a1e15151eaad8584ed78b63a15, type: 3}
+    - {fileID: 21300000, guid: 30dad866e06c56acbeb941d2faaa6d81, type: 3}
+    - {fileID: 21300000, guid: dd895fa7cc815f2ab12b03a3cd21bd59, type: 3}
+    - {fileID: 21300000, guid: 74a1c9f84de65a889755a9d2afdbdb56, type: 3}
+    - {fileID: 21300000, guid: 4dde3d0ea2e3555fbe90665a7261c410, type: 3}
+    death:
+    - {fileID: 21300000, guid: fdd9907a786e5f9db7abce177777cd20, type: 3}
+    - {fileID: 21300000, guid: 3a14f850168a54eb9d4fb3dd3d8796ad, type: 3}
+    - {fileID: 21300000, guid: 03d227d4973650f2bbccb22c303a0395, type: 3}
+    - {fileID: 21300000, guid: 68fcfdf4444859909172e89ccb8cb77f, type: 3}
+    - {fileID: 21300000, guid: 0fcaac94836853099f0a092ed2ac4b15, type: 3}
+    - {fileID: 21300000, guid: c5809f5d1d815f80a4fc35e6a2818f4a, type: 3}
+    - {fileID: 21300000, guid: c1215f3eaf485f09b3c412a9a9c473d1, type: 3}
+    muzzlePixel: {x: 105, y: 46}
+  - direction: 3
+    idle: {fileID: 21300000, guid: 08d9c35edede52fa90f188770d95768f, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 6cb238f6293d5b049d0cc2e1c58bf160, type: 3}
+    - {fileID: 21300000, guid: daba715ca86d50c7a48fc7834e3cf401, type: 3}
+    - {fileID: 21300000, guid: 6dee826a023c56f49941326ddb2381ba, type: 3}
+    - {fileID: 21300000, guid: f969ed8db462543f9f2b013bac2162b3, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 4fb9fcfc9bed59e7ae984c019349f0e7, type: 3}
+    - {fileID: 21300000, guid: bdd885aee3f65bb796a391dc183900aa, type: 3}
+    - {fileID: 21300000, guid: cf962df13f3d57f0b8d69e5717fd2539, type: 3}
+    - {fileID: 21300000, guid: 8ddc3aa2629a591ba86acd6d14751fd0, type: 3}
+    - {fileID: 21300000, guid: 98eb12e0f83050e591e986576d064876, type: 3}
+    death:
+    - {fileID: 21300000, guid: fa8f822b11f0547d85d93ccc26c60be4, type: 3}
+    - {fileID: 21300000, guid: fba02373c0f3594796c95dd3447ca6f9, type: 3}
+    - {fileID: 21300000, guid: 88e02e802de956b08b5107d70eb2c7a2, type: 3}
+    - {fileID: 21300000, guid: 53ff8ffa094657c7aaba4548f3e6c6fd, type: 3}
+    - {fileID: 21300000, guid: 0af2071224e25eea9ab2fa018f5b345e, type: 3}
+    - {fileID: 21300000, guid: 21f49ca15b095da481e01bd8df5211f2, type: 3}
+    - {fileID: 21300000, guid: 65d304b971b5558d9c1a993898e72664, type: 3}
+    muzzlePixel: {x: 102, y: 42}
+  - direction: 4
+    idle: {fileID: 21300000, guid: ee0df3d74cba5c1a961e07641e01a905, type: 3}
+    walk:
+    - {fileID: 21300000, guid: e35025df59895923b01b656415210ffd, type: 3}
+    - {fileID: 21300000, guid: 9d29ea414f8b5668bfd18912b5e34d6a, type: 3}
+    - {fileID: 21300000, guid: 09df4fb4da56529582505ce3cf23672c, type: 3}
+    - {fileID: 21300000, guid: 9b5aeebc44395a429e85239827c4b9bc, type: 3}
+    attack:
+    - {fileID: 21300000, guid: a7989e77512b52b393f9347ee273beb7, type: 3}
+    - {fileID: 21300000, guid: 9227bbfd9b895df08876d50920a28c0c, type: 3}
+    - {fileID: 21300000, guid: b61a18ba5c29575abe1253e426edc61f, type: 3}
+    - {fileID: 21300000, guid: 3c4e969bbd9a50efa4a58ca9da40a8e8, type: 3}
+    - {fileID: 21300000, guid: 6331a08f02065feabf2544ea43b0d15b, type: 3}
+    death:
+    - {fileID: 21300000, guid: 6d0875beec565d63916e412830ef4671, type: 3}
+    - {fileID: 21300000, guid: 7ea8eee0d3b95dc5aba53868387c3f0d, type: 3}
+    - {fileID: 21300000, guid: 5dfe96441afd5ab5b84365a0c372b2a6, type: 3}
+    - {fileID: 21300000, guid: 25d8dfffd2d85b638db224d1806e34b0, type: 3}
+    - {fileID: 21300000, guid: 5d83750da19252119b17d8bfa2438a5b, type: 3}
+    - {fileID: 21300000, guid: efdd233c2af355c4a076094fe80bfae4, type: 3}
+    - {fileID: 21300000, guid: e65689e91ecd5874ae6231347c51629e, type: 3}
+    muzzlePixel: {x: 64, y: 52}
+  - direction: 5
+    idle: {fileID: 21300000, guid: 4650034f83045816afaa444e2f8ed6f5, type: 3}
+    walk:
+    - {fileID: 21300000, guid: ac3ea3acc3785fe4b8e501c6c7ff771e, type: 3}
+    - {fileID: 21300000, guid: 2d2815186c53509aa9908d642815eea9, type: 3}
+    - {fileID: 21300000, guid: cdc89affc3ae58e1b59fd44fdfb7d6c0, type: 3}
+    - {fileID: 21300000, guid: 6b2a7f2e5ca557ab8e14e36aea21c7d6, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 112e587ed2355e2697ff8e5964439af2, type: 3}
+    - {fileID: 21300000, guid: c9201803dba8534b8df0e1cab9073879, type: 3}
+    - {fileID: 21300000, guid: da411c31d1d45fc78099bbf40f14f290, type: 3}
+    - {fileID: 21300000, guid: 5631df4443c05fda94ffd52bb2679982, type: 3}
+    - {fileID: 21300000, guid: d19cdd704f3750098d3bfe68f81d1d01, type: 3}
+    death:
+    - {fileID: 21300000, guid: 1bb2c4cd59a1579fad6633c0316c0c71, type: 3}
+    - {fileID: 21300000, guid: 58050eca2fae51cea4ab23d86c1b7480, type: 3}
+    - {fileID: 21300000, guid: bc4bf0b64376551b93f37a24f29391a0, type: 3}
+    - {fileID: 21300000, guid: f41a3adcdbdc516a8c0741a2ed0dd7c6, type: 3}
+    - {fileID: 21300000, guid: 3034195684ed523798d69e22e065eb55, type: 3}
+    - {fileID: 21300000, guid: 70ef05d015305bec84a2f8c1b158609a, type: 3}
+    - {fileID: 21300000, guid: f98ad57cfb6e566f92253a0a101b6a10, type: 3}
+    muzzlePixel: {x: 35, y: 49}
+  - direction: 6
+    idle: {fileID: 21300000, guid: b160dc7b9b89508db5a98184e2545669, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 5eae7f1a6e985bf1be94be581d0fca48, type: 3}
+    - {fileID: 21300000, guid: 4b46801581915588bc4942d3f9581306, type: 3}
+    - {fileID: 21300000, guid: a4e75538749f55e68bde121d2423c90d, type: 3}
+    - {fileID: 21300000, guid: fd6c6e9f21f35f69af09d804e7ca7381, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 0c6b2cf61d0e5f059fef46d92ccdaab9, type: 3}
+    - {fileID: 21300000, guid: 10a0ce3f84755c248372872e8cf0ac83, type: 3}
+    - {fileID: 21300000, guid: bdbf5526fa9c5619b74b9d3e76002772, type: 3}
+    - {fileID: 21300000, guid: 65d62bd28206522e9d45488301ff5658, type: 3}
+    - {fileID: 21300000, guid: 4756610c59cd58abb377947af13405ba, type: 3}
+    death:
+    - {fileID: 21300000, guid: 378d102139b05b559d626e7e095162a2, type: 3}
+    - {fileID: 21300000, guid: 647e8b9a983e5857bf71d4ca1c8b7971, type: 3}
+    - {fileID: 21300000, guid: edcec67b63e559a1b64d39a4612fccba, type: 3}
+    - {fileID: 21300000, guid: 09b4aa46ee2d515ea221aba1208338d2, type: 3}
+    - {fileID: 21300000, guid: 955c52290bd455999682bd7d0427ba56, type: 3}
+    - {fileID: 21300000, guid: 5a54ee64131855b5b62795d92b3c7443, type: 3}
+    - {fileID: 21300000, guid: 7872977669515519895d4a17c6696846, type: 3}
+    muzzlePixel: {x: 24, y: 49}
+  - direction: 7
+    idle: {fileID: 21300000, guid: f8dc7a3829e25911b3f2996909767ff7, type: 3}
+    walk:
+    - {fileID: 21300000, guid: fbd9cade3d7f580db0ff49330425a319, type: 3}
+    - {fileID: 21300000, guid: 45b4b418b341518283463752cd19289c, type: 3}
+    - {fileID: 21300000, guid: 581340698c9a54bd8879ac2544ae9d23, type: 3}
+    - {fileID: 21300000, guid: 4c92d3453cc75e62a7e82df207702c48, type: 3}
+    attack:
+    - {fileID: 21300000, guid: e44d1a58825a55b29422b136cce4e686, type: 3}
+    - {fileID: 21300000, guid: 8debeff516bb5512bf4d91e50eb4758b, type: 3}
+    - {fileID: 21300000, guid: 7248328a175254a595ab56312e3ef8f9, type: 3}
+    - {fileID: 21300000, guid: 4089f6ce03625721a4605c82f6e413e6, type: 3}
+    - {fileID: 21300000, guid: 95ec3ae5fd74521a8c752c57033c2f5c, type: 3}
+    death:
+    - {fileID: 21300000, guid: 552cf706b1d256b2afd6dcffd0064f03, type: 3}
+    - {fileID: 21300000, guid: 67843abe02cf5097b11b3fdfe8f0364b, type: 3}
+    - {fileID: 21300000, guid: 243e0b764d1c50c3aa9d17b1fcfb91fc, type: 3}
+    - {fileID: 21300000, guid: e1a617d04ddd5475adba72f3ae5e9d9a, type: 3}
+    - {fileID: 21300000, guid: 445f68130c2859ec9e0492ec983af35e, type: 3}
+    - {fileID: 21300000, guid: 95c916081a855aa4bfce754f26452f39, type: 3}
+    - {fileID: 21300000, guid: a661e18923b35c5c911c9031a7b1cb8b, type: 3}
+    muzzlePixel: {x: 28, y: 35}

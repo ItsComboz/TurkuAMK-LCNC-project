@@ -11,7 +11,8 @@ public sealed class NailGunnerProjectile : MonoBehaviour
     private bool initialized;
 
     public void Initialize(Vector2 shotDirection, Transform player, float projectileSpeed,
-        int projectileDamage, float lifetime, float playerHitRadius, Transform projectileOwner = null)
+        int projectileDamage, float lifetime, float playerHitRadius, Transform projectileOwner = null,
+        float sortingGroundHeight = 0)
     {
         if (shotDirection.sqrMagnitude < .0001f || projectileSpeed <= 0 || projectileDamage <= 0)
         { Destroy(gameObject); return; }
@@ -22,8 +23,9 @@ public sealed class NailGunnerProjectile : MonoBehaviour
         hitRadius = Mathf.Max(.01f, playerHitRadius);
         owner = projectileOwner;
         initialized = true;
-        transform.right = direction;
-        gameObject.AddComponent<ActorDepthSorting>();
+        // The root stays upright; only the visual child rotates. Sort at the
+        // ground projection instead of at the elevated barrel position.
+        gameObject.AddComponent<ActorDepthSorting>().SetGroundOffset(new Vector2(0, -sortingGroundHeight));
     }
 
     private void Update()

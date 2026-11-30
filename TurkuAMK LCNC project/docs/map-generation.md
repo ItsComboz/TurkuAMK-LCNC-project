@@ -36,3 +36,33 @@ Asked AI to remove now unnesessary prefab slots for "North West Corner tiles" an
 # 08-11-2026
 
 - Ask Codex to add grass to the green background.
+
+
+## 09-11-2026
+
+Asked AI to generate 2D Assets to keep building assets for Map generation.
+
+## 10-11-2026
+
+Asked AI to remove previously added Map Border feature, as it wasn't what we wanted.
+    Output: AI removed sayd feature and old border system still works that I actually want to use
+
+Asked AI to move boss spawn area to South Easy corner since it was in the midle east wall for some reason
+    Output: AI moved reserved area to be the bottom right corner as instructed
+
+Asked AI to let player spawnlocation to be adjustable relative to Player Spawn area prefabs.
+    Output: Player Spawns now at an adjustable position, but adjustement seems to be bit wonky so fine tooning can be bit iffy...
+
+# 08-11-2026
+
+Asked AI to generate more Assets for Player Spawn area. 
+
+Asked AI to generate chain link fences for walls of the playable area
+    Output: Spent an hour to get the kind of assets I wanted.....
+
+
+# 16-11-2026
+Asked AI to fix issue with Special rooms generating on top of Border tiles. 
+    Output: Now Special item rooms won't break map borders
+
+

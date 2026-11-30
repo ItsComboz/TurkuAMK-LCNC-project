@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ItemSystem : MonoBehaviour
@@ -8,10 +9,7 @@ public class ItemSystem : MonoBehaviour
     private PlayerMovement movement;
     private PlayerHealthFunctionality health;
     private Collider2D playerCollider;
-    private GameObject projectilePrefab;
-    private int projectileDamage;
-    private float projectileSpeed;
-    private int projectileGeneration;
+    private readonly List<ProjectileWeapon> projectileWeapons = new List<ProjectileWeapon>();
     private int fireDamagePerTick;
     private float fireTickInterval;
     private float fireEffectDuration;
@@ -22,7 +20,39 @@ public class ItemSystem : MonoBehaviour
     private ParticleSystem poisonEffectParticles;
     private float lifeStealPercent;
 
-    public bool HasProjectileWeapon => projectilePrefab != null;
+    public bool HasProjectileWeapon => ProjectileCount > 0;
+    public int ProjectileCount
+    {
+        get
+        {
+            int count = 0;
+            foreach (ProjectileWeapon weapon in projectileWeapons)
+            {
+                if (weapon.Count > int.MaxValue - count)
+                {
+                    return int.MaxValue;
+                }
+
+                count += weapon.Count;
+            }
+
+            return count;
+        }
+    }
+
+    private sealed class ProjectileWeapon
+    {
+        public readonly GameObject Prefab;
+        public readonly float Speed;
+        public int Count;
+
+        public ProjectileWeapon(GameObject prefab, float speed)
+        {
+            Prefab = prefab;
+            Speed = speed;
+            Count = 1;
+        }
+    }
 
     private void Awake()
     {
@@ -40,11 +70,9 @@ public class ItemSystem : MonoBehaviour
         float healingBonus,
         float lifeStealPercentBonus)
     {
-        if (damageBonus <= 0
-            || movementSpeedBonus <= 0f
+        if (damageBonus < 0
             || float.IsNaN(movementSpeedBonus)
             || float.IsInfinity(movementSpeedBonus)
-            || maxHealthBonus <= 0f
             || float.IsNaN(maxHealthBonus)
             || float.IsInfinity(maxHealthBonus)
             || healingBonus < 0f
@@ -54,7 +82,7 @@ public class ItemSystem : MonoBehaviour
             || float.IsNaN(lifeStealPercentBonus)
             || float.IsInfinity(lifeStealPercentBonus))
         {
-            Debug.LogError("Stat boosts require positive damage, movement speed, and max health bonuses; healing and LifeSteal percent must be non-negative.", this);
+            Debug.LogError("Attack damage must be non-negative; movement speed and max health bonuses must be finite; healing and LifeSteal percent must be non-negative.", this);
             return false;
         }
 
@@ -67,8 +95,7 @@ public class ItemSystem : MonoBehaviour
         float updatedMoveSpeed = movement.moveSpeed + movementSpeedBonus;
         float updatedMaxHealth = health.MaxHealth + maxHealthBonus;
         float updatedLifeStealPercent = lifeStealPercent + lifeStealPercentBonus;
-        if (attack.AttackDamage > int.MaxValue - damageBonus
-            || movement.moveSpeed < 0f
+        if ((damageBonus > 0 && attack.AttackDamage > int.MaxValue - damageBonus)
             || float.IsNaN(updatedMoveSpeed)
             || float.IsInfinity(updatedMoveSpeed)
             || float.IsInfinity(updatedMaxHealth)
@@ -79,7 +106,10 @@ public class ItemSystem : MonoBehaviour
             return false;
         }
 
-        attack.AddAttackDamage(damageBonus);
+        if (damageBonus > 0)
+        {
+            attack.AddAttackDamage(damageBonus);
+        }
         movement.AddMoveSpeed(movementSpeedBonus);
         health.IncreaseMaxHealth(maxHealthBonus, healAddedHealth);
         if (healingBonus > 0)
@@ -104,7 +134,6 @@ public class ItemSystem : MonoBehaviour
 
     public bool EquipProjectileWeapon(
         GameObject prefab,
-        int damage,
         float speed,
         float duration)
     {
@@ -114,20 +143,18 @@ public class ItemSystem : MonoBehaviour
             return false;
         }
 
-        if (damage <= 0 || speed <= 0f || duration < 0f)
+        if (speed <= 0f || duration < 0f)
         {
-            Debug.LogError("Projectile damage and speed must be positive; duration cannot be negative.", this);
+            Debug.LogError("Projectile speed must be positive; duration cannot be negative.", this);
             return false;
         }
 
-        projectilePrefab = prefab;
-        projectileDamage = damage;
-        projectileSpeed = speed;
-        int generation = ++projectileGeneration;
+        projectileWeapons.Add(new ProjectileWeapon(prefab, speed));
+        ProjectileWeapon weapon = projectileWeapons[projectileWeapons.Count - 1];
 
         if (duration > 0f)
         {
-            StartCoroutine(RemoveProjectileWeaponAfterDelay(generation, duration));
+            StartCoroutine(RemoveProjectileWeaponAfterDelay(weapon, duration));
         }
 
         return true;
@@ -215,9 +242,15 @@ public class ItemSystem : MonoBehaviour
             this);
     }
 
-    public bool TryFireProjectile(Vector2 direction)
+    public bool TryFireProjectile(Vector2 direction, int projectileIndex)
     {
-        if (!HasProjectileWeapon)
+        if (projectileIndex < 0 || projectileIndex >= ProjectileCount)
+        {
+            return false;
+        }
+
+        ProjectileWeapon weapon = GetProjectileWeapon(projectileIndex);
+        if (weapon == null || weapon.Prefab == null || weapon.Count <= 0)
         {
             return false;
         }
@@ -228,26 +261,31 @@ public class ItemSystem : MonoBehaviour
             return false;
         }
 
+        if (attack == null)
+        {
+            Debug.LogError("Projectile attacks require a PlayerAttack component.", this);
+            return false;
+        }
+
         direction.Normalize();
 
         Vector3 spawnOrigin = playerCollider != null
             ? playerCollider.bounds.center
             : transform.position;
         Vector3 spawnPosition = spawnOrigin + (Vector3)(direction * projectileSpawnOffset);
-        GameObject instance = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
+        GameObject instance = Instantiate(weapon.Prefab, spawnPosition, Quaternion.identity);
         ItemProjectile projectile = instance.GetComponent<ItemProjectile>();
         if (projectile == null)
         {
-            Debug.LogError("The equipped projectile prefab lost its ItemProjectile component.", instance);
+            Debug.LogError("The equipped projectile prefab lost its ItemProjectile component.", weapon.Prefab);
             Destroy(instance);
-            projectilePrefab = null;
             return false;
         }
 
         projectile.Initialize(
             direction,
-            projectileDamage,
-            projectileSpeed,
+            attack.AttackDamage,
+            weapon.Speed,
             fireDamagePerTick,
             fireTickInterval,
             fireEffectDuration,
@@ -260,12 +298,24 @@ public class ItemSystem : MonoBehaviour
         return true;
     }
 
-    private System.Collections.IEnumerator RemoveProjectileWeaponAfterDelay(int generation, float duration)
+    private ProjectileWeapon GetProjectileWeapon(int projectileIndex)
+    {
+        foreach (ProjectileWeapon weapon in projectileWeapons)
+        {
+            if (projectileIndex < weapon.Count)
+            {
+                return weapon;
+            }
+
+            projectileIndex -= weapon.Count;
+        }
+
+        return null;
+    }
+
+    private System.Collections.IEnumerator RemoveProjectileWeaponAfterDelay(ProjectileWeapon weapon, float duration)
     {
         yield return new WaitForSeconds(duration);
-        if (generation == projectileGeneration)
-        {
-            projectilePrefab = null;
-        }
+        projectileWeapons.Remove(weapon);
     }
 }

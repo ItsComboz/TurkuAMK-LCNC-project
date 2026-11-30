@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 900300001}
   - component: {fileID: 900300002}
   - component: {fileID: 764249201714829200}
+  - component: {fileID: 900300003}
   m_Layer: 0
   m_Name: TrowelManiac
   m_TagString: Enemy
@@ -35,7 +36,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9147657571887049472}
@@ -393,6 +394,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c52764dea8a547099429011da5ffec9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementSlowdown
+--- !u!114 &900300003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c343fcf9fe4ac3ba7af679277f98d7, type: 3}
+  m_Name: HealthBar
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  size: {x: 2, y: 0.2}
+  offset: {x: 0, y: -1.9}
+  backgroundColor: {r: 0.12, g: 0.04, b: 0.04, a: 1}
+  fillColor: {r: 1, g: 0, b: 0, a: 1}
+  backgroundSortingOrder: 1001
+  fillSortingOrder: 1002
+  drainDuration: 0.2
 --- !u!1 &4860901447195091146
 GameObject:
   m_ObjectHideFlags: 0
