@@ -320,7 +320,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fbc4200892b46c9840db99aa49eaea7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlabMihailHealth
-  maxHealth: 650
+  maxHealth: 900
+  criticalHealthThreshold: 0.2
+  criticalAttackSpeedMultiplier: 1.8
   damageFlashDuration: 0.12
   damageFlashColor: {r: 1, g: 0.35, b: 0.25, a: 1}
   corpseHoldDuration: 0.15

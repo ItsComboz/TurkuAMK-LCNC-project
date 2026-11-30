@@ -6,6 +6,11 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 650;
+    [Header("Enrage")]
+    [Tooltip("Health percentage at which Mihail reaches his maximum attack speed.")]
+    [SerializeField, Range(.01f, 1f)] private float criticalHealthThreshold = .2f;
+    [Tooltip("Attack speed multiplier at or below the critical health threshold.")]
+    [SerializeField, Min(1f)] private float criticalAttackSpeedMultiplier = 1.8f;
     [Header("Damage feedback")]
     [SerializeField, Min(0)] private float damageFlashDuration = .12f;
     [SerializeField] private Color damageFlashColor = new Color(1, .35f, .25f, 1);
@@ -15,6 +20,16 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
 
     public int CurrentHealth { get; private set; }
     public bool IsAlive => CurrentHealth > 0;
+    public float HealthNormalized => maxHealth > 0 ? Mathf.Clamp01((float)CurrentHealth / maxHealth) : 0f;
+    public float AttackSpeedMultiplier
+    {
+        get
+        {
+            float threshold = Mathf.Max(.01f, criticalHealthThreshold);
+            float progress = Mathf.InverseLerp(0f, threshold, HealthNormalized);
+            return Mathf.Lerp(Mathf.Max(1f, criticalAttackSpeedMultiplier), 1f, progress);
+        }
+    }
     private SpriteRenderer[] sprites;
     private Color[] colors;
     private Coroutine feedback;
