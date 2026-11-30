@@ -159,7 +159,7 @@ MonoBehaviour:
   healAddedMaxHealth: 1
   healingBonus: 0
   lifeStealPercent: 0
-  projectilePrefab: {fileID: 8968185974463948503, guid: 612303c70c248df41a22f5a3e35c4839, type: 3}
+  projectilePrefab: {fileID: 4657544878560941873, guid: a39d763906c8f464aafaf6f8f4f214c2, type: 3}
   projectileSpeed: 15
   projectileDuration: 0
   fireDamagePerTick: 5

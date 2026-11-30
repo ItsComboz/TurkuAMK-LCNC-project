@@ -25,7 +25,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 157827527415903136}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.75, z: 0}
   m_LocalScale: {x: 2.1, y: 2.1, z: 2.1}
   m_ConstrainProportionsScale: 0
@@ -90,7 +90,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
 --- !u!1 &9055864507864156704
 GameObject:
@@ -232,12 +232,10 @@ MonoBehaviour:
   moveSpeed: 2.2
   stoppingDistance: 6
   detectionRange: 3
-  maxChaseDistance: 18
   retreatDistance: 1.4
   retreatSpeed: 2.6
   retreatCooldown: 0.6
-  knockbackDuration: 0.2
-  knockbackSpeed: 6
+  maxChaseDistance: 18
   distanceHysteresis: 0.5
   maximumRetreatDuration: 1.1
   bodySize: {x: 0.78, y: 1.45}
@@ -245,6 +243,8 @@ MonoBehaviour:
   bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
   targetRefreshInterval: 0.25
   targetSwitchMargin: 0.5
+  knockbackDuration: 0.2
+  knockbackSpeed: 6
   movingThreshold: 0.03
   movementStopDelay: 0.1
 --- !u!114 &1034013334314874739
@@ -263,12 +263,12 @@ MonoBehaviour:
   windupDuration: 0.65
   releaseDuration: 0.1
   recoveryDuration: 0.32
+  attackCooldown: 2
   interruptedCooldown: 0.35
   rangeGrace: 1
   panicDistance: 1.5
   approachShotMargin: 0.5
   aimLockFraction: 0.75
-  attackCooldown: 2
   projectileDamage: 10
   projectileSprite: {fileID: 21300000, guid: fab3ccfcdf745dc58f9a32a62512ae5a, type: 3}
   projectileSpeed: 12
@@ -330,7 +330,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a85c3e8595835d2c8d2a26250f1ff4e4, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NailGunnerAnimator
   spriteRenderer: {fileID: 642830572605080177}
   visualScale: 2.1
