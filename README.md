@@ -6,3 +6,4 @@ Ryhmä 7 projecti
 [Download a zip file fit for your OS](./Install/)
 
 Extract the zip and open `TurkuAMK LCNC Project` to play.
+...
