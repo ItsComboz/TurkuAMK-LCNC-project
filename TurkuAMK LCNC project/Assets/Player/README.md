@@ -2,35 +2,35 @@
 
 ## Default frames
 
-### South
+### South (S)
 
 <img src="./SourceSpriteFrames/Default/South.png" width="128" alt="Player facing south" />
 
-### South west
+### South west (S + A)
 
 <img src="./SourceSpriteFrames/Default/SouthWest.png" width="128" alt="Player facing south-west" />
 
-### West
+### West (A)
 
 <img src="./SourceSpriteFrames/Default/West.png" width="128" alt="Player facing west" />
 
-### North west
+### North west (W + A)
 
 <img src="./SourceSpriteFrames/Default/NorthWest.png" width="128" alt="Player facing north-west" />
 
-### North
+### North (W)
 
 <img src="./SourceSpriteFrames/Default/North.png" width="128" alt="Player facing north" />
 
-### North east
+### North east (W + D)
 
 <img src="./SourceSpriteFrames/Default/NorthEast.png" width="128" alt="Player facing north-east" />
 
-### East
+### East (D)
 
 <img src="./SourceSpriteFrames/Default/East.png" width="128" alt="Player facing east" />
 
-### South east
+### South east (S + D)
 
 <img src="./SourceSpriteFrames/Default/SouthEast.png" width="128" alt="Player facing south-east" />
 
