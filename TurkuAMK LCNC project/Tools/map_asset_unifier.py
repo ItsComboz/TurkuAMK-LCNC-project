@@ -1,0 +1,283 @@
+"""Unify Stage1 props at the visible world grid, retaining approved reference art.
+
+Run with the same Pillow/NumPy/SciPy environment as player_unifier.py.
+Original PNGs, sprite sheets, prefabs, colliders and approved fences/ground/
+wheelbarrows remain unchanged. MapArtStyleProfile applies the generated variants.
+"""
+from __future__ import annotations
+import hashlib
+import json
+import re
+import unicodedata
+import uuid
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw
+from scipy.ndimage import gaussian_filter
+from scipy.spatial import cKDTree
+from player_unifier import lab
+
+ROOT = Path(__file__).resolve().parents[1]
+MAP = ROOT / "Assets/1Stage/MapGeneration"
+OUTPUT = MAP / "UnifiedSprites"
+REVIEW = ROOT / "Tools/outputs/map-unified-v1"
+CONFIG = ROOT / "Tools/map_asset_sources.json"
+INK = (33, 27, 26)
+
+
+def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
+def identity(name): return uuid.uuid5(uuid.NAMESPACE_URL, "lcnc/map-unified-v1/" + name).hex
+def slug(name): return re.sub(r"[^a-zA-Z0-9_-]+", "_", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()).strip("_")
+def protected(source, config): return any(part.lower() in source["path"].lower() for part in config["preserve"])
+
+
+def crop(source):
+    image = Image.open(ROOT / source["path"]).convert("RGBA")
+    sx, sy = image.width / source["textureWidth"], image.height / source["textureHeight"]
+    rect = source["rect"]
+    box = [rect["x"] * sx, image.height - (rect["y"] + rect["height"]) * sy,
+           (rect["x"] + rect["width"]) * sx, image.height - rect["y"] * sy]
+    return image.crop(tuple(round(v) for v in box))
+
+
+def palette_for(sources, crops):
+    # Equal weight per reference avoids allowing the many brown floor tiles to
+    # erase blue cabins or yellow machinery. Keep the character palette as well.
+    reference, props = [], []
+    for source in sources:
+        data = np.asarray(crops[source["key"]]); pixels = data[data[:, :, 3] >= 128, :3]
+        if not len(pixels): continue
+        sample = pixels[np.linspace(0, len(pixels) - 1, min(16000, len(pixels))).astype(int)]
+        (reference if any(word in source["path"] for word in ("GroundTile", "Wheelbarrow", "Fence Tiles")) else props).append(sample)
+    colors = []
+    for samples, count in [(reference, 96), (props, 64)]:
+        pixels = np.concatenate(samples)
+        quantized = Image.fromarray(pixels[None]).quantize(colors=count, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        colors.extend(np.asarray(quantized.getpalette(), np.uint8).reshape(-1, 3)[:count].tolist())
+    character = json.loads((ROOT / "Tools/outputs/player-unified-v1/manifest.json").read_text())
+    colors.extend(character["palette"])
+    colors = np.array(sorted(set(map(tuple, colors))), np.uint8)
+    colors[np.max(colors, axis=1) < 52] = INK
+    return np.unique(colors, axis=0)
+
+
+def quantize(image, palette, tree):
+    data = np.array(image); mask = data[:, :, 3] >= 128
+    data[mask, :3] = palette[tree.query(lab(data[mask, :3]))[1]]
+    data[:, :, 3] = mask * 255; data[~mask] = 0
+    return data
+
+
+def master_surface(image, settings):
+    """Gently soften colour noise inside materials, retaining dark ink and alpha."""
+    data = np.array(image)
+    rgb = data[:, :, :3].astype(np.float32)
+    alpha = data[:, :, 3].astype(np.float32) / 255
+    radius = settings.get("softenRadius", .55)
+    strength = settings.get("softenStrength", .30)
+    edge_stop = max(1, settings.get("edgeStop", 24))
+    if radius <= 0 or strength <= 0: return image, 0
+    # Normalized premultiplied filtering cannot pull transparent black into an edge.
+    coverage = gaussian_filter(alpha, radius, mode="constant")
+    smooth = gaussian_filter(rgb * alpha[:, :, None], (radius, radius, 0), mode="constant")
+    smooth /= np.maximum(coverage, 1e-6)[:, :, None]
+    difference = np.sqrt(np.mean((smooth - rgb) ** 2, axis=2))
+    luminance = rgb @ np.array([.2126, .7152, .0722], np.float32)
+    # Keep outline strokes, bright glints and boundaries between materials crisp.
+    weight = strength * np.exp(-.5 * (difference / edge_stop) ** 2)
+    weight *= np.clip((luminance - 28) / 60, 0, 1)
+    weight[np.max(rgb, axis=2) > 235] *= .5
+    weight[alpha < .5] = 0
+    data[:, :, :3] = np.clip(np.rint(rgb + (smooth-rgb) * weight[:, :, None]), 0, 255).astype(np.uint8)
+    data[data[:, :, 3] == 0] = 0
+    assert np.array_equal(data[:, :, 3], np.asarray(image)[:, :, 3]), "Surface mastering altered the silhouette"
+    changed = np.any(data[:, :, :3] != np.asarray(image)[:, :, :3], axis=2)
+    return Image.fromarray(data), int(changed.sum())
+
+
+def finish_prop(image, color_count):
+    # Keep each material's own colours. A shared nearest-colour palette can
+    # turn desaturated blue paint into brown speckles, especially on the cabin.
+    data = np.array(image); mask = data[:, :, 3] >= 128
+    pixels = data[mask, :3]
+    sample = pixels[np.linspace(0, len(pixels)-1, min(160000, len(pixels))).astype(int)]
+    q = Image.fromarray(sample[None]).quantize(colors=color_count, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    colors = np.asarray(q.getpalette(), np.uint8).reshape(-1,3)[:color_count]
+    colors[np.max(colors, axis=1) < 42] = INK
+    data[mask, :3] = colors[cKDTree(lab(colors)).query(lab(pixels))[1]]
+    data[:, :, 3] = mask * 255; data[~mask] = 0
+    # Openings between braces and ladder rungs are deliberate. Area sampling
+    # doesn't create pinholes in opaque surfaces, so don't fill small openings.
+    return data, 0
+
+
+def bury(data, ground, name, seed, depth, settings):
+    """Blend sand into the contact contour and feather only its outermost grains."""
+    original = data.copy(); mask = original[:, :, 3] > 0
+    yy, xx = np.where(mask)
+    if not len(yy): return data, 0
+    bottom = int(yy.max()); height = int(yy.max() - yy.min() + 1)
+    concrete = any(word in name.lower() for word in ("horizontal", "vertical", "corners")) and "mold" not in name.lower()
+    wood_mold = "mold" in name.lower()
+    ground_contour = concrete or wood_mold
+    band = max(4, round(height * .10))
+    def grain(x, y): return int((x * 73856093 ^ y * 19349663 ^ seed) & 0x7fffffff)
+    def sand(x, y): return ground[(y + seed // 31) % ground.shape[0], (x + seed // 97) % ground.shape[1], :3]
+    def deposit(x, y, cover, opacity=1):
+        color = sand(x, y).astype(np.float32)
+        if mask[y, x]:
+            data[y, x, :3] = np.rint(original[y, x, :3] * (1-cover) + color * cover).astype(np.uint8)
+            data[y, x, 3] = 255
+        else:
+            data[y, x, :3] = color.astype(np.uint8)
+            data[y, x, 3] = round(255 * opacity)
+    fringe_opacity = np.clip(settings.get("sandFringeOpacity", .72), 0, 1)
+    for x in range(mask.shape[1]):
+        rows = np.flatnonzero(mask[:, x])
+        if not len(rows): continue
+        foot = int(rows[-1]); n = grain(x // 2, foot // 2)
+        if (not ground_contour and foot < bottom - band) or n % 6 == 0: continue
+        inside = min(depth, 1 + n % depth); outside = (n // 7) % 3
+        for offset in range(1 - inside, outside + 1):
+            y = foot + offset
+            if y < 0 or y >= data.shape[0]: continue
+            if offset < 0 and not mask[y, x]: continue
+            if offset < 0 and grain(x, y) % 4 == 0: continue
+            cover = .40 if offset < 0 else .86
+            cover += (grain(x, y) % 7 - 3) * .025
+            opacity = fringe_opacity * (1 - .55 * offset / (outside + 1)) if offset > 0 else fringe_opacity
+            deposit(x, y, cover, opacity)
+    # The shadow-facing edge of a vertical structure also meets the sand.
+    # On concrete, exclude the brown exposed rebar above the grey beam.
+    if ground_contour and ("vertical" in name.lower() or "corner" in name.lower()):
+        for y in range(int(yy.min()) + round(height * .15), bottom + 1):
+            columns = np.flatnonzero(mask[y])
+            if not len(columns): continue
+            x = int(columns[-1]); color = original[y, max(0, x - 2), :3].astype(int)
+            if (not wood_mold and (color.max() - color.min() > 55 or color.max() < 55)) or grain(x, y) % 4 == 0: continue
+            for dx in (-1, 0, 1):
+                if 0 <= x + dx < data.shape[1]: deposit(x+dx, y, .40 if dx < 0 else .86, fringe_opacity * .65)
+    changed = np.any(original != data, axis=2)
+    assert np.all(data[:, :, 3][mask] == 255), "Grounding erased an opaque part of the prop"
+    return data, int(changed.sum())
+
+
+def meta(path, pivot, density):
+    file = Path(str(path) + ".meta"); guid = identity(path.relative_to(ROOT).as_posix())
+    limit = 1 << (max(Image.open(path).size) - 1).bit_length()
+    if file.exists():
+        text = file.read_text(); guid = re.search(r"^guid: (\w+)$", text, re.M)[1]
+        previous = text
+        for key, value in dict(enableMipMap=0, filterMode=0, maxTextureSize=limit, spritePixelsToUnits=density, textureCompression=0, spriteMeshType=0, alignment=9).items():
+            text = re.sub(r"^(\s*" + key + r": )([-\d.]+)$",
+                          lambda m: m[0] if abs(float(m[2])-value) < 1e-6 else m[1]+str(value), text, flags=re.M)
+        pivot_match = re.search(r"spritePivot: \{x: ([-\d.]+), y: ([-\d.]+)\}", text)
+        if pivot_match and any(abs(float(pivot_match[i+1])-pivot[i]) > 1e-6 for i in range(2)):
+            text = text[:pivot_match.start()] + f"spritePivot: {{x: {pivot[0]:.10f}, y: {pivot[1]:.10f}}}" + text[pivot_match.end():]
+        # Preserve Unity's importer expansion when its settings already match.
+        if text != previous: file.write_text(text)
+        return guid
+    file.write_text(f"""fileFormatVersion: 2
+guid: {guid}
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+    sRGBTexture: 1
+  isReadable: 0
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  maxTextureSize: {limit}
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {{x: {pivot[0]:.10f}, y: {pivot[1]:.10f}}}
+  spritePixelsToUnits: {density:.8f}
+  spriteBorder: {{x: 0, y: 0, z: 0, w: 0}}
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  textureType: 8
+  textureShape: 1
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: {limit}
+    textureFormat: -1
+    textureCompression: 0
+    overridden: 0
+  spriteSheet:
+    sprites: []
+    outline: []
+    physicsShape: []
+    spriteID: {identity(guid)}
+    internalID: 0
+    nameFileIdTable: {{}}
+""")
+    return guid
+
+
+def main():
+    config = json.loads(CONFIG.read_text()); sources = {s["key"]: s for s in config["sources"]}
+    before = {p: sha(p) for p in MAP.rglob("*") if p.is_file() and "UnifiedSprites" not in p.parts and p.suffix.lower() == ".png"}
+    crops = {key: crop(s) for key, s in sources.items()}
+    palette = palette_for(list(sources.values()), crops); tree = cKDTree(lab(palette))
+    ground_source = next(s for s in sources.values() if s["name"] == "ground_tile_11_0")
+    ground = quantize(crops[ground_source["key"]].resize((205,205), Image.Resampling.BOX), palette, tree)
+    OUTPUT.mkdir(exist_ok=True); REVIEW.mkdir(parents=True, exist_ok=True)
+    density = config["density"]; padding = config["padding"]; records = []; yaml_variants = []; comparisons = []
+    for use in config["variants"]:
+        source = sources[use["source"]]
+        if protected(source, config): continue
+        sx, sy = use["scale"]; rect = source["rect"]
+        width = max(4, round(rect["width"] / source["ppu"] * sx * density))
+        height = max(4, round(rect["height"] / source["ppu"] * sy * density))
+        # A common *world* texel size, including differently scaled instances.
+        # Area averaging removes sub-grid detail without Lanczos edge ringing.
+        image = crops[source["key"]].convert("RGBa").resize((width,height), Image.Resampling.BOX).convert("RGBA")
+        image, mastered = master_surface(image, config.get("mastering", {}))
+        body, repaired = finish_prop(image, config.get("propPaletteColors",128)); data = np.pad(body, ((padding,padding),(padding,padding),(0,0)))
+        tag = slug(source["name"]) + "__" + source["guid"][:8] + "__" + (f"{sx:g}_{sy:g}").replace(".","p")
+        seed = int(hashlib.sha256(tag.encode()).hexdigest()[:8],16)
+        opaque_body = data[:, :, 3] == 255
+        data, grains = bury(data, ground, source["name"], seed, config["sandDepth"], config.get("mastering", {}))
+        assert np.all(data[:, :, 3][opaque_body] == 255) and not data[data[:,:,3]==0].any()
+        path = OUTPUT / (tag + ".png"); Image.fromarray(data).save(path)
+        pivot = [(source["pivot"]["x"] / rect["width"] * width + padding)/(width+2*padding),
+                 (source["pivot"]["y"] / rect["height"] * height + padding)/(height+2*padding)]
+        guid = meta(path, pivot, density)
+        yaml_variants += [f"  - source: {{fileID: {source['id']}, guid: {source['guid']}, type: 3}}",f"    unified: {{fileID: 21300000, guid: {guid}, type: 3}}",f"    worldScale: {{x: {sx}, y: {sy}}}",f"    padding: {padding}"]
+        records.append(dict(path=path.relative_to(ROOT).as_posix(),source=source["path"],sourceId=source["id"],worldScale=[sx,sy],bodyPixels=[width,height],padding=padding,sandPixels=grains,masteredTexels=mastered,softSandTexels=int(((data[:,:,3]>0)&(data[:,:,3]<255)).sum()),repairedPinholes=repaired,pivot=pivot,guid=guid,sha256=sha(path)))
+        if not any(n==source["name"] for n,_,_ in comparisons):comparisons.append((source["name"],crops[source["key"]],Image.fromarray(data)))
+    folder_meta = Path(str(OUTPUT)+".meta")
+    if not folder_meta.exists():folder_meta.write_text(f"fileFormatVersion: 2\nguid: {identity('folder')}\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {{}}\n")
+    profile = MAP / "MapArtStyle.asset"; script_guid = re.search(r"^guid: (\w+)$",(MAP/'Scripts/MapArtStyleProfile.cs.meta').read_text(),re.M)[1]
+    profile.write_text("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: "+script_guid+", type: 3}\n  m_Name: MapArtStyle\n  m_EditorClassIdentifier: Assembly-CSharp::MapArtStyleProfile\n  pixelsPerWorldUnit: "+str(density)+"\n  variants:\n"+"\n".join(yaml_variants)+"\n")
+    profile_meta=Path(str(profile)+".meta")
+    if not profile_meta.exists():profile_meta.write_text("fileFormatVersion: 2\nguid: "+uuid.uuid5(uuid.NAMESPACE_URL,'lcnc/map-art-style-profile/asset').hex+"\nNativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: 11400000\n")
+    sheet=Image.new("RGB",(1200,((len(comparisons)+2)//3)*260),(54,57,60));draw=ImageDraw.Draw(sheet)
+    for i,(name,original,unified) in enumerate(comparisons):
+        x,y=i%3*400,i//3*260;draw.text((x+4,y+3),name,fill="white")
+        draw.text((x+4,y+17),"Source",fill="white");draw.text((x+204,y+17),"Unified",fill="white")
+        # Compare the same physical footprint, rather than making lower texture
+        # resolution look like a smaller prop. Runtime placement stays identical.
+        scale=min(190/unified.width,220/unified.height)
+        source_size=(max(1,round((unified.width-2*padding)*scale)),max(1,round((unified.height-2*padding)*scale)))
+        source_display=original.convert("RGBa").resize(source_size,Image.Resampling.LANCZOS).convert("RGBA")
+        target_display=unified.resize((max(1,round(unified.width*scale)),max(1,round(unified.height*scale))),Image.Resampling.NEAREST)
+        sheet.paste(source_display,(x+round(padding*scale),y+32+round(padding*scale)),source_display)
+        sheet.paste(target_display,(x+200,y+32),target_display)
+    sheet.save(REVIEW/'props-comparison.png')
+    report=dict(density=density,preserve=config['preserve'],mastering=config.get('mastering',{}),palette=palette.tolist(),variants=records,originalPngsUnchanged=True)
+    (REVIEW/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
+    assert all(sha(p)==digest for p,digest in before.items()),'Source artwork changed'
+    print(f"PASS: {len(records)} grounded prop variants at {density:.3f} world texels; reference fences, tiles, wheelbarrows and backgrounds unchanged.")
+
+
+if __name__ == '__main__': main()

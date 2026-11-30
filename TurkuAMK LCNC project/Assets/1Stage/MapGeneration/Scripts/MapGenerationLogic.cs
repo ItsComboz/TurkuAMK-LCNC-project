@@ -13,6 +13,8 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField] private float tileSpacing = 1f;
     [Tooltip("Outer grid rows reserved for the boundary, excluded from the playable ground.")]
     [SerializeField, Min(0)] private int boundaryInsetTiles = 1;
+    [Header("Unified Stage1 artwork")]
+    [SerializeField] private MapArtStyleProfile artStyle;
     [Header("Player spawn relative to NorthWest area")]
     [FormerlySerializedAs("playerToCenter")]
     [SerializeField] private Transform playerSpawnPoint;
@@ -157,6 +159,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
         if (itemGeneration && itemGeneration.isActiveAndEnabled)
             itemGeneration.GenerateItems(this, specialTileCells, generatedObjectsRoot);
         SpawnEnemies(specialTileCells);
+        if (artStyle) artStyle.Apply(generatedObjectsRoot);
     }
 
     private void ClearGeneratedObjects()
