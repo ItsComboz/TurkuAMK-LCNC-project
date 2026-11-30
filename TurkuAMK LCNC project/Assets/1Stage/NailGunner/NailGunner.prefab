@@ -274,7 +274,7 @@ MonoBehaviour:
   projectileSprite: {fileID: 21300000, guid: fab3ccfcdf745dc58f9a32a62512ae5a, type: 3}
   projectileSpeed: 12
   projectileLifetime: 4
-  projectileScale: 0.24
+  projectileScale: 0.75
   projectileSpawnOffset: 0.03
   projectileHitRadius: 0.04
   obstructionLayers:

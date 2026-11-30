@@ -56,6 +56,7 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
             GetComponent<SlabMihailMovement>()?.BeginDeath();
             var visual = GetComponent<SlabMihailAnimator>(); if (visual) visual.enabled = false;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
+            TriggerVictorySequence();
             feedback = StartCoroutine(RemoveCorpse());
         }
         else
@@ -64,6 +65,14 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
             feedback = StartCoroutine(Flash());
         }
         return dealt;
+    }
+
+    private static void TriggerVictorySequence()
+    {
+        foreach (var deathSequence in FindObjectsByType<PlayerDeathSequence>())
+        {
+            if (deathSequence && deathSequence.PlayWin()) return;
+        }
     }
 
     private IEnumerator Flash()

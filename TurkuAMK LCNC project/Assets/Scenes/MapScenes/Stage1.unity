@@ -345,7 +345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc1288b7a5d948d382c6ea8782f2fd99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stageTitle: {fileID: 21300000, guid: 55499d63391f4a44d8bcdf6adb7108f0, type: 3}
+  stageTitle: {fileID: 21300000, guid: 16231a957b6aa9a4b833e22422c2382e, type: 3}
   introAudio: {fileID: 900101002}
   musicAudio: {fileID: 900102002}
   pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}

@@ -53,9 +53,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0145d17d6a6c2f4468c41bbd630a4c5f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 20
+  minimumMoveSpeed: 0.1
   collisionSkin: 0.01
   collisionLayers:
     serializedVersion: 2
@@ -71,13 +72,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5459ac2d40ef8f848a6317fb1c726c49, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   hitboxPrefab: {fileID: 774623642914296536, guid: f60474ecd748857419ef193c0f5b3384, type: 3}
   hitboxDistance: 1
   hitboxLifetime: 0.2
   attackCooldown: 1
   attackDamage: 10
+  projectileSeparationDegrees: 15
 --- !u!114 &3585119870529619516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,7 +90,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a7e71d8408ba594aaec366ddeff7d88, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthFunctionality
   maxHealth: 100
   currentHealth: 100
@@ -181,7 +183,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 826e466bf17152bab29d42083da7ae5d, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActorDepthSorting
   groundOffset: {x: 0, y: -1.05}
   sortingCamera: {fileID: 0}
@@ -197,7 +199,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3d4e12071e4d5344bad489b9aca07422, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimator
   animator: {fileID: 900310001}
   spriteRenderer: {fileID: 2088515285697434037}
@@ -215,15 +217,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5e28482f79ab5b08a6b6e0684961a14b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathSequence
   deathSound: {fileID: 8300000, guid: 4158871d6ed20cd41b36b179217d5b2e, type: 3}
   gameOverTitle: {fileID: 21300000, guid: 839c75db7b90335408a3a47e6a9bc8cf, type: 3}
+  winTitle: {fileID: 21300000, guid: a30b0fdd3427a434b96341d3b1b80b87, type: 3}
   transitionBlurShader: {fileID: 4800000, guid: 845285a1e26c4d138458a0642b5f9e8c, type: 3}
   pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}
   deathVolume: 0.85
   titleWidth: 1200
-  dropDuration: 0.45
+  dropDuration: 1
+  titleDelay: 1.5
   backgroundDimAmount: 0.2
   musicFadeDuration: 0.35
   returnDelay: 5
@@ -240,7 +244,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ffdcc52f9dd43b54294eca26ee1277a4, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemSystem
   projectileSpawnOffset: 0.8
 --- !u!114 &3713094612708206123
@@ -253,7 +257,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c52764dea8a547099429011da5ffec9f, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MovementSlowdown
 --- !u!1 &8954969299904860011
 GameObject:
@@ -365,7 +369,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0

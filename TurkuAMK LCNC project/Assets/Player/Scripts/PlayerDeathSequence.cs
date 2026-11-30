@@ -12,12 +12,14 @@ public sealed class PlayerDeathSequence : MonoBehaviour
     [Header("Death assets")]
     [SerializeField] private AudioClip deathSound;
     [SerializeField] private Sprite gameOverTitle;
+    [SerializeField] private Sprite winTitle;
     [SerializeField] private Shader transitionBlurShader;
     [SerializeField] private Material pixelArtMaterial;
     [SerializeField, Range(0,1)] private float deathVolume = .85f;
     [Header("Stage-style title")]
     [SerializeField, Min(1)] private float titleWidth = 1200;
     [SerializeField, Min(.01f)] private float dropDuration = .45f;
+    [SerializeField, Min(0)] private float titleDelay = 1f;
     [SerializeField, Range(0,1)] private float backgroundDimAmount = .2f;
     [Header("Audio and return timing (unscaled seconds)")]
     [SerializeField, Min(.01f)] private float musicFadeDuration = .35f;
@@ -34,6 +36,7 @@ public sealed class PlayerDeathSequence : MonoBehaviour
     private CanvasGroup titleOpacity;
     private AudioSource audioSource;
     private Material runtimeMaterial;
+    private Sprite activeTitle;
     private float progress, previousTimeScale;
     private bool ownsPause;
 
@@ -47,16 +50,28 @@ public sealed class PlayerDeathSequence : MonoBehaviour
 
     public bool Play()
     {
+        return Play(false);
+    }
+
+    public bool PlayWin()
+    {
+        return Play(true);
+    }
+
+    private bool Play(bool win)
+    {
         if (!Application.isPlaying || active || SceneTransition.IsTransitioning) return false;
-        if (!deathSound || !gameOverTitle)
+        activeTitle = win ? winTitle : gameOverTitle;
+        if (!deathSound || !activeTitle)
         {
-            Debug.LogError("Player death sound and Game Over title must be assigned.", this);
+            Debug.LogError(win
+                ? "Death sound and You Win title must be assigned."
+                : "Player death sound and Game Over title must be assigned.", this);
             return false;
         }
         active = this;
         previousTimeScale = Time.timeScale;
         ownsPause = true;
-        Time.timeScale = 0;
         var stageSounds = new List<AudioSource>();
         foreach (var stage in FindObjectsByType<StagePresentation>())
         {
@@ -67,15 +82,15 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         // a selected Quit button could skip the death title and its sound.
         if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
         foreach (var quit in FindObjectsByType<StageQuitButton>()) quit.enabled = false;
-        CreateOverlay();
-        StartCoroutine(PlaySequence(stageSounds));
+        StartCoroutine(PlaySequence(stageSounds, win ? "You Win (generated)" : "Game Over (generated)"));
         return true;
     }
 
-    private void CreateOverlay()
+    private void CreateOverlay(string overlayName)
     {
         overlay = new GameObject("Game Over (generated)", typeof(RectTransform), typeof(Canvas),
             typeof(CanvasScaler), typeof(GraphicRaycaster), typeof(Image), typeof(AudioSource)).GetComponent<RectTransform>();
+        overlay.gameObject.name = overlayName;
         overlay.gameObject.hideFlags = HideFlags.DontSave;
         overlay.gameObject.layer = 5;
         canvas = overlay.GetComponent<Canvas>();
@@ -97,7 +112,7 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         titleOpacity.alpha = 0;
         titleOpacity.blocksRaycasts = titleOpacity.interactable = false;
         var image = titleRect.GetComponent<Image>();
-        image.sprite = gameOverTitle;
+        image.sprite = activeTitle;
         image.preserveAspect = true;
         image.raycastTarget = false;
         if (pixelArtMaterial)
@@ -116,8 +131,13 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         FitTitle();
     }
 
-    private IEnumerator PlaySequence(List<AudioSource> stageSounds)
+    private IEnumerator PlaySequence(List<AudioSource> stageSounds, string overlayName)
     {
+        // Use realtime so the death animation can finish before gameplay is paused.
+        if (titleDelay > 0) yield return new WaitForSecondsRealtime(titleDelay);
+        Time.timeScale = 0;
+        CreateOverlay(overlayName);
+
         var volumes = new float[stageSounds.Count];
         for (int i=0;i<volumes.Length;i++) volumes[i] = stageSounds[i] ? stageSounds[i].volume : 0;
         while (deathSound.loadState == AudioDataLoadState.Loading) yield return null;
@@ -159,7 +179,7 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         if (!titleRect || !overlay) return;
         Vector2 available = overlay.rect.size;
         Vector2 center = Vector2.zero;
-        float ratio = gameOverTitle.rect.height/gameOverTitle.rect.width;
+        float ratio = activeTitle.rect.height/activeTitle.rect.width;
         float width = Mathf.Max(1,Mathf.Min(titleWidth,available.x*.85f,available.y*.4f/ratio));
         titleRect.sizeDelta = new Vector2(width,width*ratio);
         Vector2 start = new Vector2(center.x,available.y/2+width*ratio/2+40);
