@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2486251341250616721}
   - component: {fileID: 1031303582350562838}
   - component: {fileID: -2435892895785025799}
+  - component: {fileID: 667405324602274693}
   m_Layer: 0
   m_Name: Concrete-Mixer
   m_TagString: Untagged
@@ -188,15 +189,16 @@ MonoBehaviour:
   target: {fileID: 0}
   findPlayerAutomatically: 1
   targetRefreshInterval: 0.5
+  maximumTargetDistance: 30
   muzzle: {fileID: 4017694560411473355}
   artilleryShellPrefab: {fileID: 100000, guid: 96169e58f5e54e0b84c227ce4d385f4b, type: 3}
-  fireInterval: 5
+  fireInterval: 3
   shellFlightDuration: 2
   shellArcHeight: 4
   initialFireDelay: 1
-  minimumPlayerDistanceToFire: 10
+  minimumPlayerDistanceToFire: 3
   fragmentPrefab: {fileID: 200000, guid: 16ef38f7c40f4326aacfc409d457b13b, type: 3}
-  fragmentCount: 12
+  fragmentCount: 6
   scatterRadius: 4
   fragmentFlightDuration: 1
   fragmentArcHeight: 1.5
@@ -205,6 +207,25 @@ MonoBehaviour:
   slowPuddlePrefab: {fileID: 300000, guid: 59651b1f28fe4fbf8b15729c9ef50a9b, type: 3}
   puddleLifetime: 6
   puddleRadius: 0.8
+--- !u!114 &667405324602274693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2160094010559049511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c343fcf9fe4ac3ba7af679277f98d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  size: {x: 2, y: 0.2}
+  offset: {x: 0, y: 1}
+  backgroundColor: {r: 0.12, g: 0.04, b: 0.04, a: 1}
+  fillColor: {r: 1, g: 0, b: 0, a: 1}
+  backgroundSortingOrder: 1001
+  fillSortingOrder: 1002
+  drainDuration: 0.2
 --- !u!1 &5533932273751426932
 GameObject:
   m_ObjectHideFlags: 0
@@ -315,7 +336,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage:
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0

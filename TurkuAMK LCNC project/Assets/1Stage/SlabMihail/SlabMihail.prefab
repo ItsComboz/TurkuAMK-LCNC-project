@@ -102,6 +102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 35997184711701408}
   - component: {fileID: 1032254073050694607}
+  - component: {fileID: 5760294641218629903}
   - component: {fileID: 4736231202297669643}
   - component: {fileID: 5132256775254457867}
   - component: {fileID: 8305552513924705490}
@@ -161,6 +162,25 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &5760294641218629903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3864808619425443590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44c343fcf9fe4ac3ba7af679277f98d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  size: {x: 3, y: 0.3}
+  offset: {x: 0, y: 1.9}
+  backgroundColor: {r: 0.12, g: 0.04, b: 0.04, a: 1}
+  fillColor: {r: 1, g: 0, b: 0, a: 1}
+  backgroundSortingOrder: 1001
+  fillSortingOrder: 1002
+  drainDuration: 0.2
 --- !u!70 &4736231202297669643
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

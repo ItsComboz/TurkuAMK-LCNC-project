@@ -5,7 +5,7 @@ public sealed class HealthBar : MonoBehaviour
 {
     [Header("Appearance")]
     [SerializeField] private Vector2 size = new Vector2(.9f, .1f);
-    [SerializeField] private Vector2 offset = new Vector2(0, -1.9f);
+    [SerializeField] private Vector2 offset = new Vector2(0, 1.9f);
     [SerializeField] private Color backgroundColor = new Color(.12f, .04f, .04f, 1f);
     [SerializeField] private Color fillColor = Color.red;
     [SerializeField] private int backgroundSortingOrder = 1001;
@@ -41,6 +41,18 @@ public sealed class HealthBar : MonoBehaviour
         }
 
         healthSource.HealthRatioChanged += OnHealthRatioChanged;
+        displayedHealthRatio = Mathf.Clamp01(healthSource.HealthRatio);
+        targetHealthRatio = displayedHealthRatio;
+        UpdateFill();
+    }
+
+    private void Start()
+    {
+        // Health components initialize their current health in Awake. Refresh
+        // once more after all Awake methods have run so the bar does not start
+        // empty when its source initialized after this component.
+        if (healthSource == null) return;
+
         displayedHealthRatio = Mathf.Clamp01(healthSource.HealthRatio);
         targetHealthRatio = displayedHealthRatio;
         UpdateFill();

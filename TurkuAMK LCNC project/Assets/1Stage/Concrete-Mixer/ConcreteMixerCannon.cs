@@ -6,6 +6,7 @@ public sealed class ConcreteMixerCannon : MonoBehaviour
     [SerializeField] private Transform target;
     [SerializeField] private bool findPlayerAutomatically = true;
     [SerializeField, Min(.05f)] private float targetRefreshInterval = .5f;
+    [SerializeField, Min(0)] private float maximumTargetDistance = 30f;
 
     [Header("Firing")]
     [SerializeField] private Transform muzzle;
@@ -95,7 +96,8 @@ public sealed class ConcreteMixerCannon : MonoBehaviour
         }
 
         if (!target || !target.gameObject.activeInHierarchy
-            || IsTargetTooCloseToFire() || Time.time < nextFireTime)
+            || IsTargetOutOfRange() || IsTargetTooCloseToFire()
+            || Time.time < nextFireTime)
         {
             return;
         }
@@ -114,6 +116,13 @@ public sealed class ConcreteMixerCannon : MonoBehaviour
 
         float minimumDistance = Mathf.Max(0, minimumPlayerDistanceToFire);
         return (target.position - transform.position).sqrMagnitude < minimumDistance * minimumDistance;
+    }
+
+    private bool IsTargetOutOfRange()
+    {
+        float maximumDistance = Mathf.Max(0, maximumTargetDistance);
+        return maximumDistance > 0
+            && (target.position - transform.position).sqrMagnitude > maximumDistance * maximumDistance;
     }
 
     private void RefreshTarget()

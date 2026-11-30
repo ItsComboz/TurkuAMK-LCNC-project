@@ -172,49 +172,77 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: enemySpawnAttempts
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: playerSpawnSpacing
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: tilesPerEnemyGroup
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: enemiesPerTileGroup
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: enemySpawnClearance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: maximumSpecialTiles
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: centerTiles.Array.size
       value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: 'centerTiles.Array.data[2]'
-      value: 
-      objectReference: {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
+      propertyPath: enemyPrefabs.Array.size
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: 'centerTiles.Array.data[3]'
-      value: 
-      objectReference: {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
-    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: 'centerTiles.Array.data[4]'
+      propertyPath: 'centerTiles.Array.data[0]'
       value: 
       objectReference: {fileID: 6199103674365860985, guid: a439f95c3649aed46ac41a8977e8c9ab, type: 3}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: 'centerTiles.Array.data[5]'
+      propertyPath: 'centerTiles.Array.data[1]'
       value: 
       objectReference: {fileID: 1650268007692720436, guid: 19e64c93075697447b7784582b608a53, type: 3}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: 'centerTiles.Array.data[6]'
+      propertyPath: 'centerTiles.Array.data[2]'
       value: 
       objectReference: {fileID: 3751967611565149596, guid: a886a879ffce9df4ab8b9298385ece2d, type: 3}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: 'centerTiles.Array.data[7]'
+      propertyPath: 'centerTiles.Array.data[3]'
       value: 
       objectReference: {fileID: 7972220755827839975, guid: 7bcd400948b0b7240bd063a308838527, type: 3}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: 'centerTiles.Array.data[8]'
+      propertyPath: 'centerTiles.Array.data[4]'
       value: 
       objectReference: {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
-      propertyPath: 'centerTiles.Array.data[9]'
+      propertyPath: 'centerTiles.Array.data[5]'
       value: 
       objectReference: {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[6]'
+      value: 
+      objectReference: {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[7]'
+      value: 
+      objectReference: {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[8]'
+      value: 
+      objectReference: {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'centerTiles.Array.data[9]'
+      value: 
+      objectReference: {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: 'centerTiles.Array.data[10]'
       value: 
@@ -224,7 +252,55 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2160094010559049511, guid: b6d833f6e969aa54daf5bb32d80a28ff, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 9055864507864156704, guid: a81f685ad29e92940a598cc0e5adc41e, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[2]'
+      value: 
+      objectReference: {fileID: 9055864507864156704, guid: a81f685ad29e92940a598cc0e5adc41e, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[3]'
+      value: 
+      objectReference: {fileID: 9055864507864156704, guid: a81f685ad29e92940a598cc0e5adc41e, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[4]'
+      value: 
+      objectReference: {fileID: 7060849532004507243, guid: 26becd7b46a5c5742b749e00881b0e6f, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[5]'
+      value: 
+      objectReference: {fileID: 7060849532004507243, guid: 26becd7b46a5c5742b749e00881b0e6f, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[6]'
+      value: 
+      objectReference: {fileID: 7060849532004507243, guid: 26becd7b46a5c5742b749e00881b0e6f, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[7]'
+      value: 
+      objectReference: {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[8]'
+      value: 
+      objectReference: {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[9]'
+      value: 
+      objectReference: {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
+    - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: playerSpawnOffsetFromNorthWestAreaTiles.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1562963113545837088, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: maximumItems
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1562963113545837088, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
+      propertyPath: minimumItems
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6150925509833667813, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
@@ -239,7 +315,8 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 1562963113545837088, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

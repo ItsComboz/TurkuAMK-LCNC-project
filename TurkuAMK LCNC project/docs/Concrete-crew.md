@@ -14,4 +14,6 @@ added also a enemy that would stay near the still enemy and defend it form the p
 for the rest of the enemies that the truck spawns it spawned the trowel maniac that was used in the stage1
 
 asked Ai to create animations base on the art style that we have chosen and make animations from them.
-    
+
+## 30-11-2026
+

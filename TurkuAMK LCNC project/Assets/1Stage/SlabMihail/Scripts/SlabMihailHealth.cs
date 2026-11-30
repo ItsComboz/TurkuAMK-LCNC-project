@@ -1,8 +1,9 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
+public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable, IHealthBarSource
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 650;
@@ -20,6 +21,8 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
 
     public int CurrentHealth { get; private set; }
     public bool IsAlive => CurrentHealth > 0;
+    public event Action<float> HealthRatioChanged;
+    public float HealthRatio => HealthNormalized;
     public float HealthNormalized => maxHealth > 0 ? Mathf.Clamp01((float)CurrentHealth / maxHealth) : 0f;
     public float AttackSpeedMultiplier
     {
@@ -48,6 +51,7 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
         if (!IsAlive || damage <= 0) return 0;
         int dealt = Mathf.Min(CurrentHealth, damage);
         CurrentHealth -= dealt;
+        HealthRatioChanged?.Invoke(HealthRatio);
         if (feedback != null) StopCoroutine(feedback);
         if (!IsAlive)
         {

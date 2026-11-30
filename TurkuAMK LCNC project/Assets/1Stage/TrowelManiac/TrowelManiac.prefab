@@ -408,7 +408,7 @@ MonoBehaviour:
   m_Name: HealthBar
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
   size: {x: 2, y: 0.2}
-  offset: {x: 0, y: -1.9}
+  offset: {x: 0, y: 1}
   backgroundColor: {r: 0.12, g: 0.04, b: 0.04, a: 1}
   fillColor: {r: 1, g: 0, b: 0, a: 1}
   backgroundSortingOrder: 1001
