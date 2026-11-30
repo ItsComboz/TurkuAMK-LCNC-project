@@ -36,15 +36,26 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
         for (int i = 0; i < sprites.Length; i++) colors[i] = sprites[i].color;
     }
 
-    public void TakeDamage(int damage) => TakeDamage(damage, transform.position);
+    public void TakeDamage(int damage) =>
+        ApplyDamage(damage, transform.position, MovementKnockbackSpeed, forceKnockback: false);
 
-    public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true) => ApplyDamage(damage, hitOrigin, applyKnockback);
+    public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true) =>
+        ApplyDamage(damage, hitOrigin, MovementKnockbackSpeed, forceKnockback: false, applyKnockback: applyKnockback);
 
-    public void TakeDamage(int damage, Vector2 hitOrigin) => ApplyDamage(damage, hitOrigin);
+    public void TakeDamage(int damage, Vector2 hitOrigin) =>
+        ApplyDamage(damage, hitOrigin, MovementKnockbackSpeed, forceKnockback: false);
 
-    private int ApplyDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true)
+    public void TakeDamage(int damage, Vector2 hitOrigin, float knockbackSpeed) =>
+        ApplyDamage(damage, hitOrigin, knockbackSpeed, forceKnockback: true);
+
+    private int ApplyDamage(int damage, Vector2 hitOrigin, float knockbackSpeed, bool forceKnockback,
+        bool applyKnockback = true)
     {
         if (damage <= 0 || CurrentHealth <= 0) return 0;
+        float effectiveKnockbackSpeed = Mathf.Max(0, knockbackSpeed);
+        // Explicit item-effect opt-outs also apply to the fatal hit; truck
+        // collisions may supply a stronger knockback than ordinary attacks.
+        bool shouldKnockback = applyKnockback && (knockbackOnHit || forceKnockback);
         int damageDealt = Mathf.Min(CurrentHealth, damage);
         CurrentHealth -= damageDealt;
         if (CurrentHealth == 0)
@@ -53,16 +64,24 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable
             for (int i=0;i<sprites.Length;i++) if (sprites[i]) sprites[i].color = colors[i];
             if (attack) attack.enabled = false;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
-            if (movement) movement.BeginDeath((Vector2)transform.position-hitOrigin,knockbackOnHit && applyKnockback);
+            if (movement) movement.BeginDeath(
+                (Vector2)transform.position - hitOrigin,
+                shouldKnockback,
+                effectiveKnockbackSpeed);
             float animationDuration = spriteAnimator ? spriteAnimator.BeginDeath() : 0;
             StartCoroutine(RemoveCorpse(animationDuration));
             return damageDealt;
         }
-        if (applyKnockback && knockbackOnHit && movement) movement.Knockback((Vector2)transform.position - hitOrigin);
+        if (shouldKnockback && movement)
+        {
+            movement.Knockback((Vector2)transform.position - hitOrigin, effectiveKnockbackSpeed);
+        }
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(Flash());
         return damageDealt;
     }
+
+    private float MovementKnockbackSpeed => movement ? movement.DefaultKnockbackSpeed : 8f;
 
     private IEnumerator RemoveCorpse(float animationDuration)
     {
