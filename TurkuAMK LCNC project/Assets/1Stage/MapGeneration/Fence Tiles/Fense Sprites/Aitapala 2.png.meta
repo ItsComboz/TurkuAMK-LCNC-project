@@ -1,0 +1,1081 @@
+fileFormatVersion: 2
+guid: 560246f6e05162e4981572e7b771221e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 563564564889352080
+    second: Aitapala 2_0
+  - first:
+      213: 7986268282674805184
+    second: Aitapala 2_1
+  - first:
+      213: -6485132031175854537
+    second: Aitapala 2_2
+  - first:
+      213: -8560811864624222437
+    second: Aitapala 2_3
+  - first:
+      213: 8522102884398969872
+    second: Aitapala 2_4
+  - first:
+      213: 6689711872734839081
+    second: Aitapala 2_5
+  - first:
+      213: 4434936839937579558
+    second: Aitapala 2_6
+  - first:
+      213: 5151788377727166410
+    second: Aitapala 2_7
+  - first:
+      213: 1313030509751768096
+    second: Aitapala 2_8
+  - first:
+      213: 8208961129701984202
+    second: Aitapala 2_9
+  - first:
+      213: -8377765301556585026
+    second: Aitapala 2_10
+  - first:
+      213: 5268885201383017654
+    second: Aitapala 2_11
+  - first:
+      213: -915567444540833791
+    second: Aitapala 2_12
+  - first:
+      213: -8633114812183108583
+    second: Aitapala 2_13
+  - first:
+      213: -5648188772854666492
+    second: Aitapala 2_14
+  - first:
+      213: 2524012509942015713
+    second: Aitapala 2_15
+  - first:
+      213: -4806247222158915329
+    second: Aitapala 2_16
+  - first:
+      213: -7762334779544563194
+    second: Aitapala 2_17
+  - first:
+      213: 6487185059608753665
+    second: Aitapala 2_18
+  - first:
+      213: 3152325486804062014
+    second: Aitapala 2_19
+  - first:
+      213: -4526121899238523393
+    second: Aitapala 2_20
+  - first:
+      213: 8238148798775172286
+    second: Aitapala 2_21
+  - first:
+      213: 3287830630432312423
+    second: Aitapala 2_22
+  - first:
+      213: 2952280183491015290
+    second: Aitapala 2_23
+  - first:
+      213: 4798480580938008920
+    second: Aitapala 2_24
+  - first:
+      213: 3230879431872729301
+    second: Aitapala 2_25
+  - first:
+      213: -407858716640357820
+    second: Aitapala 2_26
+  - first:
+      213: 729658956967216208
+    second: Aitapala 2_27
+  - first:
+      213: 7552097577897542056
+    second: Aitapala 2_28
+  - first:
+      213: -3655589418228287576
+    second: Aitapala 2_29
+  - first:
+      213: 4956149966262545911
+    second: Aitapala 2_30
+  - first:
+      213: -2417559381352003550
+    second: Aitapala 2_31
+  - first:
+      213: 1013549774660849038
+    second: Aitapala 2_32
+  - first:
+      213: -720913989057190135
+    second: Aitapala 2_33
+  - first:
+      213: -7856427175362402309
+    second: Aitapala 2_34
+  - first:
+      213: -5307899337536521976
+    second: Aitapala 2_35
+  - first:
+      213: 7034959928449959914
+    second: Aitapala 2_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Aitapala 2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 927
+        width: 299
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0973a326cfe22d700800000000000000
+      internalID: 563564564889352080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_1
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 929
+        width: 311
+        height: 283
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9fcc5a0bce4de60800000000000000
+      internalID: 7986268282674805184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_2
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 931
+        width: 268
+        height: 245
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 736714007ce2006a0800000000000000
+      internalID: -6485132031175854537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_3
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 1173
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1faf1c57f2e13980800000000000000
+      internalID: -8560811864624222437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_4
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1140
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014beebdb67944670800000000000000
+      internalID: 8522102884398969872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_5
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 1149
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 921c2103181a6dc50800000000000000
+      internalID: 6689711872734839081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_6
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 970
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ad5c10f8f0c8d30800000000000000
+      internalID: 4434936839937579558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_7
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 982
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac7e964fb34de7740800000000000000
+      internalID: 5151788377727166410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_8
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 976
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0241109ba42d83210800000000000000
+      internalID: 1313030509751768096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_9
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 929
+        width: 67
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac740ee87a61ce170800000000000000
+      internalID: 8208961129701984202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_10
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 953
+        width: 114
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd502578d23cbb80800000000000000
+      internalID: -8377765301556585026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_11
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 966
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bc4fb6cc27de1940800000000000000
+      internalID: 5268885201383017654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_12
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 966
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1004b3492404b43f0800000000000000
+      internalID: -915567444540833791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_13
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 964
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 914a9aa81d3013880800000000000000
+      internalID: -8633114812183108583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_14
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 968
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40be5a98c3a9d91b0800000000000000
+      internalID: -5648188772854666492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_15
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 940
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e66cb74108170320800000000000000
+      internalID: 2524012509942015713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_16
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 942
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff88284bd97cc4db0800000000000000
+      internalID: -4806247222158915329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_17
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 949
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602169505a5a64490800000000000000
+      internalID: -7762334779544563194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_18
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 931
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 106733ee07c170a50800000000000000
+      internalID: 6487185059608753665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_19
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 937
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3fcd59145f4fbb20800000000000000
+      internalID: 3152325486804062014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_20
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 925
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd75c1fc1cff21c0800000000000000
+      internalID: -4526121899238523393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_21
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 927
+        width: 38
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebc1ec55fa8c35270800000000000000
+      internalID: 8238148798775172286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_22
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 931
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c0198e988b0ad20800000000000000
+      internalID: 3287830630432312423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_23
+      rect:
+        serializedVersion: 2
+        x: 313
+        y: 925
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72386e5f2b98f820800000000000000
+      internalID: 2952280183491015290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_24
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 927
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8598b683aa0a79240800000000000000
+      internalID: 4798480580938008920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_25
+      rect:
+        serializedVersion: 2
+        x: 1013
+        y: 915
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d0d3e0b9b366dc20800000000000000
+      internalID: 3230879431872729301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_26
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 256
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442da1c78aef65af0800000000000000
+      internalID: -407858716640357820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_27
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 256
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 054863994f4402a00800000000000000
+      internalID: 729658956967216208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_28
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 264
+        width: 30
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1cbaffbb07ec860800000000000000
+      internalID: 7552097577897542056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_29
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 268
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a773d1daccb44dc0800000000000000
+      internalID: -3655589418228287576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_30
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 254
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fda4a0b228c7c440800000000000000
+      internalID: 4956149966262545911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_31
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 240
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 228c91b2d8a137ed0800000000000000
+      internalID: -2417559381352003550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_32
+      rect:
+        serializedVersion: 2
+        x: 217
+        y: 206
+        width: 25
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d46d8662ad01e00800000000000000
+      internalID: 1013549774660849038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_33
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 214
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907e2a8eb8ccef5f0800000000000000
+      internalID: -720913989057190135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_34
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 192
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf76cc0fb1d58f290800000000000000
+      internalID: -7856427175362402309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_35
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 160
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 809ba9accad8656b0800000000000000
+      internalID: -5307899337536521976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aitapala 2_36
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 33
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae70e5838c231a160800000000000000
+      internalID: 7034959928449959914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Aitapala 2_0: 563564564889352080
+      Aitapala 2_1: 7986268282674805184
+      Aitapala 2_10: -8377765301556585026
+      Aitapala 2_11: 5268885201383017654
+      Aitapala 2_12: -915567444540833791
+      Aitapala 2_13: -8633114812183108583
+      Aitapala 2_14: -5648188772854666492
+      Aitapala 2_15: 2524012509942015713
+      Aitapala 2_16: -4806247222158915329
+      Aitapala 2_17: -7762334779544563194
+      Aitapala 2_18: 6487185059608753665
+      Aitapala 2_19: 3152325486804062014
+      Aitapala 2_2: -6485132031175854537
+      Aitapala 2_20: -4526121899238523393
+      Aitapala 2_21: 8238148798775172286
+      Aitapala 2_22: 3287830630432312423
+      Aitapala 2_23: 2952280183491015290
+      Aitapala 2_24: 4798480580938008920
+      Aitapala 2_25: 3230879431872729301
+      Aitapala 2_26: -407858716640357820
+      Aitapala 2_27: 729658956967216208
+      Aitapala 2_28: 7552097577897542056
+      Aitapala 2_29: -3655589418228287576
+      Aitapala 2_3: -8560811864624222437
+      Aitapala 2_30: 4956149966262545911
+      Aitapala 2_31: -2417559381352003550
+      Aitapala 2_32: 1013549774660849038
+      Aitapala 2_33: -720913989057190135
+      Aitapala 2_34: -7856427175362402309
+      Aitapala 2_35: -5307899337536521976
+      Aitapala 2_36: 7034959928449959914
+      Aitapala 2_4: 8522102884398969872
+      Aitapala 2_5: 6689711872734839081
+      Aitapala 2_6: 4434936839937579558
+      Aitapala 2_7: 5151788377727166410
+      Aitapala 2_8: 1313030509751768096
+      Aitapala 2_9: 8208961129701984202
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

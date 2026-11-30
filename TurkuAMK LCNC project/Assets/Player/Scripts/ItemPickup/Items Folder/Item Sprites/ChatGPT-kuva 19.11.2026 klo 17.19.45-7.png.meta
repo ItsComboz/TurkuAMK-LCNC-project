@@ -1,0 +1,925 @@
+fileFormatVersion: 2
+guid: 0b253f4e7b5baab458742717067e08db
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8388119182955056501
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_0
+  - first:
+      213: -6203788189028010478
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_1
+  - first:
+      213: 6901684535197967618
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_2
+  - first:
+      213: 4821916972963298749
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_3
+  - first:
+      213: 1988655050394703041
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_4
+  - first:
+      213: -8267280893594163248
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_5
+  - first:
+      213: 6104586555049118247
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_6
+  - first:
+      213: -238065919203480245
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_7
+  - first:
+      213: -6596180395757395256
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_8
+  - first:
+      213: -1072628621980261466
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_9
+  - first:
+      213: 2733640305805250666
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_10
+  - first:
+      213: -7859864722772750156
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_11
+  - first:
+      213: -6358897139688473886
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_12
+  - first:
+      213: 2508362616805560054
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_13
+  - first:
+      213: -2214596141338011307
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_14
+  - first:
+      213: -4352690474688550744
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_15
+  - first:
+      213: 378574287192495815
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_16
+  - first:
+      213: 8337974341453208977
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_17
+  - first:
+      213: 2040859985241281381
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_18
+  - first:
+      213: 3183898187283721269
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_19
+  - first:
+      213: -5417807142854305481
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_20
+  - first:
+      213: 1377842178702433791
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_21
+  - first:
+      213: -8467496343361468608
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_22
+  - first:
+      213: -5914894927506273122
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_23
+  - first:
+      213: -8080161374621362944
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_24
+  - first:
+      213: 2139608464664271061
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_25
+  - first:
+      213: -2939005230800949584
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_26
+  - first:
+      213: -7525669411820229222
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_27
+  - first:
+      213: -2892627261355982956
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_28
+  - first:
+      213: -471754137128643215
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_29
+  - first:
+      213: 2538939753442508213
+    second: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_0
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 1173
+        width: 8
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d0da964f5986470800000000000000
+      internalID: 8388119182955056501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_1
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 1177
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216b83bd287b7e9a0800000000000000
+      internalID: -6203788189028010478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_2
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 911
+        width: 141
+        height: 313
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2052840a485b7cf50800000000000000
+      internalID: 6901684535197967618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_3
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1124
+        width: 154
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd77e570f3eae240800000000000000
+      internalID: 4821916972963298749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_4
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 1162
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c410936b3f199b10800000000000000
+      internalID: 1988655050394703041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_5
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 1140
+        width: 35
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d722f644d7b44d80800000000000000
+      internalID: -8267280893594163248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_6
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 1154
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72a045ad029d7b450800000000000000
+      internalID: 6104586555049118247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_7
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1162
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4defbcce4832bcf0800000000000000
+      internalID: -238065919203480245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_8
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 1146
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c22c7cc0e8a574a0800000000000000
+      internalID: -6596180395757395256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 848
+        width: 518
+        height: 311
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a323fa83f14d11f0800000000000000
+      internalID: -1072628621980261466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_10
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 1138
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60563bef57dfe520800000000000000
+      internalID: 2733640305805250666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_11
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 1140
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b091809da62ce290800000000000000
+      internalID: -7859864722772750156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_12
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 1138
+        width: 19
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eafe990eb8a0c7a0800000000000000
+      internalID: -6358897139688473886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_13
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 1120
+        width: 24
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe8096928e7fc220800000000000000
+      internalID: 2508362616805560054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_14
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1106
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 559d89afa8c2441e0800000000000000
+      internalID: -2214596141338011307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_15
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 1108
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a866f623132893c0800000000000000
+      internalID: -4352690474688550744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_16
+      rect:
+        serializedVersion: 2
+        x: 521
+        y: 1074
+        width: 41
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c69435fe47f04500800000000000000
+      internalID: 378574287192495815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_17
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 1060
+        width: 100
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19dd3a0bc7f66b370800000000000000
+      internalID: 8337974341453208977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_18
+      rect:
+        serializedVersion: 2
+        x: 505
+        y: 1076
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5639d98f757925c10800000000000000
+      internalID: 2040859985241281381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_19
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1065
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c6e06488a7f2c20800000000000000
+      internalID: 3183898187283721269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_20
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 852
+        width: 137
+        height: 247
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739589cbb1510d4b0800000000000000
+      internalID: -5417807142854305481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_21
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 1076
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffddb1259241f1310800000000000000
+      internalID: 1377842178702433791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_22
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 964
+        width: 76
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 047450d30f86d7a80800000000000000
+      internalID: -8467496343361468608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_23
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 1018
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c8a32e6621aeda0800000000000000
+      internalID: -5914894927506273122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_24
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 946
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0059cd15a008ddf80800000000000000
+      internalID: -8080161374621362944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_25
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 45
+        width: 944
+        height: 880
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d89bbeff8a61bd10800000000000000
+      internalID: 2139608464664271061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_26
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 923
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be2819605e8637d0800000000000000
+      internalID: -2939005230800949584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_27
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 891
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9dae6bea837f8790800000000000000
+      internalID: -7525669411820229222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_28
+      rect:
+        serializedVersion: 2
+        x: 900
+        y: 886
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49ff343e4d25bd7d0800000000000000
+      internalID: -2892627261355982956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_29
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 889
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 175502b9c1ef379f0800000000000000
+      internalID: -471754137128643215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ChatGPT-kuva 19.11.2026 klo 17.19.45-7_30
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 885
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bdfe0ef0402c3320800000000000000
+      internalID: 2538939753442508213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_0: 8388119182955056501
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_1: -6203788189028010478
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_10: 2733640305805250666
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_11: -7859864722772750156
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_12: -6358897139688473886
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_13: 2508362616805560054
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_14: -2214596141338011307
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_15: -4352690474688550744
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_16: 378574287192495815
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_17: 8337974341453208977
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_18: 2040859985241281381
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_19: 3183898187283721269
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_2: 6901684535197967618
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_20: -5417807142854305481
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_21: 1377842178702433791
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_22: -8467496343361468608
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_23: -5914894927506273122
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_24: -8080161374621362944
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_25: 2139608464664271061
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_26: -2939005230800949584
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_27: -7525669411820229222
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_28: -2892627261355982956
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_29: -471754137128643215
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_3: 4821916972963298749
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_30: 2538939753442508213
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_4: 1988655050394703041
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_5: -8267280893594163248
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_6: 6104586555049118247
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_7: -238065919203480245
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_8: -6596180395757395256
+      ChatGPT-kuva 19.11.2026 klo 17.19.45-7_9: -1072628621980261466
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

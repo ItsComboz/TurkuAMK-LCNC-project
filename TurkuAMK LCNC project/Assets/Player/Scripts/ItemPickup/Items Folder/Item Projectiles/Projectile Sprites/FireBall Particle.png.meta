@@ -1,0 +1,1380 @@
+fileFormatVersion: 2
+guid: 9aab8a279ee6eeb42a4e73c240b73a15
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7044913588727239967
+    second: Glowing Pixel Flame Sprite_0
+  - first:
+      213: -3688166646191357295
+    second: Glowing Pixel Flame Sprite_1
+  - first:
+      213: 2819663659129132075
+    second: Glowing Pixel Flame Sprite_2
+  - first:
+      213: -7449600844613989903
+    second: Glowing Pixel Flame Sprite_3
+  - first:
+      213: -356007680963812504
+    second: Glowing Pixel Flame Sprite_4
+  - first:
+      213: 5993642968394364604
+    second: Glowing Pixel Flame Sprite_5
+  - first:
+      213: 2884679451874245813
+    second: Glowing Pixel Flame Sprite_6
+  - first:
+      213: -1795190329295222057
+    second: Glowing Pixel Flame Sprite_7
+  - first:
+      213: -2844117759658055536
+    second: Glowing Pixel Flame Sprite_8
+  - first:
+      213: -4345218393964233605
+    second: Glowing Pixel Flame Sprite_9
+  - first:
+      213: 1296407621659670675
+    second: Glowing Pixel Flame Sprite_10
+  - first:
+      213: 8985423266543465455
+    second: Glowing Pixel Flame Sprite_11
+  - first:
+      213: 675288395970713936
+    second: Glowing Pixel Flame Sprite_12
+  - first:
+      213: -6744461828435060987
+    second: Glowing Pixel Flame Sprite_13
+  - first:
+      213: 8826566693936434595
+    second: Glowing Pixel Flame Sprite_14
+  - first:
+      213: -6408981189699429884
+    second: Glowing Pixel Flame Sprite_15
+  - first:
+      213: -786039399572445299
+    second: Glowing Pixel Flame Sprite_16
+  - first:
+      213: -5099267462017647011
+    second: Glowing Pixel Flame Sprite_17
+  - first:
+      213: 8350995743157730128
+    second: Glowing Pixel Flame Sprite_18
+  - first:
+      213: 8652388520283717678
+    second: Glowing Pixel Flame Sprite_19
+  - first:
+      213: -1925632070364420925
+    second: Glowing Pixel Flame Sprite_20
+  - first:
+      213: 3471395017264767897
+    second: Glowing Pixel Flame Sprite_21
+  - first:
+      213: -723645983798429937
+    second: Glowing Pixel Flame Sprite_22
+  - first:
+      213: -8327687323775059095
+    second: Glowing Pixel Flame Sprite_23
+  - first:
+      213: -7952777354670947401
+    second: Glowing Pixel Flame Sprite_24
+  - first:
+      213: -4932242495703465230
+    second: Glowing Pixel Flame Sprite_25
+  - first:
+      213: -2408839615240922891
+    second: Glowing Pixel Flame Sprite_26
+  - first:
+      213: -7925078068571760433
+    second: Glowing Pixel Flame Sprite_27
+  - first:
+      213: -2947653799044567286
+    second: Glowing Pixel Flame Sprite_28
+  - first:
+      213: 7378016372279720766
+    second: Glowing Pixel Flame Sprite_29
+  - first:
+      213: -6967691724127156734
+    second: Glowing Pixel Flame Sprite_30
+  - first:
+      213: 2321373448898862094
+    second: Glowing Pixel Flame Sprite_31
+  - first:
+      213: -4019163702160836017
+    second: Glowing Pixel Flame Sprite_32
+  - first:
+      213: -7660146796363802294
+    second: Glowing Pixel Flame Sprite_33
+  - first:
+      213: -1102144487295929722
+    second: Glowing Pixel Flame Sprite_34
+  - first:
+      213: -1469662531682885406
+    second: Glowing Pixel Flame Sprite_35
+  - first:
+      213: 2935003723385210915
+    second: Glowing Pixel Flame Sprite_36
+  - first:
+      213: -2748837456994341509
+    second: Glowing Pixel Flame Sprite_37
+  - first:
+      213: 1907735656283550868
+    second: Glowing Pixel Flame Sprite_38
+  - first:
+      213: 3360823266531357076
+    second: Glowing Pixel Flame Sprite_39
+  - first:
+      213: -6443635152234918023
+    second: Glowing Pixel Flame Sprite_40
+  - first:
+      213: 6204375614772347921
+    second: Glowing Pixel Flame Sprite_41
+  - first:
+      213: -8434246986302887914
+    second: Glowing Pixel Flame Sprite_42
+  - first:
+      213: 6359123421475314705
+    second: Glowing Pixel Flame Sprite_43
+  - first:
+      213: 1783138335672948758
+    second: Glowing Pixel Flame Sprite_44
+  - first:
+      213: -925341048273083839
+    second: Glowing Pixel Flame Sprite_45
+  - first:
+      213: 7673377931854703083
+    second: Glowing Pixel Flame Sprite_46
+  - first:
+      213: 7509684178331945940
+    second: Glowing Pixel Flame Sprite_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1072
+        height: 1227
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea2796aa607b3e90800000000000000
+      internalID: -7044913588727239967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_1
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 1081
+        width: 176
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 192025dd9fff0dcc0800000000000000
+      internalID: -3688166646191357295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_2
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 1075
+        width: 196
+        height: 160
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b245874a825712720800000000000000
+      internalID: 2819663659129132075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_3
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1052
+        width: 46
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f945526083bd9890800000000000000
+      internalID: -7449600844613989903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_4
+      rect:
+        serializedVersion: 2
+        x: 621
+        y: 1002
+        width: 44
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86367de76e43f0bf0800000000000000
+      internalID: -356007680963812504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_5
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 1028
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6f9a92682bd2350800000000000000
+      internalID: 5993642968394364604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_6
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 895
+        width: 90
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc35d38da0780820800000000000000
+      internalID: 2884679451874245813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_7
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1016
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da442628e33617e0800000000000000
+      internalID: -1795190329295222057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_8
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1019
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098a33467f9a788d0800000000000000
+      internalID: -2844117759658055536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_9
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 875
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7cb44484eea2b3c0800000000000000
+      internalID: -4345218393964233605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_10
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 871
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398322dfcd3cdf110800000000000000
+      internalID: 1296407621659670675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_11
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 775
+        width: 154
+        height: 192
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe37ad6aad2a2bc70800000000000000
+      internalID: 8985423266543465455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_12
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 833
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05917c2e73b1f5900800000000000000
+      internalID: 675288395970713936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_13
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 680
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50752f263bbd662a0800000000000000
+      internalID: -6744461828435060987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_14
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 666
+        width: 80
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad006a94a34e7a70800000000000000
+      internalID: 8826566693936434595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_15
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 634
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a1ecf6099be07a0800000000000000
+      internalID: -6408981189699429884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_16
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 586
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87e509a45d6715f0800000000000000
+      internalID: -786039399572445299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_17
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 531
+        width: 40
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5efab7a243cb39b0800000000000000
+      internalID: -5099267462017647011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_18
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 513
+        width: 52
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05b37b70262b4e370800000000000000
+      internalID: 8350995743157730128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_19
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 384
+        width: 7
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20cd225485731870800000000000000
+      internalID: 8652388520283717678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_20
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 214
+        width: 45
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c424dd95d7c645e0800000000000000
+      internalID: -1925632070364420925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_21
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 204
+        width: 23
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 993a02f306fdc2030800000000000000
+      internalID: 3471395017264767897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_22
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 222
+        width: 39
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f077e80dfc715f5f0800000000000000
+      internalID: -723645983798429937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_23
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 254
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b3dd1408c1e6c80800000000000000
+      internalID: -8327687323775059095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_24
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 248
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b3411da12f02a190800000000000000
+      internalID: -7952777354670947401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_25
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 209
+        width: 136
+        height: 259
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2428115972d8bb0800000000000000
+      internalID: -4932242495703465230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_26
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 387
+        width: 8
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f81dace125129ed0800000000000000
+      internalID: -2408839615240922891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_27
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 321
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc89a894c77740290800000000000000
+      internalID: -7925078068571760433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_28
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 407
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0f2e13bc74d717d0800000000000000
+      internalID: -2947653799044567286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_29
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 148
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3bbfb8dccaf36660800000000000000
+      internalID: 7378016372279720766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_30
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 160
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206c8f61b49cd4f90800000000000000
+      internalID: -6967691724127156734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_31
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 135
+        width: 62
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0cd3a44adc273020800000000000000
+      internalID: 2321373448898862094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_32
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 94
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a3f8648ef0938c0800000000000000
+      internalID: -4019163702160836017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_33
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 136
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a49936be211b1b590800000000000000
+      internalID: -7660146796363802294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_34
+      rect:
+        serializedVersion: 2
+        x: 951
+        y: 132
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682329f9d6564b0f0800000000000000
+      internalID: -1102144487295929722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_35
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 117
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0275bc6b5ba9be0800000000000000
+      internalID: -1469662531682885406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_36
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 102
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32803da065a3bb820800000000000000
+      internalID: 2935003723385210915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_37
+      rect:
+        serializedVersion: 2
+        x: 1091
+        y: 103
+        width: 35
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7d609695ea2ad9d0800000000000000
+      internalID: -2748837456994341509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_38
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 95
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 494b026c873a97a10800000000000000
+      internalID: 1907735656283550868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_39
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 101
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491387a54fa04ae20800000000000000
+      internalID: 3360823266531357076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_40
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 87
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f41d808fb9396a0800000000000000
+      internalID: -6443635152234918023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_41
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 103
+        width: 70
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1140a9bdfbe5a1650800000000000000
+      internalID: 6204375614772347921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_42
+      rect:
+        serializedVersion: 2
+        x: 737
+        y: 37
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618e1817d0983fa80800000000000000
+      internalID: -8434246986302887914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_43
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 35
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c17eb4f05204850800000000000000
+      internalID: 6359123421475314705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_44
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 47
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618da2b6edafeb810800000000000000
+      internalID: 1783138335672948758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_45
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 79
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 142689128378823f0800000000000000
+      internalID: -925341048273083839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_46
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 81
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9658fd2905d7a60800000000000000
+      internalID: 7673377931854703083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glowing Pixel Flame Sprite_47
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 26
+        width: 24
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dbc8d0e8f1c73860800000000000000
+      internalID: 7509684178331945940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glowing Pixel Flame Sprite_0: -7044913588727239967
+      Glowing Pixel Flame Sprite_1: -3688166646191357295
+      Glowing Pixel Flame Sprite_10: 1296407621659670675
+      Glowing Pixel Flame Sprite_11: 8985423266543465455
+      Glowing Pixel Flame Sprite_12: 675288395970713936
+      Glowing Pixel Flame Sprite_13: -6744461828435060987
+      Glowing Pixel Flame Sprite_14: 8826566693936434595
+      Glowing Pixel Flame Sprite_15: -6408981189699429884
+      Glowing Pixel Flame Sprite_16: -786039399572445299
+      Glowing Pixel Flame Sprite_17: -5099267462017647011
+      Glowing Pixel Flame Sprite_18: 8350995743157730128
+      Glowing Pixel Flame Sprite_19: 8652388520283717678
+      Glowing Pixel Flame Sprite_2: 2819663659129132075
+      Glowing Pixel Flame Sprite_20: -1925632070364420925
+      Glowing Pixel Flame Sprite_21: 3471395017264767897
+      Glowing Pixel Flame Sprite_22: -723645983798429937
+      Glowing Pixel Flame Sprite_23: -8327687323775059095
+      Glowing Pixel Flame Sprite_24: -7952777354670947401
+      Glowing Pixel Flame Sprite_25: -4932242495703465230
+      Glowing Pixel Flame Sprite_26: -2408839615240922891
+      Glowing Pixel Flame Sprite_27: -7925078068571760433
+      Glowing Pixel Flame Sprite_28: -2947653799044567286
+      Glowing Pixel Flame Sprite_29: 7378016372279720766
+      Glowing Pixel Flame Sprite_3: -7449600844613989903
+      Glowing Pixel Flame Sprite_30: -6967691724127156734
+      Glowing Pixel Flame Sprite_31: 2321373448898862094
+      Glowing Pixel Flame Sprite_32: -4019163702160836017
+      Glowing Pixel Flame Sprite_33: -7660146796363802294
+      Glowing Pixel Flame Sprite_34: -1102144487295929722
+      Glowing Pixel Flame Sprite_35: -1469662531682885406
+      Glowing Pixel Flame Sprite_36: 2935003723385210915
+      Glowing Pixel Flame Sprite_37: -2748837456994341509
+      Glowing Pixel Flame Sprite_38: 1907735656283550868
+      Glowing Pixel Flame Sprite_39: 3360823266531357076
+      Glowing Pixel Flame Sprite_4: -356007680963812504
+      Glowing Pixel Flame Sprite_40: -6443635152234918023
+      Glowing Pixel Flame Sprite_41: 6204375614772347921
+      Glowing Pixel Flame Sprite_42: -8434246986302887914
+      Glowing Pixel Flame Sprite_43: 6359123421475314705
+      Glowing Pixel Flame Sprite_44: 1783138335672948758
+      Glowing Pixel Flame Sprite_45: -925341048273083839
+      Glowing Pixel Flame Sprite_46: 7673377931854703083
+      Glowing Pixel Flame Sprite_47: 7509684178331945940
+      Glowing Pixel Flame Sprite_5: 5993642968394364604
+      Glowing Pixel Flame Sprite_6: 2884679451874245813
+      Glowing Pixel Flame Sprite_7: -1795190329295222057
+      Glowing Pixel Flame Sprite_8: -2844117759658055536
+      Glowing Pixel Flame Sprite_9: -4345218393964233605
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

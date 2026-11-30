@@ -30,6 +30,20 @@ public sealed class StageHealthBar : MonoBehaviour
     [SerializeField] private Color warningColor = new Color(.94f, .62f, .12f, 1);
     [SerializeField] private Color criticalColor = new Color(.76f, .12f, .08f, 1);
     [SerializeField] private Color emptyColor = new Color(.12f, .075f, .055f, 1);
+    [Header("Minimap")]
+    [SerializeField] private bool showMinimap = true;
+    [SerializeField] private Sprite minimapBackground;
+    [SerializeField] private Color minimapBackgroundColor = new Color(.08f, .06f, .045f, .92f);
+    [SerializeField] private Sprite specialRoomIcon;
+    [SerializeField] private Color specialRoomIconColor = Color.white;
+    [SerializeField] private Sprite southEastAreaIcon;
+    [SerializeField] private Color southEastAreaIconColor = Color.white;
+    [SerializeField] private Sprite playerIcon;
+    [SerializeField] private Vector2 minimapSize = new Vector2(280, 280);
+    [Tooltip("Reference-canvas position relative to the selected anchor. Top-right uses negative X/Y offsets.")]
+    [SerializeField] private Vector2 minimapPosition = new Vector2(-32, -32);
+    [SerializeField] private Vector2 minimapAnchor = new Vector2(1, 1);
+    [SerializeField] private Vector2 minimapIconSize = new Vector2(28, 28);
 
     public bool IsHidden => !root || !isActiveAndEnabled || visibility <= 0;
 
@@ -71,6 +85,16 @@ public sealed class StageHealthBar : MonoBehaviour
         var overlay = root.GetComponent<Canvas>();
         overlay.overrideSorting = true;
         overlay.sortingOrder = short.MaxValue-2;
+
+        if (showMinimap)
+        {
+            var minimap = new GameObject("Stage minimap", typeof(RectTransform), typeof(Image), typeof(MapMinimap));
+            minimap.layer = gameObject.layer;
+            minimap.transform.SetParent(root, false);
+            minimap.GetComponent<MapMinimap>().Configure(minimapSize, minimapPosition, minimapAnchor,
+                minimapBackground, minimapBackgroundColor, specialRoomIcon, specialRoomIconColor,
+                southEastAreaIcon, southEastAreaIconColor, playerIcon, minimapIconSize);
+        }
 
         bar = new GameObject("Player health", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<RectTransform>();
         bar.gameObject.layer = gameObject.layer;

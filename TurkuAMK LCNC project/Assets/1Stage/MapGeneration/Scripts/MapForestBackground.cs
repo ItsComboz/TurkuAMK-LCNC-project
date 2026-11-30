@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Forest depth behind the north wall, restricted to the wall's outside half-plane.</summary>
+/// <summary>Forest depth outside the north edge of the generated map.</summary>
 [DisallowMultipleComponent, DefaultExecutionOrder(11000)]
 public sealed class MapForestBackground : MonoBehaviour
 {

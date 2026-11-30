@@ -7,6 +7,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movement")]
     [Min(0)]
     public float moveSpeed = 5f;
+    [SerializeField, Min(0.01f), Tooltip("Lowest movement speed allowed after item modifiers are applied.")]
+    private float minimumMoveSpeed = 0.1f;
     [SerializeField, Min(0)] private float collisionSkin = .01f;
     [SerializeField] private LayerMask collisionLayers = ~0;
     [SerializeField, Range(1, 8), Tooltip("Collision projections used to slide along walls and corners.")]
@@ -22,6 +24,16 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
+        if (float.IsNaN(minimumMoveSpeed) || float.IsInfinity(minimumMoveSpeed) || minimumMoveSpeed <= 0f)
+        {
+            minimumMoveSpeed = 0.1f;
+        }
+
+        if (float.IsNaN(moveSpeed) || float.IsInfinity(moveSpeed) || moveSpeed < minimumMoveSpeed)
+        {
+            moveSpeed = minimumMoveSpeed;
+        }
+
         body = GetComponent<Rigidbody2D>();
         slowdown = GetComponent<MovementSlowdown>();
         if (!slowdown) slowdown = gameObject.AddComponent<MovementSlowdown>();
@@ -35,15 +47,17 @@ public class PlayerMovement : MonoBehaviour
     public bool AddMoveSpeed(float increase)
     {
         float updatedMoveSpeed = moveSpeed + increase;
-        if (increase <= 0f || float.IsNaN(increase) || float.IsInfinity(increase)
-            || moveSpeed < 0f || float.IsNaN(moveSpeed) || float.IsInfinity(moveSpeed)
+        if (float.IsNaN(increase) || float.IsInfinity(increase)
+            || float.IsNaN(moveSpeed) || float.IsInfinity(moveSpeed)
+            || float.IsNaN(minimumMoveSpeed) || float.IsInfinity(minimumMoveSpeed)
+            || minimumMoveSpeed <= 0f
             || float.IsNaN(updatedMoveSpeed) || float.IsInfinity(updatedMoveSpeed))
         {
-            Debug.LogError("Movement speed increase must be positive and finite.", this);
+            Debug.LogError("Movement speed changes and the minimum movement speed must be finite, with a positive minimum speed.", this);
             return false;
         }
 
-        moveSpeed = updatedMoveSpeed;
+        moveSpeed = Mathf.Max(minimumMoveSpeed, updatedMoveSpeed);
         return true;
     }
 

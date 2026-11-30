@@ -44,72 +44,55 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f847f2c47171348ae664d6b696ab94, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapGenerationLogic
-  mapSize: 10
+  mapSize: 6
   tileSpacing: 11.25
   boundaryInsetTiles: 1
   playerSpawnPoint: {fileID: 8736225219036638407}
-  spawnInsetTiles: 2
-  playerSpawnHeight: 0.85
+  playerSpawnOffsetFromNorthWestAreaTiles: {x: 0, y: 0.5}
   spawnSafeRadiusTiles: 1
   playerSpawnSpacing: 2
   spawnSearchStepInTiles: 0.2
   centerTiles:
-  - {fileID: 3998684440839811598, guid: 7294d7daee1f4804aa8c41de6632ce21, type: 3}
+  - {fileID: 6771392831591873859, guid: cd5dcada20b285748bcdcc2de161ddbe, type: 3}
   - {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
-  northTiles: []
-  eastTiles: []
-  southTiles: []
-  westTiles: []
-  northEastCornerTiles: []
-  southWestCornerTiles: []
-  generateBarriers: 1
-  barrierWallSprite: {fileID: -7910127128901405170, guid: b38a75abadff66e43b9a407b2556de11, type: 3}
-  barrierMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
-  barrierHeightTiles: 0.8
-  barrierSeamOverlapPixels: 3
-  barrierCollisionThicknessTiles: 0.12
-  northBarrierSortingOrder: 20
-  southBarrierSortingOrder: 30000
-  sideBarrierSprite: {fileID: 4918482037015577244, guid: f1620684bcf98c34ab910519d7c8ed98, type: 3}
-  sideBarrierMaterial: {fileID: 2100000, guid: 56260222ee22497482ce6985b59c1700, type: 2}
-  sideBarrierScale: 1
-  sideBarrierCollarBottomPixels: 286
-  sideBarrierCollisionWidthPixels: 172
-  sideBarrierWallFaceCenterPixels: 117
-  sideBarrierPostFaceCenterPixels: 90
-  sideBarrierFixedLowerHeightPixels: 530
-  northBarrierPostFaceOffsetPixels: -18
-  sideBarrierSortingOrder: 30
-  barrierSurfaceMaterial: {fileID: 2100000, guid: 56260222ee22497482ce6985b59c1700, type: 2}
-  sideBarrierStoneTint: {r: 0.84, g: 0.86, b: 0.9, a: 1}
-  barrierGroundBlendHeightTiles: 0.025
-  barrierGroundBlendStrength: 0.95
-  barrierGroundGrainSize: 0.07
-  sideBarrierEdgeProfile: {fileID: 2800000, guid: c1c476fa9f1e4cafb567620cb574604f, type: 3}
-  sideBarrierSoilEdgeWidthPixels: 14
+  - {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
+  northTiles:
+  - {fileID: 4488233126385164049, guid: 669b513328c9cd64ab170c56d0fe4d93, type: 3}
+  eastTiles:
+  - {fileID: 2996483594021833730, guid: cd650145e382b4942b5a0b675b369a33, type: 3}
+  southTiles:
+  - {fileID: 7641745117441387998, guid: 7294d7daee1f4804aa8c41de6632ce21, type: 3}
+  westTiles:
+  - {fileID: 4121187223494795287, guid: d215a0853df69324185e2056cd253961, type: 3}
+  northEastCornerTiles:
+  - {fileID: 2937663234252218556, guid: d9222db562a8db84e861f788efde3e19, type: 3}
+  southWestCornerTiles:
+  - {fileID: 522686350056434948, guid: 75d989a7b5fe23040a8a8af3fc8ae04a, type: 3}
   generateForest: 1
   forestSprite: {fileID: -3512015384158745719, guid: a26a313b19a60d441b032c241dc5e26e, type: 3}
   forestHeightTiles: 1.25
   forestOverlapFraction: 0.06
   forestDepthOverlapFraction: 0.78
-  forestDistanceBehindWallTiles: 0.08
+  forestDistanceOutsideMapTiles: 0.08
   forestSidePaddingTiles: 2
   forestSortingOrder: -10
   forestBackdropColor: {r: 0.25, g: 0.21, b: 0.13, a: 1}
+  backgroundMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   generateGrassBackground: 1
   grassBackgroundSprite: {fileID: 21300000, guid: b5c5528ef86745e2ac07b1554b7c2636, type: 3}
   grassBackgroundTileSizeTiles: 0.33333334
   grassBackgroundTint: {r: 1, g: 1, b: 1, a: 1}
   grassBackgroundSortingOrder: -32759
   reservedAreaSize: 3
-  northWestAreaPrefab: {fileID: 0}
-  southEastAreaPrefab: {fileID: 0}
+  northWestAreaPrefab: {fileID: 6467542487147549450, guid: ba4e3df6e6375fe49846557cf4e0d209, type: 3}
+  southEastAreaPrefab: {fileID: 886721550106769134, guid: b5bb7159107bb964fba098d0ba9653eb, type: 3}
   specialTiles:
-  - {fileID: 365277882547375133, guid: d86a6acacb2c2bb4e9151b545844de40, type: 3}
-  - {fileID: 1608274887272952705, guid: 19471aa4f9e3b394983fe11ad369f749, type: 3}
-  maximumSpecialTiles: 0
+  - {fileID: 6810622937021491363, guid: 73c6577275f9a9f468a1aa1d81f40e07, type: 3}
+  - {fileID: 400746100966673571, guid: d585e23a7940b114e926a7e2b05208d2, type: 3}
+  - {fileID: 2353682761211082229, guid: 0c8605919857b8b47b6178c61c87ea52, type: 3}
+  maximumSpecialTiles: 20
   enemyPrefabs:
   - {fileID: 3599272351468900088, guid: d0cbd967dc58b1a49a9a303a9566e50d, type: 3}
   - {fileID: 7060849532004507243, guid: 26becd7b46a5c5742b749e00881b0e6f, type: 3}
@@ -119,11 +102,6 @@ MonoBehaviour:
   enemyBorderInsetTiles: 1
   enemySpawnClearance: 0.1
   enemySpawnAttempts: 16
-  bossPrefab: {fileID: 3864808619425443590, guid: c0ddb935f6c975a4ebd415558b54c58d, type: 3}
-  spawnBoss: 1
-  bossSpawnInsetTiles: 2
-  bossSpawnHeight: 0.5
-  bossSpawnJitterTiles: 0.2
 --- !u!114 &1562963113545837088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -134,7 +112,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9eb2104697ea9224ea355dd76785c3f4, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemGenerationLogic
   pedestalPrefab: {fileID: 7607948283439470124, guid: f1cc5d72858484547960e6ee4e63b34c, type: 3}
   itemPoolOverride: {fileID: 0}

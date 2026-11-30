@@ -39,4 +39,4 @@ Output: Feature was fixed and now works properly in all 4 directions of attack
 
 # 30-11-2026
 
-- Take note on 
+- Take note on

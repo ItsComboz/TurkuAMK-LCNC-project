@@ -1,0 +1,1861 @@
+fileFormatVersion: 2
+guid: 4b34c1c2ce148154c9b995d265d9444f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3649066834976479595
+    second: Keltainen pikselitaide-naulain-1_0
+  - first:
+      213: -2842080676628550468
+    second: Keltainen pikselitaide-naulain-1_1
+  - first:
+      213: -313629205584423961
+    second: Keltainen pikselitaide-naulain-1_2
+  - first:
+      213: 2560335482404997494
+    second: Keltainen pikselitaide-naulain-1_3
+  - first:
+      213: 6913343104387351431
+    second: Keltainen pikselitaide-naulain-1_4
+  - first:
+      213: 2094142917233697894
+    second: Keltainen pikselitaide-naulain-1_5
+  - first:
+      213: -8061046589971041679
+    second: Keltainen pikselitaide-naulain-1_6
+  - first:
+      213: 802984600436554829
+    second: Keltainen pikselitaide-naulain-1_7
+  - first:
+      213: 4782502059418551041
+    second: Keltainen pikselitaide-naulain-1_8
+  - first:
+      213: 1463595518588760691
+    second: Keltainen pikselitaide-naulain-1_9
+  - first:
+      213: 9088365015016217270
+    second: Keltainen pikselitaide-naulain-1_10
+  - first:
+      213: 1411660585374444747
+    second: Keltainen pikselitaide-naulain-1_11
+  - first:
+      213: -4440323306139363208
+    second: Keltainen pikselitaide-naulain-1_12
+  - first:
+      213: -1479394404305130876
+    second: Keltainen pikselitaide-naulain-1_13
+  - first:
+      213: -537447440774185106
+    second: Keltainen pikselitaide-naulain-1_14
+  - first:
+      213: -8698638135909923501
+    second: Keltainen pikselitaide-naulain-1_15
+  - first:
+      213: 665028061341754950
+    second: Keltainen pikselitaide-naulain-1_16
+  - first:
+      213: -3956058077360749807
+    second: Keltainen pikselitaide-naulain-1_17
+  - first:
+      213: -3783005409613044795
+    second: Keltainen pikselitaide-naulain-1_18
+  - first:
+      213: 13743338128455053
+    second: Keltainen pikselitaide-naulain-1_19
+  - first:
+      213: 5423991591930392034
+    second: Keltainen pikselitaide-naulain-1_20
+  - first:
+      213: -3506160701145065478
+    second: Keltainen pikselitaide-naulain-1_21
+  - first:
+      213: 2325847692679267983
+    second: Keltainen pikselitaide-naulain-1_22
+  - first:
+      213: 8155834577328727758
+    second: Keltainen pikselitaide-naulain-1_23
+  - first:
+      213: -7867038452386094853
+    second: Keltainen pikselitaide-naulain-1_24
+  - first:
+      213: -3467757011479125345
+    second: Keltainen pikselitaide-naulain-1_25
+  - first:
+      213: -1858359048860711468
+    second: Keltainen pikselitaide-naulain-1_26
+  - first:
+      213: 136665910721606100
+    second: Keltainen pikselitaide-naulain-1_27
+  - first:
+      213: -435068854585132924
+    second: Keltainen pikselitaide-naulain-1_28
+  - first:
+      213: 7703242856110110870
+    second: Keltainen pikselitaide-naulain-1_29
+  - first:
+      213: -7743863728078338471
+    second: Keltainen pikselitaide-naulain-1_30
+  - first:
+      213: -3171886849207090983
+    second: Keltainen pikselitaide-naulain-1_31
+  - first:
+      213: 873001414030092409
+    second: Keltainen pikselitaide-naulain-1_32
+  - first:
+      213: 883268226907299460
+    second: Keltainen pikselitaide-naulain-1_33
+  - first:
+      213: 2573340656878900616
+    second: Keltainen pikselitaide-naulain-1_34
+  - first:
+      213: -5381566613063961781
+    second: Keltainen pikselitaide-naulain-1_35
+  - first:
+      213: 8680943303307612868
+    second: Keltainen pikselitaide-naulain-1_36
+  - first:
+      213: -9146277629129119061
+    second: Keltainen pikselitaide-naulain-1_37
+  - first:
+      213: -5972350045973788506
+    second: Keltainen pikselitaide-naulain-1_38
+  - first:
+      213: -6284987021257022048
+    second: Keltainen pikselitaide-naulain-1_39
+  - first:
+      213: -4098928381633211337
+    second: Keltainen pikselitaide-naulain-1_40
+  - first:
+      213: -6779245686610188120
+    second: Keltainen pikselitaide-naulain-1_41
+  - first:
+      213: -4965846628822661230
+    second: Keltainen pikselitaide-naulain-1_42
+  - first:
+      213: -867398170055617745
+    second: Keltainen pikselitaide-naulain-1_43
+  - first:
+      213: -6788351683186836877
+    second: Keltainen pikselitaide-naulain-1_44
+  - first:
+      213: 7084430653138825713
+    second: Keltainen pikselitaide-naulain-1_45
+  - first:
+      213: 2728120062147878644
+    second: Keltainen pikselitaide-naulain-1_46
+  - first:
+      213: -2275256162430222651
+    second: Keltainen pikselitaide-naulain-1_47
+  - first:
+      213: -8261957701773153072
+    second: Keltainen pikselitaide-naulain-1_48
+  - first:
+      213: 8192877156725251832
+    second: Keltainen pikselitaide-naulain-1_49
+  - first:
+      213: -4273952908434857391
+    second: Keltainen pikselitaide-naulain-1_50
+  - first:
+      213: 8383746325826407710
+    second: Keltainen pikselitaide-naulain-1_51
+  - first:
+      213: 4387762707556282978
+    second: Keltainen pikselitaide-naulain-1_52
+  - first:
+      213: 4575306195155698698
+    second: Keltainen pikselitaide-naulain-1_53
+  - first:
+      213: 2916772280863447155
+    second: Keltainen pikselitaide-naulain-1_54
+  - first:
+      213: 5883781252711122428
+    second: Keltainen pikselitaide-naulain-1_55
+  - first:
+      213: 371006729090283945
+    second: Keltainen pikselitaide-naulain-1_56
+  - first:
+      213: -1283383528871248120
+    second: Keltainen pikselitaide-naulain-1_57
+  - first:
+      213: -1310889167615893321
+    second: Keltainen pikselitaide-naulain-1_58
+  - first:
+      213: 9179137463592819075
+    second: Keltainen pikselitaide-naulain-1_59
+  - first:
+      213: -123419660089174596
+    second: Keltainen pikselitaide-naulain-1_60
+  - first:
+      213: 675018166154115479
+    second: Keltainen pikselitaide-naulain-1_61
+  - first:
+      213: 1186556822338648515
+    second: Keltainen pikselitaide-naulain-1_62
+  - first:
+      213: 8804300573034620000
+    second: Keltainen pikselitaide-naulain-1_63
+  - first:
+      213: 802060045013537983
+    second: Keltainen pikselitaide-naulain-1_64
+  - first:
+      213: -218151521954759260
+    second: Keltainen pikselitaide-naulain-1_65
+  - first:
+      213: 940137791150865301
+    second: Keltainen pikselitaide-naulain-1_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1075
+        width: 6
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b699e6ce3f614a230800000000000000
+      internalID: 3649066834976479595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_1
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 1149
+        width: 37
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbcad8ebea6ee88d0800000000000000
+      internalID: -2842080676628550468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_2
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 1165
+        width: 41
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3d3f136e3c5abf0800000000000000
+      internalID: -313629205584423961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_3
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 1163
+        width: 37
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67904965e83288320800000000000000
+      internalID: 2560335482404997494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_4
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 1187
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 783876bcce021ff50800000000000000
+      internalID: 6913343104387351431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1305
+        height: 1183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6646d9253e3ef0d10800000000000000
+      internalID: 2094142917233697894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_6
+      rect:
+        serializedVersion: 2
+        x: 1056
+        y: 1149
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 172f6eee5d8612090800000000000000
+      internalID: -8061046589971041679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_7
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 1155
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c312d5d36c42b00800000000000000
+      internalID: 802984600436554829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_8
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 1133
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1038735c84cde5240800000000000000
+      internalID: 4782502059418551041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_9
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 1131
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3723654ae5cbf4410800000000000000
+      internalID: 1463595518588760691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 985
+        width: 81
+        height: 143
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba112534db502e70800000000000000
+      internalID: 9088365015016217270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_11
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 1104
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcce9a6b2d9379310800000000000000
+      internalID: 1411660585374444747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_12
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 1103
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 878dca99a7dc062c0800000000000000
+      internalID: -4440323306139363208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_13
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 1082
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a21b0a0a2287be0800000000000000
+      internalID: -1479394404305130876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_14
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1082
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f363f666a9a88f0800000000000000
+      internalID: -537447440774185106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_15
+      rect:
+        serializedVersion: 2
+        x: 750
+        y: 1068
+        width: 14
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3554c67e3ba384780800000000000000
+      internalID: -8698638135909923501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_16
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 1070
+        width: 31
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64621f19f77aa3900800000000000000
+      internalID: 665028061341754950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_17
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 1068
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113091483224919c0800000000000000
+      internalID: -3956058077360749807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_18
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 971
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c322a88f90108bc0800000000000000
+      internalID: -3783005409613044795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_19
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 949
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85bc234e73d03000800000000000000
+      internalID: 13743338128455053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_20
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 947
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed67b58d93e54b40800000000000000
+      internalID: 5423991591930392034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_21
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 843
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af750d23b6d975fc0800000000000000
+      internalID: -3506160701145065478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_22
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 769
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f864fc35722174020800000000000000
+      internalID: 2325847692679267983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_23
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 728
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6e68c26585f2170800000000000000
+      internalID: 8155834577328727758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_24
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 736
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0203b753aa2d290800000000000000
+      internalID: -7867038452386094853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_25
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 403
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f92aa6bfe5d00efc0800000000000000
+      internalID: -3467757011479125345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 362
+        width: 5
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d546838a48c536e0800000000000000
+      internalID: -1858359048860711468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_27
+      rect:
+        serializedVersion: 2
+        x: 1262
+        y: 380
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d17775fbe885e100800000000000000
+      internalID: 136665910721606100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_28
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 368
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 488fd9d8e2356f9f0800000000000000
+      internalID: -435068854585132924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_29
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 347
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6983209609a67ea60800000000000000
+      internalID: 7703242856110110870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_30
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 297
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 956cbd2d7f4488490800000000000000
+      internalID: -7743863728078338471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_31
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 296
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d0474d47b13bf3d0800000000000000
+      internalID: -3171886849207090983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_32
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 250
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9786da329268d1c00800000000000000
+      internalID: 873001414030092409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_33
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 191
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48ed23ac5cff14c00800000000000000
+      internalID: 883268226907299460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_34
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 157
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885565b71b756b320800000000000000
+      internalID: 2573340656878900616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_35
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 149
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43783d9da5d055b0800000000000000
+      internalID: -5381566613063961781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_36
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 96
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2d4f4d0f7e87870800000000000000
+      internalID: 8680943303307612868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_37
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 104
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baa28a294f4e11180800000000000000
+      internalID: -9146277629129119061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_38
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 111
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a8c17ba643fd1da0800000000000000
+      internalID: -5972350045973788506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_39
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 82
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5e80c7a9d37c8a0800000000000000
+      internalID: -6284987021257022048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_40
+      rect:
+        serializedVersion: 2
+        x: 904
+        y: 96
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7345cfc9a5ead17c0800000000000000
+      internalID: -4098928381633211337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_41
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 76
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a8208c47f74be1a0800000000000000
+      internalID: -6779245686610188120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_42
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 88
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29744ff1dc4c51bb0800000000000000
+      internalID: -4965846628822661230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_43
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 70
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23d203c5f166f3f0800000000000000
+      internalID: -867398170055617745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_44
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 76
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37a39314c1eeac1a0800000000000000
+      internalID: -6788351683186836877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_45
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 78
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f17a34e424f05260800000000000000
+      internalID: 7084430653138825713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_46
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 72
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fed0f80eba3cd520800000000000000
+      internalID: 2728120062147878644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_47
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 70
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cef359339aac60e0800000000000000
+      internalID: -2275256162430222651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_48
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 68
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc22847e31a75d80800000000000000
+      internalID: -8261957701773153072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_49
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 70
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe5507cd52f2b170800000000000000
+      internalID: 8192877156725251832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_50
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 64
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1522ef1697edfa4c0800000000000000
+      internalID: -4273952908434857391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_51
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 82
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d8ed54ddc095470800000000000000
+      internalID: 8383746325826407710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_52
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 77
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26239966fe674ec30800000000000000
+      internalID: 4387762707556282978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_53
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 57
+        width: 11
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0446e45eb0ce7f30800000000000000
+      internalID: 4575306195155698698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_54
+      rect:
+        serializedVersion: 2
+        x: 1112
+        y: 65
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 378529b8fe47a7820800000000000000
+      internalID: 2916772280863447155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_55
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 70
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf503ff20e367a150800000000000000
+      internalID: 5883781252711122428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_56
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 45
+        width: 25
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9b4b887a4162500800000000000000
+      internalID: 371006729090283945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_57
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 60
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80fba0bea71803ee0800000000000000
+      internalID: -1283383528871248120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_58
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 58
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b0e8585f39cecde0800000000000000
+      internalID: -1310889167615893321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_59
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 50
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3891ee5d3e8d26f70800000000000000
+      internalID: 9179137463592819075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_60
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 52
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5d51a1976894ef0800000000000000
+      internalID: -123419660089174596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_61
+      rect:
+        serializedVersion: 2
+        x: 726
+        y: 54
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7993d8a12752e5900800000000000000
+      internalID: 675018166154115479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_62
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 59
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c9bf4da42f777010800000000000000
+      internalID: 1186556822338648515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_63
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 35
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0642f7759b82f2a70800000000000000
+      internalID: 8804300573034620000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_64
+      rect:
+        serializedVersion: 2
+        x: 582
+        y: 31
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb4d0978c5d712b00800000000000000
+      internalID: 802060045013537983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_65
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 39
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4adfcaab858f8fcf0800000000000000
+      internalID: -218151521954759260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Keltainen pikselitaide-naulain-1_66
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 15
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bb779075a0c0d00800000000000000
+      internalID: 940137791150865301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Keltainen pikselitaide-naulain-1_0: 3649066834976479595
+      Keltainen pikselitaide-naulain-1_1: -2842080676628550468
+      Keltainen pikselitaide-naulain-1_10: 9088365015016217270
+      Keltainen pikselitaide-naulain-1_11: 1411660585374444747
+      Keltainen pikselitaide-naulain-1_12: -4440323306139363208
+      Keltainen pikselitaide-naulain-1_13: -1479394404305130876
+      Keltainen pikselitaide-naulain-1_14: -537447440774185106
+      Keltainen pikselitaide-naulain-1_15: -8698638135909923501
+      Keltainen pikselitaide-naulain-1_16: 665028061341754950
+      Keltainen pikselitaide-naulain-1_17: -3956058077360749807
+      Keltainen pikselitaide-naulain-1_18: -3783005409613044795
+      Keltainen pikselitaide-naulain-1_19: 13743338128455053
+      Keltainen pikselitaide-naulain-1_2: -313629205584423961
+      Keltainen pikselitaide-naulain-1_20: 5423991591930392034
+      Keltainen pikselitaide-naulain-1_21: -3506160701145065478
+      Keltainen pikselitaide-naulain-1_22: 2325847692679267983
+      Keltainen pikselitaide-naulain-1_23: 8155834577328727758
+      Keltainen pikselitaide-naulain-1_24: -7867038452386094853
+      Keltainen pikselitaide-naulain-1_25: -3467757011479125345
+      Keltainen pikselitaide-naulain-1_26: -1858359048860711468
+      Keltainen pikselitaide-naulain-1_27: 136665910721606100
+      Keltainen pikselitaide-naulain-1_28: -435068854585132924
+      Keltainen pikselitaide-naulain-1_29: 7703242856110110870
+      Keltainen pikselitaide-naulain-1_3: 2560335482404997494
+      Keltainen pikselitaide-naulain-1_30: -7743863728078338471
+      Keltainen pikselitaide-naulain-1_31: -3171886849207090983
+      Keltainen pikselitaide-naulain-1_32: 873001414030092409
+      Keltainen pikselitaide-naulain-1_33: 883268226907299460
+      Keltainen pikselitaide-naulain-1_34: 2573340656878900616
+      Keltainen pikselitaide-naulain-1_35: -5381566613063961781
+      Keltainen pikselitaide-naulain-1_36: 8680943303307612868
+      Keltainen pikselitaide-naulain-1_37: -9146277629129119061
+      Keltainen pikselitaide-naulain-1_38: -5972350045973788506
+      Keltainen pikselitaide-naulain-1_39: -6284987021257022048
+      Keltainen pikselitaide-naulain-1_4: 6913343104387351431
+      Keltainen pikselitaide-naulain-1_40: -4098928381633211337
+      Keltainen pikselitaide-naulain-1_41: -6779245686610188120
+      Keltainen pikselitaide-naulain-1_42: -4965846628822661230
+      Keltainen pikselitaide-naulain-1_43: -867398170055617745
+      Keltainen pikselitaide-naulain-1_44: -6788351683186836877
+      Keltainen pikselitaide-naulain-1_45: 7084430653138825713
+      Keltainen pikselitaide-naulain-1_46: 2728120062147878644
+      Keltainen pikselitaide-naulain-1_47: -2275256162430222651
+      Keltainen pikselitaide-naulain-1_48: -8261957701773153072
+      Keltainen pikselitaide-naulain-1_49: 8192877156725251832
+      Keltainen pikselitaide-naulain-1_5: 2094142917233697894
+      Keltainen pikselitaide-naulain-1_50: -4273952908434857391
+      Keltainen pikselitaide-naulain-1_51: 8383746325826407710
+      Keltainen pikselitaide-naulain-1_52: 4387762707556282978
+      Keltainen pikselitaide-naulain-1_53: 4575306195155698698
+      Keltainen pikselitaide-naulain-1_54: 2916772280863447155
+      Keltainen pikselitaide-naulain-1_55: 5883781252711122428
+      Keltainen pikselitaide-naulain-1_56: 371006729090283945
+      Keltainen pikselitaide-naulain-1_57: -1283383528871248120
+      Keltainen pikselitaide-naulain-1_58: -1310889167615893321
+      Keltainen pikselitaide-naulain-1_59: 9179137463592819075
+      Keltainen pikselitaide-naulain-1_6: -8061046589971041679
+      Keltainen pikselitaide-naulain-1_60: -123419660089174596
+      Keltainen pikselitaide-naulain-1_61: 675018166154115479
+      Keltainen pikselitaide-naulain-1_62: 1186556822338648515
+      Keltainen pikselitaide-naulain-1_63: 8804300573034620000
+      Keltainen pikselitaide-naulain-1_64: 802060045013537983
+      Keltainen pikselitaide-naulain-1_65: -218151521954759260
+      Keltainen pikselitaide-naulain-1_66: 940137791150865301
+      Keltainen pikselitaide-naulain-1_7: 802984600436554829
+      Keltainen pikselitaide-naulain-1_8: 4782502059418551041
+      Keltainen pikselitaide-naulain-1_9: 1463595518588760691
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

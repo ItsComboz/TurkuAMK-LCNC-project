@@ -77,3 +77,44 @@
     Create new Prefabs and Scirpts as needed
 
         Output: Item pickups show a reusable preview sign when a player enters the configurable preview radius. The sign displays the item name and configured effects, and tries positions above, left, then right while avoiding nearby players and staying within the camera view. Its footprint and proximity radius are adjustable on each pickup.
+
+    
+# 21-11-2026
+
+Asked AI to change projectiles orientation when shooting so that projectiles visuals seem right.
+    Output: AI changed projectile to be in correct orientation when shooting.
+
+Asked AI to add particle effect when hitting enemyes or walls
+    Output: There is now slot for Particle effects that playes when hitting enemyes or walls.
+
+Asked AI to fix a bug where projectiles don't apply knockBack to enemyes.
+    Output: Knockback is now applied as it was before and works correctly. 
+
+Asked AI to give option to make projectiles AOE instead of single target.
+    Output: Projectiles now do AOE effect and applies everything correctly.
+
+
+# 22-11-2026
+
+Asked AI to change projectile weapons to be a cone in front of player that can be adjusted how far apart they are if player gets more than 1 projectile weapon at once. 
+    Output: Projectiles now evenly space out in front of the players attack direction with 15* degrees of separation, if there is more projectile weapons than fits in the 180* in front of the player game will start to condence them closer together to fit properly
+
+Asked AI to change projectile weapons to use Player Current DMG for projectiles DMG output
+    Output: Projectiles DMG now scales with players current DMG
+
+Asked AI to change player movement speed stat to be negative in items for future tweaking/creating of items. Also adds movement speed lower limit so items can't take players to 0 or negative movement speed.
+    Output: Item movement speed bonuses can now be negative. Player movement speed is clamped to an adjustable positive minimum of 0.1 by default, preventing the player from becoming unable to move or moving with a negative speed.
+
+
+# 25-11-2026
+
+Currently picking up a different type of projectile over rides the old projectile completly when intension was to add the new one. Asked AI to fix this feature.
+    Output: ItemSystem now stores projectiles individually and uses them correctly.
+
+# 26-11-2026
+
+Asked AI to change player Bonus HP from items to be able to be 0 or negative.
+    Output: Bonus HP can now be set to 0 or negative. Also AI changed Player Max HP function that it can't go below 0 to avoid edge cases. I didn't ask it to do it, but it understood to do it...?
+
+Asked AI to also change Attack boost to be set to 0 if needed.
+    Output: Attack DMG can now be set to 0 if needed.
