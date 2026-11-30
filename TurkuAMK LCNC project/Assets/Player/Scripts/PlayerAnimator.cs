@@ -32,6 +32,8 @@ public sealed class PlayerAnimator : MonoBehaviour
         [Min(0)] public int attackContactFrame = 5;
         [Tooltip("Hammer head on the contact pose, measured from the texture's top-left corner.")]
         public Vector2 attackContactPixel;
+        [Tooltip("Include the forward arc of a foreshortened swing in melee reach. Projectiles always leave the actual hammer head.")]
+        [Range(0, 1)] public float meleeSweepBlend;
         [Tooltip("Held hammer on the idle pose, measured from its texture's top-left corner.")]
         public Vector2 idleHammerPixel;
         [Tooltip("First through Eighth, played once and held on the final frame.")]
@@ -42,6 +44,7 @@ public sealed class PlayerAnimator : MonoBehaviour
     public Vector2 FacingDirection => DirectionVector(Facing);
     public bool IsDying { get; private set; }
     public bool HasAttackAnimation => Find(Facing)?.attack is { Length: > 0 };
+    public float MeleeSweepBlend => Find(Facing)?.meleeSweepBlend ?? 0;
     public SpriteRenderer Renderer => spriteRenderer;
 
     private PlayerMovement movement;

@@ -112,6 +112,7 @@ GameObject:
   - component: {fileID: 7882297638402931555}
   - component: {fileID: 4631460869152740166}
   - component: {fileID: 910700001}
+  - component: {fileID: 910800001}
   m_Layer: 0
   m_Name: PourGuy
   m_TagString: Enemy
@@ -707,3 +708,26 @@ MonoBehaviour:
   headGap: 0.18
   offset: {x: 0, y: 0}
   drainDuration: 0.2
+--- !u!114 &910800001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7060849532004507243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eb3354a3cec52299e75cc9a50551258, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAudio
+  damageClips:
+  - {fileID: 8300000, guid: 73b7e2b078a9564cad53bc972b1cda42, type: 3}
+  - {fileID: 8300000, guid: 2c575a8605455ad7aacc7a0cc5450475, type: 3}
+  - {fileID: 8300000, guid: 5030633c93395b449ed95fff112649b2, type: 3}
+  damageVolume: 0.12
+  damageCooldown: 0.65
+  globalDamageSpacing: 0.12
+  deathClip: {fileID: 8300000, guid: 353a4ad717cffbd48ad1663b17888244, type: 3}
+  deathVolume: 0.18
+  pitchVariation: 0.04
+  maxSimultaneousVoices: 4

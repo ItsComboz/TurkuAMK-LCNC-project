@@ -95,8 +95,11 @@ MonoBehaviour:
   attackCooldown: 1
   attackDamage: 10
   projectileSeparationDegrees: 15
+  swingSound: {fileID: 8300000, guid: 2e0daada33505e928852261b41452b66, type: 3}
+  swingSoundVolume: 0.12
+  swingSoundPitchVariation: 0.035
   hitSound: {fileID: 8300000, guid: 0b775403ef1256edaca13008c01bd8c3, type: 3}
-  hitSoundVolume: 0.5
+  hitSoundVolume: 0.45
   hitSoundPitchVariation: 0.035
   hitSoundStartTime: 0.31
   minimumHitSoundInterval: 0.08
@@ -116,6 +119,18 @@ MonoBehaviour:
   currentHealth: 100
   damageCooldown: 1
   redFlashDuration: 0.2
+  hurtSounds:
+  - clip: {fileID: 8300000, guid: b42987135e8955109e7e58336def9c1d, type: 3}
+    volumeGain: 2.2
+  - clip: {fileID: 8300000, guid: b56d36daa1a3582ca053baa23dfb869c, type: 3}
+    volumeGain: 1
+  hurtSoundVolume: 0.16
+  hurtSoundStartTime: 0.3
+  hurtSoundMaxDuration: 0.85
+  hurtSoundFadeInDuration: 0.01
+  hurtSoundFadeDuration: 0.1
+  hurtSoundCooldown: 0.8
+  hurtSoundPitchVariation: 0.025
 --- !u!70 &9086089294247892331
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -238,9 +253,16 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 070da03171f05061b838967c43fac428, type: 3}
     - {fileID: 21300000, guid: e15ee2690ba65787b58cf8e3f5bc5e2e, type: 3}
     - {fileID: 21300000, guid: f6411c88b3c9579cbea81180f4ebd2ba, type: 3}
-    attack: []
+    attack:
+    - {fileID: 21300000, guid: c91ae61fbd3959bdb44605b9c0db6889, type: 3}
+    - {fileID: 21300000, guid: d7f74012e3325ce193316c8c67e593a7, type: 3}
+    - {fileID: 21300000, guid: c91ae61fbd3959bdb44605b9c0db6889, type: 3}
+    - {fileID: 21300000, guid: c1ab6e17c55f5a90a20c6308654ae1d8, type: 3}
+    - {fileID: 21300000, guid: 28c115d826565ebf99588265445f0923, type: 3}
+    - {fileID: 21300000, guid: ee622d94a48554f8b70d6608b0adfb2c, type: 3}
+    - {fileID: 21300000, guid: c1ab6e17c55f5a90a20c6308654ae1d8, type: 3}
     attackContactFrame: 5
-    attackContactPixel: {x: 0.000000, y: 0.000000}
+    attackContactPixel: {x: 127.427387, y: 73.736074}
     idleHammerPixel: {x: 27.55, y: 60}
     death:
     - {fileID: 21300000, guid: 5ae051443c325ca7b92a2bcd37331b92, type: 3}
@@ -258,9 +280,17 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 166e242680d75ef6a18f1d165b3887b1, type: 3}
     - {fileID: 21300000, guid: 66d20203124d5dc182b0a097fbc189b8, type: 3}
     - {fileID: 21300000, guid: b936b690ce2b55c7aaf5b4c95e476337, type: 3}
-    attack: []
+    attack:
+    - {fileID: 21300000, guid: b3a7aef54ab05ffdbe6c0738ebdcb29c, type: 3}
+    - {fileID: 21300000, guid: 81f603d9f697521e8b072fcfe42259bb, type: 3}
+    - {fileID: 21300000, guid: f65385159e1e57fdbbe004690069fb64, type: 3}
+    - {fileID: 21300000, guid: fcde572c48cc5658a999034277b7e2a3, type: 3}
+    - {fileID: 21300000, guid: 31d9789145875544b7cab55bc4bf4123, type: 3}
+    - {fileID: 21300000, guid: 7e6f461a783a51eeacfec056f9b9ed15, type: 3}
+    - {fileID: 21300000, guid: 31d9789145875544b7cab55bc4bf4123, type: 3}
     attackContactFrame: 5
-    attackContactPixel: {x: 0.000000, y: 0.000000}
+    attackContactPixel: {x: 193.736643, y: 155.043478}
+    meleeSweepBlend: 0.5
     idleHammerPixel: {x: 95.2, y: 82.4}
     death:
     - {fileID: 21300000, guid: 05326785d34c5008b7f554b136161e8b, type: 3}
@@ -325,9 +355,16 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 8a154a50c9d25d0489a5933e755fa325, type: 3}
     - {fileID: 21300000, guid: dc88632cc19b5f2997eb228e12125047, type: 3}
     - {fileID: 21300000, guid: ecd5dd2a1b1656a39396127953d0436d, type: 3}
-    attack: []
+    attack:
+    - {fileID: 21300000, guid: 3f1c04e7263a5b24bb32540806122d73, type: 3}
+    - {fileID: 21300000, guid: 53f3c54c5d5953c98c8c9b92d710d3b4, type: 3}
+    - {fileID: 21300000, guid: 867e17992b3951dc8155b80f0cc645b7, type: 3}
+    - {fileID: 21300000, guid: f8d5bb5f5925594ea27b5d59545297ec, type: 3}
+    - {fileID: 21300000, guid: ac3fbe8cf3f652a8bc1d3741ee004d57, type: 3}
+    - {fileID: 21300000, guid: 56df8de06aea5207980e808b65acc689, type: 3}
+    - {fileID: 21300000, guid: 1ffccea97f665f58b5d1a8e3b00f4134, type: 3}
     attackContactFrame: 5
-    attackContactPixel: {x: 0.000000, y: 0.000000}
+    attackContactPixel: {x: 162.698856, y: 163.326316}
     idleHammerPixel: {x: 103.61, y: 83.88}
     death:
     - {fileID: 21300000, guid: a511452430f05cc4b8c4e0b326875100, type: 3}
@@ -411,11 +448,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeathSequence
   deathSound: {fileID: 8300000, guid: 4158871d6ed20cd41b36b179217d5b2e, type: 3}
+  winSound: {fileID: 8300000, guid: 23a517802c5c5cde8eccccec8b535b82, type: 3}
   gameOverTitle: {fileID: 21300000, guid: 839c75db7b90335408a3a47e6a9bc8cf, type: 3}
   winTitle: {fileID: 21300000, guid: a30b0fdd3427a434b96341d3b1b80b87, type: 3}
   transitionBlurShader: {fileID: 4800000, guid: 845285a1e26c4d138458a0642b5f9e8c, type: 3}
   pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}
   deathVolume: 0.85
+  winVolume: 0.2
   titleWidth: 1200
   dropDuration: 1
   titleDelay: 1.5

@@ -25,9 +25,13 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private LayerMask obstructionLayers = ~0;
     [SerializeField] private bool requireLineOfSight = true;
     [SerializeField, Min(0)] private float projectileHammerClearance = .02f;
+    [Header("Hammer swing sound (also on misses)")]
+    [SerializeField] private AudioClip swingSound;
+    [SerializeField, Range(0f, 1f)] private float swingSoundVolume = .12f;
+    [SerializeField, Range(0f, .1f)] private float swingSoundPitchVariation = .035f;
     [Header("Melee impact sound")]
     [SerializeField] private AudioClip hitSound;
-    [SerializeField, Range(0f, 1f)] private float hitSoundVolume = .5f;
+    [SerializeField, Range(0f, 1f)] private float hitSoundVolume = .45f;
     [SerializeField, Range(0f, .1f)] private float hitSoundPitchVariation = .035f;
     [Tooltip("Skip the clip's quiet lead-in so its impact lines up with the melee hit.")]
     [SerializeField, Min(0f)] private float hitSoundStartTime = .31f;
@@ -43,6 +47,7 @@ public class PlayerAttack : MonoBehaviour
     private PlayerAnimator spriteAnimator;
     private ItemSystem itemSystem;
     private Collider2D playerCollider;
+    private AudioSource swingAudioSource;
     private AudioSource hitAudioSource;
     private float nextHitSoundTime;
     private readonly System.Random audioRandom = new System.Random();
@@ -60,20 +65,35 @@ public class PlayerAttack : MonoBehaviour
         itemSystem = GetComponent<ItemSystem>();
         playerCollider = GetComponent<Collider2D>();
         spriteAnimator = GetComponent<PlayerAnimator>();
+        if (swingSound) swingAudioSource = CreateAttackAudioSource("Melee swing audio", 128);
         if (hitSound) CreateHitAudioSource();
     }
 
-    private void CreateHitAudioSource()
+    private void CreateHitAudioSource() => hitAudioSource = CreateAttackAudioSource("Melee impact audio", 96);
+
+    private AudioSource CreateAttackAudioSource(string sourceName, int priority)
     {
-        hitAudioSource = new GameObject("Melee impact audio").AddComponent<AudioSource>();
-        hitAudioSource.transform.SetParent(transform, false);
-        hitAudioSource.playOnAwake = false;
-        hitAudioSource.loop = false;
-        hitAudioSource.spatialBlend = 0;
-        hitAudioSource.dopplerLevel = 0;
-        hitAudioSource.priority = 96;
-        hitAudioSource.ignoreListenerVolume = false;
-        hitAudioSource.ignoreListenerPause = false;
+        var source = new GameObject(sourceName).AddComponent<AudioSource>();
+        source.transform.SetParent(transform, false);
+        source.playOnAwake = false;
+        source.loop = false;
+        source.spatialBlend = 0;
+        source.dopplerLevel = 0;
+        source.priority = priority;
+        source.ignoreListenerVolume = false;
+        source.ignoreListenerPause = false;
+        return source;
+    }
+
+    private void PlaySwingSound()
+    {
+        if (!swingSound || swingSoundVolume <= 0 || Time.timeScale <= 0) return;
+        if (!swingAudioSource) swingAudioSource = CreateAttackAudioSource("Melee swing audio", 128);
+        swingAudioSource.clip = swingSound;
+        swingAudioSource.volume = swingSoundVolume;
+        swingAudioSource.pitch = 1f + ((float)audioRandom.NextDouble() * 2f - 1f) * swingSoundPitchVariation;
+        // A separate voice lets the whoosh finish naturally beneath a successful impact.
+        swingAudioSource.Play();
     }
 
     private void PlayHitSound()
@@ -179,12 +199,17 @@ public class PlayerAttack : MonoBehaviour
         float turn = spriteAnimator ? spriteAnimator.BeginAttackTurn(AttackDirection, turnSecondsPerSector) : 0;
         if (turn > 0) yield return new WaitForSeconds(turn);
         if (spriteAnimator) spriteAnimator.BeginSwing(windupDuration, hitboxLifetime, recoveryDuration);
+        PlaySwingSound();
         yield return new WaitForSeconds(windupDuration);
         Vector2 hammer = spriteAnimator ? spriteAnimator.ShowImpactAndGetHammerPoint() : BodyCenter + AttackDirection * hitboxDistance;
         if (itemSystem && itemSystem.HasProjectileWeapon && Clear(BodyCenter, hammer)) FireProjectiles(AttackDirection, hammer);
         // Until that direction has swing art, attack forward rather than at
         // the sideways position of the tool in a static held-tool pose.
-        Vector2 hitPoint = spriteAnimator && spriteAnimator.HasAttackAnimation ? hammer : BodyCenter + AttackDirection * hitboxDistance;
+        Vector2 forwardReach = BodyCenter + AttackDirection * hitboxDistance;
+        // A foreshortened diagonal swing covers the arc between the visible
+        // low hammer and its forward reach. Its projectile origin stays exact.
+        Vector2 hitPoint = spriteAnimator && spriteAnimator.HasAttackAnimation
+            ? Vector2.Lerp(hammer, forwardReach, spriteAnimator.MeleeSweepBlend) : forwardReach;
         var rotation = Quaternion.Euler(0, 0, Mathf.Atan2(AttackDirection.y, AttackDirection.x) * Mathf.Rad2Deg);
         activeHitbox = Instantiate(hitboxPrefab, hitPoint, rotation);
         Collider2D hitboxCollider = activeHitbox.GetComponent<Collider2D>();
@@ -252,6 +277,7 @@ public class PlayerAttack : MonoBehaviour
     public void CancelAttack()
     {
         if (attackRoutine != null) StopCoroutine(attackRoutine);
+        if (swingAudioSource) swingAudioSource.Stop();
         FinishAttack();
     }
 

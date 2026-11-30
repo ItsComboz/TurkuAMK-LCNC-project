@@ -42,6 +42,21 @@ DEATH = ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eig
 ATTACK = ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh")
 ATTACK_SIZE = (256, 192)  # Padding for the swing; same 128 PPU and two-pixel ink.
 ATTACK_CONTACT_SOURCE_PIXEL = (121, 76)
+ATTACK_ORDERS = {
+    "East": ATTACK,
+    "North": ("First", "Second", "First", "Third", "Fourth", "Seventh", "Third"),
+    "South": ATTACK,
+    "NorthEast": ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Fifth"),
+}
+ATTACK_STATES = {direction: ATTACK[:-1] if direction == "NorthEast" else ATTACK for direction in ATTACK_ORDERS}
+ATTACK_CONTACTS = {"East": "Sixth", "North": "Seventh", "South": "Sixth", "NorthEast": "Sixth"}
+# North's hammer passes behind the head on contact. Its release point is just
+# beyond the helmet, on the occluded forward side, rather than at the raised arm.
+NORTH_CONTACT_SOURCE_PIXEL = (61, 14)
+ATTACK_SOURCE_CONTACTS = {"East": ATTACK_CONTACT_SOURCE_PIXEL, "North": NORTH_CONTACT_SOURCE_PIXEL, "South": (88, 113), "NorthEast": (113, 97)}
+# South's hammer lands below the soles. Move the canvas pivot, not the body in
+# world space, to retain the complete swing at the same size and pixel density.
+ATTACK_FOOT_PADDING = {"East": 8, "North": 8, "South": 24, "NorthEast": 8}
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -116,12 +131,13 @@ def canonical(key: str) -> str:
 
 def source_frames():
     # Attack directions are registered independently. Newly supplied source-only
-    # directions must not break exporting the already integrated East cycle.
-    paths = list((SOURCE / "Default").glob("*.png")) + list((SOURCE / "Walk").rglob("*.png")) + list((SOURCE / "Death").rglob("*.png")) + list((SOURCE / "Attack/East").glob("*.png"))
+    # directions must not break exporting the already integrated cycles.
+    paths = list((SOURCE / "Default").glob("*.png")) + list((SOURCE / "Walk").rglob("*.png")) + list((SOURCE / "Death").rglob("*.png"))
+    paths += [p for d in ATTACK_ORDERS for p in (SOURCE / "Attack" / d).glob("*.png")]
     actual = {canonical(p.relative_to(SOURCE).as_posix()): p for p in paths}
     expected = [Path("Default") / (d + ".png") for d in DIRECTIONS]
     expected += [Path(kind) / d / (s + ".png") for kind, states in [("Walk", WALK), ("Death", DEATH)] for d in DIRECTIONS for s in states]
-    expected += [Path("Attack/East") / (state + ".png") for state in ATTACK]
+    expected += [Path("Attack") / d / (state + ".png") for d in ATTACK_ORDERS for state in ATTACK_STATES[d]]
     assert set(actual) == {canonical(p.as_posix()) for p in expected}, "Missing or unexpected character frames"
     return {key: actual[canonical(key.as_posix())] for key in expected}
 
@@ -328,9 +344,32 @@ def falling(keys, sources, idle):
     return result
 
 
-def attack_sequence(sources):
-    idle = sources[Path("Default/East.png")]
-    first = sources[Path("Attack/East/First.png")]
+def attack_sequence(sources, direction):
+    idle = sources[Path("Default") / (direction + ".png")]
+    first = sources[Path("Attack") / direction / "First.png"]
+    def support(frame):
+        data = np.asarray(frame["image"])
+        mask = data[:, :, 3] > 0
+        if direction in ("South", "NorthEast"):
+            # Use colour solely to locate both boots; never cut or replace any
+            # part of a leg. South's Sixth has the hammer below the feet;
+            # NorthEast also needs both soles through its backward step.
+            r, g, b = np.moveaxis(data[:, :, :3].astype(float), -1, 0)
+            yy = np.indices(mask.shape)[0]
+            blue = mask & (b > r * 1.35) & (b > g * 1.1) & (b > 45) & (yy > 55)
+            counts = blue.sum(axis=1)
+            waist = int(np.flatnonzero(counts >= max(4, counts.max() * .35))[0])
+            boots = mask & (yy >= waist + 4) & (r > g * 1.27) & (g > r * .38) & (r > b * 1.45) & (r < 150) & (g < 105) & (b < 90)
+            labels, count = ndimage.label(boots, NEIGHBOURS)
+            pieces = sorted(range(1, count + 1), key=lambda label: int((labels == label).sum()), reverse=True)[:2]
+            assert len(pieces) == 2 and all((labels == label).sum() >= 12 for label in pieces), "Both boot landmarks must be intact"
+            boots = np.isin(labels, pieces)
+            soles = mask & ndimage.binary_dilation(boots, NEIGHBOURS, iterations=2 if direction == "NorthEast" else 1)
+            yy, xx = np.where(soles)
+            return float((xx.min() + xx.max()) / 2), int(yy.max())
+        yy, xx = np.where(mask)
+        xs = xx[yy >= yy.max() - 12]
+        return float((xs.min() + xs.max()) / 2), int(yy.max())
     def helmet_width(frame, top, bottom):
         data = np.asarray(frame["image"])
         r, g, b = np.moveaxis(data[:, :, :3].astype(float), -1, 0)
@@ -339,27 +378,47 @@ def attack_sequence(sources):
         xs = np.where(mask)[1]
         return int(xs.max() - xs.min() + 1)
     _, placement = standing(idle)
-    scale = placement["scale"] * helmet_width(idle, 0, 35) / helmet_width(first, 30, 55)
-    def support(frame):
-        mask = np.asarray(frame["image"])[:, :, 3] > 0
-        yy, xx = np.where(mask)
-        xs = xx[yy >= yy.max() - 12]
-        return float((xs.min() + xs.max()) / 2), int(yy.max())
+    if direction == "East":
+        scale = placement["scale"] * helmet_width(idle, 0, 35) / helmet_width(first, 30, 55)
+    else:
+        # Measure the complete gold helmet, including its amber shadow, rather
+        # than only the bright highlight. Use one scale for the entire swing;
+        # neither the head nor the legs are cut out or stretched independently.
+        def full_helmet_width(frame):
+            data = np.asarray(frame["image"])
+            r, g, b = np.moveaxis(data[:, :, :3].astype(float), -1, 0)
+            yy = np.indices(r.shape)[0]
+            helmet_bottom = 70 if direction == "NorthEast" else 47
+            mask = (data[:, :, 3] > 0) & (r > 70) & (g > r * .5) & (b < g * .65) & (yy < helmet_bottom)
+            labels, _ = ndimage.label(mask)
+            label = 1 + np.bincount(labels.ravel())[1:].argmax()
+            xs = np.where(labels == label)[1]
+            return int(xs.max() - xs.min() + 1)
+        authored = [sources[Path("Attack") / direction / (s + ".png")] for s in dict.fromkeys(ATTACK_ORDERS[direction])]
+        scale = placement["scale"] * full_helmet_width(idle) / float(np.median([full_helmet_width(f) for f in authored]))
+    if direction in ("South", "NorthEast"):
+        # The supplied upright preparation pose is shorter but has relatively
+        # long legs. Cap helmet matching at the existing standing body height.
+        # One proportional scale is shared by every pose, including the crouch.
+        scale = min(scale, BODY_HEIGHT / (support(first)[1] - first["bounds"][1] + 1))
     idle_x, _ = support(idle)
     target_x = placement["translation"][0] + (idle_x - idle["bounds"][0]) * placement["scale"] + 64
-    target_y = BASELINE + (ATTACK_SIZE[1] - FRAME_SIZE)
+    foot_padding = ATTACK_FOOT_PADDING[direction]
+    target_y = ATTACK_SIZE[1] - foot_padding
     result = []
-    for state in ATTACK:
-        key = Path("Attack/East") / (state + ".png")
+    for state in ATTACK_STATES[direction]:
+        key = Path("Attack") / direction / (state + ".png")
         frame = sources[key]
         anchor_x, anchor_y = support(frame)
         x, y = target_x - anchor_x * scale, target_y - anchor_y * scale
         canvas = frame["image"].transform((ATTACK_SIZE[0] * 4, ATTACK_SIZE[1] * 4), Image.Transform.AFFINE,
             (1 / (scale * 4), 0, -x / scale, 0, 1 / (scale * 4), -y / scale), resample=Image.Resampling.BICUBIC)
         canvas = opaque(canvas.resize(ATTACK_SIZE, Image.Resampling.LANCZOS))
-        contact = [x + ATTACK_CONTACT_SOURCE_PIXEL[0] * scale, y + ATTACK_CONTACT_SOURCE_PIXEL[1] * scale]
-        result.append((key, canvas, dict(scale=scale, sourceOrigin=[x, y], pivot=[.5, 8 / ATTACK_SIZE[1]],
-            hammerContactPixel=contact if state == "Sixth" else None,
+        source_contact = ATTACK_SOURCE_CONTACTS[direction]
+        contact = [x + source_contact[0] * scale, y + source_contact[1] * scale]
+        result.append((key, canvas, dict(scale=scale, sourceOrigin=[x, y], pivot=[.5, foot_padding / ATTACK_SIZE[1]],
+            hammerContactPixel=contact if state == ATTACK_CONTACTS[direction] else None,
+            **(dict(sourceBootSupport=[anchor_x, anchor_y], groundBaselineY=target_y) if direction in ("South", "NorthEast") else {}),
             transformPolicy="one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU")))
     return result
 
@@ -477,6 +536,23 @@ def previews(frames, sources, review, walk_orders):
         sprite = sprite.resize(page.size, Image.Resampling.NEAREST); page.paste(sprite, (0, 0), sprite); pages.append(page)
     pages[0].save(review / "attack-preview.gif", save_all=True, append_images=pages[1:],
         duration=[300, 60, 60, 60, 60, 60, 120, 100, 300], loop=0, disposal=2)
+    for direction, order in ATTACK_ORDERS.items():
+        if direction == "East": continue  # Keep the existing East review artifacts unchanged.
+        sheet = Image.new("RGB", (4 * 512, 2 * 240), (52, 55, 58)); draw = ImageDraw.Draw(sheet)
+        for i, state in enumerate(ATTACK_STATES[direction]):
+            key = Path("Attack") / direction / (state + ".png"); x, y = i % 4 * 512, i // 4 * 240
+            draw.text((x + 4, y + 4), state + " | source / unified", fill="white")
+            sheet.paste(sources[key]["original"], (x, y + 30), sources[key]["original"])
+            sheet.paste(frames[key], (x + 192, y + 30), frames[key])
+        sheet.save(review / ("attack-" + direction.lower() + "-comparison.png"))
+        idle = Image.new("RGBA", ATTACK_SIZE); idle.paste(frames[Path("Default") / (direction + ".png")], (64, ATTACK_SIZE[1] - ATTACK_FOOT_PADDING[direction] - BASELINE))
+        images = [idle] + [frames[Path("Attack") / direction / (s + ".png")] for s in order] + [idle]
+        pages = []
+        for sprite in images:
+            page = Image.new("RGB", (512, 384), (52, 55, 58))
+            sprite = sprite.resize(page.size, Image.Resampling.NEAREST); page.paste(sprite, (0, 0), sprite); pages.append(page)
+        pages[0].save(review / ("attack-" + direction.lower() + "-preview.gif"), save_all=True,
+            append_images=pages[1:], duration=[300, 56, 56, 56, 56, 56, 120, 112, 300], loop=0, disposal=2)
 
 
 def main():
@@ -489,9 +565,20 @@ def main():
     readme = ASSET / "README.md"
     text = readme.read_text(encoding="utf-8-sig")
     listed = [canonical(s) for s in re.findall(r'src="\./(?:SourceSpriteFrames|SpriteFrames)/([^\"]+\.png)"', text)]
-    deferred_attacks = sorted({Path(key).parts[1] for key in listed if key.startswith("attack/") and not key.startswith("attack/east/")})
-    listed = [key for key in listed if not key.startswith("attack/") or key.startswith("attack/east/")]
-    assert set(listed) == {canonical(k.as_posix()) for k in paths}, "README/source coverage mismatch"
+    registered = {d.lower() for d in ATTACK_ORDERS}
+    deferred_attacks = sorted({Path(key).parts[1] for key in listed if key.startswith("attack/") and Path(key).parts[1] not in registered})
+    listed = [key for key in listed if not key.startswith("attack/") or Path(key).parts[1] in registered]
+    expected = {canonical(k.as_posix()) for k in paths}
+    assert set(listed).issubset(expected), "README references a missing registered frame"
+    assert {k for k in listed if not k.startswith("attack/")} == {k for k in expected if not k.startswith("attack/")}, "README/source coverage mismatch"
+    for direction, order in ATTACK_ORDERS.items():
+        heading = re.sub(r'(?<!^)(?=[A-Z])', '-', direction).lower()
+        section = re.search(r'### Attack ' + heading + r'(?=\s|\()(.*?)(?=\n### |\Z)', text, re.S | re.I)
+        assert section, (direction, "Missing attack declaration")
+        sequence = re.findall(r'src="\./(?:SourceSpriteFrames|SpriteFrames)/Attack/' + direction + r'/([^"/]+)\.png"', section[1], re.I)
+        # Repeated contact pictures describe its hold time, not extra hit events.
+        sequence = [s for i, s in enumerate(sequence) if i == 0 or s != sequence[i - 1]]
+        assert sequence == list(order), (direction, "README/runtime attack order mismatch", sequence)
     walk_orders = {}
     for direction in DIRECTIONS:
         order = []
@@ -523,11 +610,14 @@ def main():
                 staged[key] = (canvas, gain)
                 metrics[key] = dict(path=key.as_posix(), sourcePath=paths[key].relative_to(SOURCE).as_posix(),
                     sourceSha256=sources[key]["sha256"], sourceBounds=list(sources[key]["bounds"]), **placement)
-    attack_gain = float(np.clip(reference_light / sources[Path("Attack/East/First.png")]["light"], .88, 1.12))
-    for key, canvas, placement in attack_sequence(sources):
-        staged[key] = (canvas, attack_gain)
-        metrics[key] = dict(path=key.as_posix(), sourcePath=paths[key].relative_to(SOURCE).as_posix(),
-            sourceSha256=sources[key]["sha256"], sourceBounds=list(sources[key]["bounds"]), **placement)
+    for direction, order in ATTACK_ORDERS.items():
+        light_states = ["First"] if direction == "East" else list(dict.fromkeys(order))
+        light = float(np.median([sources[Path("Attack") / direction / (s + ".png")]["light"] for s in light_states]))
+        attack_gain = float(np.clip(reference_light / light, .88, 1.12))
+        for key, canvas, placement in attack_sequence(sources, direction):
+            staged[key] = (canvas, attack_gain)
+            metrics[key] = dict(path=key.as_posix(), sourcePath=paths[key].relative_to(SOURCE).as_posix(),
+                sourceSha256=sources[key]["sha256"], sourceBounds=list(sources[key]["bounds"]), **placement)
     palette = learn_palette([staged[k] for k in staged if k.parts[0] == "Default"], OUTLINE)
     frames = {}
     for key, (canvas, gain) in staged.items():
@@ -556,6 +646,7 @@ def main():
     previews(frames, sources, args.review, walk_orders)
     report = dict(frameCount=len(frames), frameSize=[128, 128], attackFrameSize=list(ATTACK_SIZE), pixelsPerUnit=128,
         attackContactFrame="Sixth", outlinePixels=OUTLINE, outlineColor=list(STROKE),
+        attackOrders=ATTACK_ORDERS, attackContactFrames=ATTACK_CONTACTS,
         outlineMetric="exact inward 8-neighbour rings; no expansion, limb warping or lost silhouette",
         baselineY=BASELINE, referenceBodyHeight=BODY_HEIGHT, palette=[list(STROKE)] + palette.tolist(),
         importSettings=dict(filter="Point", maxTextureSize=128, pixelsPerUnit=128, compression="None", mipmaps=False),

@@ -5,17 +5,19 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>Death sting, stage-style title drop, then the existing menu dissolve.</summary>
+/// <summary>Death or victory voice, stage-style title drop, then the existing menu dissolve.</summary>
 [DisallowMultipleComponent]
 public sealed class PlayerDeathSequence : MonoBehaviour
 {
-    [Header("Death assets")]
+    [Header("Death and win assets")]
     [SerializeField] private AudioClip deathSound;
+    [SerializeField] private AudioClip winSound;
     [SerializeField] private Sprite gameOverTitle;
     [SerializeField] private Sprite winTitle;
     [SerializeField] private Shader transitionBlurShader;
     [SerializeField] private Material pixelArtMaterial;
     [SerializeField, Range(0,1)] private float deathVolume = .85f;
+    [SerializeField, Range(0,1)] private float winVolume = .2f;
     [Header("Stage-style title")]
     [SerializeField, Min(1)] private float titleWidth = 1200;
     [SerializeField, Min(.01f)] private float dropDuration = .45f;
@@ -37,6 +39,8 @@ public sealed class PlayerDeathSequence : MonoBehaviour
     private AudioSource audioSource;
     private Material runtimeMaterial;
     private Sprite activeTitle;
+    private AudioClip activeSound;
+    private float activeSoundVolume;
     private float progress, previousTimeScale;
     private bool ownsPause;
 
@@ -46,6 +50,7 @@ public sealed class PlayerDeathSequence : MonoBehaviour
     private void Awake()
     {
         if (deathSound) deathSound.LoadAudioData();
+        if (winSound) winSound.LoadAudioData();
     }
 
     public bool Play()
@@ -62,10 +67,12 @@ public sealed class PlayerDeathSequence : MonoBehaviour
     {
         if (!Application.isPlaying || active || SceneTransition.IsTransitioning) return false;
         activeTitle = win ? winTitle : gameOverTitle;
-        if (!deathSound || !activeTitle)
+        activeSound = win ? winSound : deathSound;
+        activeSoundVolume = win ? winVolume : deathVolume;
+        if (!activeSound || !activeTitle)
         {
             Debug.LogError(win
-                ? "Death sound and You Win title must be assigned."
+                ? "Win sound and You Win title must be assigned."
                 : "Player death sound and Game Over title must be assigned.", this);
             return false;
         }
@@ -125,8 +132,8 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         audioSource.loop = false;
         audioSource.spatialBlend = 0;
         audioSource.ignoreListenerPause = true;
-        audioSource.volume = deathVolume;
-        audioSource.clip = deathSound;
+        audioSource.volume = activeSoundVolume;
+        audioSource.clip = activeSound;
         Canvas.ForceUpdateCanvases();
         FitTitle();
     }
@@ -140,7 +147,7 @@ public sealed class PlayerDeathSequence : MonoBehaviour
 
         var volumes = new float[stageSounds.Count];
         for (int i=0;i<volumes.Length;i++) volumes[i] = stageSounds[i] ? stageSounds[i].volume : 0;
-        while (deathSound.loadState == AudioDataLoadState.Loading) yield return null;
+        while (activeSound.loadState == AudioDataLoadState.Loading) yield return null;
         audioSource.Play();
         double started = Time.unscaledTimeAsDouble;
         float returnAfter = Mathf.Max(dropDuration,returnDelay);
@@ -155,7 +162,7 @@ public sealed class PlayerDeathSequence : MonoBehaviour
             float fade = 1-Mathf.SmoothStep(0,1,elapsed/Mathf.Max(.01f,musicFadeDuration));
             for (int i=0;i<stageSounds.Count;i++)
                 if (stageSounds[i]) stageSounds[i].volume = volumes[i]*fade;
-            audioSource.volume = deathVolume*(1-Mathf.SmoothStep(0,1,
+            audioSource.volume = activeSoundVolume*(1-Mathf.SmoothStep(0,1,
                 (elapsed-(returnAfter-soundFadeDuration))/soundFadeDuration));
             FitTitle();
             yield return null;
