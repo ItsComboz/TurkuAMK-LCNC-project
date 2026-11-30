@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &200000
+GameObject:
+  m_Name: ForkliftDriver
+  m_TagString: Enemy
+  m_Component:
+  - component: {fileID: 200001}
+  - component: {fileID: 200002}
+  - component: {fileID: 200003}
+  - component: {fileID: 200004}
+--- !u!4 &200001
+Transform:
+  m_GameObject: {fileID: 200000}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!50 &200002
+Rigidbody2D:
+  m_GameObject: {fileID: 200000}
+  m_GravityScale: 0
+  m_Constraints: 4
+--- !u!58 &200003
+CircleCollider2D:
+  m_GameObject: {fileID: 200000}
+  m_Radius: 0.65
+--- !u!114 &200004
+MonoBehaviour:
+  m_GameObject: {fileID: 200000}
+  m_Script: {fileID: 11500000, guid: 7ddf0d5f38dd49d5b29ebc6e1c6c1003, type: 3}

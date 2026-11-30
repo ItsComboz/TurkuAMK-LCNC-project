@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &300000
+GameObject:
+  m_Name: DemolitionWorker
+  m_TagString: Enemy
+  m_Component:
+  - component: {fileID: 300001}
+  - component: {fileID: 300002}
+  - component: {fileID: 300003}
+  - component: {fileID: 300004}
+--- !u!4 &300001
+Transform:
+  m_GameObject: {fileID: 300000}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+--- !u!50 &300002
+Rigidbody2D:
+  m_GameObject: {fileID: 300000}
+  m_GravityScale: 0
+  m_Constraints: 4
+--- !u!58 &300003
+CircleCollider2D:
+  m_GameObject: {fileID: 300000}
+  m_Radius: 0.55
+--- !u!114 &300004
+MonoBehaviour:
+  m_GameObject: {fileID: 300000}
+  m_Script: {fileID: 11500000, guid: 7ddf0d5f38dd49d5b29ebc6e1c6c1004, type: 3}
