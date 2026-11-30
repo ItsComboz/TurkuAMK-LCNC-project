@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 1621666651950583729}
   - component: {fileID: 3423696080267568834}
   - component: {fileID: 1669267689949006413}
+  - component: {fileID: 8750385422228593450}
   m_Layer: 0
   m_Name: SlabMihail
   m_TagString: Enemy
@@ -356,3 +357,17 @@ MonoBehaviour:
   sortingCamera: {fileID: 0}
   baseSortingOrder: 1000
   depthPrecision: 0.01
+--- !u!114 &8750385422228593450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3864808619425443590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc6004a61e7efbe409000ecd6b85bb80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPushResistance
+  playerPushAmount: 0
+  maximumPlayerPushSpeed: 0.6

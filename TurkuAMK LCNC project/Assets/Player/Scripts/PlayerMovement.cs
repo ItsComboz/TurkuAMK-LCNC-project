@@ -15,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     private int maximumSlideIterations = 3;
 
     public Vector2 MoveInput { get; private set; }
+    public Vector2 DesiredVelocity => MoveInput * moveSpeed * slowdown.SpeedMultiplier;
     public bool IsMoving { get; private set; }
 
     private Rigidbody2D body;
@@ -87,7 +88,7 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         IsMoving = false;
-        Vector2 movementStep = MoveInput * moveSpeed * slowdown.SpeedMultiplier * Time.fixedDeltaTime;
+        Vector2 movementStep = DesiredVelocity * Time.fixedDeltaTime;
         if (movementStep.sqrMagnitude < .00000001f)
         {
             return;

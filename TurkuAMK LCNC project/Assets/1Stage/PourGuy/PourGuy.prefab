@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 8198690151749173210}
   - component: {fileID: 454844420601340299}
   - component: {fileID: 7882297638402931555}
+  - component: {fileID: 4631460869152740166}
   m_Layer: 0
   m_Name: PourGuy
   m_TagString: Enemy
@@ -668,3 +669,17 @@ MonoBehaviour:
       mirror: 1
     - sprite: {fileID: 21300000, guid: 6271b5137aa7504e88ae4fad1186e473, type: 3}
       mirror: 1
+--- !u!114 &4631460869152740166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7060849532004507243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc6004a61e7efbe409000ecd6b85bb80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPushResistance
+  playerPushAmount: 0.2
+  maximumPlayerPushSpeed: 10

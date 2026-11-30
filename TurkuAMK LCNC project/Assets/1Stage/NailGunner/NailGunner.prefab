@@ -110,6 +110,7 @@ GameObject:
   - component: {fileID: 3516147057965909911}
   - component: {fileID: 8316325996295087564}
   - component: {fileID: 5549324536275152040}
+  - component: {fileID: -4304514082806540300}
   m_Layer: 0
   m_Name: NailGunner
   m_TagString: Enemy
@@ -516,3 +517,17 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 95c916081a855aa4bfce754f26452f39, type: 3}
     - {fileID: 21300000, guid: a661e18923b35c5c911c9031a7b1cb8b, type: 3}
     muzzlePixel: {x: 28, y: 35}
+--- !u!114 &-4304514082806540300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9055864507864156704}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc6004a61e7efbe409000ecd6b85bb80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPushResistance
+  playerPushAmount: 0.2
+  maximumPlayerPushSpeed: 10

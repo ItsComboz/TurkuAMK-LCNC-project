@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 900300002}
   - component: {fileID: 764249201714829200}
   - component: {fileID: 900300003}
+  - component: {fileID: 7498406465275733403}
   m_Layer: 0
   m_Name: TrowelManiac
   m_TagString: Enemy
@@ -413,6 +414,20 @@ MonoBehaviour:
   backgroundSortingOrder: 1001
   fillSortingOrder: 1002
   drainDuration: 0.2
+--- !u!114 &7498406465275733403
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc6004a61e7efbe409000ecd6b85bb80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPushResistance
+  playerPushAmount: 0.2
+  maximumPlayerPushSpeed: 10
 --- !u!1 &4860901447195091146
 GameObject:
   m_ObjectHideFlags: 0

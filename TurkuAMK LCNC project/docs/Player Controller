@@ -21,3 +21,8 @@ Asked AI to make player character collide with 2D collider boxes.
     Output was Rigidbody2D based code, this has a problem that Enemy characters can push player around
 
 Asked AI to stop enemy characters from being able to push player around.
+
+## 30-11-2026 
+
+Asked AI to fix player being able to push enemyes around freely. This took multiple attempts and prompts to get right.
+    Output: Enemyes are now adjustable how much or how litle they can be pushed around by player
