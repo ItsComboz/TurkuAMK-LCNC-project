@@ -17,6 +17,8 @@ public class NailGunnerAttack : MonoBehaviour
     [SerializeField, Min(0)] private float approachShotMargin = .5f;
     [Tooltip("Track early, then commit to a dodgeable shot before firing.")]
     [SerializeField, Range(0, 1)] private float aimLockFraction = .75f;
+    [SerializeField, Range(0, 4), Tooltip("Maximum once-only correction after the telegraphed aim locks. No projectile homing.")]
+    private float releaseAimCorrectionDegrees = 2;
     [SerializeField, Min(0)] private int projectileDamage = 10;
     [Header("Projectile")]
     [SerializeField] private Sprite projectileSprite;
@@ -107,6 +109,12 @@ public class NailGunnerAttack : MonoBehaviour
         Vector2 direction = aimPoint - muzzle;
         if (direction.sqrMagnitude < .0001f) direction = Vector2.down;
         direction.Normalize();
+        if (NailGunnerMovement.IsLivingTarget(attackTarget))
+        {
+            Vector2 point = NailGunnerMovement.GetTargetCenter(attackTarget);
+            if (HasLineOfSight(muzzle, point, attackTarget))
+                direction = AttackAimAssist.LimitCorrection(direction, point - muzzle, releaseAimCorrectionDegrees);
+        }
         var shot = new GameObject("NailGunner Nail");
         shot.transform.position = muzzle + direction * projectileSpawnOffset;
         var visual = new GameObject("Visual");

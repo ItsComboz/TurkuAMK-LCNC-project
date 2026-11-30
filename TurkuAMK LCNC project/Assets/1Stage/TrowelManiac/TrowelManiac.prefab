@@ -86,6 +86,7 @@ MonoBehaviour:
   attackRange: 1.6
   attackCooldown: 1.5
   combatExitPadding: 0.25
+  releaseAimCorrectionDegrees: 1.5
   windupDuration: 0.24
   hitboxLifetime: 0.16
   recoveryDuration: 0.24
@@ -194,7 +195,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrowelManiacAnimator
   spriteRenderer: {fileID: 792834742033530853}
-  visualScale: 1.85
+  visualScale: 1.7
   visualOffset: {x: 0, y: -0.875}
   sortingOrder: 1000
   walkFramesPerSecond: 8
@@ -458,7 +459,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.875, z: 0}
-  m_LocalScale: {x: 1.85, y: 1.85, z: 1.85}
+  m_LocalScale: {x: 1.7, y: 1.7, z: 1.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1572108632040424476}

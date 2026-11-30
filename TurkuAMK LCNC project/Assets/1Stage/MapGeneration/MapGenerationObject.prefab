@@ -50,7 +50,7 @@ MonoBehaviour:
   tileSpacing: 11.25
   boundaryInsetTiles: 1
   playerSpawnPoint: {fileID: 8736225219036638407}
-  playerSpawnOffsetFromNorthWestAreaTiles: {x: 0, y: 0.5}
+  playerSpawnOffsetFromNorthWestAreaTiles: {x: 0.3, y: 0.25}
   spawnSafeRadiusTiles: 1
   playerSpawnSpacing: 2
   spawnSearchStepInTiles: 0.2

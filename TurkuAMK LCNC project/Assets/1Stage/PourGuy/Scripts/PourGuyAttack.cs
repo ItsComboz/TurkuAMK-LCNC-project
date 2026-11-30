@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent, RequireComponent(typeof(PourGuyMovement))]
@@ -11,6 +12,7 @@ public sealed class PourGuyAttack : MonoBehaviour
     [SerializeField, Min(0)] private float attackCooldown = 3;
     [SerializeField, Min(0)] private float interruptRecovery = .4f;
     [SerializeField, Min(0)] private int projectileDamage = 10;
+    [SerializeField, Range(0, 4)] private float releaseAimCorrectionDegrees = 1;
     [Header("Flying mortar")]
     [SerializeField] private Sprite[] splashFrames;
     [SerializeField, Min(.01f)] private float projectileFlightTime = .65f;
@@ -38,6 +40,8 @@ public sealed class PourGuyAttack : MonoBehaviour
     private Phase phase;
     private float phaseEnd, nextAttackTime;
     private Vector2 committedTarget;
+    private Transform throwTarget;
+    private readonly List<RaycastHit2D> aimSightHits = new List<RaycastHit2D>();
     private PourGuyMovement movement;
     private PourGuyAnimator animator;
 
@@ -57,6 +61,7 @@ public sealed class PourGuyAttack : MonoBehaviour
             Vector2 target = collider ? (Vector2)collider.bounds.center : (Vector2)player.position;
             if (Vector2.Distance(movement.BodyCenter, target) > attackRange) return;
             committedTarget = target;
+            throwTarget = player;
             phase = Phase.Windup; phaseEnd = Time.time + windupDuration;
             if (animator) animator.BeginAttack(target - movement.BodyCenter, windupDuration, throwDuration, recoveryDuration);
             return;
@@ -79,6 +84,19 @@ public sealed class PourGuyAttack : MonoBehaviour
         if (splashFrames == null || splashFrames.Length < 2)
         { Debug.LogError("Assign the ordered Splash frames to PourGuyAttack.", this); return; }
         Vector2 direction = (committedTarget - movement.BodyCenter).normalized;
+        if (throwTarget && throwTarget.gameObject.activeInHierarchy)
+        {
+            var health = throwTarget.GetComponent<PlayerHealthFunctionality>();
+            var collider = throwTarget.GetComponent<Collider2D>();
+            Vector2 point = collider ? (Vector2)collider.bounds.center : (Vector2)throwTarget.position;
+            if ((!health || health.CurrentHealth > 0) && AttackAimAssist.HasLineOfSight(movement.BodyCenter, point,
+                transform, throwTarget, ~0, aimSightHits))
+            {
+                float distance = Vector2.Distance(committedTarget, movement.BodyCenter);
+                direction = AttackAimAssist.LimitCorrection(direction, point - movement.BodyCenter, releaseAimCorrectionDegrees);
+                committedTarget = movement.BodyCenter + direction * distance;
+            }
+        }
         var projectile = new GameObject("PourGuyProjectile").AddComponent<PourGuyProjectile>();
         projectile.transform.position = movement.BodyCenter + launchOffset + direction * launchForwardOffset;
         var renderer = animator ? animator.Renderer : GetComponentInChildren<SpriteRenderer>();

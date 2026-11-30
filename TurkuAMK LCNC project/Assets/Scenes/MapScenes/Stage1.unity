@@ -225,7 +225,7 @@ PrefabInstance:
       objectReference: {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: playerSpawnOffsetFromNorthWestAreaTiles.x
-      value: 0
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 6150925509833667813, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_Name

@@ -9,7 +9,7 @@ public sealed class NailGunnerAnimator : MonoBehaviour
 {
     [Header("Visual body (independent of the physical body)")]
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField, Min(.01f)] private float visualScale = 2.1f;
+    [SerializeField, Min(.01f)] private float visualScale = 2.28f;
     [SerializeField] private Vector2 visualOffset = new Vector2(0, -.75f);
     [SerializeField] private Camera directionCamera;
     [SerializeField, Range(0, 20)] private float directionHysteresis = 7;

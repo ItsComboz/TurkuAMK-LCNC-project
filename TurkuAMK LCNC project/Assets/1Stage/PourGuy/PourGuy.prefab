@@ -181,6 +181,7 @@ MonoBehaviour:
   attackCooldown: 3
   interruptRecovery: 0.4
   projectileDamage: 10
+  releaseAimCorrectionDegrees: 1
   splashFrames:
   - {fileID: 21300000, guid: 3b7685a156ee564a85f3eca6fafd2155, type: 3}
   - {fileID: 21300000, guid: 1c9f7bcac99e5f1597dcae48c600c56d, type: 3}

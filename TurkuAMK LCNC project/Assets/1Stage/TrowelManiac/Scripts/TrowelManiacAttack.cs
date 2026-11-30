@@ -16,6 +16,7 @@ public sealed class TrowelManiacAttack : MonoBehaviour
     [SerializeField, Min(.01f)] private float windupDuration = .24f;
     [SerializeField, Min(.01f)] private float hitboxLifetime = .16f;
     [SerializeField, Min(.01f)] private float recoveryDuration = .24f;
+    [SerializeField, Range(0, 4)] private float releaseAimCorrectionDegrees = 1.5f;
     [Header("Independent, invisible hitbox")]
     [SerializeField] private GameObject attackHitboxPrefab;
     [SerializeField, Min(0)] private float hitboxDistance = .85f;
@@ -80,6 +81,8 @@ public sealed class TrowelManiacAttack : MonoBehaviour
     {
         if (spriteAnimator) spriteAnimator.BeginAttack(movement.Facing, windupDuration, hitboxLifetime, recoveryDuration);
         yield return new WaitForSeconds(windupDuration);
+        if (combatTarget && HasLineOfSight(combatTarget))
+            direction = AttackAimAssist.LimitCorrection(direction, movement.TargetCenter - movement.BodyCenter, releaseAimCorrectionDegrees);
         // Lock the swing direction, even when the player crosses behind us.
         float rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         activeHitbox = Instantiate(attackHitboxPrefab,

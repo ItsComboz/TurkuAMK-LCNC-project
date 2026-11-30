@@ -1,9 +1,15 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
+    [Header("Turn, wind-up, contact and recovery")]
+    [SerializeField, Range(0, .08f)] private float arrowChordWindow = .035f;
+    [SerializeField, Min(.005f)] private float turnSecondsPerSector = .025f;
+    [SerializeField, Min(.01f)] private float windupDuration = .28f;
+    [SerializeField, Min(.01f)] private float recoveryDuration = .16f;
     [SerializeField] private GameObject hitboxPrefab;
     [SerializeField, Min(0f)] private float hitboxDistance = 1f;
     [SerializeField, Min(0.01f)] private float hitboxLifetime = 0.2f;
@@ -11,6 +17,14 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Min(0)] private int attackDamage = 10;
     [SerializeField, Range(0f, 180f), Tooltip("Angle between projectile paths. The pattern is centered on the attack direction and capped at 180 degrees.")]
     private float projectileSeparationDegrees = 15f;
+    [Header("Subtle aim assistance (committed before the swing)")]
+    [SerializeField, Min(0)] private float aimAssistRange = 4;
+    [SerializeField, Range(0, 10)] private float aimAssistConeDegrees = 6;
+    [SerializeField, Range(0, 1)] private float aimAssistStrength = .55f;
+    [SerializeField] private LayerMask aimAssistLayers = ~0;
+    [SerializeField] private LayerMask obstructionLayers = ~0;
+    [SerializeField] private bool requireLineOfSight = true;
+    [SerializeField, Min(0)] private float projectileHammerClearance = .02f;
     [Header("Melee impact sound")]
     [SerializeField] private AudioClip hitSound;
     [SerializeField, Range(0f, 1f)] private float hitSoundVolume = .5f;
@@ -21,7 +35,12 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Min(0f)] private float minimumHitSoundInterval = .08f;
 
     private float nextAttackTime;
-    private float attackPoseUntil;
+    private bool attacking, pendingInput;
+    private Vector2 pendingDirection;
+    private float pendingSince;
+    private Coroutine attackRoutine;
+    private GameObject activeHitbox;
+    private PlayerAnimator spriteAnimator;
     private ItemSystem itemSystem;
     private Collider2D playerCollider;
     private AudioSource hitAudioSource;
@@ -29,14 +48,18 @@ public class PlayerAttack : MonoBehaviour
     private readonly System.Random audioRandom = new System.Random();
     public Vector2 AttackDirection { get; private set; } = Vector2.down;
     public int AttackDamage => attackDamage;
-    public bool IsAttacking => Time.time < attackPoseUntil;
+    public bool IsAttacking => attacking;
     private readonly List<Collider2D> overlappingColliders = new List<Collider2D>();
     private readonly HashSet<Component> damagedEnemies = new HashSet<Component>();
+    private readonly List<Collider2D> aimCandidates = new List<Collider2D>();
+    private readonly HashSet<Component> aimTargets = new HashSet<Component>();
+    private readonly List<RaycastHit2D> sightHits = new List<RaycastHit2D>();
 
     private void Awake()
     {
         itemSystem = GetComponent<ItemSystem>();
         playerCollider = GetComponent<Collider2D>();
+        spriteAnimator = GetComponent<PlayerAnimator>();
         if (hitSound) CreateHitAudioSource();
     }
 
@@ -69,6 +92,7 @@ public class PlayerAttack : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelAttack();
         if (hitAudioSource) hitAudioSource.Stop();
     }
 
@@ -87,75 +111,114 @@ public class PlayerAttack : MonoBehaviour
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null)
+        if (keyboard == null || Time.timeScale <= 0 || attacking || Time.time < nextAttackTime)
         {
+            pendingInput = false;
             return;
         }
-
-        if (keyboard.upArrowKey.isPressed)
-        {
-            Attack(Vector2.up);
-        }
-        else if (keyboard.downArrowKey.isPressed)
-        {
-            Attack(Vector2.down);
-        }
-        else if (keyboard.leftArrowKey.isPressed)
-        {
-            Attack(Vector2.left);
-        }
-        else if (keyboard.rightArrowKey.isPressed)
-        {
-            Attack(Vector2.right);
-        }
+        var direction = new Vector2((keyboard.rightArrowKey.isPressed ? 1 : 0) - (keyboard.leftArrowKey.isPressed ? 1 : 0),
+            (keyboard.upArrowKey.isPressed ? 1 : 0) - (keyboard.downArrowKey.isPressed ? 1 : 0));
+        if (direction.sqrMagnitude < .0001f) { pendingInput = false; return; }
+        pendingDirection = direction.normalized;
+        if (!pendingInput) { pendingInput = true; pendingSince = Time.time; }
+        if (Time.time - pendingSince >= arrowChordWindow) { pendingInput = false; TryAttack(pendingDirection); }
     }
 
-    private void Attack(Vector2 direction)
+    public bool TryAttack(Vector2 direction)
     {
-        if (Time.time < nextAttackTime)
-        {
-            return;
-        }
-
+        if (!isActiveAndEnabled || Time.timeScale <= 0 || attacking || Time.time < nextAttackTime
+            || direction.sqrMagnitude < .0001f || (spriteAnimator && spriteAnimator.IsDying)) return false;
         if (hitboxPrefab == null)
         {
             Debug.LogError("Assign a hitbox prefab to PlayerAttack.", this);
-            return;
+            return false;
         }
-
         nextAttackTime = Time.time + attackCooldown;
-        AttackDirection = direction;
-        attackPoseUntil = Time.time + hitboxLifetime;
-        if (itemSystem != null && itemSystem.HasProjectileWeapon)
+        AttackDirection = Assist(direction.normalized);
+        attacking = true;
+        pendingInput = false;
+        var body = GetComponent<Rigidbody2D>(); if (body) body.linearVelocity = Vector2.zero;
+        attackRoutine = StartCoroutine(PerformAttack());
+        return true;
+    }
+
+    private void Attack(Vector2 direction) => TryAttack(direction);
+
+    private Vector2 BodyCenter => playerCollider ? (Vector2)playerCollider.bounds.center : (Vector2)transform.position;
+
+    private Vector2 Assist(Vector2 direction)
+    {
+        if (aimAssistRange <= 0 || aimAssistConeDegrees <= 0 || aimAssistStrength <= 0) return direction;
+        var filter = new ContactFilter2D { useTriggers = true }; filter.SetLayerMask(aimAssistLayers);
+        aimCandidates.Clear(); aimTargets.Clear();
+        Physics2D.OverlapCircle(BodyCenter, aimAssistRange, filter, aimCandidates);
+        float score = float.PositiveInfinity; Vector2 best = direction;
+        foreach (var other in aimCandidates)
         {
-            FireProjectiles(direction);
+            if (!other || other.transform.IsChildOf(transform) || !ItemDamageableUtility.TryGet(other, out var enemy, out var component)
+                || !enemy.IsAlive || !aimTargets.Add(component)) continue;
+            var collider = component.GetComponent<Collider2D>();
+            Vector2 point = collider ? (Vector2)collider.bounds.center : (Vector2)component.transform.position;
+            Vector2 desired = point - BodyCenter;
+            float angle = Vector2.Angle(direction, desired);
+            if (angle > aimAssistConeDegrees || desired.sqrMagnitude > aimAssistRange * aimAssistRange
+                || !Clear(BodyCenter, point, component.transform)) continue;
+            float candidateScore = angle + desired.magnitude / Mathf.Max(.01f, aimAssistRange);
+            if (candidateScore >= score) continue;
+            score = candidateScore;
+            best = AttackAimAssist.LimitCorrection(direction, desired, aimAssistConeDegrees * aimAssistStrength);
         }
+        return best;
+    }
 
-        Vector3 attackOrigin = playerCollider != null
-            ? playerCollider.bounds.center
-            : transform.position;
-        Vector3 spawnPosition = attackOrigin + (Vector3)(direction * hitboxDistance);
-        float rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        GameObject hitbox = Instantiate(
-            hitboxPrefab,
-            spawnPosition,
-            Quaternion.Euler(0f, 0f, rotation));
+    private bool Clear(Vector2 origin, Vector2 point, Transform target = null) => !requireLineOfSight ||
+        AttackAimAssist.HasLineOfSight(origin, point, transform, target, obstructionLayers, sightHits);
 
-        Collider2D hitboxCollider = hitbox.GetComponent<Collider2D>();
+    private IEnumerator PerformAttack()
+    {
+        float turn = spriteAnimator ? spriteAnimator.BeginAttackTurn(AttackDirection, turnSecondsPerSector) : 0;
+        if (turn > 0) yield return new WaitForSeconds(turn);
+        if (spriteAnimator) spriteAnimator.BeginSwing(windupDuration, hitboxLifetime, recoveryDuration);
+        yield return new WaitForSeconds(windupDuration);
+        Vector2 hammer = spriteAnimator ? spriteAnimator.ShowImpactAndGetHammerPoint() : BodyCenter + AttackDirection * hitboxDistance;
+        if (itemSystem && itemSystem.HasProjectileWeapon && Clear(BodyCenter, hammer)) FireProjectiles(AttackDirection, hammer);
+        // Until that direction has swing art, attack forward rather than at
+        // the sideways position of the tool in a static held-tool pose.
+        Vector2 hitPoint = spriteAnimator && spriteAnimator.HasAttackAnimation ? hammer : BodyCenter + AttackDirection * hitboxDistance;
+        var rotation = Quaternion.Euler(0, 0, Mathf.Atan2(AttackDirection.y, AttackDirection.x) * Mathf.Rad2Deg);
+        activeHitbox = Instantiate(hitboxPrefab, hitPoint, rotation);
+        Collider2D hitboxCollider = activeHitbox.GetComponent<Collider2D>();
         if (hitboxCollider == null)
         {
             Debug.LogError("The hitbox prefab must have a Collider2D.", hitboxPrefab);
-            Destroy(hitbox);
-            return;
+            FinishAttack(); yield break;
         }
-
+        // The collider's local offset must not move its centre past the drawn hammer.
+        activeHitbox.transform.position = (Vector3)hitPoint - activeHitbox.transform.TransformVector(hitboxCollider.offset);
         var contactFilter = new ContactFilter2D();
         contactFilter.useTriggers = true;
         contactFilter.SetLayerMask(Physics2D.AllLayers);
-        overlappingColliders.Clear();
         damagedEnemies.Clear();
-        Physics2D.OverlapCollider(hitboxCollider, contactFilter, overlappingColliders);
+        bool sounded = false;
+        float end = Time.time + hitboxLifetime;
+        do
+        {
+            if (Time.timeScale > 0)
+            {
+                Physics2D.SyncTransforms();
+                overlappingColliders.Clear();
+                Physics2D.OverlapCollider(hitboxCollider, contactFilter, overlappingColliders);
+                if (DamageOverlaps(BodyCenter) && !sounded) { PlayHitSound(); sounded = true; }
+            }
+            yield return null;
+        } while (Time.time < end);
+        activeHitbox.SetActive(false); Destroy(activeHitbox); activeHitbox = null;
+        yield return new WaitForSeconds(recoveryDuration);
+        FinishAttack();
+    }
 
+    private bool DamageOverlaps(Vector2 attackOrigin)
+    {
         bool successfulHit = false;
         foreach (Collider2D overlappingCollider in overlappingColliders)
         {
@@ -164,8 +227,10 @@ public class PlayerAttack : MonoBehaviour
                     out IItemDamageable damageable,
                     out Component damageableComponent)
                 && damageable.IsAlive
-                && damagedEnemies.Add(damageableComponent))
+                && !damagedEnemies.Contains(damageableComponent)
+                && Clear(attackOrigin, overlappingCollider.bounds.center, damageableComponent.transform))
             {
+                damagedEnemies.Add(damageableComponent);
                 int damageDealt = damageable.TakeItemDamage(attackDamage, attackOrigin);
                 if (damageDealt > 0) successfulHit = true;
                 if (itemSystem != null)
@@ -181,11 +246,23 @@ public class PlayerAttack : MonoBehaviour
             }
         }
 
-        if (successfulHit) PlayHitSound();
-        Destroy(hitbox, hitboxLifetime);
+        return successfulHit;
     }
 
-    private void FireProjectiles(Vector2 direction)
+    public void CancelAttack()
+    {
+        if (attackRoutine != null) StopCoroutine(attackRoutine);
+        FinishAttack();
+    }
+
+    private void FinishAttack()
+    {
+        if (activeHitbox) { activeHitbox.SetActive(false); Destroy(activeHitbox); }
+        activeHitbox = null; attackRoutine = null; attacking = pendingInput = false;
+        if (spriteAnimator) spriteAnimator.EndAttack();
+    }
+
+    private void FireProjectiles(Vector2 direction, Vector2 hammer)
     {
         int projectileCount = itemSystem.ProjectileCount;
         if (projectileCount <= 0)
@@ -209,7 +286,7 @@ public class PlayerAttack : MonoBehaviour
             Vector2 projectileDirection = new Vector2(
                 direction.x * Mathf.Cos(radians) - direction.y * Mathf.Sin(radians),
                 direction.x * Mathf.Sin(radians) + direction.y * Mathf.Cos(radians));
-            itemSystem.TryFireProjectile(projectileDirection, i);
+            itemSystem.TryFireProjectile(projectileDirection, i, hammer + direction * projectileHammerClearance);
         }
     }
 }

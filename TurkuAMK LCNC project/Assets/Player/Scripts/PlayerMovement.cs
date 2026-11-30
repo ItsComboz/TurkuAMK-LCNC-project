@@ -15,11 +15,12 @@ public class PlayerMovement : MonoBehaviour
     private int maximumSlideIterations = 3;
 
     public Vector2 MoveInput { get; private set; }
-    public Vector2 DesiredVelocity => MoveInput * moveSpeed * slowdown.SpeedMultiplier;
+    public Vector2 DesiredVelocity => attack && attack.IsAttacking ? Vector2.zero : MoveInput * moveSpeed * slowdown.SpeedMultiplier;
     public bool IsMoving { get; private set; }
 
     private Rigidbody2D body;
     private MovementSlowdown slowdown;
+    private PlayerAttack attack;
     private readonly RaycastHit2D[] movementHits = new RaycastHit2D[32];
     private ContactFilter2D movementFilter;
 
@@ -36,6 +37,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         body = GetComponent<Rigidbody2D>();
+        attack = GetComponent<PlayerAttack>();
         slowdown = GetComponent<MovementSlowdown>();
         if (!slowdown) slowdown = gameObject.AddComponent<MovementSlowdown>();
         movementFilter = new ContactFilter2D
@@ -88,6 +90,11 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         IsMoving = false;
+        if (attack && attack.IsAttacking)
+        {
+            body.linearVelocity = Vector2.zero;
+            return;
+        }
         Vector2 movementStep = DesiredVelocity * Time.fixedDeltaTime;
         if (movementStep.sqrMagnitude < .00000001f)
         {
