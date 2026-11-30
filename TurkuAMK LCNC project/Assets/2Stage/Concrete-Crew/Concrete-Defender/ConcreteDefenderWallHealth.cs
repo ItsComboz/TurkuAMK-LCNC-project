@@ -14,7 +14,7 @@ public sealed class ConcreteDefenderWallHealth : MonoBehaviour, IItemDamageable
         CurrentHealth = maxHealth;
     }
 
-    public int TakeItemDamage(int damage, Vector2 hitOrigin)
+    public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true)
     {
         if (damage <= 0 || !IsAlive)
         {
