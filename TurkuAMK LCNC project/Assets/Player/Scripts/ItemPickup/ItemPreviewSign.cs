@@ -74,7 +74,7 @@ public sealed class ItemPreviewSign : MonoBehaviour
                 Texture2D.whiteTexture,
                 new Rect(0f, 0f, 1f, 1f),
                 new Vector2(0.5f, 0.5f),
-                1f);
+                1f, 0, SpriteMeshType.FullRect);
         }
 
         background.sprite = defaultSprite;

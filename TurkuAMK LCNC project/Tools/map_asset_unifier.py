@@ -1,8 +1,8 @@
 """Unify Stage1 props at the visible world grid, retaining approved reference art.
 
 Run with the same Pillow/NumPy/SciPy environment as player_unifier.py.
-Original PNGs, sprite sheets, prefabs, colliders and approved fences/ground/
-wheelbarrows remain unchanged. MapArtStyleProfile applies the generated variants.
+Original PNG sheets and approved reference art remain unchanged. The runtime
+profile applies the baked visual layers, registered gate and ground footprints.
 """
 from __future__ import annotations
 import hashlib
@@ -223,6 +223,66 @@ TextureImporter:
     return guid
 
 
+def sprite_reference(source):
+    return f"{{fileID: {source['id']}, guid: {source['guid']}, type: 3}}"
+
+
+def bake_layers(data, source, tag, pivot, density, padding, rule):
+    """Partition an image without losing or duplicating a single painted texel."""
+    h,w=data.shape[:2];bh,bw=h-2*padding,w-2*padding
+    layers=[];yaml=[]
+    def save(name,rgba,point,ground_only=False,offset=(0,0)):
+        path=OUTPUT/(tag+'__'+slug(name)+'.png');Image.fromarray(rgba).save(path)
+        guid=meta(path,pivot,density)
+        layers.append(dict(name=name,path=path.relative_to(ROOT).as_posix(),groundPoint=point,groundOnly=ground_only))
+        yaml.extend([f"    - name: {name}",f"      sprite: {{fileID: 21300000, guid: {guid}, type: 3}}",f"      groundPoint: {{x: {point[0]}, y: {point[1]}}}",f"      groundOnly: {int(ground_only)}",f"      offset: {{x: {offset[0]}, y: {offset[1]}}}"])
+    parts=rule.get('parts',[])
+    if parts:
+        labels=np.zeros((h,w),np.uint8)
+        for i,part in enumerate(parts[1:],1):
+            mask=Image.new('L',(w,h));ImageDraw.Draw(mask).polygon([(round(x*bw+padding),round(y*bh+padding)) for x,y in part['polygon']],fill=255)
+            labels[np.asarray(mask)>0]=i
+        rebuilt=np.zeros_like(data)
+        for i,part in enumerate(parts):
+            rgba=data.copy();rgba[labels!=i]=0;rebuilt[labels==i]=rgba[labels==i]
+            save(part['name'],rgba,part['groundPoint'])
+        assert np.array_equal(rebuilt,data),'Occlusion partition changed the artwork'
+    if 'shadow' in rule:
+        shadow=rule['shadow'];rgba=np.zeros_like(data);rgba[:,:,:3]=(22,19,16)
+        rgba[:,:,3]=np.rint(gaussian_filter(data[:,:,3].astype(float),shadow['radius'])*shadow['opacity']).astype(np.uint8)
+        rgba[rgba[:,:,3]==0]=0;save('Soft rear ground shadow',rgba,[.5,.95],True,shadow['offset'])
+    if 'doorway' in rule:
+        doorway=rule['doorway'];mask=Image.new('L',(w,h));ImageDraw.Draw(mask).polygon([(round(x*bw+padding),round(y*bh+padding)) for x,y in doorway['polygon']],fill=255)
+        yy=(np.arange(h)-padding)/bh
+        fade=np.clip((doorway['fadeEnd']-yy)/(doorway['fadeEnd']-doorway['fadeStart']),0,1)
+        fade=fade*fade*(3-2*fade)
+        alpha=gaussian_filter(np.asarray(mask).astype(float)*fade[:,None],.65)*.98
+        rgba=np.zeros_like(data);rgba[:,:,:3]=(8,7,6);rgba[:,:,3]=np.rint(alpha).astype(np.uint8);rgba[rgba[:,:,3]==0]=0
+        save('Dark doorway with soft threshold',rgba,[.85,.95],True)
+    return layers,yaml
+
+
+def bake_gate(config,sources,crops):
+    gate=config['gate'];source=next(s for s in sources.values() if s['name']==gate['source'])
+    original=crops[source['key']];cut=Image.open(ROOT/gate['cutImage']).convert('RGBA')
+    a=np.asarray(original)
+    registration=gate['registration']
+    # Register the horizontal arm of the corner, keeping its vertical return intact.
+    sx=(registration['meshRight']-registration['meshLeft'])*original.width/((registration['cutMeshRight']-registration['cutMeshLeft'])*cut.width)
+    ox=registration['meshLeft']*original.width-registration['cutMeshLeft']*cut.width*sx
+    sy=(registration['bottomRail']-registration['topRail'])*original.height/(registration['cutBottomRail']-registration['cutTopRail'])
+    oy=registration['topRail']*original.height-registration['cutTopRail']*sy
+    registered=cut.transform(original.size,Image.Transform.AFFINE,(1/sx,0,-ox/sx,0,1/sy,-oy/sy),Image.Resampling.BICUBIC)
+    # Preserve the approved posts and top rail exactly. Replace only the torn mesh.
+    region=Image.new('L',original.size);ImageDraw.Draw(region).rectangle((round(original.width*.027),round(original.height*.108),round(original.width*.90),round(original.height*.34)),fill=255)
+    result=Image.composite(registered,original,region)
+    assert np.array_equal(np.asarray(result)[np.asarray(region)==0],a[np.asarray(region)==0]),'Fence frame or vertical return changed'
+    path=OUTPUT/'CutOpenRegistered.png';result.save(path)
+    pivot=[source['pivot']['x']/source['rect']['width'],source['pivot']['y']/source['rect']['height']]
+    guid=meta(path,pivot,source['ppu'])
+    return source,guid
+
+
 def main():
     config = json.loads(CONFIG.read_text()); sources = {s["key"]: s for s in config["sources"]}
     before = {p: sha(p) for p in MAP.rglob("*") if p.is_file() and "UnifiedSprites" not in p.parts and p.suffix.lower() == ".png"}
@@ -252,13 +312,31 @@ def main():
         pivot = [(source["pivot"]["x"] / rect["width"] * width + padding)/(width+2*padding),
                  (source["pivot"]["y"] / rect["height"] * height + padding)/(height+2*padding)]
         guid = meta(path, pivot, density)
-        yaml_variants += [f"  - source: {{fileID: {source['id']}, guid: {source['guid']}, type: 3}}",f"    unified: {{fileID: 21300000, guid: {guid}, type: 3}}",f"    worldScale: {{x: {sx}, y: {sy}}}",f"    padding: {padding}"]
-        records.append(dict(path=path.relative_to(ROOT).as_posix(),source=source["path"],sourceId=source["id"],worldScale=[sx,sy],bodyPixels=[width,height],padding=padding,sandPixels=grains,masteredTexels=mastered,softSandTexels=int(((data[:,:,3]>0)&(data[:,:,3]<255)).sum()),repairedPinholes=repaired,pivot=pivot,guid=guid,sha256=sha(path)))
+        rule=config.get('spatialRules',{}).get(source['name'],{})
+        ground_point=rule.get('groundPoint',[.5,float(np.where(body[:,:,3]>0)[0].max()/height)])
+        layers,layer_yaml=bake_layers(data,source,tag,pivot,density,padding,rule)
+        yaml_variants += [f"  - source: {sprite_reference(source)}",f"    unified: {{fileID: 21300000, guid: {guid}, type: 3}}",f"    worldScale: {{x: {sx}, y: {sy}}}",f"    padding: {padding}",f"    groundPoint: {{x: {ground_point[0]}, y: {ground_point[1]}}}","    layers:" if layers else "    layers: []"]+layer_yaml
+        records.append(dict(path=path.relative_to(ROOT).as_posix(),source=source["path"],sourceId=source["id"],worldScale=[sx,sy],bodyPixels=[width,height],padding=padding,sandPixels=grains,masteredTexels=mastered,softSandTexels=int(((data[:,:,3]>0)&(data[:,:,3]<255)).sum()),repairedPinholes=repaired,pivot=pivot,guid=guid,sha256=sha(path),layers=layers))
         if not any(n==source["name"] for n,_,_ in comparisons):comparisons.append((source["name"],crops[source["key"]],Image.fromarray(data)))
     folder_meta = Path(str(OUTPUT)+".meta")
     if not folder_meta.exists():folder_meta.write_text(f"fileFormatVersion: 2\nguid: {identity('folder')}\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {{}}\n")
     profile = MAP / "MapArtStyle.asset"; script_guid = re.search(r"^guid: (\w+)$",(MAP/'Scripts/MapArtStyleProfile.cs.meta').read_text(),re.M)[1]
     profile.write_text("%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: "+script_guid+", type: 3}\n  m_Name: MapArtStyle\n  m_EditorClassIdentifier: Assembly-CSharp::MapArtStyleProfile\n  pixelsPerWorldUnit: "+str(density)+"\n  variants:\n"+"\n".join(yaml_variants)+"\n")
+    gate_source,gate_guid=bake_gate(config,sources,crops)
+    east=next(s for s in sources.values() if s['name']==config['gate']['eastFenceSource'])
+    with profile.open('a') as f:
+        f.write('  spatialRules:\n')
+        for source in sources.values():
+            rule=config.get('spatialRules',{}).get(source['name'])
+            if not rule:continue
+            f.write(f"  - source: {sprite_reference(source)}\n    rotationDegrees: {rule.get('rotationDegrees',0)}\n    alignEastFence: {int(rule.get('alignEastFence',False))}\n    movableEntryObstacle: {int(rule.get('movableEntryObstacle',False))}\n    depthSortUnchanged: {int(rule.get('depthSortUnchanged',False))}\n    groundPoint: {{x: {rule.get('groundPoint',[.5,.9])[0]}, y: {rule.get('groundPoint',[.5,.9])[1]}}}\n    footprints:"+(' []\n' if not rule.get('footprints') else '\n'))
+            for polygon in rule.get('footprints',[]):
+                f.write('    - points:\n')
+                for x,y in polygon:f.write(f'      - {{x: {x}, y: {y}}}\n')
+        gate=config['gate']
+        f.write(f"  gateSource: {sprite_reference(gate_source)}\n  gateSprite: {{fileID: 21300000, guid: {gate_guid}, type: 3}}\n  gateBlockerPrefab: {{fileID: {gate['blockerPrefabFileId']}, guid: {gate['blockerPrefabGuid']}, type: 3}}\n  gateBlockerWidth: {gate['blockerWidth']}\n  gateBlockerFrontOffset: {gate['blockerFrontOffset']}\n  eastFenceSprite: {sprite_reference(east)}\n  buildingFenceClearance: {gate['buildingFenceClearance']}\n")
+    with profile.open('a') as f:f.write('  usePlayerGroundCollider: 1\n  playerFootprintSize: {x: 0.9, y: 0.45}\n  playerFootprintOffset: {x: 0, y: 0.12}\n')
+    with profile.open('a') as f:f.write('  groundEffectSortingOrder: 2\n  gateGroundPoint: {x: 0.44, y: 0.335}\n  blockerGroundPoint: {x: 0.5, y: 0.94}\n  buildingFenceAnchor: {x: 0.987, y: 0.94}\n  entryClearanceMin: {x: 0.76, y: 0.96}\n  entryClearanceMax: {x: 0.92, y: 1.12}\n  entryObstacleParkingPoint: {x: 0.57, y: 1.08}\n  entryObstacleSpacing: 0.14\n')
     profile_meta=Path(str(profile)+".meta")
     if not profile_meta.exists():profile_meta.write_text("fileFormatVersion: 2\nguid: "+uuid.uuid5(uuid.NAMESPACE_URL,'lcnc/map-art-style-profile/asset').hex+"\nNativeFormatImporter:\n  externalObjects: {}\n  mainObjectFileID: 11400000\n")
     sheet=Image.new("RGB",(1200,((len(comparisons)+2)//3)*260),(54,57,60));draw=ImageDraw.Draw(sheet)
@@ -274,10 +352,12 @@ def main():
         sheet.paste(source_display,(x+round(padding*scale),y+32+round(padding*scale)),source_display)
         sheet.paste(target_display,(x+200,y+32),target_display)
     sheet.save(REVIEW/'props-comparison.png')
-    report=dict(density=density,preserve=config['preserve'],mastering=config.get('mastering',{}),palette=palette.tolist(),variants=records,originalPngsUnchanged=True)
+    report=dict(density=density,preserve=config['preserve'],mastering=config.get('mastering',{}),palette=palette.tolist(),variants=records,originalPngsUnchanged=True,
+                gate=dict(path=(OUTPUT/'CutOpenRegistered.png').relative_to(ROOT).as_posix(),sourceSprite=gate_source['name'],frameAndVerticalReturnUnchanged=True),
+                spatialSources=list(config.get('spatialRules',{})))
     (REVIEW/'manifest.json').write_text(json.dumps(report,indent=2)+'\n')
     assert all(sha(p)==digest for p,digest in before.items()),'Source artwork changed'
-    print(f"PASS: {len(records)} grounded prop variants at {density:.3f} world texels; reference fences, tiles, wheelbarrows and backgrounds unchanged.")
+    print(f"PASS: {len(records)} prop variants at {density:.3f} world texels; visual partitions and cut gate baked, original reference images intact.")
 
 
 if __name__ == '__main__': main()

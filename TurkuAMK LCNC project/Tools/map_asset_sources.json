@@ -339,9 +339,9 @@
     },
     {
       "key": "364f727048a5b274db2d0d1e8117dff4:-8859151807868752092",
-      "path": "Assets/1Stage/MapGeneration/Fence Tiles/Fense Sprites/Oikea yl\u00e4 kulma aita.png",
+      "path": "Assets/1Stage/MapGeneration/Fence Tiles/Fense Sprites/Oikea ylä kulma aita.png",
       "guid": "364f727048a5b274db2d0d1e8117dff4",
-      "name": "Oikea yl\u00e4 kulma aita_0",
+      "name": "Oikea ylä kulma aita_0",
       "id": -8859151807868752092,
       "rect": {
         "serializedVersion": "2",
@@ -780,9 +780,9 @@
     },
     {
       "key": "8c2f32e2d63e88b4c9e6c0a6a7be4645:5659346504992246117",
-      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Avoin punainen ty\u00f6kalupakki.png",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Avoin punainen työkalupakki.png",
       "guid": "8c2f32e2d63e88b4c9e6c0a6a7be4645",
-      "name": "Avoin punainen ty\u00f6kalupakki_0",
+      "name": "Avoin punainen työkalupakki_0",
       "id": 5659346504992246117,
       "rect": {
         "serializedVersion": "2",
@@ -1493,6 +1493,20 @@
         1.0,
         1.0
       ]
+    },
+    {
+      "source": "739d6c12cfea35d47a4aa7d4e4b2bd6b:-8207355616786175961",
+      "scale": [
+        2.566372,
+        2.566372
+      ]
+    },
+    {
+      "source": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "scale": [
+        2.416667,
+        2.416667
+      ]
     }
   ],
   "preserve": [
@@ -1515,5 +1529,968 @@
     "softenStrength": 0.3,
     "edgeStop": 24,
     "sandFringeOpacity": 0.72
+  },
+  "spatialRules": {
+    "Excavator_0": {
+      "groundPoint": [
+        0.37,
+        0.885
+      ],
+      "footprints": [
+        [
+          [
+            0.205,
+            0.735
+          ],
+          [
+            0.535,
+            0.735
+          ],
+          [
+            0.56,
+            0.79
+          ],
+          [
+            0.55,
+            0.873
+          ],
+          [
+            0.522,
+            0.898
+          ],
+          [
+            0.22,
+            0.898
+          ],
+          [
+            0.193,
+            0.865
+          ],
+          [
+            0.193,
+            0.78
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Body and tracks",
+          "groundPoint": [
+            0.37,
+            0.885
+          ]
+        },
+        {
+          "name": "Raised boom and bucket",
+          "groundPoint": [
+            0.77,
+            0.915
+          ],
+          "polygon": [
+            [
+              0.425,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.555,
+              1
+            ],
+            [
+              0.555,
+              0.39
+            ],
+            [
+              0.425,
+              0.39
+            ]
+          ]
+        }
+      ]
+    },
+    "BuildingUnderConstruction_0": {
+      "groundPoint": [
+        0.45,
+        0.92
+      ],
+      "rotationDegrees": -2,
+      "alignEastFence": true,
+      "footprints": [
+        [
+          [
+            0.145,
+            0.59
+          ],
+          [
+            0.34,
+            0.66
+          ],
+          [
+            0.65,
+            0.755
+          ],
+          [
+            0.687,
+            0.91
+          ],
+          [
+            0.65,
+            0.945
+          ],
+          [
+            0.43,
+            0.93
+          ],
+          [
+            0.17,
+            0.8
+          ],
+          [
+            0.105,
+            0.69
+          ]
+        ],
+        [
+          [
+            0.673,
+            0.84
+          ],
+          [
+            0.747,
+            0.84
+          ],
+          [
+            0.747,
+            0.955
+          ],
+          [
+            0.673,
+            0.955
+          ]
+        ],
+        [
+          [
+            0.932,
+            0.84
+          ],
+          [
+            0.987,
+            0.84
+          ],
+          [
+            0.987,
+            0.953
+          ],
+          [
+            0.932,
+            0.953
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Collapsed slab and rear structure",
+          "groundPoint": [
+            0.43,
+            0.92
+          ]
+        },
+        {
+          "name": "Entry columns and overhead lintel",
+          "groundPoint": [
+            0.86,
+            0.955
+          ],
+          "polygon": [
+            [
+              0.668,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.668,
+              1
+            ]
+          ]
+        }
+      ],
+      "shadow": {
+        "opacity": 0.26,
+        "radius": 1.5,
+        "offset": [
+          -0.025,
+          -0.04
+        ]
+      },
+      "doorway": {
+        "polygon": [
+          [
+            0.742,
+            0.688
+          ],
+          [
+            0.933,
+            0.688
+          ],
+          [
+            0.933,
+            0.949
+          ],
+          [
+            0.742,
+            0.949
+          ]
+        ],
+        "fadeStart": 0.875,
+        "fadeEnd": 0.967
+      }
+    },
+    "ConstructionContainer_0": {
+      "groundPoint": [
+        0.51,
+        0.846
+      ],
+      "footprints": [
+        [
+          [
+            0.16,
+            0.745
+          ],
+          [
+            0.9,
+            0.745
+          ],
+          [
+            0.9,
+            0.823
+          ],
+          [
+            0.16,
+            0.823
+          ]
+        ],
+        [
+          [
+            0.62,
+            0.82
+          ],
+          [
+            0.755,
+            0.82
+          ],
+          [
+            0.755,
+            0.938
+          ],
+          [
+            0.62,
+            0.938
+          ]
+        ]
+      ]
+    },
+    "concrete_pipes_topdown_256x256_0": {
+      "groundPoint": [
+        0.5,
+        0.94
+      ],
+      "footprints": [
+        [
+          [
+            0.025,
+            0.69
+          ],
+          [
+            0.9,
+            0.69
+          ],
+          [
+            0.98,
+            0.8
+          ],
+          [
+            0.96,
+            0.965
+          ],
+          [
+            0.04,
+            0.965
+          ]
+        ]
+      ],
+      "movableEntryObstacle": true
+    },
+    "generator_128x128_0": {
+      "groundPoint": [
+        0.5,
+        0.91
+      ],
+      "footprints": [
+        [
+          [
+            0.1,
+            0.73
+          ],
+          [
+            0.9,
+            0.73
+          ],
+          [
+            0.94,
+            0.91
+          ],
+          [
+            0.08,
+            0.94
+          ]
+        ]
+      ]
+    },
+    "Dumpster_Rocks_258x258_0": {
+      "groundPoint": [
+        0.5,
+        0.94
+      ],
+      "footprints": [
+        [
+          [
+            0.055,
+            0.79
+          ],
+          [
+            0.855,
+            0.79
+          ],
+          [
+            0.96,
+            0.69
+          ],
+          [
+            0.96,
+            0.87
+          ],
+          [
+            0.84,
+            0.965
+          ],
+          [
+            0.055,
+            0.965
+          ]
+        ]
+      ],
+      "movableEntryObstacle": true
+    },
+    "Dumpster_Planks_258x258_0": {
+      "groundPoint": [
+        0.5,
+        0.94
+      ],
+      "footprints": [
+        [
+          [
+            0.05,
+            0.79
+          ],
+          [
+            0.855,
+            0.79
+          ],
+          [
+            0.96,
+            0.69
+          ],
+          [
+            0.96,
+            0.87
+          ],
+          [
+            0.84,
+            0.965
+          ],
+          [
+            0.05,
+            0.965
+          ]
+        ]
+      ],
+      "movableEntryObstacle": true
+    },
+    "Dumpster_Mixed_Trash_258x258_0": {
+      "groundPoint": [
+        0.5,
+        0.94
+      ],
+      "footprints": [
+        [
+          [
+            0.05,
+            0.79
+          ],
+          [
+            0.855,
+            0.79
+          ],
+          [
+            0.96,
+            0.69
+          ],
+          [
+            0.96,
+            0.87
+          ],
+          [
+            0.84,
+            0.965
+          ],
+          [
+            0.05,
+            0.965
+          ]
+        ]
+      ],
+      "movableEntryObstacle": true
+    },
+    "Horizontal Mold_0": {
+      "groundPoint": [
+        0.5,
+        0.92
+      ],
+      "footprints": [
+        [
+          [
+            0.02,
+            0.68
+          ],
+          [
+            0.98,
+            0.68
+          ],
+          [
+            0.98,
+            0.89
+          ],
+          [
+            0.02,
+            0.89
+          ]
+        ]
+      ]
+    },
+    "Vertical Mold_0": {
+      "groundPoint": [
+        0.5,
+        0.95
+      ],
+      "footprints": [
+        [
+          [
+            0.35,
+            0.04
+          ],
+          [
+            0.65,
+            0.04
+          ],
+          [
+            0.65,
+            0.97
+          ],
+          [
+            0.35,
+            0.97
+          ]
+        ]
+      ]
+    },
+    "Top Corner Mold_0": {
+      "groundPoint": [
+        0.75,
+        0.95
+      ],
+      "footprints": [
+        [
+          [
+            0.035,
+            0.33
+          ],
+          [
+            0.95,
+            0.33
+          ],
+          [
+            0.95,
+            0.965
+          ],
+          [
+            0.78,
+            0.965
+          ],
+          [
+            0.78,
+            0.49
+          ],
+          [
+            0.035,
+            0.49
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Rear horizontal form",
+          "groundPoint": [
+            0.4,
+            0.51
+          ]
+        },
+        {
+          "name": "Front vertical form",
+          "groundPoint": [
+            0.86,
+            0.97
+          ],
+          "polygon": [
+            [
+              0.7,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.7,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "Bottom Corner Mold_0": {
+      "groundPoint": [
+        0.5,
+        0.95
+      ],
+      "footprints": [
+        [
+          [
+            0.76,
+            0.04
+          ],
+          [
+            0.94,
+            0.04
+          ],
+          [
+            0.94,
+            0.95
+          ],
+          [
+            0.04,
+            0.95
+          ],
+          [
+            0.04,
+            0.79
+          ],
+          [
+            0.76,
+            0.79
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Rear vertical form",
+          "groundPoint": [
+            0.85,
+            0.64
+          ]
+        },
+        {
+          "name": "Front horizontal form",
+          "groundPoint": [
+            0.5,
+            0.96
+          ],
+          "polygon": [
+            [
+              0,
+              0.61
+            ],
+            [
+              1,
+              0.61
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "DirtPile_0": {
+      "groundPoint": [
+        0.5,
+        0.93
+      ]
+    },
+    "Aitapala 2_22": {
+      "groundPoint": [
+        0.5,
+        0.69
+      ],
+      "footprints": [
+        [
+          [
+            0.01,
+            0.625
+          ],
+          [
+            0.99,
+            0.625
+          ],
+          [
+            0.99,
+            0.695
+          ],
+          [
+            0.01,
+            0.695
+          ]
+        ]
+      ],
+      "depthSortUnchanged": true
+    },
+    "Horizontal_0": {
+      "groundPoint": [
+        0.5,
+        0.65
+      ],
+      "footprints": [
+        [
+          [
+            0.015,
+            0.47
+          ],
+          [
+            0.975,
+            0.47
+          ],
+          [
+            0.975,
+            0.65
+          ],
+          [
+            0.015,
+            0.65
+          ]
+        ]
+      ]
+    },
+    "Vertical_0": {
+      "groundPoint": [
+        0.55,
+        0.98
+      ],
+      "footprints": [
+        [
+          [
+            0.453,
+            0.12
+          ],
+          [
+            0.656,
+            0.12
+          ],
+          [
+            0.675,
+            0.98
+          ],
+          [
+            0.437,
+            0.98
+          ]
+        ]
+      ]
+    },
+    "Top Corners_0": {
+      "groundPoint": [
+        0.85,
+        0.93
+      ],
+      "footprints": [
+        [
+          [
+            0.08,
+            0.32
+          ],
+          [
+            0.97,
+            0.32
+          ],
+          [
+            0.97,
+            0.93
+          ],
+          [
+            0.71,
+            0.93
+          ],
+          [
+            0.71,
+            0.48
+          ],
+          [
+            0.08,
+            0.48
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Rear horizontal concrete",
+          "groundPoint": [
+            0.4,
+            0.48
+          ]
+        },
+        {
+          "name": "Front vertical concrete",
+          "groundPoint": [
+            0.85,
+            0.93
+          ],
+          "polygon": [
+            [
+              0.7,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.7,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "Bottom Corners_1": {
+      "groundPoint": [
+        0.5,
+        0.9
+      ],
+      "footprints": [
+        [
+          [
+            0.63,
+            0.18
+          ],
+          [
+            0.91,
+            0.18
+          ],
+          [
+            0.91,
+            0.9
+          ],
+          [
+            0.055,
+            0.9
+          ],
+          [
+            0.055,
+            0.75
+          ],
+          [
+            0.63,
+            0.75
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Rear vertical concrete",
+          "groundPoint": [
+            0.78,
+            0.64
+          ]
+        },
+        {
+          "name": "Front horizontal concrete",
+          "groundPoint": [
+            0.5,
+            0.9
+          ],
+          "polygon": [
+            [
+              0,
+              0.61
+            ],
+            [
+              1,
+              0.61
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "Sivu aita_0": {
+      "groundPoint": [
+        0.5,
+        0.97
+      ],
+      "depthSortUnchanged": true
+    },
+    "Vasen alakulma aita_0": {
+      "groundPoint": [
+        0.5,
+        0.97
+      ],
+      "depthSortUnchanged": true
+    },
+    "Wheelbarrow 1_6": {
+      "groundPoint": [
+        0.6,
+        0.8
+      ],
+      "depthSortUnchanged": true,
+      "footprints": [
+        [
+          [
+            0.32,
+            0.66
+          ],
+          [
+            0.64,
+            0.66
+          ],
+          [
+            0.79,
+            0.7
+          ],
+          [
+            0.79,
+            0.79
+          ],
+          [
+            0.62,
+            0.81
+          ],
+          [
+            0.32,
+            0.77
+          ]
+        ]
+      ]
+    },
+    "Wheelbarrow 2_0": {
+      "groundPoint": [
+        0.62,
+        0.84
+      ],
+      "depthSortUnchanged": true,
+      "footprints": [
+        [
+          [
+            0.35,
+            0.72
+          ],
+          [
+            0.71,
+            0.71
+          ],
+          [
+            0.86,
+            0.76
+          ],
+          [
+            0.86,
+            0.84
+          ],
+          [
+            0.69,
+            0.85
+          ],
+          [
+            0.35,
+            0.81
+          ]
+        ]
+      ]
+    },
+    "Avoin punainen työkalupakki_0": {
+      "groundPoint": [
+        0.5,
+        0.94
+      ]
+    },
+    "Oikea ylä kulma aita_0": {
+      "groundPoint": [
+        0.5,
+        0.97
+      ],
+      "depthSortUnchanged": true
+    }
+  },
+  "gate": {
+    "source": "Oikea ylä kulma aita_0",
+    "cutImage": "Assets/1Stage/MapGeneration/Fence Tiles/Fense Sprites/CutOpen.png",
+    "blockerPrefabGuid": "72ea520f915bc9e4c85846cf50eee865",
+    "blockerWidth": 5.8,
+    "blockerFrontOffset": 0.65,
+    "eastFenceSource": "Sivu aita_0",
+    "buildingFenceClearance": 0.12,
+    "blockerPrefabFileId": 8306877366155511990,
+    "blockerSource": "concrete_pipes_topdown_256x256_0",
+    "registration": {
+      "meshLeft": 0.03,
+      "meshRight": 0.9,
+      "topRail": 0.085,
+      "bottomRail": 0.315,
+      "cutMeshLeft": 0.105,
+      "cutMeshRight": 0.9,
+      "cutTopRail": 240,
+      "cutBottomRail": 770
+    }
   }
 }

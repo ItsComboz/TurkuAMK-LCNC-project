@@ -55,6 +55,15 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField] private Color grassBackgroundTint = Color.white;
     [SerializeField] private int grassBackgroundSortingOrder = -32759;
 
+    [Header("Sand / grass border")]
+    [SerializeField] private bool blendGroundEdges = true;
+    [SerializeField] private Material groundEdgeMaterial;
+    [SerializeField, Min(.01f), Tooltip("Width of sand fading outwards from the actual ground boundary, in map units.")]
+    private float groundEdgeBlendWidth = .65f;
+    [SerializeField, Range(0, .4f)] private float groundEdgeIrregularity = .12f;
+    [SerializeField, Min(.01f)] private float groundEdgeNoiseScale = .45f;
+    [SerializeField, Range(.5f, 2)] private float groundEdgeSoftness = 1;
+
     [Header("Reserved spawn area prefabs")]
     [Tooltip("Square reserved areas at the player and SouthEast corners, in tiles. Reduced on small maps.")]
     [SerializeField, Min(1)] private int reservedAreaSize = 3;
@@ -112,6 +121,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
     private int ReservedAreaSize => Mathf.Clamp(reservedAreaSize, 1, Mathf.Max(1, (mapSize - 2 * PlayableInsetTiles) / 2));
     private readonly HashSet<string> missingCategoryWarnings = new HashSet<string>();
     private Transform generatedObjectsRoot;
+    private Transform playerAreaRoot;
     private readonly List<Collider2D> spawnOverlaps = new List<Collider2D>();
 
     private void Start()
@@ -152,9 +162,11 @@ public sealed class MapGenerationLogic : MonoBehaviour
         PlaceReservedAreaPrefabs(specialTileCells);
         PlaceSpecialTiles(specialTileCells);
         PlaceRegularTiles(specialTileCells);
+        if (artStyle) artStyle.PrepareGeometry(generatedObjectsRoot,playerAreaRoot);
         PlacePlayersAtSpawn();
         PlaceBackgroundForest();
         PlaceBackgroundGrass();
+        PlaceGroundEdgeBlend();
         var itemGeneration = GetComponent<ItemGenerationLogic>();
         if (itemGeneration && itemGeneration.isActiveAndEnabled)
             itemGeneration.GenerateItems(this, specialTileCells, generatedObjectsRoot);
@@ -192,6 +204,15 @@ public sealed class MapGenerationLogic : MonoBehaviour
         root.SetParent(generatedObjectsRoot, false);
         root.gameObject.AddComponent<MapGrassBackground>().Configure(grassBackgroundSprite, backgroundMaterial,
             tileSpacing * Mathf.Max(.01f, grassBackgroundTileSizeTiles), grassBackgroundTint, grassBackgroundSortingOrder);
+    }
+
+    private void PlaceGroundEdgeBlend()
+    {
+        if (!blendGroundEdges || !groundEdgeMaterial || !generateGrassBackground) return;
+        var root = new GameObject("Generated Sand Edge").transform;
+        root.SetParent(generatedObjectsRoot, false);
+        root.gameObject.AddComponent<MapGroundEdgeBlend>().Configure(generatedObjectsRoot, groundEdgeMaterial,
+            groundEdgeBlendWidth, groundEdgeIrregularity, groundEdgeNoiseScale, groundEdgeSoftness);
     }
 
     private void PlaceSpecialTiles(bool[,] occupiedCells)
@@ -411,7 +432,8 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
         float offset = (size - 1) * .5f;
         Vector3 position = GetTilePosition(startX + offset, startY + offset);
-        Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+        var instance=Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+        if (northWest) playerAreaRoot=instance.transform;
         for (int x = startX; x < startX + size; x++)
             for (int y = startY; y < startY + size; y++)
                 occupiedCells[x, y] = true;

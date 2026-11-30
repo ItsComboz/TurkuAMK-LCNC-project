@@ -244,6 +244,72 @@
   <img src="./SpriteFrames/Default/North.png" width="128" />
 </p>
 
+### Attack north-west (⇖)
+
+<p align="center">
+  <img src="./SpriteFrames/Default/NorthWest.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthWest/First.png" width="256" />
+  <img src="./SpriteFrames/Attack/NorthWest/Second.png" width="256" />
+  <img src="./SpriteFrames/Attack/NorthWest/Third.png" width="256" />
+  <img src="./SpriteFrames/Attack/NorthWest/Fourth.png" width="256" />
+  <img src="./SpriteFrames/Attack/NorthWest/Fifth.png" width="256" />
+  <img src="./SpriteFrames/Attack/NorthWest/Sixth.png" width="256" />
+  <img src="./SpriteFrames/Attack/NorthWest/Sixth.png" width="256" />
+  <img src="./SpriteFrames/Attack/NorthWest/Second.png" width="256" />
+  <img src="./SpriteFrames/Attack/NorthWest/First.png" width="256" />
+  <img src="./SpriteFrames/Default/NorthWest.png" width="128" />
+</p>
+
+### Attack west (⇐)
+
+<p align="center">
+  <img src="./SpriteFrames/Default/West.png" width="128" />
+  <img src="./SpriteFrames/Attack/West/First.png" width="256" />
+  <img src="./SpriteFrames/Attack/West/Second.png" width="256" />
+  <img src="./SpriteFrames/Attack/West/Third.png" width="256" />
+  <img src="./SpriteFrames/Attack/West/Fourth.png" width="256" />
+  <img src="./SpriteFrames/Attack/West/Third.png" width="256" />
+  <img src="./SpriteFrames/Attack/West/Fifth.png" width="256" />
+  <img src="./SpriteFrames/Attack/West/Fifth.png" width="256" />
+  <img src="./SpriteFrames/Attack/West/Third.png" width="256" />
+  <img src="./SpriteFrames/Attack/West/First.png" width="256" />
+  <img src="./SpriteFrames/Default/West.png" width="128" />
+</p>
+
+### Attack south-west (⇙)
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthWest/First.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/Second.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/Third.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/Fourth.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/Fifth.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/Sixth.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/Seventh.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/Seventh.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/Sixth.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/Second.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthWest/First.png" width="256" />
+  <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
+</p>
+
+### Attack south-east (⇘)
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthEast/First.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthEast/Second.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthEast/Third.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthEast/Fourth.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthEast/Fifth.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthEast/Sixth.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthEast/Sixth.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthEast/Second.png" width="256" />
+  <img src="./SpriteFrames/Attack/SouthEast/First.png" width="256" />
+  <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
+</p>
+
 ### Death south
 
 <p align="center">

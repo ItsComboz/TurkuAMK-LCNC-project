@@ -29,6 +29,8 @@ public sealed class PlayerAnimator : MonoBehaviour
         public Sprite[] walk;
         [Tooltip("Optional direction-specific attack poses; empty holds this direction's idle stance.")]
         public Sprite[] attack;
+        [Tooltip("Optional relative pose times, one per attack sprite. Wind-up and recovery are normalized separately; the contact pose keeps the gameplay hit duration. Include idle at both ends for a complete return.")]
+        public float[] attackFrameWeights;
         [Min(0)] public int attackContactFrame = 5;
         [Tooltip("Hammer head on the contact pose, measured from the texture's top-left corner.")]
         public Vector2 attackContactPixel;
@@ -182,6 +184,15 @@ public sealed class PlayerAnimator : MonoBehaviour
         if (frames.attack == null || frames.attack.Length == 0) { Show(frames.idle); return; }
         int contact = Mathf.Clamp(frames.attackContactFrame, 0, frames.attack.Length - 1);
         float elapsed = Time.time - swingStarted;
+        if (frames.attackFrameWeights != null && frames.attackFrameWeights.Length == frames.attack.Length)
+        {
+            if (elapsed < swingWindup)
+                Show(WeightedPose(frames, 0, contact, elapsed / swingWindup));
+            else if (elapsed < swingWindup + swingActive) Show(frames.attack[contact]);
+            else Show(WeightedPose(frames, contact + 1, frames.attack.Length,
+                (elapsed - swingWindup - swingActive) / swingRecovery));
+            return;
+        }
         if (elapsed < swingWindup)
             Show(frames.attack[Mathf.Min(Mathf.Max(0, contact - 1), Mathf.FloorToInt(elapsed / swingWindup * Mathf.Max(1, contact)))]);
         else if (elapsed < swingWindup + swingActive) Show(frames.attack[contact]);
@@ -191,6 +202,20 @@ public sealed class PlayerAnimator : MonoBehaviour
             int follow = frames.attack.Length - contact - 1;
             Show(t >= .7f || follow == 0 ? frames.idle : frames.attack[contact + 1 + Mathf.Min(follow - 1, Mathf.FloorToInt(t / .7f * follow))]);
         }
+    }
+
+    private static Sprite WeightedPose(DirectionFrames frames, int begin, int end, float progress)
+    {
+        if (begin >= end) return frames.idle;
+        float total = 0;
+        for (int i = begin; i < end; i++) total += Mathf.Max(.01f, frames.attackFrameWeights[i]);
+        float time = Mathf.Clamp01(progress) * total;
+        for (int i = begin; i < end; i++)
+        {
+            time -= Mathf.Max(.01f, frames.attackFrameWeights[i]);
+            if (time < 0 || i == end - 1) return frames.attack[i];
+        }
+        return frames.idle;
     }
 
     public Vector2 ShowImpactAndGetHammerPoint()

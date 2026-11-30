@@ -1,5 +1,5 @@
 {
-  "frameCount": 131,
+  "frameCount": 155,
   "frameSize": [
     128,
     128
@@ -52,13 +52,111 @@
       "Fifth",
       "Sixth",
       "Fifth"
+    ],
+    "NorthWest": [
+      "First",
+      "Second",
+      "Third",
+      "Fourth",
+      "Fifth",
+      "Sixth",
+      "Second",
+      "First"
+    ],
+    "West": [
+      "First",
+      "Second",
+      "Third",
+      "Fourth",
+      "Third",
+      "Fifth",
+      "Third",
+      "First"
+    ],
+    "SouthWest": [
+      "First",
+      "Second",
+      "Third",
+      "Fourth",
+      "Fifth",
+      "Sixth",
+      "Seventh",
+      "Sixth",
+      "Second",
+      "First"
+    ],
+    "SouthEast": [
+      "First",
+      "Second",
+      "Third",
+      "Fourth",
+      "Fifth",
+      "Sixth",
+      "Second",
+      "First"
     ]
   },
   "attackContactFrames": {
     "East": "Sixth",
     "North": "Seventh",
     "South": "Sixth",
-    "NorthEast": "Sixth"
+    "NorthEast": "Sixth",
+    "NorthWest": "Sixth",
+    "West": "Fifth",
+    "SouthWest": "Seventh",
+    "SouthEast": "Sixth"
+  },
+  "attackFrameWeights": {
+    "NorthWest": [
+      0.35,
+      0.7,
+      1,
+      0.9,
+      1.5,
+      0.6,
+      1,
+      1,
+      1.3,
+      0.65
+    ],
+    "West": [
+      0.35,
+      0.7,
+      1,
+      0.8,
+      1.5,
+      0.55,
+      1,
+      1,
+      1.3,
+      0.65
+    ],
+    "SouthWest": [
+      0.35,
+      0.6,
+      0.8,
+      0.9,
+      1.4,
+      0.7,
+      0.45,
+      1,
+      0.6,
+      1,
+      1.25,
+      0.65
+    ],
+    "SouthEast": [
+      0.35,
+      0.7,
+      0.9,
+      1,
+      1.5,
+      0.55,
+      1,
+      1,
+      1.3,
+      0.65
+    ]
   },
   "outlineMetric": "exact inward 8-neighbour rings; no expansion, limb warping or lost silhouette",
   "baselineY": 120,
@@ -1430,6 +1528,273 @@
       "outputSha256": "15be38ecbe2efafce6615c4bebecdb497c0e8b5ccd9f507de77654dc5cff6ec3"
     },
     {
+      "path": "Attack/NorthWest/Fifth.png",
+      "sourcePath": "Attack/NorthWest/fifth.png",
+      "sourceSha256": "f1356f8d929606e4ca9e98a725db9902a4e9db4d1adea687173b4a21beee5141",
+      "sourceBounds": [
+        21,
+        36,
+        100,
+        123
+      ],
+      "scale": 1.353658536585366,
+      "sourceOrigin": [
+        20.836772983114443,
+        18.853658536585357
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        73.0,
+        122
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.996724,
+      "meanPaletteDeltaE": 5.5482,
+      "p95PaletteDeltaE": 12.504,
+      "bounds": [
+        49,
+        68,
+        156,
+        185
+      ],
+      "contentHeight": 117,
+      "opaquePixels": 6915,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1151,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "20f04b7b7934548d9d2c5443ac666de5",
+      "outputSha256": "0ebf9fcc5b8d71b5e5c42b8a7726288a3e47168ad20e385a5c40f0ee5186ddcd"
+    },
+    {
+      "path": "Attack/NorthWest/First.png",
+      "sourcePath": "Attack/NorthWest/first.png",
+      "sourceSha256": "cfe3d69275d717b95c679c26b74eb90195d516173f67c35fa2828c1a767f1217",
+      "sourceBounds": [
+        35,
+        38,
+        98,
+        120
+      ],
+      "scale": 1.353658536585366,
+      "sourceOrigin": [
+        19.483114446529086,
+        22.914634146341456
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        74.0,
+        119
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.996724,
+      "meanPaletteDeltaE": 4.4731,
+      "p95PaletteDeltaE": 12.1355,
+      "bounds": [
+        67,
+        74,
+        152,
+        185
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 5247,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1170,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "6d057bd6fa46568ea0ad39c99bf8c619",
+      "outputSha256": "112c8fee4e7254e08468b7ab8933d45404fe181e58b71ba9bf0398fea013be4f"
+    },
+    {
+      "path": "Attack/NorthWest/Fourth.png",
+      "sourcePath": "Attack/NorthWest/fourth.png",
+      "sourceSha256": "1ccb165c006c4edb4acdc2c90baf7eec4d1263758bdb0aa11d2a4935f5184364",
+      "sourceBounds": [
+        39,
+        17,
+        101,
+        123
+      ],
+      "scale": 1.353658536585366,
+      "sourceOrigin": [
+        18.806285178236394,
+        18.853658536585357
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        74.5,
+        122
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.996724,
+      "meanPaletteDeltaE": 5.173,
+      "p95PaletteDeltaE": 12.4026,
+      "bounds": [
+        72,
+        42,
+        156,
+        185
+      ],
+      "contentHeight": 143,
+      "opaquePixels": 6992,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1196,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "8b2d8b664ef5557f995221dd1cc6f7e6",
+      "outputSha256": "bf0a8eb17c30c9e5625b7be8ab83c5633c75ff0b6fd991402c40ba0ea99067df"
+    },
+    {
+      "path": "Attack/NorthWest/Second.png",
+      "sourcePath": "Attack/NorthWest/second.png",
+      "sourceSha256": "8e4b027e45dc9d54c34aa6daea5cffd9a142dd639117ce923275911c6acd79c1",
+      "sourceBounds": [
+        27,
+        37,
+        98,
+        123
+      ],
+      "scale": 1.353658536585366,
+      "sourceOrigin": [
+        16.775797373358344,
+        18.853658536585357
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        76.0,
+        122
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.996724,
+      "meanPaletteDeltaE": 5.4646,
+      "p95PaletteDeltaE": 12.9088,
+      "bounds": [
+        53,
+        69,
+        149,
+        185
+      ],
+      "contentHeight": 116,
+      "opaquePixels": 5669,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1219,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "4f1bb403c1df5c21b783981877c3b766",
+      "outputSha256": "f0e1c262f4b45969e8b0f25e8686f6dccc33781acc0fee88c9c929dc87b38d7a"
+    },
+    {
+      "path": "Attack/NorthWest/Sixth.png",
+      "sourcePath": "Attack/NorthWest/sixth.png",
+      "sourceSha256": "0c9a772864f588e0b84c31600f2832e34f1dc96bcd08a4bc909406df976285a1",
+      "sourceBounds": [
+        1,
+        36,
+        100,
+        122
+      ],
+      "scale": 1.353658536585366,
+      "sourceOrigin": [
+        18.129455909943715,
+        20.207317073170714
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": [
+        34.37335834896811,
+        117.67073170731706
+      ],
+      "sourceBootSupport": [
+        75.0,
+        121
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.996724,
+      "meanPaletteDeltaE": 5.4833,
+      "p95PaletteDeltaE": 12.9974,
+      "bounds": [
+        19,
+        69,
+        154,
+        185
+      ],
+      "contentHeight": 116,
+      "opaquePixels": 6648,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1463,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "1f22863e70895eca8b1e60fec0d4e30e",
+      "outputSha256": "c3a4d23c7b72d8927283f4c812b627e2a4fddd24eb6bcf576f9b26579b61d131"
+    },
+    {
+      "path": "Attack/NorthWest/Third.png",
+      "sourcePath": "Attack/NorthWest/third.png",
+      "sourceSha256": "825de6c4ae8a317e9afc96455c11e59d5e1fbaef2914cec5d427358f1dd83e50",
+      "sourceBounds": [
+        32,
+        34,
+        100,
+        123
+      ],
+      "scale": 1.353658536585366,
+      "sourceOrigin": [
+        18.806285178236394,
+        18.853658536585357
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        74.5,
+        122
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.996724,
+      "meanPaletteDeltaE": 5.5224,
+      "p95PaletteDeltaE": 12.5082,
+      "bounds": [
+        62,
+        65,
+        154,
+        185
+      ],
+      "contentHeight": 120,
+      "opaquePixels": 6610,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1194,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "e5113df3b20254fe81f31bcb31cace96",
+      "outputSha256": "cd465f0289a7f64f4901120e2a5e0dbe137cfacabcfbbb0fce4285697f0a26c8"
+    },
+    {
       "path": "Attack/South/Fifth.png",
       "sourcePath": "Attack/South/Fifth.png",
       "sourceSha256": "9bb4016919afc1635dd2555e1c9f78e6a1a0871bd5c75938ca81eb97d5bbae19",
@@ -1739,6 +2104,807 @@
       "opaqueComponents": 1,
       "guid": "867e17992b3951dc8155b80f0cc645b7",
       "outputSha256": "3d3b597e57aecee58dbfbf2902dfacef109790a0d8eba315178e3054dde8a43e"
+    },
+    {
+      "path": "Attack/SouthEast/Fifth.png",
+      "sourcePath": "Attack/SouthEast/fifth.png",
+      "sourceSha256": "454cfc9fa63d5b93861e7298b2c2db1927837f4822b2b6260fae121e57ff5eda",
+      "sourceBounds": [
+        34,
+        35,
+        118,
+        121
+      ],
+      "scale": 1.247191011235955,
+      "sourceOrigin": [
+        53.324978392394115,
+        34.3370786516854
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        57.5,
+        120
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 4.3543,
+      "p95PaletteDeltaE": 12.2805,
+      "bounds": [
+        96,
+        78,
+        201,
+        185
+      ],
+      "contentHeight": 107,
+      "opaquePixels": 5463,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1223,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "be7e2e80111b5d5b84b14d7c3a57dc37",
+      "outputSha256": "cd90f675856c095094af12bf16fc781034d1cc3907f2f8936e253f8fa2dae348"
+    },
+    {
+      "path": "Attack/SouthEast/First.png",
+      "sourcePath": "Attack/SouthEast/first.png",
+      "sourceSha256": "7976e1273659bd14bf6ebac6d5588188290b68622eabff071ec815968b56aa2f",
+      "sourceBounds": [
+        32,
+        32,
+        98,
+        121
+      ],
+      "scale": 1.247191011235955,
+      "sourceOrigin": [
+        53.9485738980121,
+        34.3370786516854
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        57.0,
+        120
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 4.1465,
+      "p95PaletteDeltaE": 11.2299,
+      "bounds": [
+        94,
+        74,
+        176,
+        185
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 5415,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1097,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "47e00ea3844c5dd598f53cf130f06cc2",
+      "outputSha256": "36b3cb0f35a0a3da75371edd536d75dffc458a8af019493c87bc29fe4b727650"
+    },
+    {
+      "path": "Attack/SouthEast/Fourth.png",
+      "sourcePath": "Attack/SouthEast/fourth.png",
+      "sourceSha256": "284e9f369e83cb2e06bb3e77b84dc398c5616f22ac125301887ab6f89fe1bc25",
+      "sourceBounds": [
+        28,
+        7,
+        86,
+        121
+      ],
+      "scale": 1.247191011235955,
+      "sourceOrigin": [
+        52.701382886776145,
+        34.3370786516854
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        58.0,
+        120
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 4.2058,
+      "p95PaletteDeltaE": 11.8781,
+      "bounds": [
+        88,
+        43,
+        160,
+        185
+      ],
+      "contentHeight": 142,
+      "opaquePixels": 5717,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1218,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "156eac52727a54aa85e75620561a0d07",
+      "outputSha256": "fbdc523e5f50aea928da6165792f207931385f0b156ddeeb8c0e34befe7c4489"
+    },
+    {
+      "path": "Attack/SouthEast/Second.png",
+      "sourcePath": "Attack/SouthEast/second.png",
+      "sourceSha256": "d01d548fd6d804feb5cd30f500155e04d421a8e480334464ee90f662c7036c20",
+      "sourceBounds": [
+        34,
+        31,
+        83,
+        121
+      ],
+      "scale": 1.247191011235955,
+      "sourceOrigin": [
+        53.324978392394115,
+        34.3370786516854
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        57.5,
+        120
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 4.5074,
+      "p95PaletteDeltaE": 12.565,
+      "bounds": [
+        96,
+        73,
+        157,
+        185
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 4766,
+      "outlinePixels": 2,
+      "outlinePixelCount": 878,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "a76b7f2e33245b15be8bf1c341e9b1f4",
+      "outputSha256": "240697a26dfa3d791207a0cc23aa868ab0062e8b5abe53c7b6977758111373d6"
+    },
+    {
+      "path": "Attack/SouthEast/Sixth.png",
+      "sourcePath": "Attack/SouthEast/sixth.png",
+      "sourceSha256": "409ac7e581848d11885a4f1a7cd1f4bdbaba86949f8a468a44018149530c6f1a",
+      "sourceBounds": [
+        34,
+        32,
+        108,
+        121
+      ],
+      "scale": 1.247191011235955,
+      "sourceOrigin": [
+        53.324978392394115,
+        34.3370786516854
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": [
+        179.29127052722555,
+        134.1123595505618
+      ],
+      "sourceBootSupport": [
+        57.5,
+        120
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 4.1472,
+      "p95PaletteDeltaE": 11.6448,
+      "bounds": [
+        96,
+        74,
+        188,
+        185
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 5404,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1163,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "2599a86b33075516acf2a5a3745a33bf",
+      "outputSha256": "3761d9846a325001aac56b5bc685a77585b6bf8b975d70a5e9ce28315551f1a5"
+    },
+    {
+      "path": "Attack/SouthEast/Third.png",
+      "sourcePath": "Attack/SouthEast/third.png",
+      "sourceSha256": "cc5373584f4c41af20064ec250cc0177dd64d42207b8d972aef70bd50f061575",
+      "sourceBounds": [
+        25,
+        31,
+        82,
+        121
+      ],
+      "scale": 1.247191011235955,
+      "sourceOrigin": [
+        52.701382886776145,
+        34.3370786516854
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        58.0,
+        120
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 4.3848,
+      "p95PaletteDeltaE": 11.9994,
+      "bounds": [
+        84,
+        73,
+        155,
+        185
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 5109,
+      "outlinePixels": 2,
+      "outlinePixelCount": 979,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "daf80bdfd36158e481c1c29f0f4cf699",
+      "outputSha256": "2601f3f57b244a140f5a8b63611c246efbafe4c3db041dc36a77532872618c13"
+    },
+    {
+      "path": "Attack/SouthWest/Fifth.png",
+      "sourcePath": "Attack/SouthWest/fifth.png",
+      "sourceSha256": "6429b6523c825d06a226a9e3c44082a0d9ac778f22ea3ae45a64a5b6cc91894a",
+      "sourceBounds": [
+        38,
+        16,
+        101,
+        124
+      ],
+      "scale": 1.1443298969072164,
+      "sourceOrigin": [
+        52.505847699904706,
+        43.24742268041237
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        64.5,
+        123
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.993215,
+      "meanPaletteDeltaE": 4.3623,
+      "p95PaletteDeltaE": 13.1167,
+      "bounds": [
+        96,
+        61,
+        168,
+        185
+      ],
+      "contentHeight": 124,
+      "opaquePixels": 4959,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1100,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "316829c8fb83575e839363ea36bc37c4",
+      "outputSha256": "0f768b91eb87634b2179989e7eca4c603bbef44ca0974e9715b0d106f31968eb"
+    },
+    {
+      "path": "Attack/SouthWest/First.png",
+      "sourcePath": "Attack/SouthWest/first.png",
+      "sourceSha256": "bb3381059066df65b931cc4ad285e3321e57718f1bee00f5c20da3c2f36ea7c5",
+      "sourceBounds": [
+        38,
+        28,
+        105,
+        125
+      ],
+      "scale": 1.1443298969072164,
+      "sourceOrigin": [
+        53.650177596811915,
+        42.10309278350516
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        63.5,
+        124
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.993215,
+      "meanPaletteDeltaE": 4.444,
+      "p95PaletteDeltaE": 11.9118,
+      "bounds": [
+        97,
+        74,
+        174,
+        185
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 5450,
+      "outlinePixels": 2,
+      "outlinePixelCount": 990,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "13a1d5e1dd52539dbdf128a7220fba42",
+      "outputSha256": "da2ce0c83deeef7e237816e51a44588ece0b1cf2995fd12436259ce5b20a6e2f"
+    },
+    {
+      "path": "Attack/SouthWest/Fourth.png",
+      "sourcePath": "Attack/SouthWest/fourth.png",
+      "sourceSha256": "d7c093777020048439c43a248cc3d34fe51a5239ecf977f515e667eb0a2e69d2",
+      "sourceBounds": [
+        37,
+        5,
+        106,
+        124
+      ],
+      "scale": 1.1443298969072164,
+      "sourceOrigin": [
+        53.07801264835831,
+        43.24742268041237
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        64.0,
+        123
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.993215,
+      "meanPaletteDeltaE": 4.1978,
+      "p95PaletteDeltaE": 11.9874,
+      "bounds": [
+        95,
+        49,
+        174,
+        185
+      ],
+      "contentHeight": 136,
+      "opaquePixels": 5400,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1196,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "5cca2b1bc0675f61b0024463a7f61ba7",
+      "outputSha256": "fb73f9a2fed22cf5131a6a39c94f4287d62f553bcd887e40f3fdb6ca0ebea7cf"
+    },
+    {
+      "path": "Attack/SouthWest/Second.png",
+      "sourcePath": "Attack/SouthWest/second.png",
+      "sourceSha256": "8f12b3d4bdd2d1d9325c78aa17a76815fbbf6c319659d9ea921176026e7ef2b0",
+      "sourceBounds": [
+        39,
+        28,
+        108,
+        124
+      ],
+      "scale": 1.1443298969072164,
+      "sourceOrigin": [
+        53.07801264835831,
+        43.24742268041237
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        64.0,
+        123
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.993215,
+      "meanPaletteDeltaE": 4.2717,
+      "p95PaletteDeltaE": 11.7267,
+      "bounds": [
+        98,
+        75,
+        177,
+        185
+      ],
+      "contentHeight": 110,
+      "opaquePixels": 5239,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1008,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "6b4c35d7ffc85ee78ce90f7805962642",
+      "outputSha256": "c5e5355378d9f818f68cec1ad91ff9b7cf6213169ce85b9cfcd824d7bf1c73ba"
+    },
+    {
+      "path": "Attack/SouthWest/Seventh.png",
+      "sourcePath": "Attack/SouthWest/seventh.png",
+      "sourceSha256": "92da16d15fed87a2446d8a4345b91a8f6d2e6ad2c9cc259cad12f4e57e9051b4",
+      "sourceBounds": [
+        21,
+        39,
+        94,
+        124
+      ],
+      "scale": 1.1443298969072164,
+      "sourceOrigin": [
+        54.79450749371914,
+        43.24742268041237
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": [
+        94.84605388547172,
+        158.82474226804123
+      ],
+      "sourceBootSupport": [
+        62.5,
+        123
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.993215,
+      "meanPaletteDeltaE": 4.4107,
+      "p95PaletteDeltaE": 11.9202,
+      "bounds": [
+        79,
+        88,
+        162,
+        185
+      ],
+      "contentHeight": 97,
+      "opaquePixels": 5473,
+      "outlinePixels": 2,
+      "outlinePixelCount": 874,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "5f174475c31355cf9835b54764f1c5aa",
+      "outputSha256": "6a8807cd666268991e582977e5606438dd14fd619f12aea24fd8c22c4f3cf554"
+    },
+    {
+      "path": "Attack/SouthWest/Sixth.png",
+      "sourcePath": "Attack/SouthWest/sixth.png",
+      "sourceSha256": "e2b81859e03b62c00bed69cf863fea975910288681b7dde943440364c694bbd7",
+      "sourceBounds": [
+        19,
+        33,
+        91,
+        125
+      ],
+      "scale": 1.1443298969072164,
+      "sourceOrigin": [
+        55.36667244217274,
+        42.10309278350516
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        62.0,
+        124
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.993215,
+      "meanPaletteDeltaE": 4.9767,
+      "p95PaletteDeltaE": 12.9309,
+      "bounds": [
+        77,
+        80,
+        160,
+        185
+      ],
+      "contentHeight": 105,
+      "opaquePixels": 5438,
+      "outlinePixels": 2,
+      "outlinePixelCount": 965,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "12cbbb822af15667b8ce4fa2f68b2be9",
+      "outputSha256": "5f3817939a6e554a8e6217d17a1a6bc2e5ac873456d5f8600beb095ea35609f6"
+    },
+    {
+      "path": "Attack/SouthWest/Third.png",
+      "sourcePath": "Attack/SouthWest/third.png",
+      "sourceSha256": "6840a4526915462c7bdb56ceaef9e19c485327a916d9613657f3c220c063054f",
+      "sourceBounds": [
+        38,
+        22,
+        110,
+        124
+      ],
+      "scale": 1.1443298969072164,
+      "sourceOrigin": [
+        53.650177596811915,
+        43.24742268041237
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        63.5,
+        123
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.993215,
+      "meanPaletteDeltaE": 4.2324,
+      "p95PaletteDeltaE": 11.6671,
+      "bounds": [
+        97,
+        68,
+        180,
+        185
+      ],
+      "contentHeight": 117,
+      "opaquePixels": 5230,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1128,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "440a770ff4a750f3a0cef5fd6f5e334d",
+      "outputSha256": "18c4994eccd9eb3e33c5dd46d6e5587381b17493fb8e92ca03524addbce84c51"
+    },
+    {
+      "path": "Attack/West/Fifth.png",
+      "sourcePath": "Attack/West/fifth.png",
+      "sourceSha256": "df29aaee447e6649c9ade28b4ef5af26bdcbb1a96db2ff4e38604639ca515185",
+      "sourceBounds": [
+        9,
+        36,
+        99,
+        119
+      ],
+      "scale": 1.2906976744186047,
+      "sourceOrigin": [
+        27.04523058730784,
+        31.697674418604635
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": [
+        48.98709105242412,
+        127.20930232558139
+      ],
+      "sourceBootSupport": [
+        70.0,
+        118
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 5.8114,
+      "p95PaletteDeltaE": 13.4759,
+      "bounds": [
+        39,
+        78,
+        155,
+        185
+      ],
+      "contentHeight": 107,
+      "opaquePixels": 5855,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1350,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "872a6a44cead553e93ddaa9840efc358",
+      "outputSha256": "82c45355e3ccc2a42df0bc1a818cd43ec44b492fcda7900b27209a7b24112ffd"
+    },
+    {
+      "path": "Attack/West/First.png",
+      "sourcePath": "Attack/West/first.png",
+      "sourceSha256": "e65c3a1030cb8636b6515064675c5e7c6066e49f21b9719213cee10250187579",
+      "sourceBounds": [
+        29,
+        34,
+        94,
+        120
+      ],
+      "scale": 1.2906976744186047,
+      "sourceOrigin": [
+        27.69057942451714,
+        30.40697674418604
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        69.5,
+        119
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 5.7605,
+      "p95PaletteDeltaE": 13.7251,
+      "bounds": [
+        65,
+        74,
+        149,
+        185
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 5782,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1131,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "0a6de28d617357e4ad554d98511c64ff",
+      "outputSha256": "d1e5d9babb5c6aeb4dc9c14415249e98c80a6ec9602546cf1b86e03e307c44fe"
+    },
+    {
+      "path": "Attack/West/Fourth.png",
+      "sourcePath": "Attack/West/fourth.png",
+      "sourceSha256": "c2cc5054e19d83e2edfd14743e930bbb03ccca4e5b29494636a9a00686cbee87",
+      "sourceBounds": [
+        46,
+        13,
+        113,
+        120
+      ],
+      "scale": 1.2906976744186047,
+      "sourceOrigin": [
+        27.69057942451714,
+        30.40697674418604
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        69.5,
+        119
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 5.6847,
+      "p95PaletteDeltaE": 13.1764,
+      "bounds": [
+        87,
+        47,
+        174,
+        185
+      ],
+      "contentHeight": 138,
+      "opaquePixels": 6438,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1276,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "f0d18e7668aa549cac87659727dccb7e",
+      "outputSha256": "61d861434600787da1f0b30968ea5ce5c779d5d73711729b6f281efc0e2b988b"
+    },
+    {
+      "path": "Attack/West/Second.png",
+      "sourcePath": "Attack/West/second.png",
+      "sourceSha256": "dc6d9968ed61d887fcb3b3512186dda8216fe6875311ad3a7bc254daf7ee0726",
+      "sourceBounds": [
+        32,
+        32,
+        95,
+        119
+      ],
+      "scale": 1.2906976744186047,
+      "sourceOrigin": [
+        28.33592826172645,
+        31.697674418604635
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        69.0,
+        118
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 5.6857,
+      "p95PaletteDeltaE": 13.1677,
+      "bounds": [
+        70,
+        73,
+        151,
+        185
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 5402,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1153,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "490cd38c9d005ca9acd29f80759550de",
+      "outputSha256": "a26576cdfb9b53b567795c1b86aaf2f2b1217cb818536f238e8f6f30141bdbed"
+    },
+    {
+      "path": "Attack/West/Third.png",
+      "sourcePath": "Attack/West/third.png",
+      "sourceSha256": "f8b4c67363c7b2d898fcde2cc42fcb23c8df533e3fb06cd1faa6c333a67c4b3d",
+      "sourceBounds": [
+        27,
+        35,
+        102,
+        120
+      ],
+      "scale": 1.2906976744186047,
+      "sourceOrigin": [
+        27.04523058730784,
+        30.40697674418604
+      ],
+      "pivot": [
+        0.5,
+        0.041666666666666664
+      ],
+      "hammerContactPixel": null,
+      "sourceBootSupport": [
+        70.0,
+        119
+      ],
+      "groundBaselineY": 184,
+      "transformPolicy": "one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU",
+      "exposureGain": 0.88,
+      "meanPaletteDeltaE": 5.6764,
+      "p95PaletteDeltaE": 13.5495,
+      "bounds": [
+        62,
+        76,
+        159,
+        185
+      ],
+      "contentHeight": 109,
+      "opaquePixels": 6147,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1342,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "guid": "afb611e235715a3e84bbd507c62ecbcc",
+      "outputSha256": "7370d8a17147687e198542c02e4bf141fc12e3a6eaf23ea63b9652e9aba05f6a"
     },
     {
       "path": "Death/East/Eighth.png",

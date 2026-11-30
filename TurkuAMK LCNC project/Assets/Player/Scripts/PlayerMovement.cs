@@ -21,8 +21,15 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D body;
     private MovementSlowdown slowdown;
     private PlayerAttack attack;
+    private Collider2D movementCollider;
     private readonly RaycastHit2D[] movementHits = new RaycastHit2D[32];
     private ContactFilter2D movementFilter;
+
+    /// <summary>Optional ground-contact shape; other stages retain their existing body cast.</summary>
+    public void SetMovementCollider(Collider2D collider)
+    {
+        if (collider && collider.attachedRigidbody == body) movementCollider = collider;
+    }
 
     private void Awake()
     {
@@ -127,7 +134,9 @@ public class PlayerMovement : MonoBehaviour
         float distance = step.magnitude;
         if (distance < .0001f) return false;
         Vector2 direction = step / distance;
-        int hitCount = body.Cast(direction, movementFilter, movementHits, distance);
+        int hitCount = movementCollider
+            ? movementCollider.Cast(direction, movementFilter, movementHits, distance)
+            : body.Cast(direction, movementFilter, movementHits, distance);
         float nearest = float.PositiveInfinity;
         for (int i = 0; i < hitCount; i++)
         {

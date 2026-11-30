@@ -47,16 +47,34 @@ ATTACK_ORDERS = {
     "North": ("First", "Second", "First", "Third", "Fourth", "Seventh", "Third"),
     "South": ATTACK,
     "NorthEast": ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Fifth"),
+    "NorthWest": ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Second", "First"),
+    "West": ("First", "Second", "Third", "Fourth", "Third", "Fifth", "Third", "First"),
+    "SouthWest": ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Sixth", "Second", "First"),
+    "SouthEast": ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Second", "First"),
 }
-ATTACK_STATES = {direction: ATTACK[:-1] if direction == "NorthEast" else ATTACK for direction in ATTACK_ORDERS}
-ATTACK_CONTACTS = {"East": "Sixth", "North": "Seventh", "South": "Sixth", "NorthEast": "Sixth"}
+ATTACK_STATES = {direction: ATTACK[:count] for direction, count in
+    {"East": 7, "North": 7, "South": 7, "NorthEast": 6,
+     "NorthWest": 6, "West": 5, "SouthWest": 7, "SouthEast": 6}.items()}
+ATTACK_CONTACTS = {"East": "Sixth", "North": "Seventh", "South": "Sixth", "NorthEast": "Sixth",
+    "NorthWest": "Sixth", "West": "Fifth", "SouthWest": "Seventh", "SouthEast": "Sixth"}
+# Relative pose durations. A short exact idle bookends these new cycles; the
+# raised hammer gets anticipation time, followed by a fast downstroke and a
+# separate, readable return. Contact duration remains PlayerAttack's hit window.
+ATTACK_WEIGHTS = {
+    "NorthWest": (.35, .7, 1, .9, 1.5, .6, 1, 1, 1.3, .65),
+    "West": (.35, .7, 1, .8, 1.5, .55, 1, 1, 1.3, .65),
+    "SouthWest": (.35, .6, .8, .9, 1.4, .7, .45, 1, .6, 1, 1.25, .65),
+    "SouthEast": (.35, .7, .9, 1, 1.5, .55, 1, 1, 1.3, .65),
+}
 # North's hammer passes behind the head on contact. Its release point is just
 # beyond the helmet, on the occluded forward side, rather than at the raised arm.
 NORTH_CONTACT_SOURCE_PIXEL = (61, 14)
-ATTACK_SOURCE_CONTACTS = {"East": ATTACK_CONTACT_SOURCE_PIXEL, "North": NORTH_CONTACT_SOURCE_PIXEL, "South": (88, 113), "NorthEast": (113, 97)}
+ATTACK_SOURCE_CONTACTS = {"East": ATTACK_CONTACT_SOURCE_PIXEL, "North": NORTH_CONTACT_SOURCE_PIXEL,
+    "South": (88, 113), "NorthEast": (113, 97),
+    "NorthWest": (12, 72), "West": (17, 74), "SouthWest": (35, 101), "SouthEast": (101, 80)}
 # South's hammer lands below the soles. Move the canvas pivot, not the body in
 # world space, to retain the complete swing at the same size and pixel density.
-ATTACK_FOOT_PADDING = {"East": 8, "North": 8, "South": 24, "NorthEast": 8}
+ATTACK_FOOT_PADDING = {direction: 24 if direction == "South" else 8 for direction in ATTACK_ORDERS}
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -350,6 +368,14 @@ def attack_sequence(sources, direction):
     def support(frame):
         data = np.asarray(frame["image"])
         mask = data[:, :, 3] > 0
+        if direction in ATTACK_WEIGHTS:
+            # In these four supplied sets the hammer stays ABOVE both soles.
+            # Use their actual complete alpha, including dark toe/sole ink;
+            # a brown-colour estimate can mistake a forearm for a second boot
+            # or silently omit the darker front foot.
+            ys, xs = np.where(mask)
+            feet_x = xs[ys >= ys.max() - 12]
+            return float((feet_x.min() + feet_x.max()) / 2), int(ys.max())
         if direction in ("South", "NorthEast"):
             # Use colour solely to locate both boots; never cut or replace any
             # part of a leg. South's Sixth has the hammer below the feet;
@@ -378,7 +404,13 @@ def attack_sequence(sources, direction):
         xs = np.where(mask)[1]
         return int(xs.max() - xs.min() + 1)
     _, placement = standing(idle)
-    if direction == "East":
+    if direction in ATTACK_WEIGHTS:
+        # The first preparation is upright and has no overhead tool. Its
+        # helmet-to-sole stature is the honest body measurement, unlike the
+        # total bounds of the raised hammer. Keep this ONE proportional scale
+        # throughout the entire swing: no breathing heads or stretched calves.
+        scale = BODY_HEIGHT / (support(first)[1] - first["bounds"][1] + 1)
+    elif direction == "East":
         scale = placement["scale"] * helmet_width(idle, 0, 35) / helmet_width(first, 30, 55)
     else:
         # Measure the complete gold helmet, including its amber shadow, rather
@@ -418,9 +450,35 @@ def attack_sequence(sources, direction):
         contact = [x + source_contact[0] * scale, y + source_contact[1] * scale]
         result.append((key, canvas, dict(scale=scale, sourceOrigin=[x, y], pivot=[.5, foot_padding / ATTACK_SIZE[1]],
             hammerContactPixel=contact if state == ATTACK_CONTACTS[direction] else None,
-            **(dict(sourceBootSupport=[anchor_x, anchor_y], groundBaselineY=target_y) if direction in ("South", "NorthEast") else {}),
+            **(dict(sourceBootSupport=[anchor_x, anchor_y], groundBaselineY=target_y) if direction in ("South", "NorthEast") or direction in ATTACK_WEIGHTS else {}),
             transformPolicy="one shared attack scale, original complete anatomy, planted support point, padded canvas at unchanged PPU")))
     return result
+
+
+def install_attacks(metrics):
+    """Install exported poses and their exact hammer coordinates, preserving
+    all unrelated prefab components and the four already configured cycles."""
+    prefab = ASSET / "Prefabs/Player.prefab"
+    text = prefab.read_text(encoding="utf-8-sig")
+    enum_order = ("North", "NorthEast", "East", "SouthEast", "South", "SouthWest", "West", "NorthWest")
+    for direction, weights in ATTACK_WEIGHTS.items():
+        order = ATTACK_ORDERS[direction]
+        assert len(weights) == len(order) + 2
+        keys = [Path("Default") / (direction + ".png")] + [Path("Attack") / direction / (state + ".png") for state in order]
+        keys += keys[:1]
+        poses = "    attack:\n" + "".join("    - {fileID: 21300000, guid: " + metrics[key]["guid"] + ", type: 3}\n" for key in keys)
+        poses += "    attackFrameWeights:\n" + "".join(f"    - {weight:g}\n" for weight in weights)
+        contact_index = 1 + order.index(ATTACK_CONTACTS[direction])
+        contact = metrics[Path("Attack") / direction / (ATTACK_CONTACTS[direction] + ".png")]["hammerContactPixel"]
+        poses += f"    attackContactFrame: {contact_index}\n    attackContactPixel: {{x: {contact[0]:.6f}, y: {contact[1]:.6f}}}\n"
+        # These left-facing and diagonal poses are foreshortened. Cover their
+        # modest forward arc as well as the actual drawn head; never shift the
+        # projectile origin away from the head itself.
+        poses += "    meleeSweepBlend: " + ("0.5" if direction in ("SouthWest", "NorthWest", "SouthEast") else "0") + "\n"
+        pattern = r"(  - direction: " + str(enum_order.index(direction)) + r"\n(?:(?!  - direction:|--- !u!).)*?)    attack:.*?(?=    idleHammerPixel:)"
+        text, count = re.subn(pattern, lambda m: m[1] + poses, text, count=1, flags=re.S)
+        assert count == 1, (direction, "Missing PlayerAnimator direction")
+    prefab.write_text(text, encoding="utf-8")
 
 
 def write_meta(path, pivot=None):
@@ -547,17 +605,34 @@ def previews(frames, sources, review, walk_orders):
         sheet.save(review / ("attack-" + direction.lower() + "-comparison.png"))
         idle = Image.new("RGBA", ATTACK_SIZE); idle.paste(frames[Path("Default") / (direction + ".png")], (64, ATTACK_SIZE[1] - ATTACK_FOOT_PADDING[direction] - BASELINE))
         images = [idle] + [frames[Path("Attack") / direction / (s + ".png")] for s in order] + [idle]
+        if direction in ATTACK_WEIGHTS:
+            weights = ATTACK_WEIGHTS[direction]
+            contact = 1 + order.index(ATTACK_CONTACTS[direction])
+            durations = [round(280 * w / sum(weights[:contact])) for w in weights[:contact]] + [200]
+            durations += [round(160 * w / sum(weights[contact + 1:])) for w in weights[contact + 1:]]
+            # A pause at rest is only for the repeating review, never gameplay.
+            durations[0] += 350
+            durations[-1] += 350
+            storyboard = Image.new("RGB", (256 * len(images), 218), (52, 55, 58))
+            draw = ImageDraw.Draw(storyboard)
+            for i, sprite in enumerate(images):
+                draw.text((i * 256 + 4, 4), ("Default" if i in (0, len(images)-1) else order[i-1]) + (" CONTACT" if i == contact else ""), fill="white")
+                storyboard.paste(sprite, (i * 256, 24), sprite)
+            storyboard.save(review / ("attack-" + direction.lower() + "-sequence.png"))
+        else:
+            durations = [300, 56, 56, 56, 56, 56, 120, 112, 300]
         pages = []
         for sprite in images:
             page = Image.new("RGB", (512, 384), (52, 55, 58))
             sprite = sprite.resize(page.size, Image.Resampling.NEAREST); page.paste(sprite, (0, 0), sprite); pages.append(page)
         pages[0].save(review / ("attack-" + direction.lower() + "-preview.gif"), save_all=True,
-            append_images=pages[1:], duration=[300, 56, 56, 56, 56, 56, 120, 112, 300], loop=0, disposal=2)
+            append_images=pages[1:], duration=durations, loop=0, disposal=2)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review", type=Path, default=REVIEW)
+    parser.add_argument("--install-attacks", action="store_true", help="Install the four completed directional cycles on the Player prefab.")
     args = parser.parse_args()
     paths = source_frames()
     original_hashes = {path: digest(path) for path in SOURCE.rglob("*") if path.is_file()}
@@ -643,10 +718,12 @@ def main():
         metrics[key]["guid"] = write_meta(path, metrics[key]["pivot"])
         metrics[key]["outputSha256"] = digest(path)
     for folder in [OUTPUT] + sorted(p for p in OUTPUT.rglob("*") if p.is_dir()): write_meta(folder)
+    if args.install_attacks: install_attacks(metrics)
     previews(frames, sources, args.review, walk_orders)
     report = dict(frameCount=len(frames), frameSize=[128, 128], attackFrameSize=list(ATTACK_SIZE), pixelsPerUnit=128,
         attackContactFrame="Sixth", outlinePixels=OUTLINE, outlineColor=list(STROKE),
         attackOrders=ATTACK_ORDERS, attackContactFrames=ATTACK_CONTACTS,
+        attackFrameWeights=ATTACK_WEIGHTS,
         outlineMetric="exact inward 8-neighbour rings; no expansion, limb warping or lost silhouette",
         baselineY=BASELINE, referenceBodyHeight=BODY_HEIGHT, palette=[list(STROKE)] + palette.tolist(),
         importSettings=dict(filter="Point", maxTextureSize=128, pixelsPerUnit=128, compression="None", mipmaps=False),
