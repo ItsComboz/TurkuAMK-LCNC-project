@@ -5,7 +5,7 @@ using UnityEngine;
 public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
 {
     [Header("Health")]
-    [SerializeField, Min(1)] private int maxHealth = 650;
+    [SerializeField, Min(1)] private int maxHealth = 1500;
     [Header("Enrage")]
     [Tooltip("Health percentage at which Mihail reaches his maximum attack speed.")]
     [SerializeField, Range(.01f, 1f)] private float criticalHealthThreshold = .2f;
@@ -51,6 +51,7 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
         if (feedback != null) StopCoroutine(feedback);
         if (!IsAlive)
         {
+            DamageFlashFeedback.Cancel(this);
             var attack = GetComponent<SlabMihailAttack>();
             if (attack) attack.enabled = false;
             GetComponent<SlabMihailMovement>()?.BeginDeath();
@@ -61,8 +62,9 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
         }
         else
         {
+            GetComponent<SlabMihailMovement>()?.NotifyDamaged(hitOrigin);
             if (applyKnockback) GetComponent<SlabMihailMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
-            feedback = StartCoroutine(Flash());
+            DamageFlashFeedback.Play(this, sprites, colors, damageFlashColor, damageFlashDuration);
         }
         return dealt;
     }
@@ -75,13 +77,6 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
         }
     }
 
-    private IEnumerator Flash()
-    {
-        foreach (var sprite in sprites) if (sprite) sprite.color = damageFlashColor;
-        yield return new WaitForSeconds(damageFlashDuration);
-        RestoreColors(1);
-        feedback = null;
-    }
 
     private void RestoreColors(float alpha)
     {

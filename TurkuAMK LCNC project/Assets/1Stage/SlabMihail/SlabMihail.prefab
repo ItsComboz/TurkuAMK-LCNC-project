@@ -111,6 +111,8 @@ GameObject:
   - component: {fileID: 3423696080267568834}
   - component: {fileID: 1669267689949006413}
   - component: {fileID: 8750385422228593450}
+  - component: {fileID: 700000010001}
+  - component: {fileID: 930810040001}
   m_Layer: 0
   m_Name: SlabMihail
   m_TagString: Enemy
@@ -229,12 +231,16 @@ MonoBehaviour:
   targetRefreshInterval: 0.3
   autoFindPlayers: 1
   target: {fileID: 0}
-  detectionRange: 14
   defaultLungeDistance: 6
   defaultLungeDuration: 0.3
   defaultSlamJumpDuration: 1
   defaultSlamRecoveryDuration: 0.4
   bodySize: {x: 1.9, y: 2.2}
+  homeLeashRange: 12
+  detectionRange: 12
+  loseTargetRange: 17
+  groundBodySize: {x: 1.9, y: 0.65}
+  groundBodyOffset: {x: 0, y: -0.7}
   bodyOffset: {x: 0, y: 0.32}
   bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
   knockbackDuration: 0.12
@@ -264,8 +270,23 @@ MonoBehaviour:
   slamRadius: 2.1
   slamJumpDuration: 0.7
   slamRecovery: 0.65
-  slamDamage: 28
+  slamDamage: 100
   sludgePrefab: {fileID: 100000, guid: 9f5ce57bc6ed4eb5bf6a76b5905e2e8d, type: 3}
+  ultimateClips:
+  - {fileID: 8300000, guid: 9cb94d2f82c64fe4eb252a0982bc35f5, type: 3}
+  - {fileID: 8300000, guid: d7c8697b45ce18a48bb48c36a544b74f, type: 3}
+  - {fileID: 8300000, guid: 061401636b1f7b74d907c20517c621d2, type: 3}
+  - {fileID: 8300000, guid: 49d6a0bfac0781647acf2506f6a50be3, type: 3}
+  - {fileID: 8300000, guid: d53739dfc0684e04ba5bad8753eb00fc, type: 3}
+  - {fileID: 8300000, guid: b2cfb1717eb15e54cb77ec9be4874427, type: 3}
+  - {fileID: 8300000, guid: 4674f004745dbe546b396e72d38ecbbc, type: 3}
+  - {fileID: 8300000, guid: c732eb4cfd193a6488690a8fe19a0db8, type: 3}
+  - {fileID: 8300000, guid: 1f588d9b65183bf4b964090eb2d8dfb4, type: 3}
+  - {fileID: 8300000, guid: b27a6594c1989a34b9e34a283f6b6f11, type: 3}
+  ultimateVolume: 0.26
+  targetingSprite: {fileID: -4119334708683220384, guid: 5075d258a397591448e29658c57b2ca4, type: 3}
+  targetingSortingOrder: 3
+  targetLockFraction: 0.75
   sludgeWindup: 0.65
   sludgeSpeed: 5
   sludgeDamage: 12
@@ -321,7 +342,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fbc4200892b46c9840db99aa49eaea7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlabMihailHealth
-  maxHealth: 900
+  maxHealth: 1500
   criticalHealthThreshold: 0.2
   criticalAttackSpeedMultiplier: 1.8
   damageFlashDuration: 0.12
@@ -371,3 +392,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPushResistance
   playerPushAmount: 0
   maximumPlayerPushSpeed: 0.6
+--- !u!114 &700000010001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3864808619425443590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe60e10e2e1d4dc1965bb21bb3760937, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SlabMihailMusic
+  bossMusic: {fileID: 8300000, guid: f7f00799c3f2475abfb12153f4923ba6, type: 3}
+  bossVolume: 0.66
+  crossfadeDuration: 1.1
+--- !u!114 &930810040001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3864808619425443590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83faa5fcdd0d48ad927353dff1f144cd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DamageFlashFeedback
+  fireColor: {r: 1, g: 0.35, b: 0.25, a: 1}
+  poisonColor: {r: 0.35, g: 1, b: 0.12, a: 1}
+  flashGap: 0.035
+  fireTickSprite: {fileID: 21300000, guid: eec2ffe0c03e09a4ca087338a29715f6, type: 3}
+  poisonTickSprite: {fileID: 21300000, guid: 03105135a5cfb5240b9092134b8e7ffa, type: 3}
+  spritesPerTick: 3
+  maximumTickSprites: 6
+  tickSpriteHeight: {x: 0.34, y: 0.43}
+  tickSpriteOpacity: 0.6
+  bodyAreaMin: {x: 0.25, y: 0.28}
+  bodyAreaMax: {x: 0.75, y: 0.78}
+  tickSpriteRise: 0.24
+  tickSpriteSway: 0.045
+  tickSpriteDuration: 0.66
+  tickSpriteFadeIn: 0.09
+  tickSpriteFadeOut: 0.32
+  tickSpriteStagger: 0.05

@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 [DisallowMultipleComponent]
 public sealed class ItemPreviewSign : MonoBehaviour
@@ -7,9 +8,11 @@ public sealed class ItemPreviewSign : MonoBehaviour
     [SerializeField] private SpriteRenderer background;
     [SerializeField] private TextMeshPro titleText;
     [SerializeField] private TextMeshPro effectText;
-    [SerializeField] private Color backgroundColor = new Color(0.08f, 0.08f, 0.1f, 0.96f);
+    [SerializeField] private Color backgroundColor = new Color(0.08f, 0.08f, 0.1f, 0.99f);
     [SerializeField] private Color titleColor = Color.white;
     [SerializeField] private Color effectColor = new Color(0.9f, 0.9f, 0.9f, 1f);
+    [Header("Whole tooltip above world artwork, below screen-space HUD")]
+    [SerializeField, Range(32002, 32760)] private int sortingOrder = 32500;
 
     private static Sprite defaultSprite;
     private bool visualsCreated;
@@ -19,6 +22,8 @@ public sealed class ItemPreviewSign : MonoBehaviour
     {
         EnsureVisuals();
     }
+
+    private void OnEnable() => EnsureVisuals();
 
     public void SetContent(
         string itemName,
@@ -59,13 +64,13 @@ public sealed class ItemPreviewSign : MonoBehaviour
             return;
         }
 
-        if (background == null)
+        if (background == null || background.transform == transform)
         {
-            background = GetComponent<SpriteRenderer>();
-            if (background == null)
-            {
-                background = gameObject.AddComponent<SpriteRenderer>();
-            }
+            var oldRootPanel = background ? background : GetComponent<SpriteRenderer>();
+            if (oldRootPanel) oldRootPanel.enabled = false;
+            var panel = new GameObject("Panel", typeof(SpriteRenderer));
+            panel.transform.SetParent(transform, false);
+            background = panel.GetComponent<SpriteRenderer>();
         }
 
         if (defaultSprite == null)
@@ -77,13 +82,18 @@ public sealed class ItemPreviewSign : MonoBehaviour
                 1f, 0, SpriteMeshType.FullRect);
         }
 
+        // Keep the panel, text and TMP submeshes in one high-priority group.
+        // ActorDepthSorting owns world actors only; it must never reorder UI.
+        var group = GetComponent<SortingGroup>();
+        if (!group) group = gameObject.AddComponent<SortingGroup>();
+        group.sortingOrder = sortingOrder;
         background.sprite = defaultSprite;
         background.drawMode = SpriteDrawMode.Sliced;
         background.color = backgroundColor;
-        background.sortingOrder = 100;
+        background.sortingOrder = 0;
 
-        titleText = CreateText("Item Name", titleText, 101);
-        effectText = CreateText("Item Effects", effectText, 101);
+        titleText = CreateText("Item Name", titleText, 1);
+        effectText = CreateText("Item Effects", effectText, 1);
         titleText.fontStyle = FontStyles.Bold;
         titleText.alignment = TextAlignmentOptions.Center;
         titleText.enableAutoSizing = true;

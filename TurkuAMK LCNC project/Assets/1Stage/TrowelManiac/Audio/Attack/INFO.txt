@@ -1,0 +1,7 @@
+Title: knife_swish02
+Creator: konpeito_sound
+Source: https://pixabay.com/sound-effects/film-special-effects-knife-swish02-261130/
+License: Pixabay Content License
+License URL: https://pixabay.com/service/license-summary/
+Downloaded: 2026-12-01
+Use: One swish per TrowelManiac melee swing, including misses.

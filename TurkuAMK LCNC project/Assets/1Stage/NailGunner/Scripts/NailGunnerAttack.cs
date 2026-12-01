@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
 
@@ -20,6 +21,15 @@ public class NailGunnerAttack : MonoBehaviour
     [SerializeField, Range(0, 4), Tooltip("Maximum once-only correction after the telegraphed aim locks. No projectile homing.")]
     private float releaseAimCorrectionDegrees = 2;
     [SerializeField, Min(0)] private int projectileDamage = 10;
+    [Header("Nail gun shot audio")]
+    [SerializeField] private AudioClip shotSound;
+    [SerializeField, Range(0, 1)] private float shotSoundVolume = .075f;
+    [SerializeField, Min(0)] private float shotSoundStartTime = .26f;
+    [SerializeField, Range(0, .1f)] private float shotSoundPitchVariation = .025f;
+    [SerializeField, Min(0)] private float shotSoundFullVolumeDistance = 8;
+    [SerializeField, Min(.1f)] private float shotSoundAudibleDistance = 24;
+    [SerializeField, Min(1)] private int maximumShotVoices = 4;
+    [SerializeField, Min(0)] private float shotSoundSpacing = .05f;
     [Header("Projectile")]
     [SerializeField] private Sprite projectileSprite;
     [SerializeField, Min(.01f)] private float projectileSpeed = 12;
@@ -38,6 +48,17 @@ public class NailGunnerAttack : MonoBehaviour
     private Vector2 aimPoint;
     private float attackStart, nextAttackTime;
     private bool attacking, fired, aimLocked;
+    private AudioSource shotAudioSource;
+    private double shotSoundEndsAt;
+    private static double nextShotSoundTime;
+    private static readonly List<NailGunnerAttack> ShotVoices = new List<NailGunnerAttack>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetShotVoices()
+    {
+        ShotVoices.Clear();
+        nextShotSoundTime = double.NegativeInfinity;
+    }
 
     private void Awake()
     {
@@ -133,6 +154,44 @@ public class NailGunnerAttack : MonoBehaviour
         float height = muzzle.y - spriteAnimator.GroundPoint.y;
         shot.AddComponent<NailGunnerProjectile>().Initialize(direction, attackTarget, projectileSpeed,
             projectileDamage, projectileLifetime, projectileHitRadius, transform, height);
+        PlayShotSound(muzzle);
+    }
+
+    private void PlayShotSound(Vector2 muzzle)
+    {
+        double now = AudioSettings.dspTime;
+        if (!shotSound || shotSoundVolume <= 0 || now < nextShotSoundTime) return;
+        float volume = shotSoundVolume;
+        var camera = Camera.main;
+        if (camera)
+        {
+            float distance = Vector2.Distance(muzzle, camera.transform.position);
+            float far = Mathf.Max(shotSoundFullVolumeDistance + .01f, shotSoundAudibleDistance);
+            volume *= 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(shotSoundFullVolumeDistance, far, distance));
+        }
+        if (volume <= .001f) return;
+        ShotVoices.RemoveAll(voice => !voice || !voice.shotAudioSource
+            || !voice.shotAudioSource.isActiveAndEnabled || now >= voice.shotSoundEndsAt);
+        if (ShotVoices.Count >= Mathf.Max(1, maximumShotVoices)) return;
+        if (!shotAudioSource)
+        {
+            shotAudioSource = gameObject.AddComponent<AudioSource>();
+            shotAudioSource.playOnAwake = false;
+            shotAudioSource.loop = false;
+            shotAudioSource.spatialBlend = 0;
+            shotAudioSource.dopplerLevel = 0;
+            shotAudioSource.priority = 190;
+        }
+        shotAudioSource.clip = shotSound;
+        shotAudioSource.volume = volume;
+        shotAudioSource.pitch = 1 + Random.Range(-shotSoundPitchVariation, shotSoundPitchVariation);
+        float start = Mathf.Clamp(shotSoundStartTime, 0, Mathf.Max(0, shotSound.length - .01f));
+        shotAudioSource.Play();
+        // Skip the recording's silent lead-in so the pneumatic snap matches nail release.
+        shotAudioSource.timeSamples = Mathf.Clamp(Mathf.RoundToInt(start * shotSound.frequency), 0, shotSound.samples - 1);
+        shotSoundEndsAt = now + (shotSound.length - start) / shotAudioSource.pitch + .02f;
+        nextShotSoundTime = now + shotSoundSpacing;
+        ShotVoices.Add(this);
     }
     private void EndAttack()
     {

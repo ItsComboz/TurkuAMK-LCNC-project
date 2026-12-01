@@ -13,6 +13,11 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField] private float tileSpacing = 1f;
     [Tooltip("Outer grid rows reserved for the boundary, excluded from the playable ground.")]
     [SerializeField, Min(0)] private int boundaryInsetTiles = 1;
+    [Header("Continuous arena collision")]
+    [SerializeField] private bool closeArenaBoundary = true;
+    [SerializeField, Min(.1f)] private float boundaryWallThickness = 2f;
+    [Tooltip("Solid inner edge sits slightly inside the arena fence; prevents slipping behind posts and between prefab seams.")]
+    [SerializeField, Min(0)] private float boundarySafetyInset = .25f;
     [Header("Unified Stage1 artwork")]
     [SerializeField] private MapArtStyleProfile artStyle;
     [Header("Player spawn relative to NorthWest area")]
@@ -162,6 +167,12 @@ public sealed class MapGenerationLogic : MonoBehaviour
         PlaceReservedAreaPrefabs(specialTileCells);
         PlaceSpecialTiles(specialTileCells);
         PlaceRegularTiles(specialTileCells);
+        PlaceArenaCollision();
+        foreach(var boss in generatedObjectsRoot.GetComponentsInChildren<SlabMihailMovement>())
+        {
+            Vector3 scale=transform.lossyScale;
+            boss.SetArenaBounds(new Bounds(transform.position,new Vector3(PlayableHalfExtent*2*Mathf.Abs(scale.x),PlayableHalfExtent*2*Mathf.Abs(scale.y),1)));
+        }
         if (artStyle) artStyle.PrepareGeometry(generatedObjectsRoot,playerAreaRoot);
         PlacePlayersAtSpawn();
         PlaceBackgroundForest();
@@ -184,6 +195,27 @@ public sealed class MapGenerationLogic : MonoBehaviour
         generatedObjectsRoot.gameObject.SetActive(false);
         Destroy(generatedObjectsRoot.gameObject);
         generatedObjectsRoot = null;
+    }
+
+    private void PlaceArenaCollision()
+    {
+        if (!closeArenaBoundary) return;
+        float inner = Mathf.Max(.1f, PlayableHalfExtent - Mathf.Min(boundarySafetyInset, PlayableHalfExtent * .1f));
+        float thickness = Mathf.Max(.1f, boundaryWallThickness);
+        var root = new GameObject("Arena collision").transform;
+        root.SetParent(generatedObjectsRoot, false);
+        for (int side=0;side<4;side++)
+        {
+            bool horizontal = side < 2;
+            float sign = side % 2 == 0 ? 1 : -1;
+            var wall = new GameObject(side == 0 ? "North boundary" : side == 1 ? "South boundary" : side == 2 ? "East boundary" : "West boundary");
+            wall.layer = gameObject.layer;
+            wall.transform.SetParent(root, false);
+            wall.transform.localPosition = horizontal ? new Vector3(0,sign*(inner+thickness*.5f),0) : new Vector3(sign*(inner+thickness*.5f),0,0);
+            var collider = wall.AddComponent<BoxCollider2D>();
+            collider.size = horizontal ? new Vector2(inner*2+thickness*2,thickness) : new Vector2(thickness,inner*2+thickness*2);
+        }
+        Physics2D.SyncTransforms();
     }
 
     private void PlaceBackgroundForest()

@@ -47,6 +47,7 @@ MonoBehaviour:
   background: {fileID: 0}
   titleText: {fileID: 0}
   effectText: {fileID: 0}
-  backgroundColor: {r: 0.08, g: 0.08, b: 0.1, a: 0.96}
+  backgroundColor: {r: 0.08, g: 0.08, b: 0.1, a: 0.99}
+  sortingOrder: 32500
   titleColor: {r: 1, g: 1, b: 1, a: 1}
   effectColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}

@@ -42,6 +42,7 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable, IHealthBarSo
         if (feedback != null) StopCoroutine(feedback);
         if (!IsAlive)
         {
+            DamageFlashFeedback.Cancel(this);
             var attack = GetComponent<PourGuyAttack>();
             if (attack) attack.enabled = false;
             GetComponent<PourGuyMovement>()?.BeginDeath((Vector2)transform.position - hitOrigin, knockbackOnDeath && applyKnockback);
@@ -53,18 +54,11 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable, IHealthBarSo
         else
         {
             if (applyKnockback) GetComponent<PourGuyMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
-            feedback = StartCoroutine(Flash());
+            DamageFlashFeedback.Play(this, sprites, colors, damageFlashColor, damageFlashDuration);
         }
         return dealt;
     }
 
-    private IEnumerator Flash()
-    {
-        foreach (var sprite in sprites) if (sprite) sprite.color = damageFlashColor;
-        yield return new WaitForSeconds(damageFlashDuration);
-        RestoreColors(1);
-        feedback = null;
-    }
 
     private void RestoreColors(float alpha)
     {

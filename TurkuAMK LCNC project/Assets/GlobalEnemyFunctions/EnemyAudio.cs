@@ -14,7 +14,7 @@ public sealed class EnemyAudio : MonoBehaviour
     [SerializeField, Min(0)] private float globalDamageSpacing = .12f;
     [Header("Death voice")]
     [SerializeField] private AudioClip deathClip;
-    [SerializeField, Range(0, 1)] private float deathVolume = .18f;
+    [SerializeField, Range(0, 1)] private float deathVolume = .11f;
     [Header("Voice mix")]
     [SerializeField, Range(0, .2f)] private float pitchVariation = .04f;
     [Tooltip("Shared voice limit to keep groups of enemies from overwhelming the music and combat.")]

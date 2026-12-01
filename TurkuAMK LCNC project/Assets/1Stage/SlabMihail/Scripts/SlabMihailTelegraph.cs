@@ -5,6 +5,22 @@ public sealed class SlabMihailTelegraph : MonoBehaviour
 {
     private LineRenderer line;
     private Material ownedMaterial;
+    private Sprite ownedSprite;
+    private SpriteRenderer marker;
+
+    public static SlabMihailTelegraph Target(Sprite artwork, Vector2 center,float radius,float duration,int sortingOrder)
+    {
+        if(!artwork)return Circle(center,radius,new Color(1,.2f,.1f,.8f),duration);
+        var go=new GameObject("Mihail ground target");
+        var result=go.AddComponent<SlabMihailTelegraph>();
+        result.ownedSprite=Sprite.Create(artwork.texture,artwork.rect,new Vector2(.5f,.5f),artwork.pixelsPerUnit,0,SpriteMeshType.FullRect);
+        result.marker=go.AddComponent<SpriteRenderer>();result.marker.sprite=result.ownedSprite;
+        result.marker.sortingOrder=sortingOrder;result.marker.color=new Color(1,1,1,.8f);
+        go.transform.position=center;go.transform.localScale=new Vector3(radius*2/result.ownedSprite.bounds.size.x,radius*2/result.ownedSprite.bounds.size.y,1);
+        Destroy(go,Mathf.Max(.01f,duration));return result;
+    }
+
+    public void SetCenter(Vector2 point) { transform.position=point; }
 
     public static SlabMihailTelegraph Circle(Vector2 center, float radius, Color color, float duration)
     {
@@ -36,7 +52,7 @@ public sealed class SlabMihailTelegraph : MonoBehaviour
         telegraph.line.endColor = color;
         telegraph.ownedMaterial = new Material(Shader.Find("Sprites/Default"));
         telegraph.line.sharedMaterial = telegraph.ownedMaterial;
-        telegraph.line.sortingOrder = 20;
+        telegraph.line.sortingOrder = 3;
         Destroy(gameObject, Mathf.Max(.01f, duration));
         return telegraph;
     }
@@ -50,5 +66,5 @@ public sealed class SlabMihailTelegraph : MonoBehaviour
         }
     }
 
-    private void OnDestroy() { if (ownedMaterial) Destroy(ownedMaterial); }
+    private void OnDestroy() { if (ownedMaterial) Destroy(ownedMaterial); if(ownedSprite)Destroy(ownedSprite); }
 }

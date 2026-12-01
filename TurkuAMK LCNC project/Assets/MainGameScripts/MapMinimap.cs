@@ -22,6 +22,9 @@ public sealed class MapMinimap : MonoBehaviour
     private readonly List<RectTransform> playerMarkers = new List<RectTransform>();
     private readonly List<PlayerHealthFunctionality> players = new List<PlayerHealthFunctionality>();
     private RectTransform southEastMarker;
+    private SlabMihailMovement boss;
+    private bool hadBoss;
+    private float nextBossSearch;
     private float nextMapSearch;
     private float nextPlayerSearch;
     private int lastSpecialRoomCount = -1;
@@ -87,9 +90,14 @@ public sealed class MapMinimap : MonoBehaviour
 
         if (southEastMarker)
         {
-            southEastMarker.gameObject.SetActive(southEastAreaIcon);
+            if(!boss && Time.unscaledTime>=nextBossSearch)
+            {
+                nextBossSearch=Time.unscaledTime+.25f;boss=FindAnyObjectByType<SlabMihailMovement>();
+                if(boss)hadBoss=true;
+            }
+            southEastMarker.gameObject.SetActive(southEastAreaIcon && (!hadBoss || (boss && !boss.IsDead)));
             if (southEastAreaIcon)
-                SetMarkerPosition(southEastMarker, map.SouthEastAreaPosition);
+                SetMarkerPosition(southEastMarker,boss ? boss.transform.position : map.SouthEastAreaPosition);
         }
     }
 

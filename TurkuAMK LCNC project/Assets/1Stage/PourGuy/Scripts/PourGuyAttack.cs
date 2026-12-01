@@ -13,6 +13,8 @@ public sealed class PourGuyAttack : MonoBehaviour
     [SerializeField, Min(0)] private float interruptRecovery = .4f;
     [SerializeField, Min(0)] private int projectileDamage = 10;
     [SerializeField, Range(0, 4)] private float releaseAimCorrectionDegrees = 1;
+    [Header("Mortar release and splash audio")]
+    [SerializeField] private PourGuyConcreteAudio.Settings concreteSound = new PourGuyConcreteAudio.Settings();
     [Header("Flying mortar")]
     [SerializeField] private Sprite[] splashFrames;
     [SerializeField, Min(.01f)] private float projectileFlightTime = .65f;
@@ -104,6 +106,7 @@ public sealed class PourGuyAttack : MonoBehaviour
             projectileDamage, impactRadius, splashFrames, renderer ? renderer.sharedMaterial : null,
             puddleDuration, puddleRadius, movementSpeedMultiplier, puddleFadeDuration,
             puddleBlurPixels, puddleFadeMaterial, puddleSortingOrder, puddleColliderSize, puddleColliderOffset);
+        PourGuyConcreteAudio.Play(concreteSound, projectile.transform.position, projectileFlightTime, gameObject.scene);
     }
     public void CancelAttack()
     {

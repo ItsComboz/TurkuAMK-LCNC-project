@@ -94,7 +94,7 @@ public sealed class PoisonDamageEffect : MonoBehaviour
                 break;
             }
 
-            int damageDealt = target.TakeItemDamage(damagePerTick, transform.position, applyKnockback: false);
+            int damageDealt = DamageFlashFeedback.ApplyTick(targetComponent, target, damagePerTick, DamageFlashFeedback.Kind.Poison);
             if (damageOwner != null)
             {
                 damageOwner.RegisterDamageDealt(damageDealt);

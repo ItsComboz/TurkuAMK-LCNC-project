@@ -124,7 +124,12 @@ public sealed class ItemProjectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (hasHit || other.CompareTag("Player"))
+        // The Stage1 feet are an untagged child collider. A downward hammer
+        // release overlaps those feet before leaving the player; ignore the
+        // complete player hierarchy, not just its tagged root hurtbox.
+        if (hasHit || other.CompareTag("Player")
+            || (owner && other.transform.IsChildOf(owner.transform))
+            || other.GetComponentInParent<PlayerHealthFunctionality>())
         {
             return;
         }
@@ -191,7 +196,7 @@ public sealed class ItemProjectile : MonoBehaviour
             return;
         }
 
-        int damageDealt = target.TakeItemDamage(damage, impactPosition, applyKnockback: true);
+        int damageDealt = target.TakeItemDamage(damage, impactPosition, applyKnockback: false);
         if (owner != null)
         {
             owner.RegisterDamageDealt(damageDealt);

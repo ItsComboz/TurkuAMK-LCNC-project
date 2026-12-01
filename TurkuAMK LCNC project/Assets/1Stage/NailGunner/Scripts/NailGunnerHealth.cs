@@ -42,6 +42,7 @@ public sealed class NailGunnerHealth : MonoBehaviour, IItemDamageable, IHealthBa
         if (feedback != null) StopCoroutine(feedback);
         if (!IsAlive)
         {
+            DamageFlashFeedback.Cancel(this);
             var attack = GetComponent<NailGunnerAttack>();
             if (attack) attack.enabled = false;
             GetComponent<NailGunnerMovement>()?.BeginDeath((Vector2)transform.position - hitOrigin,
@@ -54,18 +55,11 @@ public sealed class NailGunnerHealth : MonoBehaviour, IItemDamageable, IHealthBa
         else
         {
             if (applyKnockback) GetComponent<NailGunnerMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
-            feedback = StartCoroutine(Flash());
+            DamageFlashFeedback.Play(this, sprites, colors, damageFlashColor, damageFlashDuration);
         }
         return dealt;
     }
 
-    private IEnumerator Flash()
-    {
-        foreach (var sprite in sprites) if (sprite) sprite.color = damageFlashColor;
-        yield return new WaitForSeconds(damageFlashDuration);
-        RestoreColors(1);
-        feedback = null;
-    }
 
     private void RestoreColors(float alpha)
     {

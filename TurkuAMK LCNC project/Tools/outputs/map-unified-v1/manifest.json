@@ -1219,16 +1219,25 @@
           "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Excavator_0__12f454b1__1_1__Body_and_tracks.png",
           "groundPoint": [
             0.37,
-            0.885
+            0.89
           ],
           "groundOnly": false
         },
         {
-          "name": "Raised boom and bucket",
-          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Excavator_0__12f454b1__1_1__Raised_boom_and_bucket.png",
+          "name": "Raised boom",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Excavator_0__12f454b1__1_1__Raised_boom.png",
           "groundPoint": [
-            0.77,
-            0.915
+            0.65,
+            0.68
+          ],
+          "groundOnly": false
+        },
+        {
+          "name": "Grounded bucket",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Excavator_0__12f454b1__1_1__Grounded_bucket.png",
+          "groundPoint": [
+            0.785,
+            0.68
           ],
           "groundOnly": false
         }
@@ -1312,8 +1321,8 @@
           "name": "Rear vertical form",
           "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Bottom_Corner_Mold_0__4472bdcf__3_3__Rear_vertical_form.png",
           "groundPoint": [
-            0.85,
-            0.64
+            0.84,
+            0.4
           ],
           "groundOnly": false
         },
@@ -1322,7 +1331,7 @@
           "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Bottom_Corner_Mold_0__4472bdcf__3_3__Front_horizontal_form.png",
           "groundPoint": [
             0.5,
-            0.96
+            0.84
           ],
           "groundOnly": false
         }
@@ -1356,8 +1365,8 @@
           "name": "Rear vertical form",
           "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Bottom_Corner_Mold_0__4472bdcf__11p1111_11p1111__Rear_vertical_form.png",
           "groundPoint": [
-            0.85,
-            0.64
+            0.84,
+            0.4
           ],
           "groundOnly": false
         },
@@ -1366,57 +1375,66 @@
           "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Bottom_Corner_Mold_0__4472bdcf__11p1111_11p1111__Front_horizontal_form.png",
           "groundPoint": [
             0.5,
-            0.96
+            0.84
           ],
           "groundOnly": false
         }
       ]
     },
     {
-      "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p75_1p5.png",
+      "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p89_2p13.png",
       "source": "Assets/1Stage/MapGeneration/Props/Asset Sprites/BuildingUnderConstruction.png",
       "sourceId": 3826689799148405531,
       "worldScale": [
-        1.75,
-        1.5
+        1.89,
+        2.13
       ],
       "bodyPixels": [
-        452,
-        286
+        523,
+        393
       ],
       "padding": 4,
-      "sandPixels": 558,
-      "masteredTexels": 51597,
-      "softSandTexels": 210,
+      "sandPixels": 2324,
+      "masteredTexels": 64723,
+      "softSandTexels": 1197,
       "repairedPinholes": 0,
       "pivot": [
         0.5,
         0.5
       ],
-      "guid": "f37021fd38825ae8976befe85d6331f0",
-      "sha256": "3d44d71afe545e82b152a6713a36d546c7c9fc033feaaad780767bce8db6c010",
+      "guid": "5c0faca543505475bb8f565e42a3fb14",
+      "sha256": "76ff60bb38fbeff82a456176e7208fe9ba06c7cf40493fbbcf86e8efefa4aa66",
       "layers": [
         {
           "name": "Collapsed slab and rear structure",
-          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p75_1p5__Collapsed_slab_and_rear_structure.png",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p89_2p13__Collapsed_slab_and_rear_structure.png",
           "groundPoint": [
-            0.43,
-            0.92
+            0.4,
+            0.96
           ],
           "groundOnly": false
         },
         {
           "name": "Entry columns and overhead lintel",
-          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p75_1p5__Entry_columns_and_overhead_lintel.png",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p89_2p13__Entry_columns_and_overhead_lintel.png",
           "groundPoint": [
-            0.86,
-            0.955
+            0.8,
+            0.95
           ],
           "groundOnly": false
         },
         {
+          "name": "Wet ground and fallen slab",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p89_2p13__Wet_ground_and_fallen_slab.png",
+          "groundPoint": [
+            0.35,
+            0.96
+          ],
+          "groundOnly": true
+        },
+        {
           "name": "Soft rear ground shadow",
-          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p75_1p5__Soft_rear_ground_shadow.png",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p89_2p13__Soft_rear_ground_shadow.png",
           "groundPoint": [
             0.5,
             0.95
@@ -1425,7 +1443,7 @@
         },
         {
           "name": "Dark doorway with soft threshold",
-          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p75_1p5__Dark_doorway_with_soft_threshold.png",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/BuildingUnderConstruction_0__4aedced5__1p89_2p13__Dark_doorway_with_soft_threshold.png",
           "groundPoint": [
             0.85,
             0.95
@@ -1832,7 +1850,26 @@
       ],
       "guid": "e7795352569856599c52fb99f6908b58",
       "sha256": "92037971eb44c83daf1578672cbdfb258dfdf0a43bd2968183e49692822fbbe5",
-      "layers": []
+      "layers": [
+        {
+          "name": "Toolbox rear and interior",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Avoin_punainen_tyokalupakki_0__8c2f32e2__0p2_0p2__Toolbox_rear_and_interior.png",
+          "groundPoint": [
+            0.5,
+            0.76
+          ],
+          "groundOnly": false
+        },
+        {
+          "name": "Toolbox front rim",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Avoin_punainen_tyokalupakki_0__8c2f32e2__0p2_0p2__Toolbox_front_rim.png",
+          "groundPoint": [
+            0.5,
+            0.76
+          ],
+          "groundOnly": false
+        }
+      ]
     },
     {
       "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Top_Corner_Mold_0__9f54269f__2p7_2p7.png",
@@ -1863,7 +1900,7 @@
           "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Top_Corner_Mold_0__9f54269f__2p7_2p7__Rear_horizontal_form.png",
           "groundPoint": [
             0.4,
-            0.51
+            0.38
           ],
           "groundOnly": false
         },
@@ -1872,7 +1909,7 @@
           "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Top_Corner_Mold_0__9f54269f__2p7_2p7__Front_vertical_form.png",
           "groundPoint": [
             0.86,
-            0.97
+            0.76
           ],
           "groundOnly": false
         }
@@ -1907,7 +1944,7 @@
           "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Top_Corner_Mold_0__9f54269f__9_9__Rear_horizontal_form.png",
           "groundPoint": [
             0.4,
-            0.51
+            0.38
           ],
           "groundOnly": false
         },
@@ -1916,7 +1953,7 @@
           "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Top_Corner_Mold_0__9f54269f__9_9__Front_vertical_form.png",
           "groundPoint": [
             0.86,
-            0.97
+            0.76
           ],
           "groundOnly": false
         }
@@ -2441,13 +2478,55 @@
       "guid": "0b6663d2ffd95b6ba3d1be5fa8c6bb7e",
       "sha256": "e660f033137626c855ddce880c83d339e398dad201fb1f86511799cccdf20568",
       "layers": []
+    },
+    {
+      "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Vasen_alakulma_aita_0__native.png",
+      "source": "Assets/1Stage/MapGeneration/Fence Tiles/Fense Sprites/Vasen alakulma aita.png",
+      "sourceId": 2128893098667158125,
+      "worldScale": [
+        1,
+        1
+      ],
+      "bodyPixels": [
+        1212,
+        1254
+      ],
+      "padding": 0,
+      "nativePartition": true,
+      "pixelsPerUnit": 100.0,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "guid": "cdd752bd32e3503e8e852c2f973216fa",
+      "sha256": "a3fbd4b05426b97b70b8418041e8affc920fb459100921b31da9e0435e120346",
+      "layers": [
+        {
+          "name": "South horizontal fence",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Vasen_alakulma_aita_0__native__South_horizontal_fence.png",
+          "groundPoint": [
+            0.55,
+            0.915
+          ],
+          "groundOnly": false
+        },
+        {
+          "name": "South corner side return",
+          "path": "Assets/1Stage/MapGeneration/UnifiedSprites/Vasen_alakulma_aita_0__native__South_corner_side_return.png",
+          "groundPoint": [
+            0.05,
+            0.59
+          ],
+          "groundOnly": false
+        }
+      ]
     }
   ],
   "originalPngsUnchanged": true,
   "gate": {
     "path": "Assets/1Stage/MapGeneration/UnifiedSprites/CutOpenRegistered.png",
     "sourceSprite": "Oikea yl\u00e4 kulma aita_0",
-    "frameAndVerticalReturnUnchanged": true
+    "existingFrameAndVerticalReturnRetained": true
   },
   "spatialSources": [
     "Excavator_0",

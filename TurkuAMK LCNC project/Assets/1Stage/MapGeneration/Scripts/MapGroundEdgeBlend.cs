@@ -15,6 +15,7 @@ public sealed class MapGroundEdgeBlend : MonoBehaviour
     [SerializeField, Min(.01f)] private float noiseScale = .45f;
     [SerializeField, Range(.5f, 2)] private float softness = 1;
     [SerializeField] private bool blendSideEdges;
+    [SerializeField] private bool blendAllSourceSprites;
 
     private const float Epsilon = .002f;
     private const string OwnedName = "Sand edge blend";
@@ -38,7 +39,8 @@ public sealed class MapGroundEdgeBlend : MonoBehaviour
         public readonly List<int> indices = new List<int>();
     }
 
-    public void Configure(Transform source, Material material, float width, float variation, float scale, float falloff)
+    public void Configure(Transform source, Material material, float width, float variation, float scale, float falloff,
+        bool includeSideEdges = false, bool includeAllSprites = false)
     {
         groundRoot = source;
         blendMaterial = material;
@@ -46,6 +48,8 @@ public sealed class MapGroundEdgeBlend : MonoBehaviour
         irregularity = variation;
         noiseScale = scale;
         softness = falloff;
+        blendSideEdges = includeSideEdges;
+        blendAllSourceSprites = includeAllSprites;
         Rebuild();
     }
 
@@ -68,7 +72,7 @@ public sealed class MapGroundEdgeBlend : MonoBehaviour
         {
             var sprite = renderer.sprite;
             if (!renderer.enabled || !renderer.gameObject.activeInHierarchy || renderer.forceRenderingOff || !sprite
-                || !sprite.name.StartsWith("ground_tile_", StringComparison.OrdinalIgnoreCase)) continue;
+                || (!blendAllSourceSprites && !sprite.name.StartsWith("ground_tile_", StringComparison.OrdinalIgnoreCase))) continue;
             Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity);
             Vector2 max = new Vector2(float.NegativeInfinity, float.NegativeInfinity);
             for (int x = 0; x <= 1; x++) for (int y = 0; y <= 1; y++)
@@ -199,6 +203,7 @@ public sealed class MapGroundEdgeBlend : MonoBehaviour
     {
         foreach (Transform child in transform)
         {
+            if (child.name != OwnedName) continue;
             var filter = child.GetComponent<MeshFilter>(); var renderer = child.GetComponent<MeshRenderer>();
             if (filter && filter.sharedMesh && filter.sharedMesh.name == OwnedName) Release(filter.sharedMesh);
             if (renderer && renderer.sharedMaterial && renderer.sharedMaterial.name == OwnedName) Release(renderer.sharedMaterial);

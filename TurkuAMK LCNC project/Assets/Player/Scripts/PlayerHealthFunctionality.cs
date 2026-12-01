@@ -92,9 +92,12 @@ public class PlayerHealthFunctionality : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage) => TakeDamage(damage, false);
+
+    /// <summary>Committed boss impacts can bypass the brief cooldown from an ordinary hit.</summary>
+    public void TakeDamage(int damage, bool ignoreDamageCooldown)
     {
-        if (damage <= 0 || currentHealth <= 0 || Time.time < nextDamageTime)
+        if (damage <= 0 || currentHealth <= 0 || (!ignoreDamageCooldown && Time.time < nextDamageTime))
         {
             return;
         }

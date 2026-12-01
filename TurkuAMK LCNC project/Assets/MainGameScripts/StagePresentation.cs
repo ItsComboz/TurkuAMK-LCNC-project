@@ -15,6 +15,11 @@ public sealed class StagePresentation : MonoBehaviour
     [SerializeField, Min(.01f)] private float titleFadeDuration = .4f;
     [SerializeField, Min(.01f)] private float musicFadeDuration = .9f;
 
+    public AudioSource MusicSource => musicAudio;
+    public float MusicVolume => musicVolume;
+    public bool MusicReady { get; private set; }
+    public bool IsExiting { get; private set; }
+
     private Image title;
     private CanvasGroup titleOpacity;
     private Material runtimeMaterial;
@@ -30,6 +35,7 @@ public sealed class StagePresentation : MonoBehaviour
             return;
         }
 
+        MusicReady=false;IsExiting=false;
         musicVolume = musicAudio.volume;
         musicAudio.Stop();
         musicAudio.volume = 0;
@@ -99,6 +105,7 @@ public sealed class StagePresentation : MonoBehaviour
         title.gameObject.SetActive(false);
         musicAudio.volume = musicVolume;
         sequence = null;
+        MusicReady=true;
     }
 
     private void LateUpdate()
@@ -124,6 +131,7 @@ public sealed class StagePresentation : MonoBehaviour
     /// <summary>Let SceneTransition fade the current audio without the entrance sequence raising its volume again.</summary>
     public void PrepareForSceneExit()
     {
+        IsExiting=true;MusicReady=false;
         if (sequence != null) StopCoroutine(sequence);
         sequence = null;
     }

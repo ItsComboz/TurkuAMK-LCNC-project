@@ -9,7 +9,7 @@ public sealed class PlayerAnimator : MonoBehaviour
 {
     [Header("Visual body (physics stays on the player root)")]
     [SerializeField] private SpriteRenderer spriteRenderer;
-    [SerializeField, Min(.01f)] private float visualScale = 2.35f;
+    [SerializeField, Min(.01f)] private float visualScale = 2.82f;
     [SerializeField] private Vector2 visualOffset;
     [SerializeField] private Vector2 initialFacing = new Vector2(1, -1);
     [Header("Animation")]

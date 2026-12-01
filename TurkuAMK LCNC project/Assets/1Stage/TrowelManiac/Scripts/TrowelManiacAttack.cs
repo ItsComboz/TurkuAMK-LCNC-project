@@ -17,6 +17,15 @@ public sealed class TrowelManiacAttack : MonoBehaviour
     [SerializeField, Min(.01f)] private float hitboxLifetime = .16f;
     [SerializeField, Min(.01f)] private float recoveryDuration = .24f;
     [SerializeField, Range(0, 4)] private float releaseAimCorrectionDegrees = 1.5f;
+    [Header("Melee swish (one sound per swing, including misses)")]
+    [SerializeField] private AudioClip attackSound;
+    [SerializeField, Range(0, 1)] private float attackSoundVolume = .09f;
+    [SerializeField, Min(0)] private float attackSoundPeakTime = .04f;
+    [SerializeField, Range(0, .1f)] private float attackSoundPitchVariation = .025f;
+    [SerializeField, Min(0)] private float attackSoundFullVolumeDistance = 8;
+    [SerializeField, Min(.1f)] private float attackSoundAudibleDistance = 24;
+    [SerializeField, Min(1)] private int maximumAttackVoices = 4;
+    [SerializeField, Min(0)] private float attackSoundSpacing = .05f;
     [Header("Independent, invisible hitbox")]
     [SerializeField] private GameObject attackHitboxPrefab;
     [SerializeField, Min(0)] private float hitboxDistance = .85f;
@@ -36,6 +45,17 @@ public sealed class TrowelManiacAttack : MonoBehaviour
     private readonly List<Collider2D> overlappingColliders = new List<Collider2D>();
     private readonly HashSet<PlayerHealthFunctionality> damagedPlayers = new HashSet<PlayerHealthFunctionality>();
     private readonly List<RaycastHit2D> sightHits = new List<RaycastHit2D>();
+    private AudioSource attackAudioSource;
+    private double attackSoundEndsAt;
+    private static double nextAttackSoundTime;
+    private static readonly List<TrowelManiacAttack> AttackVoices = new List<TrowelManiacAttack>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetAttackVoices()
+    {
+        AttackVoices.Clear();
+        nextAttackSoundTime = double.NegativeInfinity;
+    }
 
     private void Awake()
     {
@@ -80,6 +100,7 @@ public sealed class TrowelManiacAttack : MonoBehaviour
     private IEnumerator PerformAttack(Vector2 direction)
     {
         if (spriteAnimator) spriteAnimator.BeginAttack(movement.Facing, windupDuration, hitboxLifetime, recoveryDuration);
+        PlayAttackSound();
         yield return new WaitForSeconds(windupDuration);
         if (combatTarget && HasLineOfSight(combatTarget))
             direction = AttackAimAssist.LimitCorrection(direction, movement.TargetCenter - movement.BodyCenter, releaseAimCorrectionDegrees);
@@ -129,6 +150,8 @@ public sealed class TrowelManiacAttack : MonoBehaviour
 
     public void CancelAttack()
     {
+        if (attackAudioSource) attackAudioSource.Stop();
+        AttackVoices.Remove(this);
         if (attackRoutine != null) StopCoroutine(attackRoutine);
         attackRoutine = null;
         if (activeHitbox)
@@ -144,6 +167,41 @@ public sealed class TrowelManiacAttack : MonoBehaviour
     }
 
     private void OnDisable() => CancelAttack();
+
+    private void PlayAttackSound()
+    {
+        double now = AudioSettings.dspTime;
+        if (!attackSound || attackSoundVolume <= 0 || now < nextAttackSoundTime) return;
+        float volume = attackSoundVolume;
+        var camera = Camera.main;
+        if (camera)
+        {
+            float distance = Vector2.Distance(movement.BodyCenter, camera.transform.position);
+            float far = Mathf.Max(attackSoundFullVolumeDistance + .01f, attackSoundAudibleDistance);
+            volume *= 1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(attackSoundFullVolumeDistance, far, distance));
+        }
+        if (volume <= .001f) return;
+        AttackVoices.RemoveAll(voice => !voice || !voice.attackAudioSource || now >= voice.attackSoundEndsAt);
+        if (AttackVoices.Count >= Mathf.Max(1, maximumAttackVoices)) return;
+        if (!attackAudioSource)
+        {
+            attackAudioSource = gameObject.AddComponent<AudioSource>();
+            attackAudioSource.playOnAwake = false;
+            attackAudioSource.loop = false;
+            attackAudioSource.spatialBlend = 0;
+            attackAudioSource.dopplerLevel = 0;
+            attackAudioSource.priority = 190;
+        }
+        attackAudioSource.clip = attackSound;
+        attackAudioSource.volume = volume;
+        attackAudioSource.pitch = 1 + Random.Range(-attackSoundPitchVariation, attackSoundPitchVariation);
+        // The short recording peaks at contact, as the tool completes its swing.
+        float delay = Mathf.Max(0, windupDuration - attackSoundPeakTime / attackAudioSource.pitch);
+        attackAudioSource.PlayScheduled(now + delay);
+        attackSoundEndsAt = now + delay + attackSound.length / attackAudioSource.pitch + .02f;
+        nextAttackSoundTime = now + attackSoundSpacing;
+        AttackVoices.Add(this);
+    }
 
     private bool HasLineOfSight(Transform target)
     {
