@@ -1,0 +1,3853 @@
+{
+  "density": 18.0,
+  "sources": [
+    {
+      "key": "58a2786be77f3f64caf429a15084f741:6989805548747080802",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/Asset sprites/ground_tile_11.png",
+      "guid": "58a2786be77f3f64caf429a15084f741",
+      "name": "ground_tile_11_0",
+      "id": 6989805548747080802,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "76755a2389381a74f8ec702d92a3cbbc:6320860229120379604",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/Asset sprites/ground_tile_15.png",
+      "guid": "76755a2389381a74f8ec702d92a3cbbc",
+      "name": "ground_tile_15_0",
+      "id": 6320860229120379604,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "d643d8a5ca02d2145b1793bc730da619:-7240234542934750453",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/Asset sprites/ground_tile_17.png",
+      "guid": "d643d8a5ca02d2145b1793bc730da619",
+      "name": "ground_tile_17_0",
+      "id": -7240234542934750453,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "4df8fea8d2559b04d971386cc66f0e14:-4368962605217034746",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/Asset sprites/ground_tile_13.png",
+      "guid": "4df8fea8d2559b04d971386cc66f0e14",
+      "name": "ground_tile_13_0",
+      "id": -4368962605217034746,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "bf669c45f4cfbe843868a3486662e7d3:7093959741188338180",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/Asset sprites/ground_tile_14.png",
+      "guid": "bf669c45f4cfbe843868a3486662e7d3",
+      "name": "ground_tile_14_0",
+      "id": 7093959741188338180,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "560246f6e05162e4981572e7b771221e:3287830630432312423",
+      "path": "Assets/1Stage/MapGeneration/Fence Tiles/Fense Sprites/Aitapala 2.png",
+      "guid": "560246f6e05162e4981572e7b771221e",
+      "name": "Aitapala 2_22",
+      "id": 3287830630432312423,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 931.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 465.5
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "42f5af0fc89ce434b9e249ba4a9d1d55:-7756080760030328253",
+      "path": "Assets/1Stage/MapGeneration/Fence Tiles/Fense Sprites/Sivu aita.png",
+      "guid": "42f5af0fc89ce434b9e249ba4a9d1d55",
+      "name": "Sivu aita_0",
+      "id": -7756080760030328253,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 36.0,
+        "y": 55.0,
+        "width": 195.0,
+        "height": 828.0
+      },
+      "pivot": {
+        "x": 97.5,
+        "y": 414.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 252,
+      "textureHeight": 930
+    },
+    {
+      "key": "4aedced52ce184443aff9451985b2e75:3826689799148405531",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/BuildingUnderConstruction.png",
+      "guid": "4aedced52ce184443aff9451985b2e75",
+      "name": "BuildingUnderConstruction_0",
+      "id": 3826689799148405531,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1536.0,
+        "height": 1024.0
+      },
+      "pivot": {
+        "x": 768.0,
+        "y": 512.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1536,
+      "textureHeight": 1024
+    },
+    {
+      "key": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/concrete_pipes_topdown_256x256.png",
+      "guid": "818cf9bd384597848b718492f0d9d788",
+      "name": "concrete_pipes_topdown_256x256_0",
+      "id": 8247950071869875712,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 8.0,
+        "y": 80.0,
+        "width": 240.0,
+        "height": 97.0
+      },
+      "pivot": {
+        "x": 120.0,
+        "y": 48.5
+      },
+      "ppu": 100.0,
+      "textureWidth": 256,
+      "textureHeight": 256
+    },
+    {
+      "key": "12f454b14565751458f9e97787f793ae:3141885074528466778",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Excavator.png",
+      "guid": "12f454b14565751458f9e97787f793ae",
+      "name": "Excavator_0",
+      "id": 3141885074528466778,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 32.0,
+        "y": 9.0,
+        "width": 1721.0,
+        "height": 842.0
+      },
+      "pivot": {
+        "x": 860.5,
+        "y": 421.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1774,
+      "textureHeight": 887
+    },
+    {
+      "key": "147a7023a4d843d45b8ce6d3aae51415:-6747604400404875964",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/generator_128x128.png",
+      "guid": "147a7023a4d843d45b8ce6d3aae51415",
+      "name": "generator_128x128_0",
+      "id": -6747604400404875964,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 5.0,
+        "y": 14.0,
+        "width": 117.0,
+        "height": 101.0
+      },
+      "pivot": {
+        "x": 58.5,
+        "y": 50.5
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "87e9607e8c0a6b64c93af186eb330e31:7457129137594933193",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Wheelbarrow 1.png",
+      "guid": "87e9607e8c0a6b64c93af186eb330e31",
+      "name": "Wheelbarrow 1_6",
+      "id": 7457129137594933193,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 70.0,
+        "y": 21.0,
+        "width": 1155.0,
+        "height": 892.0
+      },
+      "pivot": {
+        "x": 577.5,
+        "y": 446.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "596cff3ddbcd79c4c918a34d77f50530:-2118638396662729844",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Wheelbarrow 2.png",
+      "guid": "596cff3ddbcd79c4c918a34d77f50530",
+      "name": "Wheelbarrow 2_0",
+      "id": -2118638396662729844,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 23.0,
+        "width": 1201.0,
+        "height": 1142.0
+      },
+      "pivot": {
+        "x": 600.5,
+        "y": 571.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "7ebd7da26058b3a4aa9d22f67ead0040:214535533815634473",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Dumpster_Rocks_258x258.png",
+      "guid": "7ebd7da26058b3a4aa9d22f67ead0040",
+      "name": "Dumpster_Rocks_258x258_0",
+      "id": 214535533815634473,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 16.0,
+        "y": 42.0,
+        "width": 228.0,
+        "height": 176.0
+      },
+      "pivot": {
+        "x": 114.0,
+        "y": 88.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 258,
+      "textureHeight": 258
+    },
+    {
+      "key": "b56de69b57d9654479bcfcc287b6e3bd:2516197812495916215",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Dumpster_Mixed_Trash_258x258.png",
+      "guid": "b56de69b57d9654479bcfcc287b6e3bd",
+      "name": "Dumpster_Mixed_Trash_258x258_0",
+      "id": 2516197812495916215,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 12.0,
+        "y": 34.0,
+        "width": 234.0,
+        "height": 190.0
+      },
+      "pivot": {
+        "x": 117.0,
+        "y": 95.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 258,
+      "textureHeight": 258
+    },
+    {
+      "key": "7fd45ee1e73bf0f42bae99fb28bb52db:-6322530612553107113",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/DirtPile.png",
+      "guid": "7fd45ee1e73bf0f42bae99fb28bb52db",
+      "name": "DirtPile_0",
+      "id": -6322530612553107113,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 2043.2855224609375,
+        "height": 665.0759887695312
+      },
+      "pivot": {
+        "x": 1021.6427612304688,
+        "y": 332.5379943847656
+      },
+      "ppu": 94.29097747802734,
+      "textureWidth": 2048,
+      "textureHeight": 683
+    },
+    {
+      "key": "364f727048a5b274db2d0d1e8117dff4:-8859151807868752092",
+      "path": "Assets/1Stage/MapGeneration/Fence Tiles/Fense Sprites/Oikea ylä kulma aita.png",
+      "guid": "364f727048a5b274db2d0d1e8117dff4",
+      "name": "Oikea ylä kulma aita_0",
+      "id": -8859151807868752092,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 26.0,
+        "y": 0.0,
+        "width": 1226.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 613.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "497c7b2ebf14cd9419a90e520e4c76e9:2128893098667158125",
+      "path": "Assets/1Stage/MapGeneration/Fence Tiles/Fense Sprites/Vasen alakulma aita.png",
+      "guid": "497c7b2ebf14cd9419a90e520e4c76e9",
+      "name": "Vasen alakulma aita_0",
+      "id": 2128893098667158125,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 30.0,
+        "y": 0.0,
+        "width": 1212.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 606.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "27a7e7646cdc92f4184034c863a11d47:-1088834790510891423",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/Asset sprites/ground_tile_12.png",
+      "guid": "27a7e7646cdc92f4184034c863a11d47",
+      "name": "ground_tile_12_0",
+      "id": -1088834790510891423,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "f3f4beff7a21e904cadbcd7e689eb13e:-6764758343543804609",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/Asset sprites/ground_tile_16.png",
+      "guid": "f3f4beff7a21e904cadbcd7e689eb13e",
+      "name": "ground_tile_16_0",
+      "id": -6764758343543804609,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "2f5b477d731599c43a3d7f7cf3e26188:-5680169936989659974",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/Asset sprites/ground_tile_18.png",
+      "guid": "2f5b477d731599c43a3d7f7cf3e26188",
+      "name": "ground_tile_18_0",
+      "id": -5680169936989659974,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "4b25f5e68b573ca4d9d0fa295c17a503:5679057981939633815",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/Asset sprites/ground_tile_19.png",
+      "guid": "4b25f5e68b573ca4d9d0fa295c17a503",
+      "name": "ground_tile_19_0",
+      "id": 5679057981939633815,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "a4b1f0b5e30143445b7646cbcb120fca:9172452067193592094",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_01.png",
+      "guid": "a4b1f0b5e30143445b7646cbcb120fca",
+      "name": "ground_tile_01_0",
+      "id": 9172452067193592094,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "dd1a394b348c68543adb436310799625:-439064535251563720",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_02.png",
+      "guid": "dd1a394b348c68543adb436310799625",
+      "name": "ground_tile_02_0",
+      "id": -439064535251563720,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "e54c62d62afccab438085307466bf3b3:2788646697498027630",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_03.png",
+      "guid": "e54c62d62afccab438085307466bf3b3",
+      "name": "ground_tile_03_0",
+      "id": 2788646697498027630,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "f381cdea3ad2e9c4f9b9391e0eb7975f:4266480020597137847",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_04.png",
+      "guid": "f381cdea3ad2e9c4f9b9391e0eb7975f",
+      "name": "ground_tile_04_0",
+      "id": 4266480020597137847,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "089617ed609ce544e9247598a227dda2:-3892270465286340896",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_05.png",
+      "guid": "089617ed609ce544e9247598a227dda2",
+      "name": "ground_tile_05_0",
+      "id": -3892270465286340896,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "d22b70175a104434b9dfefb48978d791:-8186277727811338427",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_06.png",
+      "guid": "d22b70175a104434b9dfefb48978d791",
+      "name": "ground_tile_06_0",
+      "id": -8186277727811338427,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "b911fc7873096854e8eae832c78db01c:7505476528922208735",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_07.png",
+      "guid": "b911fc7873096854e8eae832c78db01c",
+      "name": "ground_tile_07_0",
+      "id": 7505476528922208735,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "d69f8364ba3d3644bb4e53515fd17e7e:-5918799551914161732",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_08.png",
+      "guid": "d69f8364ba3d3644bb4e53515fd17e7e",
+      "name": "ground_tile_08_0",
+      "id": -5918799551914161732,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "9cdee91a4bc892f48819202bc947dec2:-3159331587691612924",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_09.png",
+      "guid": "9cdee91a4bc892f48819202bc947dec2",
+      "name": "ground_tile_09_0",
+      "id": -3159331587691612924,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "a8bceb5db5f2f834f8baadf705dc74c2:8626853177927803698",
+      "path": "Assets/1Stage/MapGeneration/GroundTilePrefabs/GroundTileAssets/LowQuality.._/ground_tile_10.png",
+      "guid": "a8bceb5db5f2f834f8baadf705dc74c2",
+      "name": "ground_tile_10_0",
+      "id": 8626853177927803698,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 128.0,
+        "height": 128.0
+      },
+      "pivot": {
+        "x": 64.0,
+        "y": 64.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 128,
+      "textureHeight": 128
+    },
+    {
+      "key": "739d6c12cfea35d47a4aa7d4e4b2bd6b:-8207355616786175961",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Dumpster_Planks_258x258.png",
+      "guid": "739d6c12cfea35d47a4aa7d4e4b2bd6b",
+      "name": "Dumpster_Planks_258x258_0",
+      "id": -8207355616786175961,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 16.0,
+        "y": 32.0,
+        "width": 226.0,
+        "height": 196.0
+      },
+      "pivot": {
+        "x": 113.0,
+        "y": 98.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 258,
+      "textureHeight": 258
+    },
+    {
+      "key": "ed9c278e83738c34a915573bcfc948ef:822231865153881279",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Vertical.png",
+      "guid": "ed9c278e83738c34a915573bcfc948ef",
+      "name": "Vertical_0",
+      "id": 822231865153881279,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1379.0,
+        "height": 1020.0
+      },
+      "pivot": {
+        "x": 689.5,
+        "y": 510.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1536,
+      "textureHeight": 1024
+    },
+    {
+      "key": "a6fd076535d1ee94ea43c9cefa936a72:-8357749288086715913",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Bottom Corners.png",
+      "guid": "a6fd076535d1ee94ea43c9cefa936a72",
+      "name": "Bottom Corners_1",
+      "id": -8357749288086715913,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 42.0,
+        "y": 0.0,
+        "width": 1189.0,
+        "height": 1232.0
+      },
+      "pivot": {
+        "x": 594.5,
+        "y": 616.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "d2e56fd13b29c3541b26cc49528e0a22:-4260676700197703687",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Top Corners.png",
+      "guid": "d2e56fd13b29c3541b26cc49528e0a22",
+      "name": "Top Corners_0",
+      "id": -4260676700197703687,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 23.0,
+        "width": 1143.0,
+        "height": 1209.0
+      },
+      "pivot": {
+        "x": 571.5,
+        "y": 604.5
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "c60db626ad1a54f459841a224fc9cf99:-7896818975443490839",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Horizontal Mold.png",
+      "guid": "c60db626ad1a54f459841a224fc9cf99",
+      "name": "Horizontal Mold_0",
+      "id": -7896818975443490839,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 2.0,
+        "y": 86.0,
+        "width": 252.0,
+        "height": 85.0
+      },
+      "pivot": {
+        "x": 126.0,
+        "y": 42.5
+      },
+      "ppu": 100.0,
+      "textureWidth": 256,
+      "textureHeight": 256
+    },
+    {
+      "key": "8c2f32e2d63e88b4c9e6c0a6a7be4645:5659346504992246117",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Avoin punainen työkalupakki.png",
+      "guid": "8c2f32e2d63e88b4c9e6c0a6a7be4645",
+      "name": "Avoin punainen työkalupakki_0",
+      "id": 5659346504992246117,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1239.0,
+        "height": 1230.0
+      },
+      "pivot": {
+        "x": 619.5,
+        "y": 615.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "9f54269fcd4cf0544b9fc6c7f7b8f61a:-3255605617078488409",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Top Corner Mold.png",
+      "guid": "9f54269fcd4cf0544b9fc6c7f7b8f61a",
+      "name": "Top Corner Mold_0",
+      "id": -3255605617078488409,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 2.0,
+        "y": 34.0,
+        "width": 252.0,
+        "height": 189.0
+      },
+      "pivot": {
+        "x": 126.0,
+        "y": 94.5
+      },
+      "ppu": 100.0,
+      "textureWidth": 256,
+      "textureHeight": 256
+    },
+    {
+      "key": "4472bdcf9caea8b419ccf1c8275705d3:-7625747067364018399",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Bottom Corner Mold.png",
+      "guid": "4472bdcf9caea8b419ccf1c8275705d3",
+      "name": "Bottom Corner Mold_0",
+      "id": -7625747067364018399,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 2.0,
+        "y": 26.0,
+        "width": 252.0,
+        "height": 205.0
+      },
+      "pivot": {
+        "x": 126.0,
+        "y": 102.5
+      },
+      "ppu": 100.0,
+      "textureWidth": 256,
+      "textureHeight": 256
+    },
+    {
+      "key": "bf1325cc548e78543a9bd38840581f26:4716372059142620356",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/ConstructionContainer.png",
+      "guid": "bf1325cc548e78543a9bd38840581f26",
+      "name": "ConstructionContainer_0",
+      "id": 4716372059142620356,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 139.0,
+        "y": 25.0,
+        "width": 1298.0,
+        "height": 896.0
+      },
+      "pivot": {
+        "x": 649.0,
+        "y": 448.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1671,
+      "textureHeight": 941
+    },
+    {
+      "key": "d84df66fa4b07a64d9f13de425ba0874:-6751858892797490835",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Horizontal.png",
+      "guid": "d84df66fa4b07a64d9f13de425ba0874",
+      "name": "Horizontal_0",
+      "id": -6751858892797490835,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 41.0,
+        "y": 17.0,
+        "width": 1184.0,
+        "height": 1109.0
+      },
+      "pivot": {
+        "x": 592.0,
+        "y": 554.5
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    },
+    {
+      "key": "8bf59adeba858db4fb5894bb7bc68c84:6773346760598004468",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/Vertical Mold.png",
+      "guid": "8bf59adeba858db4fb5894bb7bc68c84",
+      "name": "Vertical Mold_0",
+      "id": 6773346760598004468,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 78.0,
+        "y": 2.0,
+        "width": 100.0,
+        "height": 252.0
+      },
+      "pivot": {
+        "x": 50.0,
+        "y": 126.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 256,
+      "textureHeight": 256
+    },
+    {
+      "key": "a26a313b19a60d441b032c241dc5e26e:-3512015384158745719",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/BackgroundForest.png",
+      "guid": "a26a313b19a60d441b032c241dc5e26e",
+      "name": "BackgroundForest_0",
+      "id": -3512015384158745719,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 149.0,
+        "width": 2172.0,
+        "height": 400.0
+      },
+      "pivot": {
+        "x": 1086.0,
+        "y": 0.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 2172,
+      "textureHeight": 724
+    },
+    {
+      "key": "b5c5528ef86745e2ac07b1554b7c2636:21300000",
+      "path": "Assets/1Stage/MapGeneration/Props/Asset Sprites/BackgroundGrass.png",
+      "guid": "b5c5528ef86745e2ac07b1554b7c2636",
+      "name": "BackgroundGrass",
+      "id": 21300000,
+      "rect": {
+        "serializedVersion": "2",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1254.0,
+        "height": 1254.0
+      },
+      "pivot": {
+        "x": 627.0,
+        "y": 627.0
+      },
+      "ppu": 100.0,
+      "textureWidth": 1254,
+      "textureHeight": 1254
+    }
+  ],
+  "variants": [
+    {
+      "source": "089617ed609ce544e9247598a227dda2:-3892270465286340896",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "12f454b14565751458f9e97787f793ae:3141885074528466778",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "147a7023a4d843d45b8ce6d3aae51415:-6747604400404875964",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "147a7023a4d843d45b8ce6d3aae51415:-6747604400404875964",
+      "scale": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "source": "27a7e7646cdc92f4184034c863a11d47:-1088834790510891423",
+      "scale": [
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "source": "27a7e7646cdc92f4184034c863a11d47:-1088834790510891423",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "2f5b477d731599c43a3d7f7cf3e26188:-5680169936989659974",
+      "scale": [
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "source": "2f5b477d731599c43a3d7f7cf3e26188:-5680169936989659974",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "364f727048a5b274db2d0d1e8117dff4:-8859151807868752092",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "42f5af0fc89ce434b9e249ba4a9d1d55:-7756080760030328253",
+      "scale": [
+        1.0,
+        0.685
+      ]
+    },
+    {
+      "source": "42f5af0fc89ce434b9e249ba4a9d1d55:-7756080760030328253",
+      "scale": [
+        1.0,
+        0.69
+      ]
+    },
+    {
+      "source": "42f5af0fc89ce434b9e249ba4a9d1d55:-7756080760030328253",
+      "scale": [
+        1.0,
+        0.86
+      ]
+    },
+    {
+      "source": "42f5af0fc89ce434b9e249ba4a9d1d55:-7756080760030328253",
+      "scale": [
+        1.0,
+        0.9
+      ]
+    },
+    {
+      "source": "42f5af0fc89ce434b9e249ba4a9d1d55:-7756080760030328253",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "42f5af0fc89ce434b9e249ba4a9d1d55:-7756080760030328253",
+      "scale": [
+        1.0,
+        1.02
+      ]
+    },
+    {
+      "source": "4472bdcf9caea8b419ccf1c8275705d3:-7625747067364018399",
+      "scale": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "source": "4472bdcf9caea8b419ccf1c8275705d3:-7625747067364018399",
+      "scale": [
+        11.1111,
+        11.1111
+      ]
+    },
+    {
+      "source": "497c7b2ebf14cd9419a90e520e4c76e9:2128893098667158125",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "4aedced52ce184443aff9451985b2e75:3826689799148405531",
+      "scale": [
+        1.89,
+        2.13
+      ]
+    },
+    {
+      "source": "4b25f5e68b573ca4d9d0fa295c17a503:5679057981939633815",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "4df8fea8d2559b04d971386cc66f0e14:-4368962605217034746",
+      "scale": [
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "source": "4df8fea8d2559b04d971386cc66f0e14:-4368962605217034746",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "560246f6e05162e4981572e7b771221e:3287830630432312423",
+      "scale": [
+        0.9,
+        0.8
+      ]
+    },
+    {
+      "source": "560246f6e05162e4981572e7b771221e:3287830630432312423",
+      "scale": [
+        0.93,
+        0.8
+      ]
+    },
+    {
+      "source": "560246f6e05162e4981572e7b771221e:3287830630432312423",
+      "scale": [
+        0.95,
+        0.8
+      ]
+    },
+    {
+      "source": "58a2786be77f3f64caf429a15084f741:6989805548747080802",
+      "scale": [
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "source": "58a2786be77f3f64caf429a15084f741:6989805548747080802",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "596cff3ddbcd79c4c918a34d77f50530:-2118638396662729844",
+      "scale": [
+        0.18,
+        0.18
+      ]
+    },
+    {
+      "source": "739d6c12cfea35d47a4aa7d4e4b2bd6b:-8207355616786175961",
+      "scale": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "source": "739d6c12cfea35d47a4aa7d4e4b2bd6b:-8207355616786175961",
+      "scale": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "source": "739d6c12cfea35d47a4aa7d4e4b2bd6b:-8207355616786175961",
+      "scale": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "source": "76755a2389381a74f8ec702d92a3cbbc:6320860229120379604",
+      "scale": [
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "source": "76755a2389381a74f8ec702d92a3cbbc:6320860229120379604",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "7ebd7da26058b3a4aa9d22f67ead0040:214535533815634473",
+      "scale": [
+        1.5,
+        1.5
+      ]
+    },
+    {
+      "source": "7ebd7da26058b3a4aa9d22f67ead0040:214535533815634473",
+      "scale": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "source": "7ebd7da26058b3a4aa9d22f67ead0040:214535533815634473",
+      "scale": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "source": "7fd45ee1e73bf0f42bae99fb28bb52db:-6322530612553107113",
+      "scale": [
+        0.1,
+        0.1
+      ]
+    },
+    {
+      "source": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "scale": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "source": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "scale": [
+        2.1,
+        2.1
+      ]
+    },
+    {
+      "source": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "scale": [
+        2.5,
+        2.5
+      ]
+    },
+    {
+      "source": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "scale": [
+        2.7,
+        2.7
+      ]
+    },
+    {
+      "source": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "scale": [
+        2.8,
+        2.5
+      ]
+    },
+    {
+      "source": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "scale": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "source": "87e9607e8c0a6b64c93af186eb330e31:7457129137594933193",
+      "scale": [
+        0.18,
+        0.18
+      ]
+    },
+    {
+      "source": "8bf59adeba858db4fb5894bb7bc68c84:6773346760598004468",
+      "scale": [
+        11.0,
+        11.0
+      ]
+    },
+    {
+      "source": "8c2f32e2d63e88b4c9e6c0a6a7be4645:5659346504992246117",
+      "scale": [
+        0.2,
+        0.2
+      ]
+    },
+    {
+      "source": "9cdee91a4bc892f48819202bc947dec2:-3159331587691612924",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "9f54269fcd4cf0544b9fc6c7f7b8f61a:-3255605617078488409",
+      "scale": [
+        2.7,
+        2.7
+      ]
+    },
+    {
+      "source": "9f54269fcd4cf0544b9fc6c7f7b8f61a:-3255605617078488409",
+      "scale": [
+        9.0,
+        9.0
+      ]
+    },
+    {
+      "source": "a4b1f0b5e30143445b7646cbcb120fca:9172452067193592094",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "a6fd076535d1ee94ea43c9cefa936a72:-8357749288086715913",
+      "scale": [
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "source": "a6fd076535d1ee94ea43c9cefa936a72:-8357749288086715913",
+      "scale": [
+        0.6,
+        0.9
+      ]
+    },
+    {
+      "source": "a6fd076535d1ee94ea43c9cefa936a72:-8357749288086715913",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "a8bceb5db5f2f834f8baadf705dc74c2:8626853177927803698",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "b56de69b57d9654479bcfcc287b6e3bd:2516197812495916215",
+      "scale": [
+        1.8,
+        1.8
+      ]
+    },
+    {
+      "source": "b56de69b57d9654479bcfcc287b6e3bd:2516197812495916215",
+      "scale": [
+        2.0,
+        2.0
+      ]
+    },
+    {
+      "source": "b911fc7873096854e8eae832c78db01c:7505476528922208735",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "bf1325cc548e78543a9bd38840581f26:4716372059142620356",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "bf1325cc548e78543a9bd38840581f26:4716372059142620356",
+      "scale": [
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "source": "bf669c45f4cfbe843868a3486662e7d3:7093959741188338180",
+      "scale": [
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "source": "bf669c45f4cfbe843868a3486662e7d3:7093959741188338180",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "c60db626ad1a54f459841a224fc9cf99:-7896818975443490839",
+      "scale": [
+        3.0,
+        3.0
+      ]
+    },
+    {
+      "source": "c60db626ad1a54f459841a224fc9cf99:-7896818975443490839",
+      "scale": [
+        3.3,
+        3.3
+      ]
+    },
+    {
+      "source": "c60db626ad1a54f459841a224fc9cf99:-7896818975443490839",
+      "scale": [
+        11.0,
+        11.0
+      ]
+    },
+    {
+      "source": "d22b70175a104434b9dfefb48978d791:-8186277727811338427",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "d2e56fd13b29c3541b26cc49528e0a22:-4260676700197703687",
+      "scale": [
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "source": "d2e56fd13b29c3541b26cc49528e0a22:-4260676700197703687",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "d643d8a5ca02d2145b1793bc730da619:-7240234542934750453",
+      "scale": [
+        0.3,
+        0.3
+      ]
+    },
+    {
+      "source": "d643d8a5ca02d2145b1793bc730da619:-7240234542934750453",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "d69f8364ba3d3644bb4e53515fd17e7e:-5918799551914161732",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "d84df66fa4b07a64d9f13de425ba0874:-6751858892797490835",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "dd1a394b348c68543adb436310799625:-439064535251563720",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "e54c62d62afccab438085307466bf3b3:2788646697498027630",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "ed9c278e83738c34a915573bcfc948ef:822231865153881279",
+      "scale": [
+        0.6,
+        0.6
+      ]
+    },
+    {
+      "source": "ed9c278e83738c34a915573bcfc948ef:822231865153881279",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "f381cdea3ad2e9c4f9b9391e0eb7975f:4266480020597137847",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "f3f4beff7a21e904cadbcd7e689eb13e:-6764758343543804609",
+      "scale": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "source": "739d6c12cfea35d47a4aa7d4e4b2bd6b:-8207355616786175961",
+      "scale": [
+        2.566372,
+        2.566372
+      ]
+    },
+    {
+      "source": "818cf9bd384597848b718492f0d9d788:8247950071869875712",
+      "scale": [
+        2.416667,
+        2.416667
+      ]
+    }
+  ],
+  "preserve": [
+    "Fence Tiles",
+    "GroundTile",
+    "Wheelbarrow",
+    "Background"
+  ],
+  "padding": 4,
+  "sandDepth": 2,
+  "propPaletteColors": 128,
+  "densityReference": {
+    "pixelHeight": 1080,
+    "orthographicSize": 10,
+    "screenPixelSize": 3,
+    "description": "1080 / (2 * 10 * 3); visible Stage1 world cells at the reference display size"
+  },
+  "mastering": {
+    "softenRadius": 0.55,
+    "softenStrength": 0.3,
+    "edgeStop": 24,
+    "sandFringeOpacity": 0.72
+  },
+  "spatialRules": {
+    "Excavator_0": {
+      "groundPoint": [
+        0.37,
+        0.89
+      ],
+      "footprints": [
+        [
+          [
+            0.22,
+            0.58
+          ],
+          [
+            0.525,
+            0.58
+          ],
+          [
+            0.566,
+            0.64
+          ],
+          [
+            0.58,
+            0.78
+          ],
+          [
+            0.565,
+            0.87
+          ],
+          [
+            0.53,
+            0.905
+          ],
+          [
+            0.215,
+            0.905
+          ],
+          [
+            0.185,
+            0.87
+          ],
+          [
+            0.18,
+            0.7
+          ]
+        ],
+        [
+          [
+            0.75,
+            0.49
+          ],
+          [
+            0.85,
+            0.49
+          ],
+          [
+            0.865,
+            0.58
+          ],
+          [
+            0.865,
+            0.65
+          ],
+          [
+            0.84,
+            0.71
+          ],
+          [
+            0.79,
+            0.745
+          ],
+          [
+            0.7,
+            0.755
+          ],
+          [
+            0.69,
+            0.715
+          ],
+          [
+            0.69,
+            0.595
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Body and tracks",
+          "groundPoint": [
+            0.37,
+            0.89
+          ]
+        },
+        {
+          "name": "Raised boom",
+          "groundPoint": [
+            0.65,
+            0.68
+          ],
+          "polygon": [
+            [
+              0.425,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.555,
+              1
+            ],
+            [
+              0.555,
+              0.39
+            ],
+            [
+              0.425,
+              0.39
+            ]
+          ]
+        },
+        {
+          "name": "Grounded bucket",
+          "groundPoint": [
+            0.785,
+            0.68
+          ],
+          "polygon": [
+            [
+              0.7,
+              0.49
+            ],
+            [
+              0.89,
+              0.49
+            ],
+            [
+              0.89,
+              0.78
+            ],
+            [
+              0.69,
+              0.78
+            ],
+            [
+              0.69,
+              0.56
+            ]
+          ]
+        }
+      ]
+    },
+    "BuildingUnderConstruction_0": {
+      "groundPoint": [
+        0.4,
+        0.96
+      ],
+      "rotationDegrees": 0,
+      "alignEastFence": true,
+      "footprints": [
+        [
+          [
+            0.075,
+            0.4
+          ],
+          [
+            0.975,
+            0.4
+          ],
+          [
+            0.98,
+            0.95
+          ],
+          [
+            0.55,
+            0.96
+          ],
+          [
+            0.52,
+            0.93
+          ],
+          [
+            0.43,
+            0.9
+          ],
+          [
+            0.35,
+            0.91
+          ],
+          [
+            0.22,
+            0.88
+          ],
+          [
+            0.1,
+            0.82
+          ],
+          [
+            0.075,
+            0.68
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Collapsed slab and rear structure",
+          "groundPoint": [
+            0.4,
+            0.96
+          ]
+        },
+        {
+          "name": "Entry columns and overhead lintel",
+          "groundPoint": [
+            0.8,
+            0.95
+          ],
+          "polygon": [
+            [
+              0.535,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.535,
+              1
+            ]
+          ]
+        },
+        {
+          "name": "Wet ground and fallen slab",
+          "groundPoint": [
+            0.35,
+            0.96
+          ],
+          "groundOnly": true,
+          "polygon": [
+            [
+              -0.1,
+              0.52
+            ],
+            [
+              0.535,
+              0.52
+            ],
+            [
+              0.535,
+              1.1
+            ],
+            [
+              -0.1,
+              1.1
+            ]
+          ]
+        }
+      ],
+      "shadow": {
+        "opacity": 0.26,
+        "radius": 1.5,
+        "offset": [
+          -0.025,
+          -0.04
+        ]
+      },
+      "doorway": {
+        "polygon": [
+          [
+            0.678,
+            0.712
+          ],
+          [
+            0.837,
+            0.712
+          ],
+          [
+            0.837,
+            0.965
+          ],
+          [
+            0.678,
+            0.965
+          ]
+        ],
+        "fadeStart": 0.9,
+        "fadeEnd": 1.01
+      },
+      "scaleMultiplier": [
+        1.08,
+        1.42
+      ]
+    },
+    "ConstructionContainer_0": {
+      "groundPoint": [
+        0.53,
+        0.625
+      ],
+      "footprints": [
+        [
+          [
+            0.18,
+            0.4
+          ],
+          [
+            0.89,
+            0.4
+          ],
+          [
+            0.92,
+            0.8
+          ],
+          [
+            0.89,
+            0.84
+          ],
+          [
+            0.16,
+            0.84
+          ],
+          [
+            0.145,
+            0.78
+          ]
+        ],
+        [
+          [
+            0.6,
+            0.755
+          ],
+          [
+            0.78,
+            0.755
+          ],
+          [
+            0.78,
+            0.965
+          ],
+          [
+            0.6,
+            0.965
+          ]
+        ],
+        [
+          [
+            0.77,
+            0.7
+          ],
+          [
+            0.87,
+            0.7
+          ],
+          [
+            0.87,
+            0.9
+          ],
+          [
+            0.77,
+            0.9
+          ]
+        ]
+      ]
+    },
+    "concrete_pipes_topdown_256x256_0": {
+      "groundPoint": [
+        0.5,
+        0.67
+      ],
+      "footprints": [
+        [
+          [
+            0.025,
+            0.34
+          ],
+          [
+            0.91,
+            0.34
+          ],
+          [
+            0.99,
+            0.64
+          ],
+          [
+            0.98,
+            0.96
+          ],
+          [
+            0.025,
+            0.98
+          ]
+        ]
+      ],
+      "movableEntryObstacle": true
+    },
+    "generator_128x128_0": {
+      "groundPoint": [
+        0.5,
+        0.7
+      ],
+      "footprints": [
+        [
+          [
+            0.1,
+            0.4
+          ],
+          [
+            0.88,
+            0.4
+          ],
+          [
+            0.95,
+            0.83
+          ],
+          [
+            0.9,
+            0.96
+          ],
+          [
+            0.08,
+            0.96
+          ],
+          [
+            0.06,
+            0.8
+          ]
+        ]
+      ]
+    },
+    "Dumpster_Rocks_258x258_0": {
+      "groundPoint": [
+        0.52,
+        0.72
+      ],
+      "footprints": [
+        [
+          [
+            0.12,
+            0.39
+          ],
+          [
+            0.96,
+            0.28
+          ],
+          [
+            0.98,
+            0.85
+          ],
+          [
+            0.85,
+            0.98
+          ],
+          [
+            0.04,
+            0.98
+          ],
+          [
+            0.04,
+            0.55
+          ]
+        ]
+      ],
+      "movableEntryObstacle": true
+    },
+    "Dumpster_Planks_258x258_0": {
+      "groundPoint": [
+        0.52,
+        0.72
+      ],
+      "footprints": [
+        [
+          [
+            0.12,
+            0.39
+          ],
+          [
+            0.96,
+            0.28
+          ],
+          [
+            0.98,
+            0.85
+          ],
+          [
+            0.85,
+            0.98
+          ],
+          [
+            0.04,
+            0.98
+          ],
+          [
+            0.04,
+            0.55
+          ]
+        ]
+      ],
+      "movableEntryObstacle": true
+    },
+    "Dumpster_Mixed_Trash_258x258_0": {
+      "groundPoint": [
+        0.52,
+        0.72
+      ],
+      "footprints": [
+        [
+          [
+            0.12,
+            0.39
+          ],
+          [
+            0.96,
+            0.28
+          ],
+          [
+            0.98,
+            0.85
+          ],
+          [
+            0.85,
+            0.98
+          ],
+          [
+            0.04,
+            0.98
+          ],
+          [
+            0.04,
+            0.55
+          ]
+        ]
+      ],
+      "movableEntryObstacle": true
+    },
+    "Horizontal Mold_0": {
+      "groundPoint": [
+        0.5,
+        0.7
+      ],
+      "footprints": [
+        [
+          [
+            0.02,
+            0.44
+          ],
+          [
+            0.98,
+            0.44
+          ],
+          [
+            0.99,
+            0.96
+          ],
+          [
+            0.01,
+            0.96
+          ]
+        ]
+      ]
+    },
+    "Vertical Mold_0": {
+      "groundPoint": [
+        0.52,
+        0.62
+      ],
+      "footprints": [
+        [
+          [
+            0.13,
+            0.01
+          ],
+          [
+            0.91,
+            0.01
+          ],
+          [
+            0.91,
+            0.99
+          ],
+          [
+            0.13,
+            0.99
+          ]
+        ]
+      ]
+    },
+    "Top Corner Mold_0": {
+      "groundPoint": [
+        0.75,
+        0.76
+      ],
+      "footprints": [
+        [
+          [
+            0.015,
+            0.18
+          ],
+          [
+            0.99,
+            0.18
+          ],
+          [
+            0.99,
+            0.99
+          ],
+          [
+            0.68,
+            0.99
+          ],
+          [
+            0.68,
+            0.56
+          ],
+          [
+            0.015,
+            0.56
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Rear horizontal form",
+          "groundPoint": [
+            0.4,
+            0.38
+          ]
+        },
+        {
+          "name": "Front vertical form",
+          "groundPoint": [
+            0.86,
+            0.76
+          ],
+          "polygon": [
+            [
+              0.7,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.7,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "Bottom Corner Mold_0": {
+      "groundPoint": [
+        0.5,
+        0.84
+      ],
+      "footprints": [
+        [
+          [
+            0.65,
+            0.015
+          ],
+          [
+            0.99,
+            0.015
+          ],
+          [
+            0.99,
+            0.99
+          ],
+          [
+            0.015,
+            0.99
+          ],
+          [
+            0.015,
+            0.75
+          ],
+          [
+            0.65,
+            0.75
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Rear vertical form",
+          "groundPoint": [
+            0.84,
+            0.4
+          ]
+        },
+        {
+          "name": "Front horizontal form",
+          "groundPoint": [
+            0.5,
+            0.84
+          ],
+          "polygon": [
+            [
+              0,
+              0.61
+            ],
+            [
+              1,
+              0.61
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "DirtPile_0": {
+      "groundPoint": [
+        0.5,
+        0.93
+      ],
+      "groundOnly": true
+    },
+    "Aitapala 2_22": {
+      "groundPoint": [
+        0.5,
+        0.69
+      ],
+      "footprints": [
+        [
+          [
+            0.01,
+            0.625
+          ],
+          [
+            0.99,
+            0.625
+          ],
+          [
+            0.99,
+            0.695
+          ],
+          [
+            0.01,
+            0.695
+          ]
+        ]
+      ],
+      "depthSortUnchanged": true
+    },
+    "Horizontal_0": {
+      "groundPoint": [
+        0.5,
+        0.58
+      ],
+      "footprints": [
+        [
+          [
+            0.005,
+            0.42
+          ],
+          [
+            0.99,
+            0.42
+          ],
+          [
+            0.99,
+            0.7
+          ],
+          [
+            0.005,
+            0.7
+          ]
+        ]
+      ]
+    },
+    "Vertical_0": {
+      "groundPoint": [
+        0.56,
+        0.6
+      ],
+      "footprints": [
+        [
+          [
+            0.4,
+            0.1
+          ],
+          [
+            0.72,
+            0.1
+          ],
+          [
+            0.73,
+            0.99
+          ],
+          [
+            0.39,
+            0.99
+          ]
+        ]
+      ]
+    },
+    "Top Corners_0": {
+      "groundPoint": [
+        0.85,
+        0.93
+      ],
+      "footprints": [
+        [
+          [
+            0.08,
+            0.32
+          ],
+          [
+            0.97,
+            0.32
+          ],
+          [
+            0.97,
+            0.93
+          ],
+          [
+            0.71,
+            0.93
+          ],
+          [
+            0.71,
+            0.48
+          ],
+          [
+            0.08,
+            0.48
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Rear horizontal concrete",
+          "groundPoint": [
+            0.4,
+            0.48
+          ]
+        },
+        {
+          "name": "Front vertical concrete",
+          "groundPoint": [
+            0.85,
+            0.93
+          ],
+          "polygon": [
+            [
+              0.7,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0.7,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "Bottom Corners_1": {
+      "groundPoint": [
+        0.5,
+        0.9
+      ],
+      "footprints": [
+        [
+          [
+            0.63,
+            0.18
+          ],
+          [
+            0.91,
+            0.18
+          ],
+          [
+            0.91,
+            0.9
+          ],
+          [
+            0.055,
+            0.9
+          ],
+          [
+            0.055,
+            0.75
+          ],
+          [
+            0.63,
+            0.75
+          ]
+        ]
+      ],
+      "parts": [
+        {
+          "name": "Rear vertical concrete",
+          "groundPoint": [
+            0.78,
+            0.64
+          ]
+        },
+        {
+          "name": "Front horizontal concrete",
+          "groundPoint": [
+            0.5,
+            0.9
+          ],
+          "polygon": [
+            [
+              0,
+              0.61
+            ],
+            [
+              1,
+              0.61
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "Sivu aita_0": {
+      "groundPoint": [
+        0.5,
+        0.97
+      ],
+      "depthSortUnchanged": true
+    },
+    "Vasen alakulma aita_0": {
+      "groundPoint": [
+        0.55,
+        0.915
+      ],
+      "depthSortUnchanged": true,
+      "nativeParts": true,
+      "filterMode": 1,
+      "parts": [
+        {
+          "name": "South horizontal fence",
+          "groundPoint": [
+            0.55,
+            0.915
+          ]
+        },
+        {
+          "name": "South corner side return",
+          "groundPoint": [
+            0.05,
+            0.59
+          ],
+          "polygon": [
+            [
+              -0.1,
+              -0.1
+            ],
+            [
+              1.1,
+              -0.1
+            ],
+            [
+              1.1,
+              0.6
+            ],
+            [
+              -0.1,
+              0.6
+            ]
+          ]
+        }
+      ]
+    },
+    "Wheelbarrow 1_6": {
+      "groundPoint": [
+        0.6,
+        0.8
+      ],
+      "depthSortUnchanged": true,
+      "footprints": [
+        [
+          [
+            0.32,
+            0.66
+          ],
+          [
+            0.64,
+            0.66
+          ],
+          [
+            0.79,
+            0.7
+          ],
+          [
+            0.79,
+            0.79
+          ],
+          [
+            0.62,
+            0.81
+          ],
+          [
+            0.32,
+            0.77
+          ]
+        ]
+      ]
+    },
+    "Wheelbarrow 2_0": {
+      "groundPoint": [
+        0.62,
+        0.84
+      ],
+      "depthSortUnchanged": true,
+      "footprints": [
+        [
+          [
+            0.35,
+            0.72
+          ],
+          [
+            0.71,
+            0.71
+          ],
+          [
+            0.86,
+            0.76
+          ],
+          [
+            0.86,
+            0.84
+          ],
+          [
+            0.69,
+            0.85
+          ],
+          [
+            0.35,
+            0.81
+          ]
+        ]
+      ]
+    },
+    "Avoin punainen työkalupakki_0": {
+      "groundPoint": [
+        0.5,
+        0.76
+      ],
+      "parts": [
+        {
+          "name": "Toolbox rear and interior",
+          "groundPoint": [
+            0.5,
+            0.76
+          ]
+        },
+        {
+          "name": "Toolbox front rim",
+          "groundPoint": [
+            0.5,
+            0.76
+          ],
+          "sortingOrderOffset": 2,
+          "polygon": [
+            [
+              -0.2,
+              0.695
+            ],
+            [
+              1.2,
+              0.695
+            ],
+            [
+              1.2,
+              1.3
+            ],
+            [
+              -0.2,
+              1.3
+            ]
+          ]
+        }
+      ]
+    },
+    "Oikea ylä kulma aita_0": {
+      "groundPoint": [
+        0.44,
+        0.305
+      ],
+      "depthSortUnchanged": true,
+      "filterMode": 1
+    }
+  },
+  "gate": {
+    "source": "Oikea ylä kulma aita_0",
+    "cutImage": "Assets/1Stage/MapGeneration/Fence Tiles/Fense Sprites/CutOpen.png",
+    "blockerPrefabGuid": "72ea520f915bc9e4c85846cf50eee865",
+    "blockerWidth": 5.8,
+    "blockerFrontOffset": 0.65,
+    "eastFenceSource": "Sivu aita_0",
+    "buildingFenceClearance": 0.12,
+    "blockerPrefabFileId": 8306877366155511990,
+    "blockerSource": "concrete_pipes_topdown_256x256_0",
+    "registration": {
+      "meshLeft": 0.03,
+      "meshRight": 0.9,
+      "topRail": 0.085,
+      "bottomRail": 0.315,
+      "cutMeshLeft": 0.105,
+      "cutMeshRight": 0.9,
+      "cutTopRail": 240,
+      "cutBottomRail": 770
+    }
+  },
+  "sandPalette": [
+    [
+      2,
+      37,
+      105
+    ],
+    [
+      2,
+      43,
+      119
+    ],
+    [
+      2,
+      48,
+      134
+    ],
+    [
+      2,
+      53,
+      149
+    ],
+    [
+      3,
+      39,
+      109
+    ],
+    [
+      3,
+      47,
+      129
+    ],
+    [
+      3,
+      50,
+      143
+    ],
+    [
+      3,
+      51,
+      146
+    ],
+    [
+      4,
+      44,
+      120
+    ],
+    [
+      4,
+      53,
+      149
+    ],
+    [
+      4,
+      55,
+      152
+    ],
+    [
+      4,
+      57,
+      156
+    ],
+    [
+      5,
+      44,
+      118
+    ],
+    [
+      13,
+      28,
+      66
+    ],
+    [
+      19,
+      60,
+      117
+    ],
+    [
+      31,
+      37,
+      57
+    ],
+    [
+      33,
+      27,
+      26
+    ],
+    [
+      36,
+      42,
+      73
+    ],
+    [
+      43,
+      91,
+      137
+    ],
+    [
+      50,
+      45,
+      52
+    ],
+    [
+      53,
+      14,
+      21
+    ],
+    [
+      55,
+      28,
+      25
+    ],
+    [
+      56,
+      26,
+      17
+    ],
+    [
+      56,
+      53,
+      67
+    ],
+    [
+      56,
+      76,
+      83
+    ],
+    [
+      58,
+      31,
+      30
+    ],
+    [
+      58,
+      45,
+      54
+    ],
+    [
+      59,
+      31,
+      22
+    ],
+    [
+      59,
+      55,
+      54
+    ],
+    [
+      60,
+      37,
+      32
+    ],
+    [
+      63,
+      63,
+      33
+    ],
+    [
+      65,
+      56,
+      58
+    ],
+    [
+      66,
+      45,
+      34
+    ],
+    [
+      66,
+      65,
+      37
+    ],
+    [
+      67,
+      34,
+      27
+    ],
+    [
+      67,
+      37,
+      31
+    ],
+    [
+      70,
+      27,
+      17
+    ],
+    [
+      70,
+      63,
+      70
+    ],
+    [
+      71,
+      39,
+      34
+    ],
+    [
+      71,
+      54,
+      49
+    ],
+    [
+      72,
+      70,
+      87
+    ],
+    [
+      74,
+      37,
+      29
+    ],
+    [
+      75,
+      40,
+      32
+    ],
+    [
+      75,
+      63,
+      43
+    ],
+    [
+      76,
+      65,
+      77
+    ],
+    [
+      78,
+      47,
+      28
+    ],
+    [
+      79,
+      40,
+      33
+    ],
+    [
+      79,
+      48,
+      42
+    ],
+    [
+      79,
+      74,
+      87
+    ],
+    [
+      80,
+      40,
+      29
+    ],
+    [
+      80,
+      42,
+      33
+    ],
+    [
+      81,
+      14,
+      24
+    ],
+    [
+      82,
+      43,
+      34
+    ],
+    [
+      83,
+      40,
+      29
+    ],
+    [
+      83,
+      70,
+      63
+    ],
+    [
+      84,
+      55,
+      39
+    ],
+    [
+      86,
+      78,
+      86
+    ],
+    [
+      88,
+      45,
+      34
+    ],
+    [
+      88,
+      50,
+      36
+    ],
+    [
+      90,
+      36,
+      24
+    ],
+    [
+      90,
+      46,
+      33
+    ],
+    [
+      90,
+      47,
+      37
+    ],
+    [
+      90,
+      53,
+      27
+    ],
+    [
+      92,
+      57,
+      35
+    ],
+    [
+      92,
+      62,
+      44
+    ],
+    [
+      93,
+      78,
+      83
+    ],
+    [
+      93,
+      88,
+      100
+    ],
+    [
+      94,
+      49,
+      32
+    ],
+    [
+      94,
+      50,
+      40
+    ],
+    [
+      94,
+      71,
+      57
+    ],
+    [
+      96,
+      66,
+      57
+    ],
+    [
+      98,
+      79,
+      82
+    ],
+    [
+      98,
+      88,
+      87
+    ],
+    [
+      100,
+      16,
+      25
+    ],
+    [
+      100,
+      60,
+      36
+    ],
+    [
+      100,
+      66,
+      45
+    ],
+    [
+      101,
+      53,
+      29
+    ],
+    [
+      103,
+      62,
+      33
+    ],
+    [
+      103,
+      98,
+      109
+    ],
+    [
+      105,
+      43,
+      28
+    ],
+    [
+      106,
+      65,
+      32
+    ],
+    [
+      106,
+      67,
+      42
+    ],
+    [
+      106,
+      79,
+      62
+    ],
+    [
+      107,
+      73,
+      52
+    ],
+    [
+      108,
+      56,
+      38
+    ],
+    [
+      108,
+      88,
+      78
+    ],
+    [
+      110,
+      70,
+      40
+    ],
+    [
+      111,
+      72,
+      43
+    ],
+    [
+      111,
+      122,
+      145
+    ],
+    [
+      112,
+      59,
+      46
+    ],
+    [
+      112,
+      93,
+      98
+    ],
+    [
+      113,
+      67,
+      32
+    ],
+    [
+      113,
+      76,
+      44
+    ],
+    [
+      113,
+      108,
+      107
+    ],
+    [
+      115,
+      79,
+      54
+    ],
+    [
+      116,
+      114,
+      133
+    ],
+    [
+      117,
+      65,
+      40
+    ],
+    [
+      120,
+      69,
+      33
+    ],
+    [
+      120,
+      79,
+      52
+    ],
+    [
+      120,
+      102,
+      105
+    ],
+    [
+      121,
+      75,
+      41
+    ],
+    [
+      121,
+      80,
+      50
+    ],
+    [
+      122,
+      73,
+      34
+    ],
+    [
+      122,
+      80,
+      46
+    ],
+    [
+      122,
+      82,
+      53
+    ],
+    [
+      123,
+      88,
+      62
+    ],
+    [
+      125,
+      86,
+      52
+    ],
+    [
+      125,
+      98,
+      77
+    ],
+    [
+      125,
+      109,
+      117
+    ],
+    [
+      126,
+      66,
+      50
+    ],
+    [
+      127,
+      17,
+      27
+    ],
+    [
+      128,
+      75,
+      35
+    ],
+    [
+      128,
+      110,
+      106
+    ],
+    [
+      128,
+      123,
+      138
+    ],
+    [
+      129,
+      80,
+      42
+    ],
+    [
+      130,
+      85,
+      48
+    ],
+    [
+      130,
+      88,
+      56
+    ],
+    [
+      130,
+      113,
+      99
+    ],
+    [
+      131,
+      87,
+      50
+    ],
+    [
+      132,
+      58,
+      28
+    ],
+    [
+      132,
+      89,
+      51
+    ],
+    [
+      132,
+      91,
+      59
+    ],
+    [
+      133,
+      73,
+      51
+    ],
+    [
+      133,
+      91,
+      55
+    ],
+    [
+      134,
+      39,
+      26
+    ],
+    [
+      134,
+      80,
+      37
+    ],
+    [
+      136,
+      67,
+      33
+    ],
+    [
+      136,
+      81,
+      37
+    ],
+    [
+      138,
+      90,
+      53
+    ],
+    [
+      139,
+      93,
+      55
+    ],
+    [
+      139,
+      95,
+      60
+    ],
+    [
+      140,
+      95,
+      55
+    ],
+    [
+      140,
+      99,
+      66
+    ],
+    [
+      140,
+      133,
+      138
+    ],
+    [
+      141,
+      29,
+      29
+    ],
+    [
+      141,
+      84,
+      38
+    ],
+    [
+      141,
+      97,
+      59
+    ],
+    [
+      141,
+      110,
+      96
+    ],
+    [
+      142,
+      121,
+      124
+    ],
+    [
+      143,
+      73,
+      53
+    ],
+    [
+      143,
+      77,
+      57
+    ],
+    [
+      143,
+      86,
+      39
+    ],
+    [
+      143,
+      89,
+      42
+    ],
+    [
+      144,
+      82,
+      49
+    ],
+    [
+      146,
+      98,
+      60
+    ],
+    [
+      147,
+      87,
+      36
+    ],
+    [
+      147,
+      87,
+      39
+    ],
+    [
+      147,
+      144,
+      153
+    ],
+    [
+      148,
+      89,
+      40
+    ],
+    [
+      148,
+      97,
+      53
+    ],
+    [
+      148,
+      101,
+      62
+    ],
+    [
+      149,
+      77,
+      38
+    ],
+    [
+      149,
+      77,
+      58
+    ],
+    [
+      149,
+      113,
+      84
+    ],
+    [
+      150,
+      104,
+      64
+    ],
+    [
+      150,
+      122,
+      122
+    ],
+    [
+      151,
+      80,
+      34
+    ],
+    [
+      151,
+      80,
+      61
+    ],
+    [
+      151,
+      81,
+      54
+    ],
+    [
+      151,
+      88,
+      38
+    ],
+    [
+      151,
+      93,
+      50
+    ],
+    [
+      152,
+      91,
+      40
+    ],
+    [
+      153,
+      84,
+      63
+    ],
+    [
+      154,
+      91,
+      39
+    ],
+    [
+      154,
+      93,
+      70
+    ],
+    [
+      157,
+      94,
+      41
+    ],
+    [
+      157,
+      100,
+      51
+    ],
+    [
+      157,
+      136,
+      138
+    ],
+    [
+      158,
+      79,
+      54
+    ],
+    [
+      158,
+      84,
+      61
+    ],
+    [
+      158,
+      148,
+      153
+    ],
+    [
+      159,
+      92,
+      39
+    ],
+    [
+      159,
+      110,
+      66
+    ],
+    [
+      160,
+      86,
+      61
+    ],
+    [
+      160,
+      86,
+      64
+    ],
+    [
+      161,
+      88,
+      64
+    ],
+    [
+      161,
+      96,
+      42
+    ],
+    [
+      164,
+      24,
+      31
+    ],
+    [
+      165,
+      89,
+      65
+    ],
+    [
+      167,
+      81,
+      51
+    ],
+    [
+      167,
+      88,
+      62
+    ],
+    [
+      169,
+      89,
+      65
+    ],
+    [
+      169,
+      99,
+      41
+    ],
+    [
+      171,
+      90,
+      35
+    ],
+    [
+      171,
+      140,
+      132
+    ],
+    [
+      172,
+      47,
+      40
+    ],
+    [
+      172,
+      168,
+      179
+    ],
+    [
+      174,
+      151,
+      150
+    ],
+    [
+      175,
+      24,
+      30
+    ],
+    [
+      176,
+      101,
+      47
+    ],
+    [
+      176,
+      158,
+      158
+    ],
+    [
+      178,
+      32,
+      30
+    ],
+    [
+      180,
+      92,
+      59
+    ],
+    [
+      181,
+      113,
+      52
+    ],
+    [
+      186,
+      164,
+      162
+    ],
+    [
+      188,
+      151,
+      118
+    ],
+    [
+      190,
+      111,
+      45
+    ],
+    [
+      193,
+      71,
+      28
+    ],
+    [
+      198,
+      178,
+      161
+    ],
+    [
+      201,
+      55,
+      53
+    ],
+    [
+      201,
+      82,
+      22
+    ],
+    [
+      201,
+      110,
+      41
+    ],
+    [
+      201,
+      167,
+      156
+    ],
+    [
+      208,
+      202,
+      205
+    ],
+    [
+      209,
+      140,
+      41
+    ],
+    [
+      211,
+      135,
+      10
+    ],
+    [
+      211,
+      185,
+      175
+    ],
+    [
+      214,
+      123,
+      37
+    ],
+    [
+      222,
+      71,
+      61
+    ],
+    [
+      222,
+      89,
+      43
+    ],
+    [
+      223,
+      161,
+      72
+    ],
+    [
+      228,
+      85,
+      34
+    ],
+    [
+      231,
+      146,
+      47
+    ],
+    [
+      232,
+      51,
+      44
+    ],
+    [
+      232,
+      96,
+      20
+    ],
+    [
+      232,
+      143,
+      24
+    ],
+    [
+      236,
+      187,
+      119
+    ],
+    [
+      237,
+      166,
+      46
+    ],
+    [
+      238,
+      222,
+      218
+    ],
+    [
+      239,
+      109,
+      36
+    ],
+    [
+      239,
+      130,
+      66
+    ],
+    [
+      239,
+      208,
+      179
+    ],
+    [
+      239,
+      237,
+      239
+    ],
+    [
+      244,
+      100,
+      21
+    ],
+    [
+      244,
+      195,
+      126
+    ],
+    [
+      245,
+      166,
+      45
+    ],
+    [
+      245,
+      235,
+      232
+    ],
+    [
+      246,
+      176,
+      55
+    ],
+    [
+      249,
+      168,
+      29
+    ],
+    [
+      249,
+      227,
+      179
+    ],
+    [
+      250,
+      175,
+      79
+    ],
+    [
+      251,
+      109,
+      28
+    ],
+    [
+      252,
+      175,
+      24
+    ],
+    [
+      253,
+      186,
+      44
+    ],
+    [
+      253,
+      192,
+      79
+    ]
+  ]
+}

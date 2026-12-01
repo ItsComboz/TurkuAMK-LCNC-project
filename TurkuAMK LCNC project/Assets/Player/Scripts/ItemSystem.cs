@@ -244,6 +244,12 @@ public class ItemSystem : MonoBehaviour
 
     public bool TryFireProjectile(Vector2 direction, int projectileIndex)
     {
+        Vector3 origin = playerCollider ? playerCollider.bounds.center : transform.position;
+        return TryFireProjectile(direction, projectileIndex, origin + (Vector3)(direction.normalized * projectileSpawnOffset));
+    }
+
+    public bool TryFireProjectile(Vector2 direction, int projectileIndex, Vector3 spawnPosition)
+    {
         if (projectileIndex < 0 || projectileIndex >= ProjectileCount)
         {
             return false;
@@ -269,10 +275,6 @@ public class ItemSystem : MonoBehaviour
 
         direction.Normalize();
 
-        Vector3 spawnOrigin = playerCollider != null
-            ? playerCollider.bounds.center
-            : transform.position;
-        Vector3 spawnPosition = spawnOrigin + (Vector3)(direction * projectileSpawnOffset);
         GameObject instance = Instantiate(weapon.Prefab, spawnPosition, Quaternion.identity);
         ItemProjectile projectile = instance.GetComponent<ItemProjectile>();
         if (projectile == null)
@@ -295,6 +297,14 @@ public class ItemSystem : MonoBehaviour
             poisonEffectDuration,
             poisonEffectParticles,
             this);
+        // Sort at the ground projection of the elevated hammer, like the
+        // enemy projectiles. InverseTransformVector also handles the shot's
+        // rotated/scaled root, so diagonal shots keep the same launch height.
+        var depth = instance.GetComponent<ActorDepthSorting>() ?? instance.AddComponent<ActorDepthSorting>();
+        float launchHeight = spawnPosition.y - transform.position.y;
+        depth.SetGroundOffset(instance.transform.InverseTransformVector(Vector3.down * launchHeight));
+        var ownerGroup = GetComponent<UnityEngine.Rendering.SortingGroup>();
+        if (ownerGroup) instance.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerID = ownerGroup.sortingLayerID;
         return true;
     }
 

@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 [DisallowMultipleComponent]
-public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
+public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable, IHealthBarSource
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 100;
@@ -17,6 +17,8 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
     [SerializeField, Range(0, 3)] private float corpseBlurPixels = 2.5f;
 
     public int CurrentHealth { get; private set; }
+    public float HealthRatio => Mathf.Clamp01((float)CurrentHealth / Mathf.Max(1, maxHealth));
+    public event System.Action<float> HealthRatioChanged;
     public bool IsAlive => CurrentHealth > 0;
     private SpriteRenderer[] sprites;
     private Color[] colors;
@@ -36,9 +38,11 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
         if (!IsAlive || damage <= 0) return 0;
         int dealt = Mathf.Min(CurrentHealth, damage);
         CurrentHealth -= dealt;
+        HealthRatioChanged?.Invoke(HealthRatio);
         if (feedback != null) StopCoroutine(feedback);
         if (!IsAlive)
         {
+            DamageFlashFeedback.Cancel(this);
             var attack = GetComponent<PourGuyAttack>();
             if (attack) attack.enabled = false;
             GetComponent<PourGuyMovement>()?.BeginDeath((Vector2)transform.position - hitOrigin, knockbackOnDeath && applyKnockback);
@@ -50,18 +54,11 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable
         else
         {
             if (applyKnockback) GetComponent<PourGuyMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
-            feedback = StartCoroutine(Flash());
+            DamageFlashFeedback.Play(this, sprites, colors, damageFlashColor, damageFlashDuration);
         }
         return dealt;
     }
 
-    private IEnumerator Flash()
-    {
-        foreach (var sprite in sprites) if (sprite) sprite.color = damageFlashColor;
-        yield return new WaitForSeconds(damageFlashDuration);
-        RestoreColors(1);
-        feedback = null;
-    }
 
     private void RestoreColors(float alpha)
     {

@@ -49,8 +49,9 @@ MonoBehaviour:
   mapSize: 6
   tileSpacing: 11.25
   boundaryInsetTiles: 1
+  artStyle: {fileID: 11400000, guid: 41143b64959b58a2bf61e7f927964151, type: 2}
   playerSpawnPoint: {fileID: 8736225219036638407}
-  playerSpawnOffsetFromNorthWestAreaTiles: {x: 0, y: 0.5}
+  playerSpawnOffsetFromNorthWestAreaTiles: {x: 0.3, y: 0.25}
   spawnSafeRadiusTiles: 1
   playerSpawnSpacing: 2
   spawnSearchStepInTiles: 0.2
@@ -85,6 +86,12 @@ MonoBehaviour:
   grassBackgroundTileSizeTiles: 0.33333334
   grassBackgroundTint: {r: 1, g: 1, b: 1, a: 1}
   grassBackgroundSortingOrder: -32759
+  blendGroundEdges: 1
+  groundEdgeMaterial: {fileID: 2100000, guid: 872dbacf06955dca99aca12a0ca4e7b7, type: 2}
+  groundEdgeBlendWidth: 0.65
+  groundEdgeIrregularity: 0.12
+  groundEdgeNoiseScale: 0.45
+  groundEdgeSoftness: 1
   reservedAreaSize: 3
   northWestAreaPrefab: {fileID: 6467542487147549450, guid: ba4e3df6e6375fe49846557cf4e0d209, type: 3}
   southEastAreaPrefab: {fileID: 886721550106769134, guid: b5bb7159107bb964fba098d0ba9653eb, type: 3}

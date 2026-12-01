@@ -13,6 +13,15 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [SerializeField] private bool chooseRandomPattern = true;
     [SerializeField, Min(.1f)] private float attackRange = 12;
 
+    [Header("Jump ultimate voice") ]
+    [SerializeField] private AudioClip[] ultimateClips;
+    [SerializeField, Range(0,1)] private float ultimateVolume = .26f;
+
+    [Header("Jump ultimate ground targeting") ]
+    [SerializeField] private Sprite targetingSprite;
+    [SerializeField] private int targetingSortingOrder = 3;
+    [SerializeField, Range(.1f,1)] private float targetLockFraction = .75f;
+
     [Header("Lunge")]
     [SerializeField, Min(.05f)] private float lungeWindup = .65f;
     [SerializeField, Min(.1f)] private float lungeDistance = 2.8f;
@@ -25,7 +34,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [SerializeField, Min(.1f)] private float slamRadius = 2.1f;
     [SerializeField, Min(.05f)] private float slamJumpDuration = .7f;
     [SerializeField, Min(.05f)] private float slamRecovery = .65f;
-    [SerializeField, Min(0)] private int slamDamage = 28;
+    [SerializeField, Min(0)] private int slamDamage = 100;
 
     [Header("Concrete sludge")]
     [SerializeField] private GameObject sludgePrefab;
@@ -39,11 +48,18 @@ public sealed class SlabMihailAttack : MonoBehaviour
     private Coroutine attackRoutine;
     private float nextAttackTime;
     private int previousPattern = -1;
+    private SlabMihailTelegraph activeTarget;
+    private Vector2 aimedPoint;
+    private AudioSource ultimateVoice;
+    private int lastUltimateClip=-1;
+    public AudioSource UltimateVoice => ultimateVoice;
 
     private void Awake()
     {
         movement = GetComponent<SlabMihailMovement>();
         health = GetComponent<SlabMihailHealth>();
+        ultimateVoice=gameObject.AddComponent<AudioSource>();ultimateVoice.playOnAwake=false;
+        ultimateVoice.loop=false;ultimateVoice.spatialBlend=0;ultimateVoice.dopplerLevel=0;ultimateVoice.priority=70;ultimateVoice.volume=ultimateVolume;
         if (!sludgePrefab) Debug.LogWarning("SlabMihailAttack has no concrete sludge prefab assigned.", this);
     }
 
@@ -94,9 +110,11 @@ public sealed class SlabMihailAttack : MonoBehaviour
         movement.BeginSlamWindup();
         float windup = ScaledDuration(lungeWindup);
         float duration = ScaledDuration(lungeDuration);
-        SlabMihailTelegraph.Line(movement.BodyCenter, movement.BodyCenter + direction * lungeDistance,
-            new Color(1f, .25f, .12f, .9f), windup);
         yield return new WaitForSeconds(windup);
+        direction=DirectionTo(target);
+        if(!movement.IsEngaged || direction.sqrMagnitude<.0001f){movement.CancelAttackMovement();yield break;}
+        direction.Normalize();
+        GetComponent<SlabMihailAnimator>()?.Face(direction);
 
         if (!movement.BeginLunge(direction, lungeDistance, duration))
         {
@@ -104,7 +122,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
             yield break;
         }
         var damaged = new HashSet<PlayerHealthFunctionality>();
-        float endTime = Time.time + lungeDuration;
+        float endTime = Time.time + duration;
         while (Time.time < endTime && !movement.IsDead)
         {
             DamagePlayersInCircle(movement.BodyCenter, lungeHitRadius, lungeDamage, damaged);
@@ -117,15 +135,16 @@ public sealed class SlabMihailAttack : MonoBehaviour
     {
         Transform target = movement.Target;
         if (!target) yield break;
-        Vector2 landingPoint = movement.ClampToArena(SlabMihailMovement.GetColliderCenter(target));
+        Vector2 landingPoint = target.position;
 
         movement.BeginSlamWindup();
         float windup = ScaledDuration(slamWindup);
         float jumpDuration = ScaledDuration(slamJumpDuration);
         float recovery = ScaledDuration(slamRecovery);
-        SlabMihailTelegraph.Circle(landingPoint, slamRadius, new Color(1f, .55f, .08f, .9f),
-            windup + jumpDuration);
-        yield return new WaitForSeconds(windup);
+        PlayUltimateVoice();
+        yield return Aim(target,windup,slamRadius,true,jumpDuration);
+        landingPoint=aimedPoint;
+        if(!movement.IsEngaged){ClearTarget();movement.CancelAttackMovement();yield break;}
 
         if (!movement.BeginSlam(landingPoint, jumpDuration, recovery))
         {
@@ -133,10 +152,11 @@ public sealed class SlabMihailAttack : MonoBehaviour
             yield break;
         }
         while (!movement.IsSlamRecovering && !movement.IsDead) yield return null;
+        ClearTarget();
         if (!movement.IsDead)
         {
             DamagePlayersInCircle(landingPoint, slamRadius, slamDamage,
-                new HashSet<PlayerHealthFunctionality>());
+                new HashSet<PlayerHealthFunctionality>(), true);
             while (movement.IsSlamRecovering) yield return new WaitForFixedUpdate();
         }
     }
@@ -151,9 +171,11 @@ public sealed class SlabMihailAttack : MonoBehaviour
         movement.BeginSlamWindup();
         Vector2 origin = movement.BodyCenter;
         float windup = ScaledDuration(sludgeWindup);
-        SlabMihailTelegraph.Line(origin, origin + direction * 3.5f,
-            new Color(.65f, .85f, .55f, .9f), windup);
         yield return new WaitForSeconds(windup);
+        direction=DirectionTo(target);
+        if(!movement.IsEngaged || direction.sqrMagnitude<.0001f){movement.CancelAttackMovement();yield break;}
+        direction.Normalize();
+        GetComponent<SlabMihailAnimator>()?.Face(direction);
 
         if (!movement.IsDead)
         {
@@ -163,6 +185,39 @@ public sealed class SlabMihailAttack : MonoBehaviour
             else Destroy(sludge);
         }
         movement.CancelAttackMovement();
+    }
+
+    private void PlayUltimateVoice()
+    {
+        if(!ultimateVoice || ultimateVoice.isPlaying || ultimateClips==null || ultimateClips.Length==0)return;
+        int selected=Random.Range(0,ultimateClips.Length);
+        if(ultimateClips.Length>1 && selected==lastUltimateClip)selected=(selected+1+Random.Range(0,ultimateClips.Length-1))%ultimateClips.Length;
+        var clip=ultimateClips[selected];if(!clip)return;
+        lastUltimateClip=selected;ultimateVoice.clip=clip;ultimateVoice.volume=ultimateVolume;ultimateVoice.Play();
+    }
+
+    private IEnumerator Aim(Transform target,float duration,float radius,bool safeLanding,float hold=0)
+    {
+        ClearTarget();aimedPoint=target ? (Vector2)target.position : movement.GroundPosition;
+        activeTarget=SlabMihailTelegraph.Target(targetingSprite,aimedPoint,radius,duration+hold+.2f,targetingSortingOrder);
+        for(float elapsed=0;elapsed<duration;elapsed+=Time.deltaTime)
+        {
+            if(!movement.IsEngaged || !target){ClearTarget();yield break;}
+            if(elapsed<duration*targetLockFraction)
+            {
+                aimedPoint=safeLanding?movement.FindSafeLanding(target.position):(Vector2)target.position;
+                if(activeTarget)activeTarget.SetCenter(aimedPoint);
+                GetComponent<SlabMihailAnimator>()?.Face(aimedPoint-movement.GroundPosition);
+            }
+            yield return null;
+        }
+        if(hold<=0)ClearTarget();
+    }
+
+    private void ClearTarget()
+    {
+        if(activeTarget)Destroy(activeTarget.gameObject);
+        activeTarget=null;
     }
 
     private Vector2 DirectionTo(Transform target)
@@ -179,13 +234,16 @@ public sealed class SlabMihailAttack : MonoBehaviour
     }
 
     private static void DamagePlayersInCircle(Vector2 center, float radius, int damage,
-        HashSet<PlayerHealthFunctionality> damaged)
+        HashSet<PlayerHealthFunctionality> damaged, bool groundSlam = false)
     {
         var hits = Physics2D.OverlapCircleAll(center, radius);
         foreach (var hit in hits)
         {
             var player = hit.GetComponentInParent<PlayerHealthFunctionality>();
-            if (player && player.CurrentHealth > 0 && damaged.Add(player)) player.TakeDamage(damage);
+            if (!player || player.CurrentHealth <= 0) continue;
+            // The marked ground area hits the player's feet, not a head extending into it.
+            if (groundSlam && ((Vector2)player.transform.position - center).sqrMagnitude > radius * radius) continue;
+            if (damaged.Add(player)) player.TakeDamage(damage, groundSlam);
         }
     }
 
@@ -193,6 +251,8 @@ public sealed class SlabMihailAttack : MonoBehaviour
     {
         if (attackRoutine != null) StopCoroutine(attackRoutine);
         attackRoutine = null;
+        ClearTarget();
+        if(ultimateVoice)ultimateVoice.Stop();
         if (movement && !movement.IsDead) movement.CancelAttackMovement();
     }
 }

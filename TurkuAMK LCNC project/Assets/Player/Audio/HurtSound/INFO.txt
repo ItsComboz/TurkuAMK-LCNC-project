@@ -1,0 +1,26 @@
+Player hurt voice variations
+
+License: Pixabay Content License
+License summary: https://pixabay.com/service/license-summary/
+Full license: https://pixabay.com/service/terms/#license
+Retrieved: 2026-11-30
+Playback: skip the quiet first 0.30 s; excerpts up to 0.85 s, with 0.01 s fade-in and 0.10 s fade-out; originals retained.
+
+Mix: first hit uses the whinny; whinny gain 2.2, snort gain 1.0, shared voice volume 0.16. Gains balance the recordings; source files are unchanged.
+
+File: freesound_community-horse-neigh-shortened-84724.mp3
+Title: horse neigh shortened
+Creator / artist: shadoWisp (Freesound)
+Source URL: https://pixabay.com/sound-effects/nature-horse-neigh-shortened-84724/
+Download URL: https://cdn.pixabay.com/download/audio/2022/03/15/audio_c0c9512369.mp3?filename=freesound_community-horse-neigh-shortened-84724.mp3
+License: Pixabay Content License
+SHA-256: a1f515239961627ebc4a733a735d5eda684cab6ef1d79c09c87d7ff24b52d033
+
+File: cartoon_music-horse-snort-533214.mp3
+Title: Horse Snort
+Creator / artist: cartoon_music
+Source URL: https://pixabay.com/sound-effects/film-special-effects-horse-snort-533214/
+Download URL: https://cdn.pixabay.com/download/audio/2026/05/23/audio_1d910b97d2.mp3?filename=cartoon_music-horse-snort-533214.mp3
+License: Pixabay Content License
+SHA-256: 9df7c62f41a54a99e5d68ad06ca0a93b0c7d2f42a68a53cea7d4538843bf2d8b
+

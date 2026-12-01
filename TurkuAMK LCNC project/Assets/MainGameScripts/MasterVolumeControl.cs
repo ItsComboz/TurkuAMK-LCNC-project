@@ -15,16 +15,16 @@ public sealed class MasterVolumeControl : MonoBehaviour
     [SerializeField] private Sprite frameSprite;
     [SerializeField] private Sprite handleSprite;
     [SerializeField] private Material pixelArtMaterial;
-    [SerializeField, Range(.5f, 3)] private float outlineWidth = 1;
-    [SerializeField] private Color outlineColor = Color.black;
     [Tooltip("Inner opening in VolumeBar.png, in source pixels with a bottom-left origin.")]
     [SerializeField] private Rect fillPixels = new Rect(423, 339, 1155, 104);
+    [Tooltip("Visible body excluding the VOLUME heading, in bottom-left source pixels.")]
+    [SerializeField] private Rect bodyPixels = new Rect(56, 209, 1663, 383);
     [Tooltip("Handle height relative to the track opening, independent of the handle texture resolution.")]
     [SerializeField, Range(1, 4)] private float handleHeightMultiplier = 2;
     [Header("Placement (1920 x 1080 reference canvas)")]
-    [SerializeField, Min(80)] private float barWidth = 300;
+    [SerializeField, Min(80)] private float barWidth = 308;
     [SerializeField, Min(0)] private float edgePadding = 32;
-    [SerializeField, Range(.1f, .45f)] private float maximumWidthFraction = .28f;
+    [SerializeField, Range(.1f, .45f)] private float maximumWidthFraction = .36f;
     [Header("Track")]
     [SerializeField] private Color fillColor = new Color(1, .77f, .08f, 1);
     [SerializeField] private Color emptyColor = new Color(.09f, .065f, .04f, 1);
@@ -39,6 +39,7 @@ public sealed class MasterVolumeControl : MonoBehaviour
     private EventSystem fallbackEvents;
     private bool settingsDirty;
     private Material runtimePixelMaterial;
+    private StageHealthBar stageHealthBar;
     private float saveAfter;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -108,8 +109,6 @@ public sealed class MasterVolumeControl : MonoBehaviour
 
         var frame = Image("Volume frame", bar, Color.white);
         Stretch(frame.rectTransform); frame.sprite = frameSprite;
-        if (pixelArtMaterial)
-            frame.gameObject.AddComponent<PixelArtOutline>().Configure(pixelArtMaterial, outlineWidth, outlineColor);
         var input = Image("Volume slider", bar, Color.clear);
         input.raycastTarget = true;
         input.rectTransform.anchorMin = openingMin; input.rectTransform.anchorMax = openingMax;
@@ -129,8 +128,6 @@ public sealed class MasterVolumeControl : MonoBehaviour
         handle = grip.rectTransform;
         handle.anchorMin = handle.anchorMax = new Vector2(1, .5f);
         grip.sprite = handleSprite;
-        if (pixelArtMaterial)
-            grip.gameObject.AddComponent<PixelArtOutline>().Configure(pixelArtMaterial, outlineWidth, outlineColor);
         grip.raycastTarget = true;
         slider.handleRect = handle;
         slider.targetGraphic = grip;
@@ -139,6 +136,7 @@ public sealed class MasterVolumeControl : MonoBehaviour
         AudioListener.volume = slider.value;
         slider.onValueChanged.AddListener(SetVolume);
         SceneManager.sceneLoaded += OnSceneLoaded;
+        stageHealthBar = FindAnyObjectByType<StageHealthBar>();
         EnsureEventSystem();
         Canvas.ForceUpdateCanvases();
         Fit();
@@ -164,6 +162,7 @@ public sealed class MasterVolumeControl : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        stageHealthBar = FindAnyObjectByType<StageHealthBar>();
         EnsureEventSystem();
         FlushSettings();
     }
@@ -203,11 +202,19 @@ public sealed class MasterVolumeControl : MonoBehaviour
         safeArea.anchorMin = Vector2.zero;
         safeArea.anchorMax = Vector2.one;
         safeArea.offsetMin = safeArea.offsetMax = Vector2.zero;
-        float width = Mathf.Max(1, Mathf.Min(barWidth, safeArea.rect.width * maximumWidthFraction,
-            safeArea.rect.height * .18f * frameSprite.rect.width / frameSprite.rect.height));
         float padding = Mathf.Min(edgePadding, Mathf.Min(safeArea.rect.width, safeArea.rect.height) * .04f);
+        float desiredWidth = barWidth;
+        if (stageHealthBar && stageHealthBar.isActiveAndEnabled && stageHealthBar.FrameScreenHeight > 0)
+        {
+            float canvasScale = Mathf.Max(.001f, canvas.scaleFactor);
+            desiredWidth = stageHealthBar.FrameScreenHeight / canvasScale * frameSprite.rect.width / Mathf.Max(1, bodyPixels.height);
+            padding = stageHealthBar.RestingScreenPadding / canvasScale;
+        }
+        float width = Mathf.Max(1, Mathf.Min(desiredWidth, safeArea.rect.width * maximumWidthFraction,
+            safeArea.rect.height * .18f * frameSprite.rect.width / frameSprite.rect.height));
         bar.sizeDelta = new Vector2(width, width * frameSprite.rect.height / frameSprite.rect.width);
-        bar.anchoredPosition = new Vector2(-padding, -padding);
+        float headingHeight = (frameSprite.rect.yMax - bodyPixels.yMax) * width / frameSprite.rect.width;
+        bar.anchoredPosition = new Vector2(-padding, -padding + headingHeight);
         float handleHeight = fillPixels.height * handleHeightMultiplier * width / frameSprite.rect.width;
         handle.sizeDelta = new Vector2(handleHeight * handleSprite.rect.width / handleSprite.rect.height, handleHeight);
     }

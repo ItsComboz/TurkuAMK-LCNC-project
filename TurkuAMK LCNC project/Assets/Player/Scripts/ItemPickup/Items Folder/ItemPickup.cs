@@ -58,8 +58,13 @@ public sealed class ItemPickup : MonoBehaviour
     [SerializeField, Min(0.1f), Tooltip("Minimum auto-fit font size for the effect description.")]
     private float previewEffectsMinFontSize = 0.8f;
 
+    public event System.Action<ItemPickup> Collected;
+
     private bool collected;
     private Collider2D pickupCollider;
+    private Collider2D pedestalFootprint;
+    private SpriteRenderer pedestalRenderer;
+    private Transform previewProximity;
     private readonly Dictionary<ItemSystem, int> nearbyPlayers = new Dictionary<ItemSystem, int>();
     private readonly List<ItemSystem> stalePlayers = new List<ItemSystem>();
     private ItemPreviewSign previewSign;
@@ -101,16 +106,33 @@ public sealed class ItemPickup : MonoBehaviour
         spriteRenderer.sortingOrder = Mathf.Max(spriteRenderer.sortingOrder, 1);
 
         GameObject sensorObject = new GameObject("Item Preview Proximity");
-        sensorObject.transform.SetParent(transform, false);
-        Vector3 parentScale = transform.lossyScale;
-        sensorObject.transform.localScale = new Vector3(
-            1f / Mathf.Max(Mathf.Abs(parentScale.x), 0.0001f),
-            1f / Mathf.Max(Mathf.Abs(parentScale.y), 0.0001f),
-            1f);
+        previewProximity = sensorObject.transform;
+        PlacePreviewSensor(transform, transform.position);
         CircleCollider2D sensorCollider = sensorObject.AddComponent<CircleCollider2D>();
         sensorCollider.isTrigger = true;
         sensorCollider.radius = Mathf.Max(0.1f, previewProximityRadius);
         sensorObject.AddComponent<ItemPreviewProximity>().Initialize(this);
+    }
+
+    public void ConfigureForPedestal(Collider2D footprint, SpriteRenderer container)
+    {
+        pedestalFootprint = footprint;
+        pedestalRenderer = container;
+        // The separate ground sensor owns collection. Keep the visual item's
+        // arbitrary sprite bounds from collecting through a tall hurtbox.
+        if (pickupCollider) pickupCollider.enabled = false;
+        if (footprint && previewProximity) PlacePreviewSensor(footprint.transform, footprint.bounds.center);
+    }
+
+    private void PlacePreviewSensor(Transform parent, Vector3 center)
+    {
+        previewProximity.SetParent(parent, false);
+        Vector3 parentScale = parent.lossyScale;
+        previewProximity.localScale = new Vector3(
+            1f / Mathf.Max(Mathf.Abs(parentScale.x), 0.0001f),
+            1f / Mathf.Max(Mathf.Abs(parentScale.y), 0.0001f),
+            1f);
+        previewProximity.position = center;
     }
 
     private void Update()
@@ -149,6 +171,7 @@ public sealed class ItemPickup : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (previewProximity && !previewProximity.IsChildOf(transform)) Destroy(previewProximity.gameObject);
         if (previewSign != null)
         {
             Destroy(previewSign.gameObject);
@@ -157,7 +180,7 @@ public sealed class ItemPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (collected)
+        if (collected || pedestalFootprint)
         {
             return;
         }
@@ -173,13 +196,19 @@ public sealed class ItemPickup : MonoBehaviour
             return;
         }
 
+        TryCollect(itemSystem);
+    }
+
+    public bool TryCollect(ItemSystem itemSystem)
+    {
+        if (collected || !itemSystem) return false;
         const ItemEffectType supportedEffects =
             ItemEffectType.StatBoost | ItemEffectType.ProjectileWeapon
             | ItemEffectType.FireDamage | ItemEffectType.PoisonDamage;
         if (effects == ItemEffectType.None || (effects & ~supportedEffects) != 0)
         {
             Debug.LogError("Select at least one supported item effect.", this);
-            return;
+            return false;
         }
 
         if ((effects & ItemEffectType.ProjectileWeapon) != 0
@@ -189,33 +218,33 @@ public sealed class ItemPickup : MonoBehaviour
                 || projectileDuration < 0f))
         {
             Debug.LogError("Projectile weapon effects require a valid projectile prefab and positive speed.", this);
-            return;
+            return false;
         }
 
         if ((effects & ItemEffectType.FireDamage) != 0
             && (fireDamagePerTick <= 0 || fireTickInterval <= 0f || fireEffectDuration <= 0f))
         {
             Debug.LogError("Fire damage, tick interval, and effect duration must all be positive.", this);
-            return;
+            return false;
         }
 
         if ((effects & ItemEffectType.PoisonDamage) != 0
             && (poisonDamagePerTick <= 0 || poisonTickInterval <= 0f || poisonEffectDuration <= 0f))
         {
             Debug.LogError("Poison damage, tick interval, and effect duration must all be positive.", this);
-            return;
+            return false;
         }
 
         if ((effects & ItemEffectType.StatBoost) != 0
             && !IsStatBoostConfigurationValid())
         {
             Debug.LogError("Stat boost effects require positive damage; movement speed and max health bonuses must be finite.", this);
-            return;
+            return false;
         }
 
         if ((effects & ItemEffectType.StatBoost) != 0 && !ApplyStatBoost(itemSystem))
         {
-            return;
+            return false;
         }
 
         if ((effects & ItemEffectType.ProjectileWeapon) != 0
@@ -224,7 +253,7 @@ public sealed class ItemPickup : MonoBehaviour
                 projectileSpeed,
                 projectileDuration))
         {
-            return;
+            return false;
         }
 
         if ((effects & ItemEffectType.FireDamage) != 0
@@ -234,7 +263,7 @@ public sealed class ItemPickup : MonoBehaviour
                 fireEffectDuration,
                 fireEffectParticles))
         {
-            return;
+            return false;
         }
 
         if ((effects & ItemEffectType.PoisonDamage) != 0
@@ -244,11 +273,14 @@ public sealed class ItemPickup : MonoBehaviour
                 poisonEffectDuration,
                 poisonEffectParticles))
         {
-            return;
+            return false;
         }
 
         collected = true;
+        Collected?.Invoke(this);
+        if (pickupCollider) pickupCollider.enabled = false;
         Destroy(gameObject);
+        return true;
     }
 
     private bool IsStatBoostConfigurationValid()
@@ -434,11 +466,12 @@ public sealed class ItemPickup : MonoBehaviour
     private void PositionPreviewSign()
     {
         Camera camera = Camera.main;
-        Vector3 center = pickupCollider != null ? pickupCollider.bounds.center : transform.position;
+        Bounds visualBounds = pedestalRenderer ? pedestalRenderer.bounds : pickupCollider ? pickupCollider.bounds : new Bounds(transform.position,Vector3.one);
+        Vector3 center = visualBounds.center;
         Vector3 cameraRight = camera != null ? camera.transform.right : Vector3.right;
         Vector3 cameraUp = camera != null ? camera.transform.up : Vector3.up;
-        float itemHalfWidth = pickupCollider != null ? pickupCollider.bounds.extents.x : 0.5f;
-        float itemHalfHeight = pickupCollider != null ? pickupCollider.bounds.extents.y : 0.5f;
+        float itemHalfWidth = visualBounds.extents.x;
+        float itemHalfHeight = visualBounds.extents.y;
         Vector2 footprint = GetPreviewSignFootprint();
         float spacing = Mathf.Max(0f, previewSignSpacing);
 

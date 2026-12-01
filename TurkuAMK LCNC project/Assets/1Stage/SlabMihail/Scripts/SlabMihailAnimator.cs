@@ -66,12 +66,13 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     private void LateUpdate()
     {
         if (!movement || movement.IsDead || !spriteRenderer) return;
-        if (movement.Target) Face(movement.TargetCenter - movement.BodyCenter);
+        if (movement.Target && !movement.IsBusy) Face(movement.TargetCenter - movement.BodyCenter);
+        else if(movement.IsMoving && (!movement.IsBusy || movement.IsReturningHome))Face(movement.Velocity);
         Sprite directional = FindSprite(Facing);
         if (directional) Show(directional);
         else
         {
-            Sprite[] cycle = movement.IsBusy ? attackFrames : movement.IsMoving ? walkFrames : null;
+            Sprite[] cycle = movement.IsBusy && !movement.IsReturningHome ? attackFrames : movement.IsMoving ? walkFrames : null;
             if (cycle != null && cycle.Length > 0)
                 Show(cycle[Mathf.FloorToInt(Time.time * framesPerSecond) % cycle.Length]);
             else if (idleSprite) Show(idleSprite);

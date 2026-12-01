@@ -13,6 +13,13 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField] private float tileSpacing = 1f;
     [Tooltip("Outer grid rows reserved for the boundary, excluded from the playable ground.")]
     [SerializeField, Min(0)] private int boundaryInsetTiles = 1;
+    [Header("Continuous arena collision")]
+    [SerializeField] private bool closeArenaBoundary = true;
+    [SerializeField, Min(.1f)] private float boundaryWallThickness = 2f;
+    [Tooltip("Solid inner edge sits slightly inside the arena fence; prevents slipping behind posts and between prefab seams.")]
+    [SerializeField, Min(0)] private float boundarySafetyInset = .25f;
+    [Header("Unified Stage1 artwork")]
+    [SerializeField] private MapArtStyleProfile artStyle;
     [Header("Player spawn relative to NorthWest area")]
     [FormerlySerializedAs("playerToCenter")]
     [SerializeField] private Transform playerSpawnPoint;
@@ -53,6 +60,15 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField] private Color grassBackgroundTint = Color.white;
     [SerializeField] private int grassBackgroundSortingOrder = -32759;
 
+    [Header("Sand / grass border")]
+    [SerializeField] private bool blendGroundEdges = true;
+    [SerializeField] private Material groundEdgeMaterial;
+    [SerializeField, Min(.01f), Tooltip("Width of sand fading outwards from the actual ground boundary, in map units.")]
+    private float groundEdgeBlendWidth = .65f;
+    [SerializeField, Range(0, .4f)] private float groundEdgeIrregularity = .12f;
+    [SerializeField, Min(.01f)] private float groundEdgeNoiseScale = .45f;
+    [SerializeField, Range(.5f, 2)] private float groundEdgeSoftness = 1;
+
     [Header("Reserved spawn area prefabs")]
     [Tooltip("Square reserved areas at the player and SouthEast corners, in tiles. Reduced on small maps.")]
     [SerializeField, Min(1)] private int reservedAreaSize = 3;
@@ -85,6 +101,17 @@ public sealed class MapGenerationLogic : MonoBehaviour
     public IReadOnlyList<Vector3> SpecialRoomPositions => specialRoomPositions;
 
     private readonly List<Vector3> specialRoomPositions = new List<Vector3>();
+    private readonly List<ItemPedestal[]> specialRoomPedestals = new List<ItemPedestal[]>();
+
+    public bool IsSpecialRoomCollected(int index)
+    {
+        if (index < 0 || index >= specialRoomPedestals.Count) return false;
+        ItemPedestal[] pedestals = specialRoomPedestals[index];
+        if (pedestals.Length == 0) return false;
+        foreach (var pedestal in pedestals)
+            if (!pedestal || !pedestal.HasCollectedItem) return false;
+        return true;
+    }
 
     public Vector3 SouthEastAreaPosition
     {
@@ -99,6 +126,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
     private int ReservedAreaSize => Mathf.Clamp(reservedAreaSize, 1, Mathf.Max(1, (mapSize - 2 * PlayableInsetTiles) / 2));
     private readonly HashSet<string> missingCategoryWarnings = new HashSet<string>();
     private Transform generatedObjectsRoot;
+    private Transform playerAreaRoot;
     private readonly List<Collider2D> spawnOverlaps = new List<Collider2D>();
 
     private void Start()
@@ -128,6 +156,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
         missingCategoryWarnings.Clear();
         specialRoomPositions.Clear();
+        specialRoomPedestals.Clear();
         ClearGeneratedObjects();
 
         GameObject generatedRootObject = new GameObject("Generated Map");
@@ -138,13 +167,22 @@ public sealed class MapGenerationLogic : MonoBehaviour
         PlaceReservedAreaPrefabs(specialTileCells);
         PlaceSpecialTiles(specialTileCells);
         PlaceRegularTiles(specialTileCells);
+        PlaceArenaCollision();
+        foreach(var boss in generatedObjectsRoot.GetComponentsInChildren<SlabMihailMovement>())
+        {
+            Vector3 scale=transform.lossyScale;
+            boss.SetArenaBounds(new Bounds(transform.position,new Vector3(PlayableHalfExtent*2*Mathf.Abs(scale.x),PlayableHalfExtent*2*Mathf.Abs(scale.y),1)));
+        }
+        if (artStyle) artStyle.PrepareGeometry(generatedObjectsRoot,playerAreaRoot);
         PlacePlayersAtSpawn();
         PlaceBackgroundForest();
         PlaceBackgroundGrass();
+        PlaceGroundEdgeBlend();
         var itemGeneration = GetComponent<ItemGenerationLogic>();
         if (itemGeneration && itemGeneration.isActiveAndEnabled)
             itemGeneration.GenerateItems(this, specialTileCells, generatedObjectsRoot);
         SpawnEnemies(specialTileCells);
+        if (artStyle) artStyle.Apply(generatedObjectsRoot);
     }
 
     private void ClearGeneratedObjects()
@@ -157,6 +195,27 @@ public sealed class MapGenerationLogic : MonoBehaviour
         generatedObjectsRoot.gameObject.SetActive(false);
         Destroy(generatedObjectsRoot.gameObject);
         generatedObjectsRoot = null;
+    }
+
+    private void PlaceArenaCollision()
+    {
+        if (!closeArenaBoundary) return;
+        float inner = Mathf.Max(.1f, PlayableHalfExtent - Mathf.Min(boundarySafetyInset, PlayableHalfExtent * .1f));
+        float thickness = Mathf.Max(.1f, boundaryWallThickness);
+        var root = new GameObject("Arena collision").transform;
+        root.SetParent(generatedObjectsRoot, false);
+        for (int side=0;side<4;side++)
+        {
+            bool horizontal = side < 2;
+            float sign = side % 2 == 0 ? 1 : -1;
+            var wall = new GameObject(side == 0 ? "North boundary" : side == 1 ? "South boundary" : side == 2 ? "East boundary" : "West boundary");
+            wall.layer = gameObject.layer;
+            wall.transform.SetParent(root, false);
+            wall.transform.localPosition = horizontal ? new Vector3(0,sign*(inner+thickness*.5f),0) : new Vector3(sign*(inner+thickness*.5f),0,0);
+            var collider = wall.AddComponent<BoxCollider2D>();
+            collider.size = horizontal ? new Vector2(inner*2+thickness*2,thickness) : new Vector2(thickness,inner*2+thickness*2);
+        }
+        Physics2D.SyncTransforms();
     }
 
     private void PlaceBackgroundForest()
@@ -177,6 +236,15 @@ public sealed class MapGenerationLogic : MonoBehaviour
         root.SetParent(generatedObjectsRoot, false);
         root.gameObject.AddComponent<MapGrassBackground>().Configure(grassBackgroundSprite, backgroundMaterial,
             tileSpacing * Mathf.Max(.01f, grassBackgroundTileSizeTiles), grassBackgroundTint, grassBackgroundSortingOrder);
+    }
+
+    private void PlaceGroundEdgeBlend()
+    {
+        if (!blendGroundEdges || !groundEdgeMaterial || !generateGrassBackground) return;
+        var root = new GameObject("Generated Sand Edge").transform;
+        root.SetParent(generatedObjectsRoot, false);
+        root.gameObject.AddComponent<MapGroundEdgeBlend>().Configure(generatedObjectsRoot, groundEdgeMaterial,
+            groundEdgeBlendWidth, groundEdgeIrregularity, groundEdgeNoiseScale, groundEdgeSoftness);
     }
 
     private void PlaceSpecialTiles(bool[,] occupiedCells)
@@ -242,7 +310,8 @@ public sealed class MapGenerationLogic : MonoBehaviour
             occupiedCells[anchor.x + 1, anchor.y + 1] = true;
 
             Vector3 position = GetTilePosition(anchor.x + .5f, anchor.y + .5f);
-            Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+            var room = Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+            specialRoomPedestals.Add(room.GetComponentsInChildren<ItemPedestal>(true));
             specialRoomPositions.Add(position);
             placedCount++;
         }
@@ -395,7 +464,8 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
         float offset = (size - 1) * .5f;
         Vector3 position = GetTilePosition(startX + offset, startY + offset);
-        Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+        var instance=Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+        if (northWest) playerAreaRoot=instance.transform;
         for (int x = startX; x < startX + size; x++)
             for (int y = startY; y < startY + size; y++)
                 occupiedCells[x, y] = true;

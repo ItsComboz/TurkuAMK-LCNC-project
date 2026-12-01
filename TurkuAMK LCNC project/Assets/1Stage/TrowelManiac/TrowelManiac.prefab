@@ -20,6 +20,8 @@ GameObject:
   - component: {fileID: 764249201714829200}
   - component: {fileID: 900300003}
   - component: {fileID: 7498406465275733403}
+  - component: {fileID: 910800001}
+  - component: {fileID: 930810040001}
   m_Layer: 0
   m_Name: TrowelManiac
   m_TagString: Enemy
@@ -37,7 +39,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1}
+  m_LocalScale: {x: 1.32, y: 1.32, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9147657571887049472}
@@ -86,9 +88,18 @@ MonoBehaviour:
   attackRange: 1.6
   attackCooldown: 1.5
   combatExitPadding: 0.25
+  releaseAimCorrectionDegrees: 1.5
   windupDuration: 0.24
   hitboxLifetime: 0.16
   recoveryDuration: 0.24
+  attackSound: {fileID: 8300000, guid: 74dd4232d3c44ff6898faad709d358c1, type: 3}
+  attackSoundVolume: 0.09
+  attackSoundPeakTime: 0.04
+  attackSoundPitchVariation: 0.025
+  attackSoundFullVolumeDistance: 8
+  attackSoundAudibleDistance: 24
+  maximumAttackVoices: 4
+  attackSoundSpacing: 0.05
   attackHitboxPrefab: {fileID: 774623642914296536, guid: 60f269d5647d580d8f95746e7fcc2226, type: 3}
   hitboxDistance: 0.85
   damageLayers:
@@ -194,7 +205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrowelManiacAnimator
   spriteRenderer: {fileID: 792834742033530853}
-  visualScale: 1.85
+  visualScale: 1.7
   visualOffset: {x: 0, y: -0.875}
   sortingOrder: 1000
   walkFramesPerSecond: 8
@@ -407,12 +418,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44c343fcf9fe4ac3ba7af679277f98d7, type: 3}
   m_Name: HealthBar
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  size: {x: 2, y: 0.2}
-  offset: {x: 0, y: -1.9}
+  size: {x: 1.2, y: 0.12}
   backgroundColor: {r: 0.12, g: 0.04, b: 0.04, a: 1}
   fillColor: {r: 1, g: 0, b: 0, a: 1}
-  backgroundSortingOrder: 1001
-  fillSortingOrder: 1002
+  backgroundSortingOrder: 32000
+  fillSortingOrder: 32001
+  headAnchor: {fileID: 0}
+  bodyRenderer: {fileID: 0}
+  headGap: 0.18
+  offset: {x: 0, y: 0}
   drainDuration: 0.2
 --- !u!114 &7498406465275733403
 MonoBehaviour:
@@ -455,7 +469,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.875, z: 0}
-  m_LocalScale: {x: 1.85, y: 1.85, z: 1.85}
+  m_LocalScale: {x: 1.7, y: 1.7, z: 1.7}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1572108632040424476}
@@ -520,3 +534,55 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
   m_BlendShapeWeights: []
+--- !u!114 &910800001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3eb3354a3cec52299e75cc9a50551258, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAudio
+  damageClips:
+  - {fileID: 8300000, guid: 73b7e2b078a9564cad53bc972b1cda42, type: 3}
+  - {fileID: 8300000, guid: 2c575a8605455ad7aacc7a0cc5450475, type: 3}
+  - {fileID: 8300000, guid: 5030633c93395b449ed95fff112649b2, type: 3}
+  damageVolume: 0.12
+  damageCooldown: 0.65
+  globalDamageSpacing: 0.12
+  deathClip: {fileID: 8300000, guid: 353a4ad717cffbd48ad1663b17888244, type: 3}
+  deathVolume: 0.11
+  pitchVariation: 0.04
+  maxSimultaneousVoices: 4
+--- !u!114 &930810040001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3599272351468900088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83faa5fcdd0d48ad927353dff1f144cd, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::DamageFlashFeedback
+  fireColor: {r: 1, g: 0.35, b: 0.25, a: 1}
+  poisonColor: {r: 0.35, g: 1, b: 0.12, a: 1}
+  flashGap: 0.035
+  fireTickSprite: {fileID: 21300000, guid: eec2ffe0c03e09a4ca087338a29715f6, type: 3}
+  poisonTickSprite: {fileID: 21300000, guid: 03105135a5cfb5240b9092134b8e7ffa, type: 3}
+  spritesPerTick: 3
+  maximumTickSprites: 6
+  tickSpriteHeight: {x: 0.34, y: 0.43}
+  tickSpriteOpacity: 0.6
+  bodyAreaMin: {x: 0.25, y: 0.28}
+  bodyAreaMax: {x: 0.75, y: 0.78}
+  tickSpriteRise: 0.24
+  tickSpriteSway: 0.045
+  tickSpriteDuration: 0.66
+  tickSpriteFadeIn: 0.09
+  tickSpriteFadeOut: 0.32
+  tickSpriteStagger: 0.05

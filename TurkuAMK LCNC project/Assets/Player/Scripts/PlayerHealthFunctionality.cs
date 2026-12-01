@@ -7,6 +7,25 @@ public class PlayerHealthFunctionality : MonoBehaviour
     [SerializeField] private float currentHealth;
     [SerializeField, Min(0f)] private float damageCooldown = 1f;
     [SerializeField, Min(0f)] private float redFlashDuration = 0.2f;
+    [Header("Short hurt voices")]
+    [Tooltip("The first entry plays on the first hit. Later hits avoid immediately repeating a voice.")]
+    [SerializeField] private HurtVoice[] hurtSounds;
+    [SerializeField, Range(0, 1)] private float hurtSoundVolume = .16f;
+    [Tooltip("Skip the quiet lead-in so the whinny or snort responds directly to damage.")]
+    [SerializeField, Min(0)] private float hurtSoundStartTime = .3f;
+    [SerializeField, Min(.05f)] private float hurtSoundMaxDuration = .85f;
+    [SerializeField, Range(0, .05f)] private float hurtSoundFadeInDuration = .01f;
+    [SerializeField, Range(.01f, .25f)] private float hurtSoundFadeDuration = .1f;
+    [SerializeField, Min(0)] private float hurtSoundCooldown = .8f;
+    [SerializeField, Range(0, .1f)] private float hurtSoundPitchVariation = .025f;
+
+    [System.Serializable]
+    public sealed class HurtVoice
+    {
+        public AudioClip clip;
+        [Tooltip("Balances quieter recordings against the other hurt voices without raising every sound.")]
+        [Range(0, 4)] public float volumeGain = 1;
+    }
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => Mathf.Max(1f, maxHealth);
@@ -16,6 +35,12 @@ public class PlayerHealthFunctionality : MonoBehaviour
     private Color[] originalSpriteColors;
     private float nextDamageTime;
     private Coroutine flashCoroutine;
+    private AudioSource hurtAudioSource;
+    private Coroutine hurtCoroutine;
+    private float nextHurtSoundTime;
+    private float activeHurtSoundVolume;
+    private int lastHurtSound = -1;
+    private readonly System.Random audioRandom = new System.Random();
 
     private void Awake()
     {
@@ -67,9 +92,12 @@ public class PlayerHealthFunctionality : MonoBehaviour
         }
     }
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage) => TakeDamage(damage, false);
+
+    /// <summary>Committed boss impacts can bypass the brief cooldown from an ordinary hit.</summary>
+    public void TakeDamage(int damage, bool ignoreDamageCooldown)
     {
-        if (damage <= 0 || currentHealth <= 0 || Time.time < nextDamageTime)
+        if (damage <= 0 || currentHealth <= 0 || (!ignoreDamageCooldown && Time.time < nextDamageTime))
         {
             return;
         }
@@ -83,7 +111,76 @@ public class PlayerHealthFunctionality : MonoBehaviour
         {
             Die();
         }
+        else PlayHurtSound();
     }
+
+    private void PlayHurtSound()
+    {
+        if (hurtSounds == null || hurtSounds.Length == 0 || hurtSoundVolume <= 0
+            || Time.timeScale <= 0 || Time.time < nextHurtSoundTime || (hurtAudioSource && hurtAudioSource.isPlaying)) return;
+        int index = lastHurtSound < 0 ? 0 : audioRandom.Next(hurtSounds.Length);
+        if (lastHurtSound >= 0 && hurtSounds.Length > 1)
+        {
+            index = audioRandom.Next(hurtSounds.Length - 1);
+            if (index >= lastHurtSound) index++;
+        }
+        var voice = hurtSounds[index];
+        if (voice == null || !voice.clip) return;
+        var clip = voice.clip;
+        StopHurtSound();
+        if (!hurtAudioSource)
+        {
+            hurtAudioSource = new GameObject("Player hurt audio").AddComponent<AudioSource>();
+            hurtAudioSource.transform.SetParent(transform, false);
+            hurtAudioSource.playOnAwake = false;
+            hurtAudioSource.loop = false;
+            hurtAudioSource.spatialBlend = 0;
+            hurtAudioSource.dopplerLevel = 0;
+            hurtAudioSource.priority = 80;
+            hurtAudioSource.ignoreListenerVolume = false;
+            hurtAudioSource.ignoreListenerPause = false;
+        }
+        lastHurtSound = index;
+        nextHurtSoundTime = Time.time + hurtSoundCooldown;
+        activeHurtSoundVolume = Mathf.Clamp01(hurtSoundVolume * Mathf.Max(0, voice.volumeGain));
+        hurtAudioSource.clip = clip;
+        hurtAudioSource.volume = hurtSoundFadeInDuration > 0 ? 0 : activeHurtSoundVolume;
+        hurtAudioSource.pitch = 1 + ((float)audioRandom.NextDouble() * 2 - 1) * hurtSoundPitchVariation;
+        float startTime = Mathf.Clamp(hurtSoundStartTime, 0, Mathf.Max(0, clip.length - .05f));
+        hurtAudioSource.Play();
+        hurtAudioSource.timeSamples = Mathf.Clamp(Mathf.RoundToInt(startTime * clip.frequency), 0, Mathf.Max(0, clip.samples - 1));
+        float duration = Mathf.Min(Mathf.Max(.05f, hurtSoundMaxDuration), (clip.length - startTime) / hurtAudioSource.pitch);
+        // The audio thread enforces the end even during a slow rendering frame.
+        hurtAudioSource.SetScheduledEndTime(AudioSettings.dspTime + duration);
+        hurtCoroutine = StartCoroutine(FadeHurtSound(duration));
+    }
+
+    private IEnumerator FadeHurtSound(float duration)
+    {
+        // Audio time follows listener pause and keeps the excerpt short even
+        // when gameplay time slows down. Fade the tail instead of hard-cutting it.
+        double started = AudioSettings.dspTime;
+        float fadeStart = Mathf.Max(0, duration - hurtSoundFadeDuration);
+        while (hurtAudioSource && AudioSettings.dspTime - started < duration)
+        {
+            float elapsed = (float)(AudioSettings.dspTime - started);
+            float fadeIn = hurtSoundFadeInDuration <= 0 ? 1 : Mathf.SmoothStep(0, 1, elapsed / hurtSoundFadeInDuration);
+            float fade = Mathf.InverseLerp(fadeStart, duration, elapsed);
+            hurtAudioSource.volume = activeHurtSoundVolume * fadeIn * (1 - Mathf.SmoothStep(0, 1, fade));
+            yield return null;
+        }
+        if (hurtAudioSource) hurtAudioSource.Stop();
+        hurtCoroutine = null;
+    }
+
+    private void StopHurtSound()
+    {
+        if (hurtCoroutine != null) StopCoroutine(hurtCoroutine);
+        hurtCoroutine = null;
+        if (hurtAudioSource) hurtAudioSource.Stop();
+    }
+
+    private void OnDisable() => StopHurtSound();
 
     private void FlashRed()
     {
@@ -122,6 +219,7 @@ public class PlayerHealthFunctionality : MonoBehaviour
 
     private void Die()
     {
+        StopHurtSound();
         if (flashCoroutine != null) StopCoroutine(flashCoroutine);
         for (int i = 0; i < spriteRenderers.Length; i++)
             if (spriteRenderers[i]) spriteRenderers[i].color = originalSpriteColors[i];
@@ -130,7 +228,7 @@ public class PlayerHealthFunctionality : MonoBehaviour
         var animation = GetComponent<PlayerAnimator>();
         if (movement) movement.enabled = false;
         if (attack) attack.enabled = false;
-        if (animation) animation.enabled = false;
+        float deathAnimationDuration = animation ? animation.BeginDeath() : 0;
         foreach (var animator in GetComponentsInChildren<Animator>()) animator.enabled = false;
         foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
         var body = GetComponent<Rigidbody2D>();
@@ -141,6 +239,6 @@ public class PlayerHealthFunctionality : MonoBehaviour
             body.simulated = false;
         }
         var deathSequence = GetComponent<PlayerDeathSequence>();
-        if (!deathSequence || !deathSequence.Play()) Destroy(gameObject);
+        if (!deathSequence || !deathSequence.Play()) Destroy(gameObject, deathAnimationDuration);
     }
 }

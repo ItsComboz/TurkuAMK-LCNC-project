@@ -26,7 +26,6 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
     private TrowelManiacAnimator spriteAnimator;
     private SpriteRenderer[] sprites;
     private Color[] colors;
-    private Coroutine flashRoutine;
 
     private void Awake()
     {
@@ -65,7 +64,7 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
         HealthRatioChanged?.Invoke(HealthRatio);
         if (CurrentHealth == 0)
         {
-            if (flashRoutine != null) StopCoroutine(flashRoutine);
+            DamageFlashFeedback.Cancel(this);
             for (int i=0;i<sprites.Length;i++) if (sprites[i]) sprites[i].color = colors[i];
             if (attack) attack.enabled = false;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
@@ -81,8 +80,7 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
         {
             movement.Knockback((Vector2)transform.position - hitOrigin, effectiveKnockbackSpeed);
         }
-        if (flashRoutine != null) StopCoroutine(flashRoutine);
-        flashRoutine = StartCoroutine(Flash());
+        DamageFlashFeedback.Play(this, sprites, colors, damageFlashColor, damageFlashDuration);
         return damageDealt;
     }
 
@@ -102,11 +100,4 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
         Destroy(gameObject);
     }
 
-    private IEnumerator Flash()
-    {
-        foreach (var sprite in sprites) sprite.color = damageFlashColor;
-        yield return new WaitForSeconds(damageFlashDuration);
-        for (int i = 0; i < sprites.Length; i++) if (sprites[i]) sprites[i].color = colors[i];
-        flashRoutine = null;
-    }
 }

@@ -13,15 +13,26 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private LayerMask collisionLayers = ~0;
     [SerializeField, Range(1, 8), Tooltip("Collision projections used to slide along walls and corners.")]
     private int maximumSlideIterations = 3;
+    [SerializeField, Range(1, 8)] private int groundSeparationIterations = 3;
+    [SerializeField, Min(.01f)] private float maximumGroundCorrection = .5f;
 
     public Vector2 MoveInput { get; private set; }
-    public Vector2 DesiredVelocity => MoveInput * moveSpeed * slowdown.SpeedMultiplier;
+    public Vector2 DesiredVelocity => attack && attack.IsAttacking ? Vector2.zero : MoveInput * moveSpeed * slowdown.SpeedMultiplier;
     public bool IsMoving { get; private set; }
 
     private Rigidbody2D body;
     private MovementSlowdown slowdown;
-    private readonly RaycastHit2D[] movementHits = new RaycastHit2D[32];
+    private PlayerAttack attack;
+    private Collider2D movementCollider;
+    private readonly RaycastHit2D[] movementHits = new RaycastHit2D[128];
+    private readonly Collider2D[] groundOverlaps = new Collider2D[128];
     private ContactFilter2D movementFilter;
+
+    /// <summary>Optional ground-contact shape; other stages retain their existing body cast.</summary>
+    public void SetMovementCollider(Collider2D collider)
+    {
+        if (collider && collider.attachedRigidbody == body) movementCollider = collider;
+    }
 
     private void Awake()
     {
@@ -36,6 +47,7 @@ public class PlayerMovement : MonoBehaviour
         }
 
         body = GetComponent<Rigidbody2D>();
+        attack = GetComponent<PlayerAttack>();
         slowdown = GetComponent<MovementSlowdown>();
         if (!slowdown) slowdown = gameObject.AddComponent<MovementSlowdown>();
         movementFilter = new ContactFilter2D
@@ -88,6 +100,12 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         IsMoving = false;
+        SeparateStaticGroundContacts();
+        if (attack && attack.IsAttacking)
+        {
+            body.linearVelocity = Vector2.zero;
+            return;
+        }
         Vector2 movementStep = DesiredVelocity * Time.fixedDeltaTime;
         if (movementStep.sqrMagnitude < .00000001f)
         {
@@ -120,16 +138,44 @@ public class PlayerMovement : MonoBehaviour
         float distance = step.magnitude;
         if (distance < .0001f) return false;
         Vector2 direction = step / distance;
-        int hitCount = body.Cast(direction, movementFilter, movementHits, distance);
+        int hitCount = movementCollider
+            ? movementCollider.Cast(direction, movementFilter, movementHits, distance)
+            : body.Cast(direction, movementFilter, movementHits, distance);
         float nearest = float.PositiveInfinity;
         for (int i = 0; i < hitCount; i++)
         {
             var hit = movementHits[i];
+            if (hit.rigidbody == body) continue;
             if (Vector2.Dot(direction, hit.normal) >= -.0001f || hit.distance >= nearest) continue;
             nearest = hit.distance;
             closest = hit;
         }
         return nearest < distance;
+    }
+
+    private void SeparateStaticGroundContacts()
+    {
+        if (!movementCollider) return;
+        // The Stage1 feet can meet several inclined bases at once. Box2D's
+        // contact slop must not accumulate while input keeps pressing inward.
+        // Keep the hurt trigger and dynamic enemy contacts out of this pass.
+        for (int iteration=0;iteration<groundSeparationIterations;iteration++)
+        {
+            int count=movementCollider.Overlap(movementFilter,groundOverlaps);
+            bool corrected=false;
+            for (int i=0;i<count;i++)
+            {
+                var other=groundOverlaps[i];
+                if (!other || other.attachedRigidbody==body ||
+                    (other.attachedRigidbody && other.attachedRigidbody.bodyType!=RigidbodyType2D.Static)) continue;
+                var contact=movementCollider.Distance(other);
+                if (!contact.isValid || contact.distance>=-.001f) continue;
+                Vector2 correction=contact.normal*(contact.distance-collisionSkin);
+                body.position+=Vector2.ClampMagnitude(correction,maximumGroundCorrection);
+                corrected=true;
+            }
+            if (!corrected) break;
+        }
     }
 
     private void OnDisable()

@@ -225,7 +225,7 @@ PrefabInstance:
       objectReference: {fileID: 4055574647108824683, guid: 637ab9d2c3251544baef89cd60311c57, type: 3}
     - target: {fileID: 1562963113545837087, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: playerSpawnOffsetFromNorthWestAreaTiles.x
-      value: 0
+      value: 0.3
       objectReference: {fileID: 0}
     - target: {fileID: 6150925509833667813, guid: ae24709bd2d02614fa9afd30b6133133, type: 3}
       propertyPath: m_Name
@@ -387,10 +387,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageHealthBar
   healthFrame: {fileID: 21300000, guid: fdb9781c467f5deabde19e21e636ec09, type: 3}
   pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}
-  outlineWidth: 1
-  outlineColor: {r: 0, g: 0, b: 0, a: 1}
   playerHealth: {fileID: 0}
-  barWidth: 420
+  barWidth: 402
   edgePadding: 32
   maximumWidthFraction: 0.45
   entranceDuration: 0.5
@@ -413,6 +411,22 @@ MonoBehaviour:
   criticalColor: {r: 0.76, g: 0.12, b: 0.08, a: 1}
   emptyColor: {r: 0.12, g: 0.075, b: 0.055, a: 1}
   showMinimap: 1
+  minimapFrame: {fileID: 21300000, guid: 5d5f81d4d468a8a46ba6aa2ea13cca65, type: 3}
+  minimapScale: 1.04
+  minimapArtworkPixels:
+    serializedVersion: 2
+    x: 93
+    y: 78
+    width: 1068
+    height: 1096
+  minimapOpeningPixels:
+    serializedVersion: 2
+    x: 214
+    y: 198
+    width: 826
+    height: 852
+  minimapGap: 12
+  collectedRoomIconColor: {r: 0.45, g: 0.45, b: 0.45, a: 1}
   minimapBackground: {fileID: 0}
   minimapBackgroundColor: {r: 0.08, g: 0.06, b: 0.045, a: 0.92}
   specialRoomIcon: {fileID: -412304200709030471, guid: d0d09c3beccd8204487c4f902c0d33c8, type: 3}
@@ -420,10 +434,7 @@ MonoBehaviour:
   southEastAreaIcon: {fileID: 3710231689767350744, guid: d39ca94e60635844f90060b2c1aad40c, type: 3}
   southEastAreaIconColor: {r: 0.8627452, g: 0.1921569, b: 0.1960784, a: 1}
   playerIcon: {fileID: -7931913790792495444, guid: f88cb0e87f0889044a888831b06cb08b, type: 3}
-  minimapSize: {x: 250, y: 250}
-  minimapPosition: {x: 75, y: -125}
-  minimapAnchor: {x: 0, y: 1}
-  minimapIconSize: {x: 28, y: 28}
+  minimapIconSize: {x: 18, y: 18}
 --- !u!1 &900101000
 GameObject:
   m_ObjectHideFlags: 0
@@ -598,7 +609,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: d61e895cf6f44e7785108b38b455df11, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.45
+  m_Volume: 0.38
   m_Pitch: 1
   Loop: 1
   Mute: 0

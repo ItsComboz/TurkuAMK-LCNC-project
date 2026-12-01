@@ -5,7 +5,7 @@ using UnityEngine;
 [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D), typeof(MovementSlowdown))]
 public sealed class SlabMihailMovement : MonoBehaviour
 {
-    public enum MovementState { Chasing, Lunge, SlamWindup, Airborne, SlamRecovery, Stunned, Dead }
+    public enum MovementState { Chasing, Lunge, SlamWindup, Airborne, SlamRecovery, Stunned, Dead, ReturningHome }
 
     [Header("Heavy chase")]
     [SerializeField, Min(0)] private float moveSpeed = 1.25f;
@@ -16,6 +16,19 @@ public sealed class SlabMihailMovement : MonoBehaviour
     [SerializeField] private bool autoFindPlayers = true;
     [SerializeField] private Transform target;
     [SerializeField, Min(0)] private float detectionRange = 14;
+    [Header("Home and disengagement")]
+    [SerializeField] private bool returnHomeWhenIdle = true;
+    [SerializeField, Min(0)] private float loseTargetRange = 20;
+    [SerializeField, Min(0)] private float homeLeashRange = 12;
+    [SerializeField, Min(0)] private float damageAggroDuration = 2.5f;
+    [SerializeField, Min(.01f)] private float returnSpeed = 1.5f;
+    [SerializeField, Min(.01f)] private float homeStoppingDistance = .12f;
+    [SerializeField] private Vector2 groundBodySize = new Vector2(1.9f,.65f);
+    [SerializeField] private Vector2 groundBodyOffset = new Vector2(0,-.7f);
+    [Header("Solid ground navigation")]
+    [SerializeField] private LayerMask obstacleLayers = ~0;
+    [SerializeField, Min(.01f)] private float collisionSkin = .035f;
+    [SerializeField, Min(.1f)] private float navigationLookAhead = 1.5f;
 
     [Header("Attack movement defaults")]
     [SerializeField, Min(.05f)] private float defaultLungeDistance = 2.25f;
@@ -38,13 +51,21 @@ public sealed class SlabMihailMovement : MonoBehaviour
     public bool IsAirborne => State == MovementState.Airborne;
     public bool IsSlamRecovering => State == MovementState.SlamRecovery;
     public bool IsDead => State == MovementState.Dead;
+    public bool IsReturningHome => State == MovementState.ReturningHome;
+    public Vector2 HomePosition => homePosition;
+    public float HomeRadius => homeLeashRange;
+    public bool IsEngaged => target && !IsDead && !IsReturningHome && !returnRequested;
+    public Vector2 GroundPosition => bodyCollider ? (Vector2)bodyCollider.bounds.center : body.position;
+    public Vector2 Velocity => body ? body.linearVelocity : Vector2.zero;
     public float AirborneProgress => IsAirborne ? Mathf.Clamp01(actionTimer / Mathf.Max(.01f, actionDuration)) : 0;
-    public Vector2 BodyCenter => bodyCollider ? bodyCollider.bounds.center : body.position;
+    public Vector2 BodyCenter => hurtCollider ? hurtCollider.bounds.center : body.position;
     public Vector2 TargetCenter => target ? GetColliderCenter(target) : BodyCenter;
     public event Action SlamLanded;
 
     private Rigidbody2D body;
     private CapsuleCollider2D bodyCollider;
+    private CapsuleCollider2D hurtCollider;
+    private readonly Collider2D[] landingOverlaps = new Collider2D[64];
     private float nextTargetRefresh;
     private float actionTimer;
     private float actionDuration;
@@ -58,13 +79,28 @@ public sealed class SlabMihailMovement : MonoBehaviour
     private bool hasArenaBounds;
     private float knockbackTimer;
     private Vector2 knockbackDirection;
+    private Vector2 homePosition,lastNavigationDirection;
+    private bool returnRequested;
+    private float damageAggroUntil;
+    private readonly RaycastHit2D[] navigationHits = new RaycastHit2D[64];
+    private ContactFilter2D navigationFilter;
+    private static readonly float[] NavigationAngles = {0,30,-30,60,-60,90,-90,120,-120};
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
-        bodyCollider = GetComponent<CapsuleCollider2D>();
+        hurtCollider = GetComponent<CapsuleCollider2D>();
         slowdown = GetComponent<MovementSlowdown>();
         ConfigureBody();
+        var ground = transform.Find("Ground body");
+        if (!ground) { ground = new GameObject("Ground body").transform; ground.SetParent(transform,false); }
+        ground.gameObject.layer=gameObject.layer;
+        bodyCollider=ground.GetComponent<CapsuleCollider2D>();
+        if(!bodyCollider)bodyCollider=ground.gameObject.AddComponent<CapsuleCollider2D>();
+        bodyCollider.direction=CapsuleDirection2D.Horizontal;bodyCollider.size=groundBodySize;bodyCollider.offset=groundBodyOffset;
+        bodyCollider.isTrigger=false;bodyCollider.sharedMaterial=bodyMaterial;
+        homePosition=body.position;
+        navigationFilter=new ContactFilter2D{useTriggers=false};navigationFilter.SetLayerMask(obstacleLayers);
     }
 
     private void OnValidate() => ConfigureBody();
@@ -77,7 +113,7 @@ public sealed class SlabMihailMovement : MonoBehaviour
             capsule.direction = CapsuleDirection2D.Vertical;
             capsule.size = new Vector2(Mathf.Max(.05f, bodySize.x), Mathf.Max(.05f, bodySize.y));
             capsule.offset = bodyOffset;
-            capsule.isTrigger = false;
+            capsule.isTrigger = true;
             capsule.sharedMaterial = bodyMaterial;
         }
 
@@ -103,10 +139,14 @@ public sealed class SlabMihailMovement : MonoBehaviour
             if (health && health.CurrentHealth <= 0) continue;
             float distance = (GetColliderCenter(player.transform) - BodyCenter).sqrMagnitude;
             if (distance >= nearestDistance) continue;
-            nearestDistance = distance;
-            if (target || distance <= detectionRange * detectionRange) nearest = player.transform;
+            float range=player.transform==target ? Mathf.Max(detectionRange,loseTargetRange) : detectionRange;
+            bool provoked=player.transform==target && Time.time<damageAggroUntil;
+            if(!provoked && distance>range*range)continue;
+            nearestDistance=distance;nearest=player.transform;
         }
-        target = nearest;
+        bool lost=target && !nearest;
+        if(nearest) Engage(nearest); else target=null;
+        if(lost || (homeLeashRange>0 && (body.position-homePosition).sqrMagnitude>(homeLeashRange+.02f)*(homeLeashRange+.02f)))RequestReturnHome();
     }
 
     private void FixedUpdate()
@@ -114,7 +154,7 @@ public sealed class SlabMihailMovement : MonoBehaviour
         if (IsDead) { StopBody(); return; }
         if (knockbackTimer > 0 && State == MovementState.Chasing)
         {
-            body.linearVelocity = knockbackDirection * knockbackSpeed;
+            body.linearVelocity = ClipStaticVelocity(knockbackDirection * knockbackSpeed);
             knockbackTimer = Mathf.Max(0, knockbackTimer - Time.fixedDeltaTime);
             IsMoving = false;
             return;
@@ -126,13 +166,19 @@ public sealed class SlabMihailMovement : MonoBehaviour
             case MovementState.SlamWindup:
             case MovementState.Stunned: StopBody(); break;
             case MovementState.SlamRecovery: UpdateSlamRecovery(); break;
+            case MovementState.ReturningHome: UpdateReturnHome(); break;
             default: UpdateChase(); break;
         }
     }
 
     private void UpdateChase()
     {
-        if (!target || !target.gameObject.activeInHierarchy) { StopBody(); return; }
+        if(returnRequested || !target || !target.gameObject.activeInHierarchy)
+        {
+            if(returnHomeWhenIdle && Vector2.Distance(body.position,homePosition)>homeStoppingDistance){RequestReturnHome();UpdateReturnHome();}
+            else StopBody();
+            return;
+        }
         Vector2 offset = TargetCenter - BodyCenter;
         if (offset.sqrMagnitude <= stoppingDistance * stoppingDistance)
         {
@@ -141,15 +187,128 @@ public sealed class SlabMihailMovement : MonoBehaviour
             IsMoving = body.linearVelocity.sqrMagnitude > .0025f;
             return;
         }
-        body.linearVelocity = Vector2.MoveTowards(body.linearVelocity, offset.normalized * moveSpeed * slowdown.SpeedMultiplier,
-            acceleration * Time.fixedDeltaTime);
+        Travel(offset,moveSpeed);
         IsMoving = body.linearVelocity.sqrMagnitude > .0025f;
+    }
+
+    public void SetHomePosition(Vector2 position,bool snapToHome=false)
+    {
+        homePosition=ClampToArena(position);returnRequested=false;target=null;damageAggroUntil=0;
+        if(snapToHome){body.position=homePosition;transform.position=new Vector3(homePosition.x,homePosition.y,transform.position.z);StopBody();}
+    }
+
+    private Vector2 ClampToHomeArea(Vector2 position)
+    {
+        if(homeLeashRange>0)position=homePosition+Vector2.ClampMagnitude(position-homePosition,homeLeashRange);
+        return ClampToArena(position);
+    }
+
+    private void Engage(Transform player)
+    {
+        target=player;returnRequested=false;
+        if(IsReturningHome){State=MovementState.Chasing;lastNavigationDirection=Vector2.zero;StopBody();}
+    }
+
+    public void NotifyDamaged(Vector2 hitOrigin)
+    {
+        if(IsDead)return;
+        Transform attacker=null;float nearest=float.PositiveInfinity;
+        foreach(var player in GameObject.FindGameObjectsWithTag("Player"))
+        {
+            var health=player.GetComponent<PlayerHealthFunctionality>();
+            if(health && health.CurrentHealth<=0)continue;
+            float distance=((Vector2)player.transform.position-hitOrigin).sqrMagnitude;
+            if(distance<nearest){nearest=distance;attacker=player.transform;}
+        }
+        if(attacker){Engage(attacker);damageAggroUntil=Time.time+damageAggroDuration;nextTargetRefresh=Time.time+targetRefreshInterval;}
+    }
+
+    public Vector2 FindSafeLanding(Vector2 requested)
+    {
+        Vector2 desired=ClampToHomeArea(requested);
+        if(IsGroundClear(desired))return desired;
+        // Prefer a nearby clear landing on the approach side, without teleporting through a prop.
+        for(float t=.95f;t>=0;t-=.05f)
+        {
+            Vector2 point=Vector2.Lerp(body.position,desired,t);
+            if(IsGroundClear(point))return point;
+        }
+        return body.position;
+    }
+
+    private bool IsGroundClear(Vector2 position)
+    {
+        Vector2 scale=transform.lossyScale;
+        Vector2 center=position+Vector2.Scale(groundBodyOffset,scale);
+        Vector2 size=Vector2.Scale(groundBodySize,new Vector2(Mathf.Abs(scale.x),Mathf.Abs(scale.y)))+Vector2.one*collisionSkin*2;
+        int count=Physics2D.OverlapCapsule(center,size,CapsuleDirection2D.Horizontal,transform.eulerAngles.z,navigationFilter,landingOverlaps);
+        for(int i=0;i<count;i++)
+        {
+            var hit=landingOverlaps[i];if(!hit || hit.attachedRigidbody==body)continue;
+            if(!hit.attachedRigidbody || hit.attachedRigidbody.bodyType==RigidbodyType2D.Static)return false;
+        }
+        return true;
+    }
+
+    private void RequestReturnHome()
+    {
+        if(!returnHomeWhenIdle || IsDead)return;
+        target=null;returnRequested=true;
+        if(State==MovementState.Chasing){State=MovementState.ReturningHome;StopBody();}
+    }
+
+    private void UpdateReturnHome()
+    {
+        if(State!=MovementState.ReturningHome)return;
+        Vector2 offset=homePosition-body.position;
+        if(offset.magnitude<=homeStoppingDistance)
+        {
+            body.position=homePosition;StopBody();returnRequested=false;State=MovementState.Chasing;
+            nextTargetRefresh=Time.time;return;
+        }
+        Travel(offset,Mathf.Min(returnSpeed,offset.magnitude/Time.fixedDeltaTime));
+    }
+
+    private void Travel(Vector2 offset,float speed)
+    {
+        Vector2 desired=offset.normalized;float best=float.NegativeInfinity;Vector2 direction=Vector2.zero;
+        foreach(float angle in NavigationAngles)
+        {
+            Vector2 candidate=Quaternion.Euler(0,0,angle)*desired;
+            float clearance=StaticClearance(candidate,navigationLookAhead);
+            if(clearance<=collisionSkin)continue;
+            float score=Vector2.Dot(candidate,desired)+Mathf.Clamp01(clearance/navigationLookAhead)*1.5f+Vector2.Dot(candidate,lastNavigationDirection)*.15f;
+            if(score>best){best=score;direction=candidate;}
+        }
+        Vector2 velocity=Vector2.MoveTowards(body.linearVelocity,direction*speed*slowdown.SpeedMultiplier,acceleration*Time.fixedDeltaTime);
+        body.linearVelocity=ClipStaticVelocity(velocity);lastNavigationDirection=direction;
+        IsMoving=body.linearVelocity.sqrMagnitude>.0025f;
+    }
+
+    private float StaticClearance(Vector2 direction,float distance)
+    {
+        int count=bodyCollider.Cast(direction,navigationFilter,navigationHits,distance);float nearest=distance;
+        for(int i=0;i<count;i++)
+        {
+            var hit=navigationHits[i];if(!hit.collider || hit.rigidbody==body || (hit.rigidbody && hit.rigidbody.bodyType!=RigidbodyType2D.Static))continue;
+            if(Vector2.Dot(direction,hit.normal)<-.0001f)nearest=Mathf.Min(nearest,hit.distance);
+        }
+        return nearest;
+    }
+
+    private Vector2 ClipStaticVelocity(Vector2 velocity)
+    {
+        if(velocity.sqrMagnitude<.000001f)return Vector2.zero;
+        float distance=velocity.magnitude*Time.fixedDeltaTime;
+        float allowed=Mathf.Max(0,StaticClearance(velocity.normalized,distance+collisionSkin)-collisionSkin);
+        Vector2 next=ClampToHomeArea(body.position+velocity.normalized*Mathf.Min(distance,allowed));
+        return (next-body.position)/Time.fixedDeltaTime;
     }
 
     private void UpdateLunge()
     {
         actionTimer += Time.fixedDeltaTime;
-        body.linearVelocity = actionDirection * (actionDistance / Mathf.Max(.01f, actionDuration));
+        body.linearVelocity = ClipStaticVelocity(actionDirection * (actionDistance / Mathf.Max(.01f, actionDuration)));
         IsMoving = true;
         if (actionTimer < actionDuration) return;
         State = MovementState.SlamWindup;
@@ -197,7 +356,7 @@ public sealed class SlabMihailMovement : MonoBehaviour
     {
         if (IsDead || (IsBusy && State != MovementState.SlamWindup)) return false;
         slamStartPosition = body.position;
-        slamLandingPosition = ClampToArena(landingPosition);
+        slamLandingPosition = FindSafeLanding(landingPosition);
         actionDuration = jumpDuration > 0 ? jumpDuration : defaultSlamJumpDuration;
         actionRecoveryDuration = recoveryDuration >= 0 ? recoveryDuration : defaultSlamRecoveryDuration;
         actionTimer = 0;
@@ -221,7 +380,7 @@ public sealed class SlabMihailMovement : MonoBehaviour
     public void CancelAttackMovement()
     {
         if (IsDead) return;
-        State = MovementState.Chasing;
+        State = returnRequested ? MovementState.ReturningHome : MovementState.Chasing;
         actionTimer = 0;
         StopBody();
     }
