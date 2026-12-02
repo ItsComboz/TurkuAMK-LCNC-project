@@ -521,6 +521,8 @@ public sealed class ItemPickup : MonoBehaviour
 
     private Vector2 GetPreviewSignFootprint()
     {
+        if (previewContentInitialized && previewSign && Camera.main)
+            return previewSign.GetWorldFootprint(Camera.main);
         return new Vector2(
             Mathf.Max(0.1f, previewSignFootprint.x),
             Mathf.Max(0.1f, previewSignFootprint.y));

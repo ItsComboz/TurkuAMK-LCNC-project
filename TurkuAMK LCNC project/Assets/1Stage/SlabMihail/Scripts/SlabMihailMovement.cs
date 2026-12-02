@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>Heavy, deliberate movement for Slab Mihail.</summary>
 [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D), typeof(MovementSlowdown))]
@@ -18,9 +19,12 @@ public sealed class SlabMihailMovement : MonoBehaviour
     [SerializeField, Min(0)] private float detectionRange = 14;
     [Header("Home and disengagement")]
     [SerializeField] private bool returnHomeWhenIdle = true;
-    [SerializeField, Min(0)] private float loseTargetRange = 20;
-    [SerializeField, Min(0)] private float homeLeashRange = 12;
-    [SerializeField, Min(0)] private float damageAggroDuration = 2.5f;
+    [Tooltip("Distance from Mihail, not his home. The player must stay beyond this range to escape.")]
+    [SerializeField, Min(0)] private float loseTargetRange = 26;
+    [SerializeField, Min(0)] private float loseTargetGraceDuration = 3;
+    [Tooltip("Resting-area information only; never limits pursuit, lunges or jumps.")]
+    [FormerlySerializedAs("homeLeashRange"), SerializeField, Min(0)] private float homeAreaRadius = 12;
+    [SerializeField, Min(0)] private float damageAggroDuration = 5;
     [SerializeField, Min(.01f)] private float returnSpeed = 1.5f;
     [SerializeField, Min(.01f)] private float homeStoppingDistance = .12f;
     [SerializeField] private Vector2 groundBodySize = new Vector2(1.9f,.65f);
@@ -53,7 +57,7 @@ public sealed class SlabMihailMovement : MonoBehaviour
     public bool IsDead => State == MovementState.Dead;
     public bool IsReturningHome => State == MovementState.ReturningHome;
     public Vector2 HomePosition => homePosition;
-    public float HomeRadius => homeLeashRange;
+    public float HomeRadius => homeAreaRadius;
     public bool IsEngaged => target && !IsDead && !IsReturningHome && !returnRequested;
     public Vector2 GroundPosition => bodyCollider ? (Vector2)bodyCollider.bounds.center : body.position;
     public Vector2 Velocity => body ? body.linearVelocity : Vector2.zero;
@@ -82,6 +86,7 @@ public sealed class SlabMihailMovement : MonoBehaviour
     private Vector2 homePosition,lastNavigationDirection;
     private bool returnRequested;
     private float damageAggroUntil;
+    private float outOfRangeSince = -1;
     private readonly RaycastHit2D[] navigationHits = new RaycastHit2D[64];
     private ContactFilter2D navigationFilter;
     private static readonly float[] NavigationAngles = {0,30,-30,60,-60,90,-90,120,-120};
@@ -131,22 +136,41 @@ public sealed class SlabMihailMovement : MonoBehaviour
     {
         if (IsDead || !autoFindPlayers || Time.time < nextTargetRefresh) return;
         nextTargetRefresh = Time.time + targetRefreshInterval;
+
+        // Keep a living opponent until they genuinely outrun the boss. Crossing
+        // the original boss-room boundary must never cancel an active fight.
+        if (IsLivingPlayer(target))
+        {
+            float range = Mathf.Max(detectionRange, loseTargetRange);
+            bool inRange = (GetColliderCenter(target) - BodyCenter).sqrMagnitude <= range * range;
+            if (inRange || Time.time < damageAggroUntil)
+            {
+                outOfRangeSince = -1;
+                return;
+            }
+            if (outOfRangeSince < 0) outOfRangeSince = Time.time;
+            if (Time.time - outOfRangeSince < loseTargetGraceDuration) return;
+        }
+
         Transform nearest = null;
         float nearestDistance = float.PositiveInfinity;
         foreach (var player in GameObject.FindGameObjectsWithTag("Player"))
         {
-            var health = player.GetComponent<PlayerHealthFunctionality>();
-            if (health && health.CurrentHealth <= 0) continue;
+            if (!IsLivingPlayer(player.transform)) continue;
             float distance = (GetColliderCenter(player.transform) - BodyCenter).sqrMagnitude;
             if (distance >= nearestDistance) continue;
-            float range=player.transform==target ? Mathf.Max(detectionRange,loseTargetRange) : detectionRange;
-            bool provoked=player.transform==target && Time.time<damageAggroUntil;
-            if(!provoked && distance>range*range)continue;
+            if (distance > detectionRange * detectionRange) continue;
             nearestDistance=distance;nearest=player.transform;
         }
-        bool lost=target && !nearest;
-        if(nearest) Engage(nearest); else target=null;
-        if(lost || (homeLeashRange>0 && (body.position-homePosition).sqrMagnitude>(homeLeashRange+.02f)*(homeLeashRange+.02f)))RequestReturnHome();
+        if (nearest) Engage(nearest);
+        else if (target) RequestReturnHome();
+    }
+
+    private static bool IsLivingPlayer(Transform player)
+    {
+        if (!player || !player.gameObject.activeInHierarchy) return false;
+        var health = player.GetComponent<PlayerHealthFunctionality>();
+        return !health || health.CurrentHealth > 0;
     }
 
     private void FixedUpdate()
@@ -193,19 +217,13 @@ public sealed class SlabMihailMovement : MonoBehaviour
 
     public void SetHomePosition(Vector2 position,bool snapToHome=false)
     {
-        homePosition=ClampToArena(position);returnRequested=false;target=null;damageAggroUntil=0;
+        homePosition=ClampToArena(position);returnRequested=false;target=null;damageAggroUntil=0;outOfRangeSince=-1;
         if(snapToHome){body.position=homePosition;transform.position=new Vector3(homePosition.x,homePosition.y,transform.position.z);StopBody();}
-    }
-
-    private Vector2 ClampToHomeArea(Vector2 position)
-    {
-        if(homeLeashRange>0)position=homePosition+Vector2.ClampMagnitude(position-homePosition,homeLeashRange);
-        return ClampToArena(position);
     }
 
     private void Engage(Transform player)
     {
-        target=player;returnRequested=false;
+        target=player;returnRequested=false;outOfRangeSince=-1;
         if(IsReturningHome){State=MovementState.Chasing;lastNavigationDirection=Vector2.zero;StopBody();}
     }
 
@@ -225,7 +243,7 @@ public sealed class SlabMihailMovement : MonoBehaviour
 
     public Vector2 FindSafeLanding(Vector2 requested)
     {
-        Vector2 desired=ClampToHomeArea(requested);
+        Vector2 desired=ClampToArena(requested);
         if(IsGroundClear(desired))return desired;
         // Prefer a nearby clear landing on the approach side, without teleporting through a prop.
         for(float t=.95f;t>=0;t-=.05f)
@@ -252,9 +270,10 @@ public sealed class SlabMihailMovement : MonoBehaviour
 
     private void RequestReturnHome()
     {
-        if(!returnHomeWhenIdle || IsDead)return;
-        target=null;returnRequested=true;
-        if(State==MovementState.Chasing){State=MovementState.ReturningHome;StopBody();}
+        if(IsDead)return;
+        target=null;returnRequested=returnHomeWhenIdle;outOfRangeSince=-1;
+        if(State==MovementState.Chasing || IsReturningHome)
+        {State=returnRequested?MovementState.ReturningHome:MovementState.Chasing;StopBody();}
     }
 
     private void UpdateReturnHome()
@@ -301,8 +320,12 @@ public sealed class SlabMihailMovement : MonoBehaviour
         if(velocity.sqrMagnitude<.000001f)return Vector2.zero;
         float distance=velocity.magnitude*Time.fixedDeltaTime;
         float allowed=Mathf.Max(0,StaticClearance(velocity.normalized,distance+collisionSkin)-collisionSkin);
-        Vector2 next=ClampToHomeArea(body.position+velocity.normalized*Mathf.Min(distance,allowed));
-        return (next-body.position)/Time.fixedDeltaTime;
+        Vector2 clipped=velocity.normalized*(Mathf.Min(distance,allowed)/Time.fixedDeltaTime);
+        Vector2 next=body.position+clipped*Time.fixedDeltaTime;
+        Vector2 clamped=ClampToArena(next);
+        // Preserve small velocities without subtracting nearly equal, large
+        // world positions. Only an actual arena-boundary clamp needs that delta.
+        return clamped.Equals(next)?clipped:(clamped-body.position)/Time.fixedDeltaTime;
     }
 
     private void UpdateLunge()

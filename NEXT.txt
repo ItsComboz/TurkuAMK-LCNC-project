@@ -1,2 +1,0 @@
-- Todo fix mihail follow
-- fix renderign (weird distoriton waves)

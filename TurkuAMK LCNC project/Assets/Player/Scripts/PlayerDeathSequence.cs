@@ -20,12 +20,13 @@ public sealed class PlayerDeathSequence : MonoBehaviour
     [SerializeField, Range(0,1)] private float winVolume = .2f;
     [Header("Stage-style title")]
     [SerializeField, Min(1)] private float titleWidth = 1200;
-    [SerializeField, Min(.01f)] private float dropDuration = .45f;
+    [SerializeField, Min(.01f)] private float dropDuration = .65f;
     [SerializeField, Min(0)] private float titleDelay = 1f;
     [SerializeField, Range(0,1)] private float backgroundDimAmount = .2f;
     [Header("Audio and return timing (unscaled seconds)")]
     [SerializeField, Min(.01f)] private float musicFadeDuration = .35f;
-    [SerializeField, Min(.01f)] private float returnDelay = 5f;
+    [Tooltip("Total duration from the death/victory event, including the title delay and drop.")]
+    [SerializeField, Min(.01f)] private float returnDelay = 4.5f;
     [SerializeField, Min(.01f)] private float deathSoundFadeDuration = .35f;
     [SerializeField, Min(.01f)] private float blurDuration = .16f;
     [SerializeField, Min(.01f)] private float dissolveDuration = .22f;
@@ -77,8 +78,15 @@ public sealed class PlayerDeathSequence : MonoBehaviour
             return false;
         }
         active = this;
+        double started = Time.unscaledTimeAsDouble;
+        float returnAfter = Mathf.Max(Mathf.Max(0, titleDelay) + dropDuration, returnDelay);
         previousTimeScale = Time.timeScale;
         ownsPause = true;
+        progress = 0;
+        CreateOverlay(win ? "You Win (generated)" : "Game Over (generated)");
+        // The voice belongs to the event, not to the later title drop.
+        audioSource.Play();
+        audioSource.SetScheduledEndTime(AudioSettings.dspTime + returnAfter);
         var stageSounds = new List<AudioSource>();
         foreach (var stage in FindObjectsByType<StagePresentation>())
         {
@@ -89,7 +97,7 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         // a selected Quit button could skip the death title and its sound.
         if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
         foreach (var quit in FindObjectsByType<StageQuitButton>()) quit.enabled = false;
-        StartCoroutine(PlaySequence(stageSounds, win ? "You Win (generated)" : "Game Over (generated)"));
+        StartCoroutine(PlaySequence(stageSounds, started, returnAfter));
         return true;
     }
 
@@ -132,30 +140,26 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         audioSource.loop = false;
         audioSource.spatialBlend = 0;
         audioSource.ignoreListenerPause = true;
+        audioSource.priority = 64;
         audioSource.volume = activeSoundVolume;
         audioSource.clip = activeSound;
         Canvas.ForceUpdateCanvases();
         FitTitle();
     }
 
-    private IEnumerator PlaySequence(List<AudioSource> stageSounds, string overlayName)
+    private IEnumerator PlaySequence(List<AudioSource> stageSounds, double started, float returnAfter)
     {
-        // Use realtime so the death animation can finish before gameplay is paused.
-        if (titleDelay > 0) yield return new WaitForSecondsRealtime(titleDelay);
-        Time.timeScale = 0;
-        CreateOverlay(overlayName);
-
         var volumes = new float[stageSounds.Count];
         for (int i=0;i<volumes.Length;i++) volumes[i] = stageSounds[i] ? stageSounds[i].volume : 0;
-        while (activeSound.loadState == AudioDataLoadState.Loading) yield return null;
-        audioSource.Play();
-        double started = Time.unscaledTimeAsDouble;
-        float returnAfter = Mathf.Max(dropDuration,returnDelay);
         float soundFadeDuration = Mathf.Min(returnAfter,Mathf.Max(.01f,deathSoundFadeDuration));
         while (Time.unscaledTimeAsDouble-started < returnAfter)
         {
             float elapsed = (float)(Time.unscaledTimeAsDouble-started);
-            float t = Mathf.Clamp01(elapsed/Mathf.Max(.01f,dropDuration));
+            // Let the character's death animation finish, while the voice and
+            // background-music fade already run from the triggering frame.
+            float titleElapsed = elapsed - Mathf.Max(0, titleDelay);
+            if (titleElapsed >= 0) Time.timeScale = 0;
+            float t = Mathf.Clamp01(titleElapsed/Mathf.Max(.01f,dropDuration));
             progress = 1-Mathf.Pow(1-t,3);
             titleOpacity.alpha = Mathf.SmoothStep(0,1,t*3);
             backdrop.color = new Color(0,0,0,backgroundDimAmount*progress);

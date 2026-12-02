@@ -706,6 +706,7 @@ GameObject:
   - component: {fileID: 959568728}
   - component: {fileID: 959568727}
   - component: {fileID: 959568731}
+  - component: {fileID: 952761312}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -939,3 +940,18 @@ SceneRoots:
   - {fileID: 959568730}
   - {fileID: 226706880}
   - {fileID: 900100001}
+
+--- !u!114 &952761312
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 959568726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 904f9210e5fe43298ac2205bfb4871fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::StagePixelCamera
+  stabilizeRendering: 1
+  smoothScrolling: 1

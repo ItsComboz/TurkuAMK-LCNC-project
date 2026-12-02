@@ -236,9 +236,11 @@ MonoBehaviour:
   defaultSlamJumpDuration: 1
   defaultSlamRecoveryDuration: 0.4
   bodySize: {x: 1.9, y: 2.2}
-  homeLeashRange: 12
+  homeAreaRadius: 12
   detectionRange: 12
-  loseTargetRange: 17
+  loseTargetRange: 26
+  loseTargetGraceDuration: 3
+  damageAggroDuration: 5
   groundBodySize: {x: 1.9, y: 0.65}
   groundBodyOffset: {x: 0, y: -0.7}
   bodyOffset: {x: 0, y: 0.32}

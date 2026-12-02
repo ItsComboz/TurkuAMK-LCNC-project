@@ -198,7 +198,7 @@ public sealed class MasterVolumeControl : MonoBehaviour
     private void Fit()
     {
         if (runtimePixelMaterial)
-            runtimePixelMaterial.SetFloat("_PixelSize", GamePixelGridSettings.ScreenPixelSize);
+            runtimePixelMaterial.SetFloat("_PixelSize", GamePixelGridSettings.GetHudScreenPixelSize(Screen.width, Screen.height));
         safeArea.anchorMin = Vector2.zero;
         safeArea.anchorMax = Vector2.one;
         safeArea.offsetMin = safeArea.offsetMax = Vector2.zero;
