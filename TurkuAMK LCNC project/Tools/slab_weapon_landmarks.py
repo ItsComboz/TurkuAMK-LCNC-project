@@ -1,5 +1,5 @@
 """Reviewed landmark extraction for Mihail's existing weapon views.
-Run explicitly after source art changes; Attack includes reviewed North/East/West.
+Run explicitly after source art changes; includes each complete reviewed attack.
 """
 from pathlib import Path
 import hashlib,json
@@ -13,6 +13,16 @@ def metal(data):
  return (data[:,:,3]>128)&(r>145)&(g<r*.58)&(b>g*.38)&(b<g*1.05)&(g>25)
 
 def geometry(path):
+ if path.relative_to(BASE).as_posix()=='Attack/SouthWest/First.png':
+  # The head is turned away in this pose: only tiny tips peek over its rim.
+  # Use the visible slab edge instead of inventing three exposed pins.
+  data=np.array(Image.open(path).convert('RGBA'));edge=np.array(((146.,61.),(191.,72.)))
+  row=edge[1]-edge[0];row/=np.linalg.norm(row);inside=np.array((-.24,.97));inside/=np.linalg.norm(inside)
+  depth=22.;attach=edge.mean(axis=0)+inside*depth
+  return data,dict(pins=[],frontEdge=edge.tolist(),rowAxis=row.tolist(),inwardAxis=inside.tolist(),
+   span=float(np.linalg.norm(edge[1]-edge[0])),depth=depth,attach=attach.tolist(),
+   shaft=dict(attach=[160,88],tip=[154,141],diameter=12.),
+   rgbaSha256=hashlib.sha256(data.tobytes()).hexdigest())
  data,result,_=detect(path);assert result is not None,path
  parts=result[1];centers=np.array([p['center'] for p in parts]);_,_,vv=np.linalg.svd(centers-centers.mean(axis=0),full_matrices=False)
  v=vv[0]
@@ -85,6 +95,20 @@ def geometry(path):
    if path.stem in west_grips:
     first,tail=west_grips[path.stem];shaft=dict(attach=list(first),tip=list(tail),diameter=10.)
    else:shaft=None
+  elif direction in ('South','NorthEast','SouthWest'):
+   # These pink slab faces extend beyond the material detector's narrow
+   # concrete stripe. Reviewed projected depths include the whole rigid head.
+   depths={'South':{'First':25.,'Second':20.,'Third':21.},
+           'NorthEast':{'First':30.,'Second':27.,'Third':26.},
+           'SouthWest':{'Second':23.,'Third':27.}}
+   depth=depths[direction][path.stem];attach=origin+u*depth
+   grips={('South','First'):((169,66),(131,138)),
+          ('NorthEast','First'):((102,80),(193,124)),
+          ('SouthWest','Second'):((174,119),(48,124)),
+          ('SouthWest','Third'):((171,141),(63,124))}
+   if (direction,path.stem) in grips:
+    first,tail=grips[direction,path.stem];shaft=dict(attach=list(first),tip=list(tail),diameter=10.)
+   else:shaft=None  # The remaining handle is hidden by the foreground hands.
   else:shaft=None
  elif shaft:
   shaft['attach']=attach.tolist()
@@ -95,17 +119,20 @@ def main():
  records={};sheet=Image.new('RGB',(16*192,8*216),(55,57,62));dr=ImageDraw.Draw(sheet)
  for row,d in enumerate(DIRS):
   paths=[BASE/'Default'/(d+'.png')]+[BASE/'Walk'/d/(s+'.png') for s in WALK]+[BASE/'Death'/d/(s+'.png') for s in ORDER]
-  if d in ('North','East','West'):
+  if all((BASE/'Attack'/d/(s+'.png')).exists() for s in ('First','Second','Third')):
    paths += [BASE/'Attack'/d/(s+'.png')for s in ('First','Second','Third')]
   for col,p in enumerate(paths):
    data,geo=geometry(p);key=p.relative_to(BASE).as_posix();records[key]=geo
-   im=Image.fromarray(data);draw=ImageDraw.Draw(im);o=np.mean([p['base'] for p in geo['pins']],axis=0);u=np.array(geo['inwardAxis']);v=np.array(geo['rowAxis']);h=geo['span']/2
+   im=Image.fromarray(data);draw=ImageDraw.Draw(im);o=np.mean([p['base'] for p in geo['pins']] if geo['pins'] else geo['frontEdge'],axis=0);u=np.array(geo['inwardAxis']);v=np.array(geo['rowAxis']);h=geo['span']/2
    quad=[o-v*h,o+v*h,o+v*h+u*geo['depth'],o-v*h+u*geo['depth']]
    draw.line([tuple(p) for p in quad+[quad[0]]],fill='#55eeee',width=2)
    for pin in geo['pins']:draw.line([tuple(pin['base']),tuple(pin['tip'])],fill='#ff55ee',width=2)
    if geo['shaft']:draw.line([tuple(geo['attach']),tuple(geo['shaft']['tip'])],fill='#55ff55',width=2)
    small=im.resize((192,192),Image.Resampling.NEAREST);sheet.paste(small,(col*192,row*216+24),small);dr.text((col*192+2,row*216+3),d+' '+('D' if col==0 else p.stem[:7]),fill='white')
- (BASE.parents[3]/'Tools/slab_mihail_weapon.layout.json').write_text(json.dumps(dict(version=1,sourceSize=256,
-  note='Reviewed projected axes and visible material landmarks; source art unchanged; Default/Walk/Death and North/East/West Attack.',frames=records),indent=2))
+ target=BASE.parents[3]/'Tools/slab_mihail_weapon.layout.json'
+ previous=json.loads(target.read_text())['frames'] if target.exists() else {}
+ ordered={key:records[key] for key in previous if key in records};ordered.update(records)
+ target.write_text(json.dumps(dict(version=1,sourceSize=256,
+  note='Reviewed projected axes and visible material landmarks; source art unchanged; Default/Walk/Death and North/NorthEast/East/South/SouthWest/West Attack.',frames=ordered),indent=2))
  sheet.save(OUT/'weapon-landmarks.png');print('Saved',len(records),'weapon layouts')
 if __name__=='__main__':main()

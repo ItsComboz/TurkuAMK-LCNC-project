@@ -288,6 +288,30 @@
   <img src="./SpriteFrames/Death/SouthEast/Eighth.png" width="128" />
 </p>
 
+### Attack south
+
+<p align="center">
+  <img src="./SpriteFrames/Default/South.png" width="128" />
+  <img src="./SpriteFrames/Attack/South/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/South/Second.png" width="128" />
+  <img src="./SpriteFrames/Attack/South/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/South/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/South/Second.png" width="128" />
+  <img src="./SpriteFrames/Default/South.png" width="128" />
+</p>
+
+### Attack south-west
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthWest/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthWest/Second.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthWest/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthWest/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthWest/Second.png" width="128" />
+  <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
+</p>
+
 ### Attack west
 
 <p align="center">
@@ -312,6 +336,19 @@
   <img src="./SpriteFrames/Attack/North/Second.png" width="128" />
   <img src="./SpriteFrames/Attack/North/First.png" width="128" />
   <img src="./SpriteFrames/Default/North.png" width="128" />
+</p>
+
+### Attack north-east
+
+<p align="center">
+  <img src="./SpriteFrames/Default/NorthEast.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthEast/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthEast/Second.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthEast/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthEast/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthEast/Second.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthEast/First.png" width="128" />
+  <img src="./SpriteFrames/Default/NorthEast.png" width="128" />
 </p>
 
 ### Attack east

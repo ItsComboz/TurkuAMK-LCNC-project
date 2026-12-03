@@ -1,0 +1,25 @@
+{
+  "poses": 6,
+  "unityResult": "SLAB_ATTACK_PASS",
+  "directions": [
+    "South",
+    "NorthEast"
+  ],
+  "pixelDensity": 160,
+  "canvas": 224,
+  "outlinePixels": 2,
+  "sourceArtworkUnchanged": true,
+  "previousAttackArtworkUnchanged": true,
+  "projectileRelease": "Contact pose at painted hammer; one ball; converges on player",
+  "recovery": {
+    "South": [
+      "Second",
+      "Default"
+    ],
+    "NorthEast": [
+      "Second",
+      "First",
+      "Default"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "poses": 3,
+  "unityResult": "SLAB_ATTACK_PASS",
+  "pixelsPerUnit": 160,
+  "canvas": 224,
+  "outlinePixels": 2,
+  "sourceArtworkUnchanged": true,
+  "previous15AttackPosesUnchanged": true,
+  "recovery": [
+    "Second",
+    "Default"
+  ],
+  "projectile": "One ball released from painted hammer on contact pose; converges on target"
+}

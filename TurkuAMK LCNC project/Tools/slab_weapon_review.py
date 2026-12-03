@@ -12,6 +12,9 @@ WALK=['LeftFirst','LeftSecond','RightFirst','RightSecond']
 ROIS={'North':(40,20,115,105),'NorthEast':(40,35,115,115),'East':(150,75,193,124),'SouthEast':(130,5,225,95),'South':(130,5,220,95),'SouthWest':(125,5,220,105),'West':(118,58,174,116),'NorthWest':(30,20,125,140)}
 
 OVERRIDES={
+ 'Attack/SouthWest/Second.png':(181,91,216,140),'Attack/SouthWest/Third.png':(164,121,217,172),
+ 'Attack/South/First.png':(160,20,208,55),'Attack/South/Second.png':(189,76,210,120),'Attack/South/Third.png':(190,100,213,154),
+ 'Attack/NorthEast/First.png':(60,25,103,60),'Attack/NorthEast/Second.png':(184,78,224,107),'Attack/NorthEast/Third.png':(202,85,248,116),
  'Attack/West/First.png':(170,52,209,87),'Attack/West/Second.png':(147,90,175,131),'Attack/West/Third.png':(5,86,30,125),
  'Attack/North/First.png':(32,75,77,112),'Attack/North/Second.png':(60,90,94,124),'Attack/North/Third.png':(67,91,94,121),
  'Attack/East/First.png':(160,92,188,140),'Attack/East/Second.png':(196,90,224,140),'Attack/East/Third.png':(216,103,240,153),

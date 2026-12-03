@@ -47,7 +47,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         public Sprite[] walk;
         [Tooltip("First: preparation; Second: extension; Third: contact. Recovery visits Second and First in reverse.")]
         public Sprite[] attack;
-        [Tooltip("Optional recovery poses in order. West uses Second then Default, omitting First on the return.")]
+        [Tooltip("Optional recovery poses in order. South, SouthWest and West use Second then Default, omitting First on the return.")]
         public Sprite[] attackRecovery;
         [Tooltip("Hammer contact point, in pixels from the attack texture's top-left corner.")]
         public Vector2 attackHammerPixel;

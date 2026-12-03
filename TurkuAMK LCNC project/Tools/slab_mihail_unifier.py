@@ -1,4 +1,4 @@
-"""Normalize SlabMihail's Default, Walk and Death views and optionally wire the prefab.
+"""Normalize SlabMihail's Default, Walk, Attack and Death views and optionally wire the prefab.
 
 python Tools/slab_mihail_unifier.py --wire-prefab
 Requires Pillow, NumPy and SciPy, like the other actor unifiers.
@@ -39,9 +39,11 @@ WALK_CYCLE = WALK_ORDER
 ATTACK_FRAME_SIZE = 224
 ATTACK_BASELINE = BASELINE + ATTACK_FRAME_SIZE - FRAME_SIZE
 ATTACK_ORDER = ("First", "Second", "Third")
-ATTACK_CONTACT = {"North": (85, 110), "East": (218, 127), "West": (32, 109)}
+ATTACK_CONTACT = {"North": (85, 110), "NorthEast": (221, 122), "East": (218, 127),
+                  "South": (182, 125), "SouthWest": (177, 152), "West": (32, 109)}
 ATTACK_CANVAS = {"West": 256}  # Transparent room for the fully extended hammer.
-ATTACK_RECOVERY = {"West": ("Second", "Default")}
+ATTACK_RECOVERY = {"West": ("Second", "Default"), "South": ("Second", "Default"),
+                   "SouthWest": ("Second", "Default")}
 OUTLINE_PIXELS = 2
 DEATH_FRAME_SIZE = 200  # Extra transparent headroom, with the same pixel density.
 DEATH_BASELINE = BASELINE + DEATH_FRAME_SIZE - FRAME_SIZE
@@ -380,13 +382,14 @@ def attack_sequences(wire_prefab=True):
         baseline = BASELINE + canvas - FRAME_SIZE
         default = defaults[DIRECTIONS.index(name)]
         default_scale = BODY_HEIGHT / (default["bounds"][3] - default["bounds"][1])
-        hx, hw, _, _ = helmet_anchor(default)
+        front_view = name in ("South", "NorthEast", "SouthWest")
+        hx, hw, _, _ = helmet_anchor(default, front_view)
         helmet_x = canvas/2 + (hx-default["anchor"])*default_scale*BODY_WIDTH_SCALE
         folder = output/name; folder_metadata(folder); poses = []
         for column, step in enumerate(ATTACK_ORDER, 1):
             path = ACTOR / "SourceSpriteFrames/Attack" / name / (step+".png")
             before = digest(path); frame = load(path)
-            px, pw, _, py_bottom = helmet_anchor(frame)
+            px, pw, _, py_bottom = helmet_anchor(frame, front_view)
             scale = default_scale * hw/pw; scale_x = scale*BODY_WIDTH_SCALE
             anchor = px - (helmet_x-canvas/2)/scale_x
             _, top, _, bottom = frame["bounds"]
@@ -399,11 +402,16 @@ def attack_sequences(wire_prefab=True):
             y0, y2 = top-output_top/head_scale, neck+(canvas-split)/body_scale
             frame["walkMesh"] = [((0,0,canvas,split),(x0,y0,x0,neck,x1,neck,x1,y0)),
                 ((0,split,canvas,canvas),(x0,neck,x0,y2,x1,y2,x1,neck))]
-            frame.update(anchor=anchor,exposure=default["exposure"])
-            data, _, core, _, metrics = prepare(frame,exposure,reference,(scale,canvas,baseline,anchor))
+            frame["anchor"] = anchor
+            if not front_view:
+                # Preserve the accepted North/East/West treatment. Newly reviewed
+                # front-facing attacks use their measured gold-band exposure.
+                frame["exposure"] = default["exposure"]
+            data, solid, core, ring, metrics = prepare(frame,exposure,reference,(scale,canvas,baseline,anchor))
             _, indices = tree.query(lab(data[core,:3]));data[core,:3]=palette[indices]
             image=Image.fromarray(data);bounds=image.getbbox()
             assert min(bounds[0],bounds[1],canvas-bounds[2],canvas-bounds[3])>=3,(path,bounds)
+            assert np.all(data[ring,:3] == STROKE) and np.all(data[core,3] == 255)
             target=folder/path.name;image.save(target);poses.append(metadata(path,target))
             sheet.paste(image,(column*cell+(cell-canvas)//2,row*(cell+22)+22+cell-canvas),image)
             draw.text((column*cell+4,row*(cell+22)+4),name+' '+step,fill='white')
@@ -412,7 +420,9 @@ def attack_sequences(wire_prefab=True):
                 contact=(canvas/2+(sx-anchor)*scale_x,
                     (sy-y0)*head_scale if sy<=neck else split+(sy-neck)*body_scale)
             assert digest(path)==before,'Source artwork changed'
-            records.append(dict(direction=name,frame=step,frameSize=canvas,sourceSha256=before,outputSha256=digest(target),**metrics))
+            records.append(dict(direction=name,frame=step,frameSize=canvas,sourceSha256=before,outputSha256=digest(target),
+                bounds=list(bounds),outlinePixels=OUTLINE_PIXELS,outlineColor=STROKE,
+                helmetAnchorX=helmet_x,headScale=head_scale,bodyScaleY=body_scale,**metrics))
         idle=Image.new('RGBA',(cell,cell));idle.alpha_composite(Image.open(OUTPUT/(name+'.png')).convert('RGBA'),((cell-FRAME_SIZE)//2,cell-FRAME_SIZE))
         for column in (0,4):sheet.paste(idle,(column*cell,row*(cell+22)+22),idle)
         bindings[name]=(poses,contact)

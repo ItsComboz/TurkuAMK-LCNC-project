@@ -148,7 +148,7 @@ public sealed class ItemProjectile : MonoBehaviour
                 ApplyDamageToTarget(damageable, damageableComponent, impactPosition);
             }
 
-            PlayImpactEffect();
+            PlayImpactEffect(damageableComponent);
 
             Destroy(gameObject);
             return;
@@ -157,7 +157,7 @@ public sealed class ItemProjectile : MonoBehaviour
         if (!other.isTrigger)
         {
             hasHit = true;
-            PlayImpactEffect();
+            PlayImpactEffect(other);
             Destroy(gameObject);
         }
     }
@@ -225,7 +225,7 @@ public sealed class ItemProjectile : MonoBehaviour
         }
     }
 
-    private void PlayImpactEffect()
+    private void PlayImpactEffect(Component hitTarget)
     {
         if (!enemyImpactEffect)
         {
@@ -233,10 +233,13 @@ public sealed class ItemProjectile : MonoBehaviour
         }
 
         ParticleSystem effect = Instantiate(enemyImpactEffect, transform.position, Quaternion.identity);
+        var fireImpact = effect.GetComponent<FireballImpactEffect>();
+        if (fireImpact) fireImpact.Initialize(hitTarget);
         effect.Play(true);
 
         ParticleSystem.MainModule main = effect.main;
         float effectLifetime = Mathf.Max(0.1f, main.duration + main.startLifetime.constantMax + 0.1f);
+        if (fireImpact) effectLifetime = Mathf.Max(effectLifetime, fireImpact.WispLifetime);
         Destroy(effect.gameObject, effectLifetime);
     }
 }

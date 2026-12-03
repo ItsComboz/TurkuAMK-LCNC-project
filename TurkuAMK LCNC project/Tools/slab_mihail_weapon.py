@@ -2,7 +2,7 @@
 
 Landmarks describe the projected head, three pins and visible grip, rather than
 assuming that a side view should have a front view's screen-space dimensions.
-The reviewed layout covers Default/Walk/Death and North/East attack poses.
+The reviewed layout covers Default/Walk/Death and North/NorthEast/East/South/SouthWest/West attacks.
 """
 from functools import lru_cache
 from pathlib import Path
@@ -61,12 +61,13 @@ def calibrate(image, frame, project):
     ref_scale = frame["defaultScale"]
     canvas = image.shape[0]
     raw_pins = np.array([[p["base"], p["tip"]] for p in geo["pins"]])
-    pins = project(raw_pins.reshape(-1, 2)).reshape(3, 2, 2)
-    origin = pins[:, 0].mean(axis=0)
-    row = unit(project(np.array([geo["rowAxis"]]) + np.mean(raw_pins[:, 0], axis=0))[0] - origin)
-    inward = unit(project(np.array([geo["inwardAxis"]]) + np.mean(raw_pins[:, 0], axis=0))[0] - origin)
+    pins = project(raw_pins.reshape(-1, 2)).reshape(-1, 2, 2) if len(raw_pins) else np.empty((0,2,2))
+    raw_origin = np.mean(raw_pins[:,0],axis=0) if len(raw_pins) else np.mean(geo["frontEdge"],axis=0)
+    origin = pins[:,0].mean(axis=0) if len(pins) else project(np.array([raw_origin]))[0]
+    row = unit(project(np.array([geo["rowAxis"]]) + raw_origin)[0] - origin)
+    inward = unit(project(np.array([geo["inwardAxis"]]) + raw_origin)[0] - origin)
     old_depth = np.linalg.norm(project(np.array([geo["attach"]]))[0] - origin)
-    old_span = geo["span"] * np.linalg.norm(project(np.array([geo["rowAxis"]]) + np.mean(raw_pins[:, 0], axis=0))[0] - origin)
+    old_span = geo["span"] * np.linalg.norm(project(np.array([geo["rowAxis"]]) + raw_origin)[0] - origin)
     # Mild horizontal broadening is retained for style, independently of the
     # character's build. All four steps share their own Default's dimensions.
     width_gain = WEAPON_WIDTH_SCALE / frame["bodyWidthScale"]
