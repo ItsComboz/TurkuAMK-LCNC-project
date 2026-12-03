@@ -1,6 +1,6 @@
-"""Normalize SlabMihail's Default and Death views, then optionally wire the prefab.
+"""Normalize SlabMihail's Default, Walk and Death views and optionally wire the prefab.
 
-python Tools/slab_mihail_unifier.py --wire-prefab --update-readme
+python Tools/slab_mihail_unifier.py --wire-prefab
 Requires Pillow, NumPy and SciPy, like the other actor unifiers.
 Source PNGs are read only. One fixed, slightly broader build in every pose:
 no per-limb warping, invented poses or hardcoded shirt repairs.
@@ -20,6 +20,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 from nail_gunner_unifier import lab
+from slab_mihail_weapon import calibrate as calibrate_weapon, layout as weapon_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTOR = ROOT / "Assets/1Stage/SlabMihail"
@@ -34,7 +35,7 @@ BODY_HEIGHT = 145
 BASELINE = 153
 BODY_WIDTH_SCALE = 1.24
 WALK_ORDER = ("LeftFirst", "LeftSecond", "RightFirst", "RightSecond")
-WALK_CYCLE = ("Default", "LeftFirst", "LeftSecond", "Default", "RightFirst", "RightSecond")
+WALK_CYCLE = WALK_ORDER
 OUTLINE_PIXELS = 2
 DEATH_FRAME_SIZE = 200  # Extra transparent headroom, with the same pixel density.
 DEATH_BASELINE = BASELINE + DEATH_FRAME_SIZE - FRAME_SIZE
@@ -64,8 +65,10 @@ def load(path, anchors=True):
     if len(x) < 500:
         raise ValueError("Missing body artwork: " + str(path))
     bounds = (int(x.min()), int(y.min()), int(x.max() + 1), int(y.max() + 1))
+    key = path.relative_to(ACTOR / "SourceSpriteFrames").as_posix()
+    identity = dict(sourceKey=key, sourceRgbaSha256=hashlib.sha256(data.tobytes()).hexdigest())
     if not anchors:
-        return dict(data=data.copy(), bounds=bounds)
+        return dict(data=data.copy(), bounds=bounds, **identity)
     # Anchor the boots rather than the whole silhouette: the weapon changes
     # sides and must not push the character sideways during a direction change.
     rgb = data[:, :, :3].astype(float)
@@ -86,7 +89,7 @@ def load(path, anchors=True):
     helmet = solid & (rows < bounds[1] + .31 * (bounds[3] - bounds[1]))
     helmet &= (r > 140) & (g > 85) & (b < g * .65) & (r < g * 2.8)
     exposure = float(np.median(rgb[helmet] @ [.2126, .7152, .0722]))
-    return dict(data=data.copy(), bounds=bounds, anchor=anchor, exposure=exposure)
+    return dict(data=data.copy(), bounds=bounds, anchor=anchor, exposure=exposure, **identity)
 
 
 def reference_palette():
@@ -102,6 +105,9 @@ def reference_palette():
 
 
 def prepare(frame, exposure, reference, geometry=None):
+    reviewed = weapon_layout().get(frame["sourceKey"])
+    if reviewed is None or reviewed["rgbaSha256"] != frame["sourceRgbaSha256"]:
+        raise ValueError("Weapon landmarks need visual review for changed source: " + frame["sourceKey"])
     data = frame["data"].copy()
     rgb = data[:, :, :3].astype(float)
     gain = float(np.clip(exposure / frame["exposure"], 1 - LIGHTING_GAIN_LIMIT, 1 + LIGHTING_GAIN_LIMIT))
@@ -132,13 +138,41 @@ def prepare(frame, exposure, reference, geometry=None):
     transform = (1 / scale_x, 0, anchor - canvas / (2 * scale_x),
                  0, 1 / scale, bottom - baseline / scale)
     source_image = Image.fromarray(data).convert("RGBa")
+    raw_r, raw_g, raw_b = np.moveaxis(frame["data"][:, :, :3].astype(float), -1, 0)
+    metal = (raw_r > 145) & (raw_g < raw_r*.57) & (raw_g > 25) & (raw_b > raw_g*.35) & (raw_b < raw_g*1.08)
+    anatomy = (frame["data"][:, :, 3] >= 128) & ~metal & (
+        ((raw_r > raw_g*1.34) & (raw_b < raw_g*.80) & (raw_g > 25)) |
+        ((raw_r > 130) & (raw_g > 100) & (raw_b < raw_g*.65)))
+    anatomy_image = Image.fromarray(anatomy.astype(np.uint8)*255)
     if "walkMesh" in frame:
         image = source_image.transform((canvas, canvas), Image.Transform.MESH,
             frame["walkMesh"], Image.Resampling.BICUBIC).convert("RGBA")
+        anatomy_image = anatomy_image.transform((canvas, canvas), Image.Transform.MESH, frame["walkMesh"], Image.Resampling.NEAREST)
     else:
         image = source_image.transform((canvas, canvas), Image.Transform.AFFINE,
             transform, Image.Resampling.BICUBIC).convert("RGBA")
+        anatomy_image = anatomy_image.transform((canvas, canvas), Image.Transform.AFFINE, transform, Image.Resampling.NEAREST)
+    frame["protectedMaterials"] = ndimage.binary_dilation(np.asarray(anatomy_image)>0, NEIGHBOURS)
     small = np.array(image)
+    def project(points):
+        points = np.asarray(points, dtype=float)
+        result = np.empty_like(points)
+        result[:, 0] = (points[:, 0] - anchor) * scale_x + canvas / 2
+        if "walkMesh" in frame:
+            split = frame["walkMesh"][0][0][3]
+            quad0, quad1 = frame["walkMesh"][0][1], frame["walkMesh"][1][1]
+            neck = quad0[3]
+            upper = points[:, 1] <= neck
+            result[upper, 1] = (points[upper, 1] - quad0[1]) * split / (neck - quad0[1])
+            result[~upper, 1] = split + (points[~upper, 1] - neck) * (canvas - split) / (quad1[3] - neck)
+        else:
+            result[:, 1] = (points[:, 1] - bottom) * scale + baseline
+        return result
+    name = Path(frame["sourceKey"]).stem if frame["sourceKey"].startswith("Default/") else Path(frame["sourceKey"]).parent.name
+    default_data = np.asarray(Image.open(SOURCE / (name + ".png")).convert("RGBA"))
+    yy = np.where(default_data[:, :, 3] >= 128)[0]
+    frame.update(weaponScale=scale, defaultScale=BODY_HEIGHT/(yy.max()+1-yy.min()), bodyWidthScale=BODY_WIDTH_SCALE)
+    small, weapon_metrics = calibrate_weapon(small, frame, project)
     solid = small[:, :, 3] >= 96
     # Fix precisely the same two-pixel contour in every direction: one outside
     # the original silhouette and one inside, preserving thin weapon interiors.
@@ -149,10 +183,13 @@ def prepare(frame, exposure, reference, geometry=None):
     small[ring, :3] = STROKE
     small[~expanded] = 0
     return small, solid, core, ring, dict(scale=scale, scaleX=scale_x, widthScale=BODY_WIDTH_SCALE, exposureGain=gain,
-        sourceBounds=list(frame["bounds"]), sourceBootCenter=anchor, mortarPixels=int(mortar.sum()))
+        sourceBounds=list(frame["bounds"]), sourceBootCenter=anchor, mortarPixels=int(mortar.sum()), **weapon_metrics)
 
 
 def common_palette(prepared):
+    accepted = Path(__file__).with_name("slab_mihail_palette.json")
+    if accepted.exists():
+        return np.asarray(json.loads(accepted.read_text()), dtype=np.uint8)
     colors = np.concatenate([data[core, :3] for data, _, core, _, _ in prepared])
     atlas = Image.fromarray(colors.reshape(1, -1, 3)).quantize(PALETTE_SIZE, method=Image.Quantize.MEDIANCUT)
     palette = np.asarray(atlas.getpalette(), dtype=np.uint8).reshape(-1, 3)[:PALETTE_SIZE]
@@ -321,54 +358,12 @@ def death_sequences(source, output, review, reference, exposure, palette):
     return bindings
 
 
-def update_readme(walks):
-    readme = ACTOR / "README.md"
-    text = readme.read_text(encoding="utf-8")
-    start, end = "<!-- slab-mihail-death:start -->", "<!-- slab-mihail-death:end -->"
-    lines = [start, "## Death animations", "",
-        "Default pose followed by First through Eighth, once. Each direction has its own frames.", ""]
-    names = {"SouthWest": "South west", "NorthWest": "North west", "NorthEast": "North east", "SouthEast": "South east"}
-    for name in ("South", "SouthWest", "West", "NorthWest", "North", "NorthEast", "East", "SouthEast"):
-        lines += ["### Death " + names.get(name, name).lower(), "", '<p align="center">',
-            f'  <img src="./SourceSpriteFrames/Default/{name}.png" width="256" />']
-        lines += [f'  <img src="./SourceSpriteFrames/Death/{name}/{step}.png" width="256" />' for step in DEATH_ORDER]
-        lines += ["</p>", ""]
-    lines += ["### Unified game frames", "",
-        "Run `python Tools/slab_mihail_unifier.py --wire-prefab --update-readme` from the Unity project directory.", "",
-        "Sources stay in `SourceSpriteFrames`. Game assets are in `SpriteFrames/Default`, `SpriteFrames/Walk` and `SpriteFrames/Death`.",
-        f"Default uses a {FRAME_SIZE} × {FRAME_SIZE} canvas. Death uses a {DEATH_FRAME_SIZE} × {DEATH_FRAME_SIZE} canvas with extra transparent padding for the airborne weapon; both use {PIXELS_PER_UNIT} pixels per unit, Point filtering and the same palette and two-pixel outline.",
-        f"A fixed {(BODY_WIDTH_SCALE - 1) * 100:.0f}% broader build is applied to every pose before the two-pixel contour is drawn. The boss root scale is 1.5, keeping him stocky and roughly 1.4 times the player's height with a similar world-space pixel size.",
-        "The death scale stays fixed through each fall. Timing, corpse hold and blur fade are configurable on the prefab.", "", end]
-    section = "\n".join(lines)
-    if start in text:
-        text = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: section, text, flags=re.S)
-    else:
-        text = text.rstrip() + "\n\n" + section + "\n"
-    walk_start, walk_end = "<!-- slab-mihail-walk:start -->", "<!-- slab-mihail-walk:end -->"
-    walk_lines = [walk_start, "## Walk animations", "",
-        "Available walk artwork: " + ", ".join(walks) + ". Other directions retain their own default pose. Turns visit adjacent default views along the shortest rotation route.", ""]
-    for name in walks:
-        walk_lines += ["### Walk " + name.lower(), "", '<p align="center">']
-        for step in (*WALK_CYCLE, "Default"):
-            path = f"Default/{name}.png" if step == "Default" else f"Walk/{name}/{step}.png"
-            walk_lines.append(f'  <img src="./SourceSpriteFrames/{path}" width="256" />')
-        walk_lines += ["</p>", ""]
-    walk_lines += ["Walk speed and the delay between adjacent turn views are configurable on SlabMihailAnimator.", "", walk_end]
-    walk_section = "\n".join(walk_lines)
-    if walk_start in text:
-        text = re.sub(re.escape(walk_start) + r".*?" + re.escape(walk_end), lambda _: walk_section, text, flags=re.S)
-    else:
-        text = text.rstrip() + "\n\n" + walk_section + "\n"
-    readme.write_text(text, encoding="utf-8")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SOURCE)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--review", type=Path, default=REVIEW)
     parser.add_argument("--wire-prefab", action="store_true")
-    parser.add_argument("--update-readme", action="store_true")
     parser.add_argument("--walk-directions", nargs="+", choices=DIRECTIONS,
         help="Process a reviewed set of walk directions; otherwise use all complete four-pose sets")
     args = parser.parse_args()
@@ -427,8 +422,6 @@ def main():
         text = text.replace("groundBodyOffset: {x: 0, y: -0.7}", "groundBodyOffset: {x: 0, y: -0.6}")
         text = text.replace("groundOffset: {x: 0, y: -0.825}", "groundOffset: {x: 0, y: -0.6}")
         PREFAB.write_text(text)
-    if args.update_readme:
-        update_readme(walks)
     assert all(digest(path) == old for path, old in hashes.items()), "Source artwork changed"
     (args.review / "manifest.json").write_text(json.dumps(dict(frameSize=FRAME_SIZE,
         bodyHeight=BODY_HEIGHT, baseline=BASELINE, pixelsPerUnit=PIXELS_PER_UNIT, widthScale=BODY_WIDTH_SCALE,

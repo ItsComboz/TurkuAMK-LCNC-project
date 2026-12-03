@@ -1,0 +1,202 @@
+[
+  {
+    "path": "Default/North.png",
+    "changedPixels": 406,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/North/LeftFirst.png",
+    "changedPixels": 768,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/North/LeftSecond.png",
+    "changedPixels": 680,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/North/RightFirst.png",
+    "changedPixels": 652,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/North/RightSecond.png",
+    "changedPixels": 593,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Default/NorthEast.png",
+    "changedPixels": 317,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/NorthEast/LeftFirst.png",
+    "changedPixels": 304,
+    "lowerBodyChangedPixels": 1
+  },
+  {
+    "path": "Walk/NorthEast/LeftSecond.png",
+    "changedPixels": 361,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/NorthEast/RightFirst.png",
+    "changedPixels": 467,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/NorthEast/RightSecond.png",
+    "changedPixels": 363,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Default/East.png",
+    "changedPixels": 279,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/East/LeftFirst.png",
+    "changedPixels": 307,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/East/LeftSecond.png",
+    "changedPixels": 265,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/East/RightFirst.png",
+    "changedPixels": 150,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/East/RightSecond.png",
+    "changedPixels": 246,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Default/SouthEast.png",
+    "changedPixels": 319,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/SouthEast/LeftFirst.png",
+    "changedPixels": 372,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/SouthEast/LeftSecond.png",
+    "changedPixels": 266,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/SouthEast/RightFirst.png",
+    "changedPixels": 410,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/SouthEast/RightSecond.png",
+    "changedPixels": 420,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Default/South.png",
+    "changedPixels": 357,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/South/LeftFirst.png",
+    "changedPixels": 323,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/South/LeftSecond.png",
+    "changedPixels": 353,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/South/RightFirst.png",
+    "changedPixels": 337,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/South/RightSecond.png",
+    "changedPixels": 358,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Default/SouthWest.png",
+    "changedPixels": 356,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/SouthWest/LeftFirst.png",
+    "changedPixels": 309,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/SouthWest/LeftSecond.png",
+    "changedPixels": 433,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/SouthWest/RightFirst.png",
+    "changedPixels": 509,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/SouthWest/RightSecond.png",
+    "changedPixels": 485,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Default/West.png",
+    "changedPixels": 372,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/West/LeftFirst.png",
+    "changedPixels": 222,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/West/LeftSecond.png",
+    "changedPixels": 569,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/West/RightFirst.png",
+    "changedPixels": 162,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/West/RightSecond.png",
+    "changedPixels": 202,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Default/NorthWest.png",
+    "changedPixels": 420,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/NorthWest/LeftFirst.png",
+    "changedPixels": 390,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/NorthWest/LeftSecond.png",
+    "changedPixels": 333,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/NorthWest/RightFirst.png",
+    "changedPixels": 127,
+    "lowerBodyChangedPixels": 0
+  },
+  {
+    "path": "Walk/NorthWest/RightSecond.png",
+    "changedPixels": 293,
+    "lowerBodyChangedPixels": 0
+  }
+]

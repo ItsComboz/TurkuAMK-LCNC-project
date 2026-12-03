@@ -1,0 +1,99 @@
+"""Reviewed landmark extraction for Mihail's existing Default/Walk/Death weapon.
+Run explicitly after source art changes; never includes future Attack artwork.
+"""
+from pathlib import Path
+import hashlib,json
+import numpy as np
+from scipy import ndimage
+from PIL import Image,ImageDraw
+from slab_weapon_review import detect,BASE,DIRS,ORDER,WALK,OUT
+
+def metal(data):
+ r,g,b=np.moveaxis(data[:,:,:3].astype(float),-1,0)
+ return (data[:,:,3]>128)&(r>145)&(g<r*.58)&(b>g*.38)&(b<g*1.05)&(g>25)
+
+def geometry(path):
+ data,result,_=detect(path);assert result is not None,path
+ parts=result[1];centers=np.array([p['center'] for p in parts]);_,_,vv=np.linalg.svd(centers-centers.mean(axis=0),full_matrices=False)
+ v=vv[0]
+ if np.dot(v,centers[-1]-centers[0])<0:v=-v
+ axes=[]
+ ref=parts[0]['axis']
+ for p in parts:axes.append(p['axis']*np.sign(np.dot(ref,p['axis'])))
+ out=np.sum(axes,axis=0);out/=np.linalg.norm(out)
+ r,g,b=np.moveaxis(data[:,:,:3].astype(float),-1,0)
+ yy,xx=np.where((data[:,:,3]>128)&(r>160)&(g>65)&(g<r*.65)&(b<g*.35))
+ torso=np.array([xx.mean(),yy.mean()]) if len(xx) else np.array([128,160])
+ if np.dot(out,centers.mean(axis=0)-torso)<0:out=-out
+ if path.relative_to(BASE).as_posix()=='Default/East.png':out=np.array([.63,-.78]);out/=np.linalg.norm(out)
+ u=-out;pins=[]
+ for p in parts:
+  xy=p['xy'];normal=np.array([-out[1],out[0]]);pu=xy@out;pv=xy@normal
+  base=out*(pu.min()-1)+normal*((pv.min()+pv.max())/2)
+  tip=out*(pu.max()+1)+normal*((pv.min()+pv.max())/2)
+  pins.append(dict(base=base.tolist(),tip=tip.tolist(),diameter=float(pv.max()-pv.min()+2)))
+ bases=np.array([p['base'] for p in pins]);origin=bases.mean(axis=0)
+ projections=bases@v;span=float(projections.max()-projections.min()+np.mean([p['diameter'] for p in pins])*1.6)
+ concrete=(data[:,:,3]>128)&(g>34)&(b>=g*.76)&(r<=g*1.65+8)
+ distances=[]
+ for offset in [-.4,-.2,0,.2,.4]:
+  points=origin+v*span*offset+np.arange(0,int(span*.85)+1)[:,None]*u
+  ix=np.rint(points).astype(int);valid=(ix[:,0]>=0)&(ix[:,0]<256)&(ix[:,1]>=0)&(ix[:,1]<256)
+  values=np.zeros(len(ix),bool);values[valid]=concrete[ix[valid,1],ix[valid,0]]
+  end=8
+  for t in range(8,len(values)):
+   if np.any(values[max(0,t-3):t+1]):end=t
+   else:break
+  distances.append(end)
+ depth=float(np.clip(np.median(distances),span*.25,span*.85))
+ attach=origin+u*depth
+ # Visible red handle pieces define a common straight axis even when a source
+ # pin was drawn at a slightly different angle. Hands remain foreground.
+ mask=metal(data);y,x=np.where(mask);xy=np.stack((x,y),axis=1).astype(float);delta=xy-attach
+ shaft=None;best=-1
+ for angle in range(-9,10,3):
+  a=np.deg2rad(angle);axis=np.array([[np.cos(a),-np.sin(a)],[np.sin(a),np.cos(a)]])@u
+  normal=np.array([-axis[1],axis[0]]);p=delta@axis;n=delta@normal
+  take=(p>depth*.65+4)&(p<160)&(abs(n)<5)
+  if take.sum()<10:continue
+  length=float(np.percentile(p[take],99));score=take.sum()+length*.08-abs(angle)*.15
+  if score>best:
+   best=score;tip=attach+axis*(length+1);width=float(np.clip(np.percentile(n[take],95)-np.percentile(n[take],5)+2,6,16))
+   shaft=dict(tip=tip.tolist(),diameter=width)
+ # Reviewed resting grip axes. The head's projecting pins and the shaft need
+ # not have identical screen directions in a perspective view.
+ grips={'NorthEast':((106,94),(194,157)), 'East':((173,112),(171,168)),
+  'SouthEast':((170,94),(101,163)), 'South':((166,79),(84,150)),
+  'SouthWest':((166,73),(79,150)), 'West':((127,121),(74,146))}
+ direction=path.stem if path.parent.name=='Default' else path.parent.name
+ if path.parent.name=='Default' or path.parent.parent.name=='Walk':
+  if direction in grips:
+   first,tail=np.array(grips[direction],float)
+   if path.parent.parent.name=='Walk':
+    _,refgeo=geometry(BASE/'Default'/(direction+'.png'))
+    v0=np.array(refgeo['rowAxis']);rotation=np.array([[v[0],-v[1]],[v[1],v[0]]])@np.array([[v0[0],v0[1]],[-v0[1],v0[0]]])
+    oldorigin=np.mean([p['base'] for p in refgeo['pins']],axis=0)
+    first=origin+rotation@(first-oldorigin);tail=origin+rotation@(tail-oldorigin)
+   shaft=dict(attach=first.tolist(),tip=tail.tolist(),diameter=10.)
+  else:shaft=None
+ elif shaft:
+  shaft['attach']=attach.tolist()
+ return data,dict(pins=pins,rowAxis=v.tolist(),inwardAxis=u.tolist(),span=span,depth=depth,attach=attach.tolist(),shaft=shaft,
+  rgbaSha256=hashlib.sha256(data.tobytes()).hexdigest())
+
+def main():
+ records={};sheet=Image.new('RGB',(13*192,8*216),(55,57,62));dr=ImageDraw.Draw(sheet)
+ for row,d in enumerate(DIRS):
+  paths=[BASE/'Default'/(d+'.png')]+[BASE/'Walk'/d/(s+'.png') for s in WALK]+[BASE/'Death'/d/(s+'.png') for s in ORDER]
+  for col,p in enumerate(paths):
+   data,geo=geometry(p);key=p.relative_to(BASE).as_posix();records[key]=geo
+   im=Image.fromarray(data);draw=ImageDraw.Draw(im);o=np.mean([p['base'] for p in geo['pins']],axis=0);u=np.array(geo['inwardAxis']);v=np.array(geo['rowAxis']);h=geo['span']/2
+   quad=[o-v*h,o+v*h,o+v*h+u*geo['depth'],o-v*h+u*geo['depth']]
+   draw.line([tuple(p) for p in quad+[quad[0]]],fill='#55eeee',width=2)
+   for pin in geo['pins']:draw.line([tuple(pin['base']),tuple(pin['tip'])],fill='#ff55ee',width=2)
+   if geo['shaft']:draw.line([tuple(geo['attach']),tuple(geo['shaft']['tip'])],fill='#55ff55',width=2)
+   small=im.resize((192,192),Image.Resampling.NEAREST);sheet.paste(small,(col*192,row*216+24),small);dr.text((col*192+2,row*216+3),d+' '+('D' if col==0 else p.stem[:7]),fill='white')
+ (BASE.parents[3]/'Tools/slab_mihail_weapon.layout.json').write_text(json.dumps(dict(version=1,sourceSize=256,
+  note='Reviewed projected axes and visible material landmarks; source art unchanged; existing Default/Walk/Death only.',frames=records),indent=2))
+ sheet.save(OUT/'weapon-landmarks.png');print('Saved',len(records),'weapon layouts')
+if __name__=='__main__':main()

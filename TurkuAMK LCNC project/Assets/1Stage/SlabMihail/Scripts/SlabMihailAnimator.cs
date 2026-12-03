@@ -16,7 +16,12 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     [SerializeField, Range(0, 20)] private float directionHysteresis = 7;
     [SerializeField, Min(.01f)] private float turnStepDuration = .065f;
     [Header("Directional walking")]
-    [SerializeField, Min(.1f)] private float walkFramesPerSecond = 6;
+    [SerializeField, Min(.1f)] private float walkFramesPerSecond = 5;
+    [Tooltip("World speed at which the four-pose walk plays at its configured frame rate. Slowing down also slows the feet.")]
+    [SerializeField, Min(.1f)] private float referenceWalkSpeed = 1.25f;
+    [Tooltip("Briefly finish the current foot plant when coming to a natural stop.")]
+    [SerializeField, Range(0, .2f)] private float stopSettleDuration = .07f;
+    [SerializeField, Min(.05f)] private float strideResetDelay = .2f;
     [Header("Ground sprint / lunge")]
     [Tooltip("Faster stride using the moving walk poses, without the idle holds. Never used for the jump ultimate.")]
     [SerializeField, Min(.1f)] private float sprintFramesPerSecond = 14;
@@ -38,7 +43,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     {
         public SlabMihailDirection direction;
         public Sprite sprite;
-        [Tooltip("A full stride: idle, left lift, left step, idle, right lift, right step.")]
+        [Tooltip("A continuous stride: left lift, left plant, right lift, right plant. Standing poses are filtered out for older prefabs.")]
         public Sprite[] walk;
         [Tooltip("First through Eighth, played once in the direction at death.")]
         public Sprite[] death;
@@ -61,7 +66,9 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     private Color corpseColor;
     private SlabMihailDirection requestedFacing = SlabMihailDirection.South;
     private float nextTurnStep, walkTime;
-    private bool wasWalking, wasSprinting;
+    private bool wasWalking;
+    private float stoppedAt = float.NegativeInfinity;
+    private int settlingPose;
     private void Awake()
     {
         movement = GetComponent<SlabMihailMovement>();
@@ -108,16 +115,33 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         AdvanceFacing();
         var view = FindView(Facing);
         bool sprinting = movement.State == SlabMihailMovement.MovementState.Lunge;
-        bool walking = !IsTurning && !movement.IsAirborne && movement.IsMoving &&
+        bool walking = !movement.IsAirborne && movement.IsMoving && movement.Velocity.sqrMagnitude > .0016f &&
             (!movement.IsBusy || movement.IsReturningHome || sprinting);
-        if (!walking || !wasWalking || sprinting != wasSprinting) walkTime = 0;
-        if (walking && view?.walk != null && view.walk.Length > 0)
+        bool hasCycle = view?.walk != null && MovingPoseCount(view) > 0;
+        if (walking && hasCycle)
         {
-            if (sprinting) Show(SprintPose(view));
-            else Show(view.walk[Mathf.FloorToInt(walkTime * walkFramesPerSecond) % view.walk.Length]);
-            walkTime += Time.deltaTime;
+            if (!wasWalking && Time.time - stoppedAt >= strideResetDelay) walkTime = 0;
+            // Phase is shared across direction and speed changes. Neither a
+            // turn nor a sprint restart the same foot halfway through a stride.
+            if (!IsTurning) Show(MovingPose(view, Mathf.FloorToInt(walkTime)));
+            else if (view.sprite) Show(view.sprite);
+            float cadence = sprinting ? sprintFramesPerSecond :
+                walkFramesPerSecond * Mathf.Clamp(movement.Velocity.magnitude / referenceWalkSpeed, 0, 1.6f);
+            walkTime = Mathf.Repeat(walkTime + Time.deltaTime * Mathf.Max(0, cadence), MovingPoseCount(view));
         }
-        else if (view?.sprite) Show(view.sprite);
+        else if (view?.sprite)
+        {
+            if (wasWalking)
+            {
+                stoppedAt = Time.time;
+                int current = Mathf.FloorToInt(walkTime);
+                settlingPose = (current & 1) == 0 ? current + 1 : current;
+            }
+            bool settle = hasCycle && !IsTurning && !movement.IsAirborne && !movement.IsBusy &&
+                Time.time - stoppedAt < stopSettleDuration;
+            Show(settle ? MovingPose(view, settlingPose) : view.sprite);
+            if (movement.IsBusy || movement.IsAirborne || Time.time - stoppedAt >= strideResetDelay) walkTime = 0;
+        }
         else
         {
             Sprite[] cycle = movement.IsBusy && !movement.IsReturningHome ? attackFrames : movement.IsMoving ? walkFrames : null;
@@ -126,18 +150,21 @@ public sealed class SlabMihailAnimator : MonoBehaviour
             else if (idleSprite) Show(idleSprite);
         }
         wasWalking = walking;
-        wasSprinting = sprinting;
         PositionVisual();
     }
 
-    private Sprite SprintPose(DirectionSprite view)
+    private static int MovingPoseCount(DirectionSprite view)
     {
-        // Walk cycles contain idle holds between steps. A committed sprint
-        // uses just the four moving poses, preserving their stride order.
         int movingPoses = 0;
         foreach (var frame in view.walk) if (frame && frame != view.sprite) movingPoses++;
+        return movingPoses;
+    }
+
+    private static Sprite MovingPose(DirectionSprite view, int selected)
+    {
+        int movingPoses = MovingPoseCount(view);
         if (movingPoses == 0) return view.sprite;
-        int selected = Mathf.FloorToInt(walkTime * Mathf.Max(.1f, sprintFramesPerSecond)) % movingPoses;
+        selected %= movingPoses;
         foreach (var frame in view.walk)
             if (frame && frame != view.sprite && selected-- == 0) return frame;
         return view.sprite;
@@ -163,8 +190,6 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         // Never catch up by skipping sectors after a slow frame. Every view is
         // presented for a full interval, including when a turn is redirected.
         nextTurnStep = Time.time + Mathf.Max(.01f, turnStepDuration);
-        walkTime = 0;
-        wasWalking = false;
     }
 
     private DirectionSprite FindView(SlabMihailDirection direction)

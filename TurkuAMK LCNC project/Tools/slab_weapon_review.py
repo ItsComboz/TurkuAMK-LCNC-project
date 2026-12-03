@@ -20,6 +20,7 @@ OVERRIDES={
  'Death/West/First.png':(124,67,171,120),'Death/West/Second.png':(111,94,157,143),'Death/West/Fifth.png':(110,174,157,218)}
 
 SEEDS={
+ 'Default/East.png':[(163,78),(175,84),(184,91)],
  'Death/NorthEast/Fourth.png':[(148,23),(156,18),(164,13)],
  'Death/East/First.png':[(164,86),(172,94),(180,101)],
  'Death/East/Second.png':[(167,83),(175,91),(185,101)],
@@ -67,7 +68,7 @@ def detect(path):
   yy,xx=np.where(m);xy=np.stack((xx,yy),axis=1).astype(float);closest=np.argmin(abs(xy@row-seeds@row[:,None]) if False else abs((xy@row)[:,None]-seeds@row),axis=1)
   manual=[]
   for i,seed in enumerate(seeds):
-   pix=xy[(closest==i)&(abs((xy-seed)@axis)<15)&(np.linalg.norm(xy-seed,axis=1)<24)]
+   pix=xy[(closest==i)&(abs((xy-seed)@axis)<14)&(abs((xy-seed)@row)<6)]
    if len(pix)<6:continue
    u0=pix@axis;v0=pix@row;center=axis*((u0.min()+u0.max())/2)+row*((v0.min()+v0.max())/2)
    manual.append(dict(area=len(pix),center=center,axis=axis.copy(),length=u0.max()-u0.min()+1,width=v0.max()-v0.min()+1,xy=pix))

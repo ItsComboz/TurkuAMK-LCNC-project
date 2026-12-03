@@ -1,0 +1,540 @@
+{
+  "sourceFramesUnchanged": 104,
+  "processedFrames": 104,
+  "preservedGuids": 104,
+  "binaryAlpha": true,
+  "sharedPalette": true,
+  "unchangedWalkLegPixels": true,
+  "frames": [
+    {
+      "path": "Death/East/Eighth.png",
+      "changedPixels": 41,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/East/Fifth.png",
+      "changedPixels": 153,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/East/First.png",
+      "changedPixels": 441,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/East/Fourth.png",
+      "changedPixels": 112,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/East/Second.png",
+      "changedPixels": 207,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/East/Seventh.png",
+      "changedPixels": 283,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/East/Sixth.png",
+      "changedPixels": 107,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/East/Third.png",
+      "changedPixels": 164,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/North/Eighth.png",
+      "changedPixels": 178,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/North/Fifth.png",
+      "changedPixels": 181,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/North/First.png",
+      "changedPixels": 181,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/North/Fourth.png",
+      "changedPixels": 192,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/North/Second.png",
+      "changedPixels": 279,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/North/Seventh.png",
+      "changedPixels": 164,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/North/Sixth.png",
+      "changedPixels": 154,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/North/Third.png",
+      "changedPixels": 221,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthEast/Eighth.png",
+      "changedPixels": 161,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthEast/Fifth.png",
+      "changedPixels": 204,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthEast/First.png",
+      "changedPixels": 240,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthEast/Fourth.png",
+      "changedPixels": 294,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthEast/Second.png",
+      "changedPixels": 153,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthEast/Seventh.png",
+      "changedPixels": 136,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthEast/Sixth.png",
+      "changedPixels": 208,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthEast/Third.png",
+      "changedPixels": 202,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthWest/Eighth.png",
+      "changedPixels": 290,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/NorthWest/Fifth.png",
+      "changedPixels": 287,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/NorthWest/First.png",
+      "changedPixels": 391,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthWest/Fourth.png",
+      "changedPixels": 282,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthWest/Second.png",
+      "changedPixels": 494,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/NorthWest/Seventh.png",
+      "changedPixels": 236,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/NorthWest/Sixth.png",
+      "changedPixels": 354,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/NorthWest/Third.png",
+      "changedPixels": 376,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/South/Eighth.png",
+      "changedPixels": 272,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/South/Fifth.png",
+      "changedPixels": 345,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/South/First.png",
+      "changedPixels": 271,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/South/Fourth.png",
+      "changedPixels": 322,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/South/Second.png",
+      "changedPixels": 344,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/South/Seventh.png",
+      "changedPixels": 397,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/South/Sixth.png",
+      "changedPixels": 302,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/South/Third.png",
+      "changedPixels": 328,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthEast/Eighth.png",
+      "changedPixels": 467,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthEast/Fifth.png",
+      "changedPixels": 406,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthEast/First.png",
+      "changedPixels": 424,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/SouthEast/Fourth.png",
+      "changedPixels": 398,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/SouthEast/Second.png",
+      "changedPixels": 240,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/SouthEast/Seventh.png",
+      "changedPixels": 448,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthEast/Sixth.png",
+      "changedPixels": 600,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthEast/Third.png",
+      "changedPixels": 262,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/SouthWest/Eighth.png",
+      "changedPixels": 185,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthWest/Fifth.png",
+      "changedPixels": 189,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthWest/First.png",
+      "changedPixels": 227,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/SouthWest/Fourth.png",
+      "changedPixels": 188,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthWest/Second.png",
+      "changedPixels": 213,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/SouthWest/Seventh.png",
+      "changedPixels": 187,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthWest/Sixth.png",
+      "changedPixels": 207,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/SouthWest/Third.png",
+      "changedPixels": 307,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/West/Eighth.png",
+      "changedPixels": 163,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/West/Fifth.png",
+      "changedPixels": 119,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/West/First.png",
+      "changedPixels": 165,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Death/West/Fourth.png",
+      "changedPixels": 82,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/West/Second.png",
+      "changedPixels": 164,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/West/Seventh.png",
+      "changedPixels": 330,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/West/Sixth.png",
+      "changedPixels": 176,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Death/West/Third.png",
+      "changedPixels": 210,
+      "lowerBodyUnchanged": false
+    },
+    {
+      "path": "Default/East.png",
+      "changedPixels": 214,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Default/North.png",
+      "changedPixels": 224,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Default/NorthEast.png",
+      "changedPixels": 218,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Default/NorthWest.png",
+      "changedPixels": 324,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Default/South.png",
+      "changedPixels": 374,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Default/SouthEast.png",
+      "changedPixels": 350,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Default/SouthWest.png",
+      "changedPixels": 227,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Default/West.png",
+      "changedPixels": 296,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/East/LeftFirst.png",
+      "changedPixels": 178,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/East/LeftSecond.png",
+      "changedPixels": 0,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/East/RightFirst.png",
+      "changedPixels": 106,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/East/RightSecond.png",
+      "changedPixels": 142,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/North/LeftFirst.png",
+      "changedPixels": 357,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/North/LeftSecond.png",
+      "changedPixels": 443,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/North/RightFirst.png",
+      "changedPixels": 351,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/North/RightSecond.png",
+      "changedPixels": 350,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/NorthEast/LeftFirst.png",
+      "changedPixels": 192,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/NorthEast/LeftSecond.png",
+      "changedPixels": 210,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/NorthEast/RightFirst.png",
+      "changedPixels": 184,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/NorthEast/RightSecond.png",
+      "changedPixels": 231,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/NorthWest/LeftFirst.png",
+      "changedPixels": 365,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/NorthWest/LeftSecond.png",
+      "changedPixels": 227,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/NorthWest/RightFirst.png",
+      "changedPixels": 146,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/NorthWest/RightSecond.png",
+      "changedPixels": 31,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/South/LeftFirst.png",
+      "changedPixels": 129,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/South/LeftSecond.png",
+      "changedPixels": 141,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/South/RightFirst.png",
+      "changedPixels": 141,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/South/RightSecond.png",
+      "changedPixels": 96,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/SouthEast/LeftFirst.png",
+      "changedPixels": 122,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/SouthEast/LeftSecond.png",
+      "changedPixels": 169,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/SouthEast/RightFirst.png",
+      "changedPixels": 280,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/SouthEast/RightSecond.png",
+      "changedPixels": 308,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/SouthWest/LeftFirst.png",
+      "changedPixels": 0,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/SouthWest/LeftSecond.png",
+      "changedPixels": 0,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/SouthWest/RightFirst.png",
+      "changedPixels": 17,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/SouthWest/RightSecond.png",
+      "changedPixels": 26,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/West/LeftFirst.png",
+      "changedPixels": 174,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/West/LeftSecond.png",
+      "changedPixels": 187,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/West/RightFirst.png",
+      "changedPixels": 134,
+      "lowerBodyUnchanged": true
+    },
+    {
+      "path": "Walk/West/RightSecond.png",
+      "changedPixels": 119,
+      "lowerBodyUnchanged": true
+    }
+  ],
+  "unityValidation": {
+    "orderedTurns": 64,
+    "walkDirections": 8,
+    "sprintDirections": 8,
+    "realPhysicsChaseDirections": 8,
+    "velocityScaledCadence": true,
+    "deathDirections": 8,
+    "deathFrames": 64,
+    "compileErrors": 0
+  }
+}
