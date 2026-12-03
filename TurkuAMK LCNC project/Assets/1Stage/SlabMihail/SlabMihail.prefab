@@ -451,6 +451,14 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 1dc0b5bdbdd154c78b96bd13f79f561f, type: 3}
     - {fileID: 21300000, guid: d1d0b069182b501b9177c960f0e925f2, type: 3}
     - {fileID: 21300000, guid: 82a3d65a517e54ee9312cfcd7bfe1501, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 2ccd899cb6fc5cc0ba5bfc5f39b2a37e, type: 3}
+    - {fileID: 21300000, guid: 5b37c18baaf55ce583802a5ee52b276b, type: 3}
+    - {fileID: 21300000, guid: 9ce698a58998548ea8ab9a9b13539e21, type: 3}
+    attackHammerPixel: {x: 31.5720, y: 161.2066}
+    attackRecovery:
+    - {fileID: 21300000, guid: 5b37c18baaf55ce583802a5ee52b276b, type: 3}
+    - {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
     idleHammerPixel: {x: 72.8082, y: 59.0156}
   - direction: 7
     sprite: {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}

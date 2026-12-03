@@ -288,6 +288,19 @@
   <img src="./SpriteFrames/Death/SouthEast/Eighth.png" width="128" />
 </p>
 
+### Attack west
+
+<p align="center">
+  <img src="./SpriteFrames/Default/West.png" width="128" />
+  <img src="./SpriteFrames/Attack/West/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/West/Second.png" width="128" />
+  <img src="./SpriteFrames/Attack/West/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/West/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/West/Second.png" width="128" />
+  <img src="./SpriteFrames/Default/West.png" width="128" />
+</p>
+
+
 ### Attack north
 
 <p align="center">

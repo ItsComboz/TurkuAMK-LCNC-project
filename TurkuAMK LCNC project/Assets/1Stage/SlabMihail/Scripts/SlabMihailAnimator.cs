@@ -47,6 +47,8 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         public Sprite[] walk;
         [Tooltip("First: preparation; Second: extension; Third: contact. Recovery visits Second and First in reverse.")]
         public Sprite[] attack;
+        [Tooltip("Optional recovery poses in order. West uses Second then Default, omitting First on the return.")]
+        public Sprite[] attackRecovery;
         [Tooltip("Hammer contact point, in pixels from the attack texture's top-left corner.")]
         public Vector2 attackHammerPixel;
         [Tooltip("Held hammer on this direction's standing pose, in pixels from the texture's top-left corner.")]
@@ -242,7 +244,9 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         else
         {
             float t = (elapsed - attackWindup - attackActive) / attackRecovery;
-            Show(t < .45f ? view.attack[1] : t < .82f ? view.attack[0] : view.sprite);
+            if (view.attackRecovery != null && view.attackRecovery.Length > 0)
+                Show(view.attackRecovery[Mathf.Clamp(Mathf.FloorToInt(t * view.attackRecovery.Length), 0, view.attackRecovery.Length - 1)]);
+            else Show(t < .45f ? view.attack[1] : t < .82f ? view.attack[0] : view.sprite);
         }
     }
 

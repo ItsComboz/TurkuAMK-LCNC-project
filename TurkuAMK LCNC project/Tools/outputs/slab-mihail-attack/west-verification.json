@@ -1,0 +1,21 @@
+{
+  "sourcesUnchanged": 114,
+  "previousSpritesUnchanged": 110,
+  "westCanvas": 256,
+  "pixelsPerUnit": 160,
+  "readmeSequence": [
+    "West",
+    "First",
+    "Second",
+    "Third",
+    "Third",
+    "Second",
+    "West"
+  ],
+  "recovery": [
+    "Second",
+    "Default"
+  ],
+  "unity": "SLAB_ATTACK_PASS",
+  "repeatable": true
+}
