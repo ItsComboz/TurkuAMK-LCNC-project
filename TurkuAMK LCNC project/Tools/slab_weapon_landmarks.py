@@ -1,5 +1,5 @@
-"""Reviewed landmark extraction for Mihail's existing Default/Walk/Death weapon.
-Run explicitly after source art changes; never includes future Attack artwork.
+"""Reviewed landmark extraction for Mihail's existing weapon views.
+Run explicitly after source art changes; Attack includes reviewed North/East only.
 """
 from pathlib import Path
 import hashlib,json
@@ -76,15 +76,22 @@ def geometry(path):
     first=origin+rotation@(first-oldorigin);tail=origin+rotation@(tail-oldorigin)
    shaft=dict(attach=first.tolist(),tip=tail.tolist(),diameter=10.)
   else:shaft=None
+ elif path.parent.parent.name=='Attack':
+  attack_grips={'First':((151,119),(67,154)), 'Second':((184,120),(85,148)), 'Third':((205,128),(158,127))}
+  if direction=='East':
+   first,tail=attack_grips[path.stem];shaft=dict(attach=list(first),tip=list(tail),diameter=10.)
+  else:shaft=None
  elif shaft:
   shaft['attach']=attach.tolist()
  return data,dict(pins=pins,rowAxis=v.tolist(),inwardAxis=u.tolist(),span=span,depth=depth,attach=attach.tolist(),shaft=shaft,
   rgbaSha256=hashlib.sha256(data.tobytes()).hexdigest())
 
 def main():
- records={};sheet=Image.new('RGB',(13*192,8*216),(55,57,62));dr=ImageDraw.Draw(sheet)
+ records={};sheet=Image.new('RGB',(16*192,8*216),(55,57,62));dr=ImageDraw.Draw(sheet)
  for row,d in enumerate(DIRS):
   paths=[BASE/'Default'/(d+'.png')]+[BASE/'Walk'/d/(s+'.png') for s in WALK]+[BASE/'Death'/d/(s+'.png') for s in ORDER]
+  if d in ('North','East'):
+   paths += [BASE/'Attack'/d/(s+'.png')for s in ('First','Second','Third')]
   for col,p in enumerate(paths):
    data,geo=geometry(p);key=p.relative_to(BASE).as_posix();records[key]=geo
    im=Image.fromarray(data);draw=ImageDraw.Draw(im);o=np.mean([p['base'] for p in geo['pins']],axis=0);u=np.array(geo['inwardAxis']);v=np.array(geo['rowAxis']);h=geo['span']/2
@@ -94,6 +101,6 @@ def main():
    if geo['shaft']:draw.line([tuple(geo['attach']),tuple(geo['shaft']['tip'])],fill='#55ff55',width=2)
    small=im.resize((192,192),Image.Resampling.NEAREST);sheet.paste(small,(col*192,row*216+24),small);dr.text((col*192+2,row*216+3),d+' '+('D' if col==0 else p.stem[:7]),fill='white')
  (BASE.parents[3]/'Tools/slab_mihail_weapon.layout.json').write_text(json.dumps(dict(version=1,sourceSize=256,
-  note='Reviewed projected axes and visible material landmarks; source art unchanged; existing Default/Walk/Death only.',frames=records),indent=2))
+  note='Reviewed projected axes and visible material landmarks; source art unchanged; Default/Walk/Death and North/East Attack.',frames=records),indent=2))
  sheet.save(OUT/'weapon-landmarks.png');print('Saved',len(records),'weapon layouts')
 if __name__=='__main__':main()

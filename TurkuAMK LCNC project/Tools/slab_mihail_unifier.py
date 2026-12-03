@@ -36,6 +36,10 @@ BASELINE = 153
 BODY_WIDTH_SCALE = 1.24
 WALK_ORDER = ("LeftFirst", "LeftSecond", "RightFirst", "RightSecond")
 WALK_CYCLE = WALK_ORDER
+ATTACK_FRAME_SIZE = 224
+ATTACK_BASELINE = BASELINE + ATTACK_FRAME_SIZE - FRAME_SIZE
+ATTACK_ORDER = ("First", "Second", "Third")
+ATTACK_CONTACT = {"North": (85, 110), "East": (218, 127)}
 OUTLINE_PIXELS = 2
 DEATH_FRAME_SIZE = 200  # Extra transparent headroom, with the same pixel density.
 DEATH_BASELINE = BASELINE + DEATH_FRAME_SIZE - FRAME_SIZE
@@ -358,15 +362,96 @@ def death_sequences(source, output, review, reference, exposure, palette):
     return bindings
 
 
+def attack_sequences(wire_prefab=True):
+    """Reviewed North/East attacks; preserve head size and stable ground anchor."""
+    reference, _ = reference_palette()
+    palette = common_palette([]); tree = cKDTree(lab(palette))
+    defaults = [load(SOURCE / (name + ".png")) for name in DIRECTIONS]
+    exposure = float(np.median([f["exposure"] for f in defaults]))
+    output = OUTPUT.parent / "Attack"; folder_metadata(output)
+    review = REVIEW.parent / "slab-mihail-attack"; review.mkdir(parents=True, exist_ok=True)
+    sheet = Image.new("RGB", (ATTACK_FRAME_SIZE * 5, (ATTACK_FRAME_SIZE + 22) * 2), (48, 50, 54))
+    draw = ImageDraw.Draw(sheet); bindings = {}; records = []
+    for row, name in enumerate(ATTACK_CONTACT):
+        default = defaults[DIRECTIONS.index(name)]
+        default_scale = BODY_HEIGHT / (default["bounds"][3] - default["bounds"][1])
+        hx, hw, _, _ = helmet_anchor(default)
+        helmet_x = ATTACK_FRAME_SIZE/2 + (hx-default["anchor"])*default_scale*BODY_WIDTH_SCALE
+        folder = output/name; folder_metadata(folder); poses = []
+        for column, step in enumerate(ATTACK_ORDER, 1):
+            path = ACTOR / "SourceSpriteFrames/Attack" / name / (step+".png")
+            before = digest(path); frame = load(path)
+            px, pw, _, py_bottom = helmet_anchor(frame)
+            scale = default_scale * hw/pw; scale_x = scale*BODY_WIDTH_SCALE
+            anchor = px - (helmet_x-ATTACK_FRAME_SIZE/2)/scale_x
+            _, top, _, bottom = frame["bounds"]
+            neck = min(bottom-35, py_bottom+.07*(bottom-top))
+            output_top = ATTACK_BASELINE-BODY_HEIGHT
+            split = round(output_top+(neck-top)*scale)
+            head_scale = (split-output_top)/(neck-top)
+            body_scale = (ATTACK_BASELINE-split)/(bottom-neck)
+            x0, x1 = anchor-ATTACK_FRAME_SIZE/(2*scale_x), anchor+ATTACK_FRAME_SIZE/(2*scale_x)
+            y0, y2 = top-output_top/head_scale, neck+(ATTACK_FRAME_SIZE-split)/body_scale
+            frame["walkMesh"] = [((0,0,ATTACK_FRAME_SIZE,split),(x0,y0,x0,neck,x1,neck,x1,y0)),
+                ((0,split,ATTACK_FRAME_SIZE,ATTACK_FRAME_SIZE),(x0,neck,x0,y2,x1,y2,x1,neck))]
+            frame.update(anchor=anchor,exposure=default["exposure"])
+            data, _, core, _, metrics = prepare(frame,exposure,reference,(scale,ATTACK_FRAME_SIZE,ATTACK_BASELINE,anchor))
+            _, indices = tree.query(lab(data[core,:3]));data[core,:3]=palette[indices]
+            image=Image.fromarray(data);bounds=image.getbbox()
+            assert min(bounds[0],bounds[1],ATTACK_FRAME_SIZE-bounds[2],ATTACK_FRAME_SIZE-bounds[3])>=3,(path,bounds)
+            target=folder/path.name;image.save(target);poses.append(metadata(path,target))
+            sheet.paste(image,(column*ATTACK_FRAME_SIZE,row*(ATTACK_FRAME_SIZE+22)+22),image)
+            draw.text((column*ATTACK_FRAME_SIZE+4,row*(ATTACK_FRAME_SIZE+22)+4),name+' '+step,fill='white')
+            if step=='Third':
+                sx,sy=ATTACK_CONTACT[name]
+                contact=(ATTACK_FRAME_SIZE/2+(sx-anchor)*scale_x,
+                    (sy-y0)*head_scale if sy<=neck else split+(sy-neck)*body_scale)
+            assert digest(path)==before,'Source artwork changed'
+            records.append(dict(direction=name,frame=step,sourceSha256=before,outputSha256=digest(target),**metrics))
+        idle=Image.new('RGBA',(ATTACK_FRAME_SIZE,ATTACK_FRAME_SIZE));idle.alpha_composite(Image.open(OUTPUT/(name+'.png')).convert('RGBA'),((ATTACK_FRAME_SIZE-FRAME_SIZE)//2,ATTACK_FRAME_SIZE-FRAME_SIZE))
+        for column in (0,4):sheet.paste(idle,(column*ATTACK_FRAME_SIZE,row*(ATTACK_FRAME_SIZE+22)+22),idle)
+        bindings[name]=(poses,contact)
+    text=PREFAB.read_text()
+    for name,(poses,contact) in bindings.items():
+        index=DIRECTIONS.index(name)
+        start=text.index('  - direction: '+str(index)+'\n');end=text.find('  - direction: ',start+1)
+        if end<0:end=text.index('  directionCamera:',start)
+        block=text[start:end]
+        block=re.sub(r'    attack:\n(?:    - [^\n]+\n)*|    attackHammerPixel: [^\n]+\n','',block)
+        entry='    attack:\n'+''.join('    - {fileID: 21300000, guid: '+g+', type: 3}\n'for g in poses)
+        entry+=f'    attackHammerPixel: {{x: {contact[0]:.4f}, y: {contact[1]:.4f}}}\n'
+        text=text[:start]+block+entry+text[end:]
+    # Missing attack artwork still fires from the held hammer in its own
+    # standing view. It must not launch from a generic point in front of the body.
+    for index,name in enumerate(DIRECTIONS):
+        default=defaults[index];geo=weapon_layout()['Default/'+name+'.png']
+        point=np.mean([p['base']for p in geo['pins']],axis=0)+np.array(geo['inwardAxis'])*geo['depth']*.5
+        scale=BODY_HEIGHT/(default['bounds'][3]-default['bounds'][1])
+        x=FRAME_SIZE/2+(point[0]-default['anchor'])*scale*BODY_WIDTH_SCALE
+        y=BASELINE+(point[1]-default['bounds'][3])*scale
+        start=text.index('  - direction: '+str(index)+'\n');end=text.find('  - direction: ',start+1)
+        if end<0:end=text.index('  directionCamera:',start)
+        block=re.sub(r'    idleHammerPixel: [^\n]+\n','',text[start:end])
+        text=text[:start]+block+f'    idleHammerPixel: {{x: {x:.4f}, y: {y:.4f}}}\n'+text[end:]
+    if wire_prefab:
+        PREFAB.write_text(text)
+    sheet.save(review/'unified-attack.png')
+    (review/'manifest.json').write_text(json.dumps(dict(frameSize=ATTACK_FRAME_SIZE,pixelsPerUnit=PIXELS_PER_UNIT,frames=records),indent=2))
+    print('PASS: six North/East attack poses, stable helmet/feet, shared palette, padded Full Rect imports and hammer contact markers.')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=SOURCE)
     parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--review", type=Path, default=REVIEW)
     parser.add_argument("--wire-prefab", action="store_true")
+    parser.add_argument("--attack-only", action="store_true", help="Unify and install the reviewed North/East attack poses only")
     parser.add_argument("--walk-directions", nargs="+", choices=DIRECTIONS,
         help="Process a reviewed set of walk directions; otherwise use all complete four-pose sets")
     args = parser.parse_args()
+    if args.attack_only:
+        attack_sequences(); return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output or source in output.parents or output in source.parents:
         parser.error("Source and output must be separate")
@@ -422,6 +507,9 @@ def main():
         text = text.replace("groundBodyOffset: {x: 0, y: -0.7}", "groundBodyOffset: {x: 0, y: -0.6}")
         text = text.replace("groundOffset: {x: 0, y: -0.825}", "groundOffset: {x: 0, y: -0.6}")
         PREFAB.write_text(text)
+    if source == SOURCE and output == OUTPUT and all((ACTOR/"SourceSpriteFrames/Attack"/name/(step+".png")).exists()
+            for name in ATTACK_CONTACT for step in ATTACK_ORDER):
+        attack_sequences(args.wire_prefab)
     assert all(digest(path) == old for path, old in hashes.items()), "Source artwork changed"
     (args.review / "manifest.json").write_text(json.dumps(dict(frameSize=FRAME_SIZE,
         bodyHeight=BODY_HEIGHT, baseline=BASELINE, pixelsPerUnit=PIXELS_PER_UNIT, widthScale=BODY_WIDTH_SCALE,

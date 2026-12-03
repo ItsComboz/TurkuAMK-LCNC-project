@@ -2,7 +2,7 @@
 
 Landmarks describe the projected head, three pins and visible grip, rather than
 assuming that a side view should have a front view's screen-space dimensions.
-Only existing Default/Walk/Death frames are included in the reviewed layout.
+The reviewed layout covers Default/Walk/Death and North/East attack poses.
 """
 from functools import lru_cache
 from pathlib import Path
@@ -73,6 +73,11 @@ def calibrate(image, frame, project):
     span_projection, depth_projection, pin_projection = PROJECTION[name]
     desired_span = HEAD_SPAN_PIXELS * span_projection
     desired_depth = HEAD_DEPTH_PIXELS * depth_projection
+    if key.startswith("Attack/"):
+        # The hammer itself rotates during a swing: an East-facing thrust
+        # reveals its broad face, rather than the resting view's narrow edge.
+        desired_span, desired_depth = HEAD_SPAN_PIXELS*.95, HEAD_DEPTH_PIXELS*.95
+        pin_projection = .9
     if key.startswith("Death/"):
         # A dropped/rolling head reveals other faces. Correct conservative size
         # drift, retaining that frame's perspective and its original trajectory.
@@ -100,6 +105,8 @@ def calibrate(image, frame, project):
         length = np.linalg.norm(tip-base)
         desired_length = pin_length
         if key.startswith("Death/"):
+            desired_length = np.clip(desired_length, length*.88, length*1.12)
+        if key == "Attack/North/Third.png":
             desired_length = np.clip(desired_length, length*.88, length*1.12)
         desired_length = np.clip(desired_length, length*.60, length*1.28)
         desired_length = length*(1-PIN_LENGTH_BLEND)+desired_length*PIN_LENGTH_BLEND

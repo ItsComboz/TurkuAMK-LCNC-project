@@ -5,13 +5,24 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class SlabMihailAttack : MonoBehaviour
 {
-    private enum Pattern { Lunge, Slam, Sludge }
+    private enum Pattern { Lunge, Slam, Sludge, Melee }
 
     [Header("General pacing")]
     [SerializeField, Min(.1f)] private float firstAttackDelay = 1.5f;
     [SerializeField, Min(.1f)] private float attackCooldown = 2.2f;
     [SerializeField] private bool chooseRandomPattern = true;
     [SerializeField, Min(.1f)] private float attackRange = 12;
+    [Header("Basic hammer strike")]
+    [SerializeField, Min(.05f)] private float meleeWindup = .42f;
+    [SerializeField, Min(.02f)] private float meleeContactDuration = .1f;
+    [SerializeField, Min(.05f)] private float meleeRecovery = .32f;
+    [SerializeField, Min(0)] private int meleeDamage = 22;
+    [SerializeField, Min(.1f)] private float meleeRange = 2.75f;
+    [SerializeField, Range(30, 180)] private float meleeArcDegrees = 110;
+    [SerializeField, Min(.1f)] private float meleeCooldown = 1.4f;
+    [SerializeField, Min(.1f)] private float closeAttackRange = 3.1f;
+    [SerializeField, Min(.05f)] private float closePlayerGrace = .85f;
+    [SerializeField] private LayerMask obstructionLayers = ~0;
 
     [Header("Jump ultimate voice") ]
     [SerializeField] private AudioClip[] ultimateClips;
@@ -24,10 +35,12 @@ public sealed class SlabMihailAttack : MonoBehaviour
 
     [Header("Lunge")]
     [SerializeField, Min(.05f)] private float lungeWindup = .65f;
-    [SerializeField, Min(.1f)] private float lungeDistance = 2.8f;
-    [SerializeField, Min(.05f)] private float lungeDuration = .45f;
-    [SerializeField, Min(0)] private int lungeDamage = 18;
-    [SerializeField, Min(.1f)] private float lungeHitRadius = .8f;
+    [SerializeField, Min(.1f)] private float lungeSpeed = 4.5f;
+    [SerializeField, Min(.05f)] private float lungeDuration = 1.1f;
+    [SerializeField, Range(0, 360)] private float lungeSteeringDegrees = 110;
+    [SerializeField, Min(.1f)] private float lungeStoppingDistance = 2.1f;
+    [SerializeField, Min(.05f)] private float lungeStrikeWindup = .28f;
+    [SerializeField, Min(0)] private int lungeStrikeDamage = 26;
 
     [Header("Jump slam")]
     [SerializeField, Min(.05f)] private float slamWindup = .9f;
@@ -42,9 +55,11 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [SerializeField, Min(.1f)] private float sludgeSpeed = 5f;
     [SerializeField, Min(0)] private int sludgeDamage = 12;
     [SerializeField, Min(.1f)] private float sludgeSpawnDistance = 1.1f;
+    [SerializeField, Min(0)] private float sludgeHammerClearance = .08f;
 
     private SlabMihailMovement movement;
     private SlabMihailHealth health;
+    private SlabMihailAnimator visual;
     private Coroutine attackRoutine;
     private float nextAttackTime;
     private int previousPattern = -1;
@@ -52,12 +67,15 @@ public sealed class SlabMihailAttack : MonoBehaviour
     private Vector2 aimedPoint;
     private AudioSource ultimateVoice;
     private int lastUltimateClip=-1;
+    private float nearbyTime;
+    private Transform nearbyTarget;
     public AudioSource UltimateVoice => ultimateVoice;
 
     private void Awake()
     {
         movement = GetComponent<SlabMihailMovement>();
         health = GetComponent<SlabMihailHealth>();
+        visual = GetComponent<SlabMihailAnimator>();
         ultimateVoice=gameObject.AddComponent<AudioSource>();ultimateVoice.playOnAwake=false;
         ultimateVoice.loop=false;ultimateVoice.spatialBlend=0;ultimateVoice.dopplerLevel=0;ultimateVoice.priority=70;ultimateVoice.volume=ultimateVolume;
         if (!sludgePrefab) Debug.LogWarning("SlabMihailAttack has no concrete sludge prefab assigned.", this);
@@ -67,11 +85,22 @@ public sealed class SlabMihailAttack : MonoBehaviour
 
     private void Update()
     {
+        if (attackRoutine != null && !CanContinue()) { CancelAttack(); return; }
+        if (movement.Target != nearbyTarget) { nearbyTarget = movement.Target; nearbyTime = 0; }
+        float distance = movement.Target ? Vector2.Distance(movement.TargetCenter, movement.BodyCenter) : float.PositiveInfinity;
+        if (movement.IsEngaged && attackRoutine == null && !movement.IsBusy && distance <= closeAttackRange)
+            nearbyTime += Time.deltaTime;
+        else nearbyTime = 0;
         if (attackRoutine != null || movement.IsDead || movement.IsBusy
             || !movement.Target || Time.time < nextAttackTime
-            || Vector2.Distance(movement.TargetCenter, movement.BodyCenter) > attackRange) return;
+            || distance > attackRange) return;
 
-        attackRoutine = StartCoroutine(PerformAttack(ChoosePattern()));
+        // Give a nearby player a readable grace period; ranged/random patterns
+        // never interrupt it with an immediate, untelegraphed close strike.
+        if (distance <= closeAttackRange && nearbyTime < closePlayerGrace) return;
+        Pattern pattern = distance <= closeAttackRange ? Pattern.Melee : ChoosePattern();
+        nearbyTime = 0;
+        attackRoutine = StartCoroutine(PerformAttack(pattern));
     }
 
     private Pattern ChoosePattern()
@@ -95,9 +124,12 @@ public sealed class SlabMihailAttack : MonoBehaviour
             case Pattern.Lunge: yield return LungeAttack(); break;
             case Pattern.Slam: yield return SlamAttack(); break;
             case Pattern.Sludge: yield return SludgeAttack(); break;
+            case Pattern.Melee: yield return BasicStrike(movement.Target, false, ScaledDuration(meleeWindup), meleeDamage); break;
         }
 
-        nextAttackTime = Time.time + ScaledDuration(attackCooldown);
+        if (visual) visual.EndBasicAttack();
+        if (!movement.IsDead && movement.State != SlabMihailMovement.MovementState.Stunned) movement.CancelAttackMovement();
+        nextAttackTime = Time.time + ScaledDuration(pattern == Pattern.Melee ? meleeCooldown : attackCooldown);
         attackRoutine = null;
     }
 
@@ -118,19 +150,23 @@ public sealed class SlabMihailAttack : MonoBehaviour
         yield return FaceBeforeStrike(direction);
         if (!movement.IsEngaged) { movement.CancelAttackMovement(); yield break; }
 
-        if (!movement.BeginLunge(direction, lungeDistance, duration))
+        if (!movement.BeginLunge(direction, lungeSpeed * lungeDuration, duration))
         {
             movement.CancelAttackMovement();
             yield break;
         }
-        var damaged = new HashSet<PlayerHealthFunctionality>();
         float endTime = Time.time + duration;
-        while (Time.time < endTime && !movement.IsDead)
+        while (Time.time < endTime && CanContinue() && movement.State == SlabMihailMovement.MovementState.Lunge)
         {
-            DamagePlayersInCircle(movement.BodyCenter, lungeHitRadius, lungeDamage, damaged);
+            if (Vector2.Distance(movement.TargetCenter, movement.BodyCenter) <= lungeStoppingDistance) break;
+            Vector2 toward = DirectionTo(target);
+            movement.SteerLunge(toward, lungeSteeringDegrees);
+            if (visual) visual.Face(toward);
             yield return new WaitForFixedUpdate();
         }
+        if (!CanContinue()) yield break;
         movement.CancelAttackMovement();
+        yield return BasicStrike(target, false, ScaledDuration(lungeStrikeWindup), lungeStrikeDamage);
     }
 
     private IEnumerator SlamAttack()
@@ -154,9 +190,9 @@ public sealed class SlabMihailAttack : MonoBehaviour
             movement.CancelAttackMovement();
             yield break;
         }
-        while (!movement.IsSlamRecovering && !movement.IsDead) yield return null;
+        while (movement.IsAirborne && CanContinue()) yield return null;
         ClearTarget();
-        if (!movement.IsDead)
+        if (CanContinue() && movement.IsSlamRecovering)
         {
             DamagePlayersInCircle(landingPoint, slamRadius, slamDamage,
                 new HashSet<PlayerHealthFunctionality>(), true);
@@ -166,31 +202,72 @@ public sealed class SlabMihailAttack : MonoBehaviour
 
     private IEnumerator SludgeAttack()
     {
-        Transform target = movement.Target;
-        if (!target || !sludgePrefab) yield break;
+        if (!sludgePrefab) yield break;
+        yield return BasicStrike(movement.Target, true, ScaledDuration(sludgeWindup), meleeDamage);
+    }
+
+    private IEnumerator BasicStrike(Transform target, bool ranged, float windup, int damage)
+    {
         Vector2 direction = DirectionTo(target);
-        if (direction == Vector2.zero) yield break;
-
-        movement.BeginSlamWindup();
-        Vector2 origin = movement.BodyCenter;
-        GetComponent<SlabMihailAnimator>()?.Face(direction);
-        float windup = ScaledDuration(sludgeWindup);
-        yield return new WaitForSeconds(windup);
-        direction=DirectionTo(target);
-        if(!movement.IsEngaged || direction.sqrMagnitude<.0001f){movement.CancelAttackMovement();yield break;}
-        direction.Normalize();
+        if (!CanContinue() || direction.sqrMagnitude < .0001f || !movement.BeginBasicAttack()) yield break;
+        Vector2 committedAim = SlabMihailMovement.GetColliderCenter(target);
         yield return FaceBeforeStrike(direction);
-        if (!movement.IsEngaged) { movement.CancelAttackMovement(); yield break; }
-
-        if (!movement.IsDead)
+        if (!CanContinue()) yield break;
+        float active = ScaledDuration(meleeContactDuration), recovery = ScaledDuration(meleeRecovery);
+        if (visual) visual.BeginBasicAttack(windup, active, recovery);
+        float until = Time.time + windup;
+        while (Time.time < until && CanContinue()) yield return null;
+        if (!CanContinue()) yield break;
+        Vector2 hammer = visual ? visual.ShowImpactAndGetHammerPoint(direction, sludgeSpawnDistance)
+            : movement.BodyCenter + direction * sludgeSpawnDistance;
+        var damaged = new HashSet<PlayerHealthFunctionality>();
+        if (ranged && ClearPath(movement.BodyCenter, hammer))
         {
-            var sludge = Instantiate(sludgePrefab, origin + direction * sludgeSpawnDistance, Quaternion.identity);
+            Vector2 flight = (committedAim-hammer).sqrMagnitude > .0001f ? (committedAim-hammer).normalized : direction;
+            var sludge = Instantiate(sludgePrefab, hammer + flight * sludgeHammerClearance, Quaternion.identity);
             var projectile = sludge.GetComponent<SlabMihailConcreteSludge>();
-            if (projectile) projectile.Initialize(direction, sludgeSpeed, sludgeDamage, transform);
+            if (projectile) projectile.Initialize(flight, sludgeSpeed, sludgeDamage, transform);
             else Destroy(sludge);
         }
-        movement.CancelAttackMovement();
+        until = Time.time + active;
+        do
+        {
+            DamageMelee(direction, damage, damaged);
+            yield return null;
+        } while (Time.time < until && CanContinue());
+        until = Time.time + recovery;
+        while (Time.time < until && CanContinue()) yield return null;
+        if (visual) visual.EndBasicAttack();
     }
+
+    private void DamageMelee(Vector2 direction, int damage, HashSet<PlayerHealthFunctionality> damaged)
+    {
+        Vector2 origin = movement.BodyCenter;
+        foreach (var hit in Physics2D.OverlapCircleAll(origin, meleeRange))
+        {
+            var player = hit.GetComponentInParent<PlayerHealthFunctionality>();
+            if (!player || player.CurrentHealth <= 0 || damaged.Contains(player)) continue;
+            Vector2 point = SlabMihailMovement.GetColliderCenter(player.transform), offset = point-origin;
+            if (offset.magnitude > meleeRange || (offset.sqrMagnitude > .0001f && Vector2.Angle(direction,offset) > meleeArcDegrees*.5f)
+                || !ClearPath(origin,point)) continue;
+            damaged.Add(player); player.TakeDamage(damage);
+        }
+    }
+
+    private bool ClearPath(Vector2 from, Vector2 to)
+    {
+        foreach (var hit in Physics2D.LinecastAll(from,to,obstructionLayers))
+        {
+            var collider=hit.collider;
+            if (!collider || collider.isTrigger || collider.transform.IsChildOf(transform)
+                || collider.GetComponentInParent<PlayerHealthFunctionality>() || collider.GetComponentInParent<EnemyAudio>()) continue;
+            return false;
+        }
+        return true;
+    }
+
+    private bool CanContinue() => movement && movement.IsEngaged && !movement.IsDead &&
+        movement.State != SlabMihailMovement.MovementState.Stunned;
 
     private void PlayUltimateVoice()
     {
@@ -217,7 +294,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
         activeTarget=SlabMihailTelegraph.Target(targetingSprite,aimedPoint,radius,duration+hold+turnAllowance+.2f,targetingSortingOrder);
         for(float elapsed=0;elapsed<duration;elapsed+=Time.deltaTime)
         {
-            if(!movement.IsEngaged || !target){ClearTarget();yield break;}
+            if(!CanContinue() || !target){ClearTarget();yield break;}
             if(elapsed<duration*targetLockFraction)
             {
                 aimedPoint=safeLanding?movement.FindSafeLanding(target.position):(Vector2)target.position;
@@ -264,10 +341,18 @@ public sealed class SlabMihailAttack : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelAttack();
+    }
+
+    private void CancelAttack()
+    {
         if (attackRoutine != null) StopCoroutine(attackRoutine);
         attackRoutine = null;
+        nearbyTime = 0;
+        if (visual) visual.EndBasicAttack();
         ClearTarget();
         if(ultimateVoice)ultimateVoice.Stop();
-        if (movement && !movement.IsDead) movement.CancelAttackMovement();
+        if (movement && !movement.IsDead && movement.State != SlabMihailMovement.MovementState.Stunned) movement.CancelAttackMovement();
+        nextAttackTime = Time.time + ScaledDuration(attackCooldown);
     }
 }

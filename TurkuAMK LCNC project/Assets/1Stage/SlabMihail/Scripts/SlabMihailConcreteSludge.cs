@@ -4,7 +4,12 @@ using UnityEngine;
 public sealed class SlabMihailConcreteSludge : MonoBehaviour
 {
     [SerializeField, Min(.1f)] private float lifetime = 3f;
-    [SerializeField] private Color sludgeColor = new Color(.34f, .38f, .32f, 1f);
+    [SerializeField] private Color sludgeColor = Color.white;
+    [SerializeField] private LayerMask collisionLayers = ~0;
+    [Tooltip("Swept collision radius in world units; matches the visible mortar ball.")]
+    [SerializeField, Min(.01f)] private float collisionRadius = .24f;
+    [SerializeField] private float artworkAngleOffset = -35;
+    [SerializeField, Min(.02f)] private float impactFadeDuration = .1f;
 
     private Rigidbody2D body;
     private Vector2 direction;
@@ -14,16 +19,22 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour
     private Transform owner;
     private bool initialized;
     private Sprite fallbackSprite;
+    private SpriteRenderer spriteRenderer;
+    private Collider2D trigger;
+    private readonly RaycastHit2D[] sweepHits = new RaycastHit2D[32];
+    private bool fading;
+    private float fadeElapsed;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
         body.bodyType = RigidbodyType2D.Kinematic;
         body.gravityScale = 0;
-        GetComponent<Collider2D>().isTrigger = true;
+        trigger = GetComponent<Collider2D>(); trigger.isTrigger = true;
         var renderer = GetComponent<SpriteRenderer>();
         if (renderer)
         {
+            spriteRenderer = renderer;
             if (!renderer.sprite)
             {
                 fallbackSprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1),
@@ -31,7 +42,7 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour
                 renderer.sprite = fallbackSprite;
             }
             renderer.color = sludgeColor;
-            renderer.sortingOrder = 1000;
+            renderer.sortingOrder = 0;
         }
     }
 
@@ -49,35 +60,74 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour
         owner = projectileOwner;
         remainingLifetime = lifetime;
         initialized = true;
-        transform.right = direction;
+        transform.rotation = Quaternion.Euler(0,0,Mathf.Atan2(direction.y,direction.x)*Mathf.Rad2Deg+artworkAngleOffset);
+        var sorting = GetComponent<ActorDepthSorting>();
+        if (sorting) sorting.SetGroundOffset(Vector2.zero);
+        if (owner)
+            foreach (var collider in owner.GetComponentsInChildren<Collider2D>())
+                Physics2D.IgnoreCollision(trigger,collider);
     }
 
     private void FixedUpdate()
     {
         if (!initialized) return;
-        body.MovePosition(body.position + direction * speed * Time.fixedDeltaTime);
+        float distance = speed * Time.fixedDeltaTime;
+        var filter = new ContactFilter2D { useTriggers = true }; filter.SetLayerMask(collisionLayers);
+        int count = Physics2D.CircleCast(body.position,collisionRadius,direction,filter,sweepHits,distance);
+        RaycastHit2D nearest = default; float nearestDistance = float.PositiveInfinity;
+        for (int i=0;i<count;i++)
+            if (Blocks(sweepHits[i].collider) && sweepHits[i].distance < nearestDistance)
+            { nearest=sweepHits[i]; nearestDistance=nearest.distance; }
+        if (nearest.collider)
+        {
+            body.position += direction * Mathf.Max(0,nearestDistance-.01f);
+            Impact(nearest.collider); return;
+        }
+        body.MovePosition(body.position + direction * distance);
     }
 
     private void Update()
     {
+        if (fading)
+        {
+            fadeElapsed += Time.deltaTime;
+            if (spriteRenderer) { Color color=sludgeColor; color.a*=1-Mathf.SmoothStep(0,1,fadeElapsed/impactFadeDuration); spriteRenderer.color=color; }
+            if (fadeElapsed>=impactFadeDuration) Destroy(gameObject);
+            return;
+        }
         if (!initialized) return;
         remainingLifetime -= Time.deltaTime;
-        if (remainingLifetime <= 0) Destroy(gameObject);
+        if (remainingLifetime <= 0) BeginFade();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!initialized || (owner && (other.transform == owner || other.transform.IsChildOf(owner)))) return;
+        if (initialized && Blocks(other)) Impact(other);
+    }
 
-        var player = other.GetComponentInParent<PlayerHealthFunctionality>();
-        if (player && player.CurrentHealth > 0)
-        {
-            player.TakeDamage(damage);
-            Destroy(gameObject);
-            return;
-        }
+    private bool Blocks(Collider2D other)
+    {
+        if (!other || other==trigger || (owner && other.transform.IsChildOf(owner))) return false;
+        if ((collisionLayers.value & (1 << other.gameObject.layer)) == 0) return false;
+        if (other.GetComponentInParent<PlayerHealthFunctionality>()) return true;
+        // Enemy ground bodies must not eat a shot immediately on release.
+        if (other.GetComponentInParent<EnemyAudio>() || other.GetComponentInParent<SlabMihailHealth>()) return false;
+        return !other.isTrigger;
+    }
 
-        if (!other.isTrigger) Destroy(gameObject);
+    private void Impact(Collider2D other)
+    {
+        if (!initialized) return;
+        var player=other.GetComponentInParent<PlayerHealthFunctionality>();
+        if (player && player.CurrentHealth>0) player.TakeDamage(damage);
+        BeginFade();
+    }
+
+    private void BeginFade()
+    {
+        initialized=false; fading=true; fadeElapsed=0;
+        if (trigger) trigger.enabled=false;
+        body.linearVelocity=Vector2.zero;
     }
 
     private void OnDestroy() { if (fallbackSprite) Destroy(fallbackSprite); }

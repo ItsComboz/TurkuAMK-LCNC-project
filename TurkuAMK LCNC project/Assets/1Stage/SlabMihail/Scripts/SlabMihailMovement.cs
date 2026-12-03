@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D), typeof(MovementSlowdown))]
 public sealed class SlabMihailMovement : MonoBehaviour
 {
-    public enum MovementState { Chasing, Lunge, SlamWindup, Airborne, SlamRecovery, Stunned, Dead, ReturningHome }
+    public enum MovementState { Chasing, Lunge, SlamWindup, Airborne, SlamRecovery, Stunned, Dead, ReturningHome, Attacking }
 
     [Header("Heavy chase")]
     [SerializeField, Min(0)] private float moveSpeed = 1.25f;
@@ -188,6 +188,7 @@ public sealed class SlabMihailMovement : MonoBehaviour
             case MovementState.Lunge: UpdateLunge(); break;
             case MovementState.Airborne: UpdateSlamJump(); break;
             case MovementState.SlamWindup:
+            case MovementState.Attacking:
             case MovementState.Stunned: StopBody(); break;
             case MovementState.SlamRecovery: UpdateSlamRecovery(); break;
             case MovementState.ReturningHome: UpdateReturnHome(); break;
@@ -372,6 +373,19 @@ public sealed class SlabMihailMovement : MonoBehaviour
         actionTimer = 0;
         State = MovementState.Lunge;
         return true;
+    }
+
+    public void SteerLunge(Vector2 direction, float degreesPerSecond)
+    {
+        if (State != MovementState.Lunge || direction.sqrMagnitude < .0001f) return;
+        actionDirection = Vector3.RotateTowards(actionDirection, direction.normalized,
+            Mathf.Max(0, degreesPerSecond) * Mathf.Deg2Rad * Time.fixedDeltaTime, 0);
+    }
+
+    public bool BeginBasicAttack()
+    {
+        if (IsDead || State == MovementState.Stunned || IsAirborne || IsSlamRecovering || IsReturningHome) return false;
+        State = MovementState.Attacking; StopBody(); return true;
     }
 
     /// <summary>Starts a jump and brings Mihail down at the supplied position.</summary>
