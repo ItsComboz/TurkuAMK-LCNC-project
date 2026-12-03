@@ -177,8 +177,114 @@ Default pose followed by First through Eighth, once. Each direction has its own 
 
 Run `python Tools/slab_mihail_unifier.py --wire-prefab --update-readme` from the Unity project directory.
 
-Sources stay in `SourceSpriteFrames`. Game assets are in `SpriteFrames/Default` and `SpriteFrames/Death`.
-Default uses a 128 × 128 canvas. Death uses a 160 × 160 canvas with extra transparent padding for the airborne weapon; both use 128 pixels per unit, Point filtering and the same palette and two-pixel outline.
+Sources stay in `SourceSpriteFrames`. Game assets are in `SpriteFrames/Default`, `SpriteFrames/Walk` and `SpriteFrames/Death`.
+Default uses a 160 × 160 canvas. Death uses a 200 × 200 canvas with extra transparent padding for the airborne weapon; both use 160 pixels per unit, Point filtering and the same palette and two-pixel outline.
+A fixed 24% broader build is applied to every pose before the two-pixel contour is drawn. The boss root scale is 1.5, keeping him stocky and roughly 1.4 times the player's height with a similar world-space pixel size.
 The death scale stays fixed through each fall. Timing, corpse hold and blur fade are configurable on the prefab.
 
 <!-- slab-mihail-death:end -->
+
+<!-- slab-mihail-walk:start -->
+## Walk animations
+
+Available walk artwork: North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest. Other directions retain their own default pose. Turns visit adjacent default views along the shortest rotation route.
+
+### Walk north
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/North.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/North/LeftFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/North/LeftSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/North.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/North/RightFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/North/RightSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/North.png" width="256" />
+</p>
+
+### Walk northeast
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/NorthEast.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/LeftSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/NorthEast.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/NorthEast/RightSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/NorthEast.png" width="256" />
+</p>
+
+### Walk east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/East.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/East/LeftFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/East/LeftSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/East.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/East/RightFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/East/RightSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/East.png" width="256" />
+</p>
+
+### Walk southeast
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/LeftFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/LeftSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/RightFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/SouthEast/RightSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/SouthEast.png" width="256" />
+</p>
+
+### Walk south
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/South.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/South/LeftFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/South/LeftSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/South.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/South/RightFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/South/RightSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/South.png" width="256" />
+</p>
+
+### Walk southwest
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/SouthWest.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/LeftFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/LeftSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/SouthWest.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/RightFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/SouthWest/RightSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/SouthWest.png" width="256" />
+</p>
+
+### Walk west
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/West.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/West/LeftFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/West/LeftSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/West.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/West/RightFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/West/RightSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/West.png" width="256" />
+</p>
+
+### Walk northwest
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/NorthWest.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/LeftFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/LeftSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/NorthWest.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/RightFirst.png" width="256" />
+  <img src="./SourceSpriteFrames/Walk/NorthWest/RightSecond.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/NorthWest.png" width="256" />
+</p>
+
+Walk speed and the delay between adjacent turn views are configurable on SlabMihailAnimator.
+
+<!-- slab-mihail-walk:end -->

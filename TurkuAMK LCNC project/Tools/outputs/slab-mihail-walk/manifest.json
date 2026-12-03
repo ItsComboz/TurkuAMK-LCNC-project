@@ -1,0 +1,912 @@
+{
+  "frameSize": 160,
+  "pixelsPerUnit": 160,
+  "widthScale": 1.24,
+  "baseline": 153,
+  "cycle": [
+    "Default",
+    "LeftFirst",
+    "LeftSecond",
+    "Default",
+    "RightFirst",
+    "RightSecond"
+  ],
+  "frames": [
+    {
+      "direction": "North",
+      "frame": "LeftFirst",
+      "outputGuid": "04b37897556657648b4cd751f80a4be7",
+      "sourceSha256": "e10161817d4f0378f27fa73bbfdbfb7f6087bdc80d549663941b0f89262264d6",
+      "outputSha256": "7cc6ae7c78cef71bd55aae6cf436ecfdd9e6153162a5e0f17cfb602be1f762b9",
+      "bounds": [
+        20,
+        7,
+        127,
+        154
+      ],
+      "helmetAnchorX": 76.96540084388185,
+      "headScale": 0.6244308572915311,
+      "bodyScaleY": 0.5909949430329617,
+      "scale": 0.6210842603247666,
+      "scaleX": 0.7701444828027105,
+      "widthScale": 1.24,
+      "exposureGain": 1.0459197655528618,
+      "sourceBounds": [
+        62,
+        8,
+        199,
+        249
+      ],
+      "sourceBootCenter": 138.9402985074627,
+      "mortarPixels": 6808
+    },
+    {
+      "direction": "North",
+      "frame": "LeftSecond",
+      "outputGuid": "7a27533703555708944e5aa2ac3d75ad",
+      "sourceSha256": "4a4b7ba509f792f278e6c67867ba82f4066b16652f8ae995fffb7ede894d530e",
+      "outputSha256": "44579a2060ee1aee34a881af824478e43c86ba9e37c86ce63ff46cf90e412077",
+      "bounds": [
+        20,
+        7,
+        129,
+        154
+      ],
+      "helmetAnchorX": 76.96540084388185,
+      "headScale": 0.6107647283369385,
+      "bodyScaleY": 0.6123350798560697,
+      "scale": 0.6118143459915611,
+      "scaleX": 0.7586497890295358,
+      "widthScale": 1.24,
+      "exposureGain": 1.0459197655528618,
+      "sourceBounds": [
+        59,
+        12,
+        199,
+        249
+      ],
+      "sourceBootCenter": 136.5,
+      "mortarPixels": 6345
+    },
+    {
+      "direction": "North",
+      "frame": "RightFirst",
+      "outputGuid": "0dbf73ef72315b3dbebdc6fa33c6b887",
+      "sourceSha256": "5f2ad00a7277bbc7c8c6ebd41b31f884f15848cc1bd26a7a812413113ef8d456",
+      "outputSha256": "13b4680886d8152ed6270a0d80e95ec4ce441f3a994de47dbdc298978f52aee5",
+      "bounds": [
+        19,
+        7,
+        127,
+        154
+      ],
+      "helmetAnchorX": 76.96540084388185,
+      "headScale": 0.6175221922037822,
+      "bodyScaleY": 0.6014757859490296,
+      "scale": 0.6210842603247666,
+      "scaleX": 0.7701444828027105,
+      "widthScale": 1.24,
+      "exposureGain": 1.0459197655528618,
+      "sourceBounds": [
+        61,
+        12,
+        197,
+        251
+      ],
+      "sourceBootCenter": 137.9402985074627,
+      "mortarPixels": 6464
+    },
+    {
+      "direction": "North",
+      "frame": "RightSecond",
+      "outputGuid": "de95bcb9f4e25d90b4430a35e61188d6",
+      "sourceSha256": "e78d47926b866b7725a62ca2e5a70f883ff91efe00123b7eacf507d2885628a8",
+      "outputSha256": "81a3474c7e4b8c992edfb99ccd0a7da27021fd2490b57b2e7d27b34c11aaf462",
+      "bounds": [
+        20,
+        7,
+        128,
+        154
+      ],
+      "helmetAnchorX": 76.96540084388185,
+      "headScale": 0.6068431245965139,
+      "bodyScaleY": 0.6220247540463345,
+      "scale": 0.6118143459915611,
+      "scaleX": 0.7586497890295358,
+      "widthScale": 1.24,
+      "exposureGain": 1.0459197655528618,
+      "sourceBounds": [
+        52,
+        10,
+        192,
+        245
+      ],
+      "sourceBootCenter": 130.5,
+      "mortarPixels": 6272
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "LeftFirst",
+      "outputGuid": "d3f8c29100a65323b62bcdeb4bad9097",
+      "sourceSha256": "69783cd57a17e667862bc3664ba0f67e2cb8d38a5a4d9f5beeb5b9f78289efed",
+      "outputSha256": "ca60093fa8df173e115a5ec9ddf90200442fd7945532be331018e54b1c10fd91",
+      "bounds": [
+        25,
+        7,
+        122,
+        154
+      ],
+      "helmetAnchorX": 79.61906779661017,
+      "headScale": 0.6050013444474321,
+      "bodyScaleY": 0.6264879087833605,
+      "scale": 0.6058733521657251,
+      "scaleX": 0.7512829566854992,
+      "widthScale": 1.24,
+      "exposureGain": 0.9911440085629559,
+      "sourceBounds": [
+        64,
+        11,
+        191,
+        245
+      ],
+      "sourceBootCenter": 136.50704225352112,
+      "mortarPixels": 5069
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "LeftSecond",
+      "outputGuid": "5a1cb9fee39c5dc49a89e0cfe92c42e4",
+      "sourceSha256": "d98f2b39986daa21e50a649ca52de22cbae73e69919fc5a7855f984119287dd7",
+      "outputSha256": "803cc3b474142dcab7da1efbfd382c3c27ab352660b78567b51970a32ac70f3e",
+      "bounds": [
+        23,
+        7,
+        133,
+        154
+      ],
+      "helmetAnchorX": 79.61906779661017,
+      "headScale": 0.5759442807393518,
+      "bodyScaleY": 0.6244643075792825,
+      "scale": 0.5816384180790961,
+      "scaleX": 0.7212316384180791,
+      "widthScale": 1.24,
+      "exposureGain": 0.9911440085629559,
+      "sourceBounds": [
+        53,
+        9,
+        202,
+        247
+      ],
+      "sourceBootCenter": 130.0281690140845,
+      "mortarPixels": 5554
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "RightFirst",
+      "outputGuid": "3d7cef962b2f5e0f8b4ef24afc6f3165",
+      "sourceSha256": "d005c7f7eb02f5d9bbb0de379f8993e71fa5fb7f6821a59a83aa12ec4baa85f7",
+      "outputSha256": "908f358dbe29827df7ed36fe67b791f31454a6fafa787ac7b962b42094cf7dc8",
+      "bounds": [
+        24,
+        7,
+        124,
+        154
+      ],
+      "helmetAnchorX": 79.61906779661017,
+      "headScale": 0.573962953300287,
+      "bodyScaleY": 0.626007189785546,
+      "scale": 0.573985280999108,
+      "scaleX": 0.7117417484388938,
+      "widthScale": 1.24,
+      "exposureGain": 0.9911440085629559,
+      "sourceBounds": [
+        59,
+        9,
+        197,
+        247
+      ],
+      "sourceBootCenter": 136.53521126760563,
+      "mortarPixels": 6109
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "RightSecond",
+      "outputGuid": "b4897a62d7dc5bad9ca883252a2ed315",
+      "sourceSha256": "983d0a5ecce2b93ef4628c14ee3c6dec0de8668fe32cd60eee9232b0b6c3bee5",
+      "outputSha256": "e748530613e6a52a3bdc2c4602533b043c8d5f01e6e6efe865b9bba42924a315",
+      "bounds": [
+        23,
+        7,
+        133,
+        154
+      ],
+      "helmetAnchorX": 79.61906779661017,
+      "headScale": 0.5759442807393518,
+      "bodyScaleY": 0.6244643075792825,
+      "scale": 0.5816384180790961,
+      "scaleX": 0.7212316384180791,
+      "widthScale": 1.24,
+      "exposureGain": 0.9911440085629559,
+      "sourceBounds": [
+        53,
+        9,
+        203,
+        247
+      ],
+      "sourceBootCenter": 131.0281690140845,
+      "mortarPixels": 6775
+    },
+    {
+      "direction": "East",
+      "frame": "LeftFirst",
+      "outputGuid": "7bc7c08a09555712a59d290809d5bdfd",
+      "sourceSha256": "88e547d1d8997a38676d5381581a8d222761bc552e29e1bfdef30f06f0c0ee24",
+      "outputSha256": "9de6a041e2e1164c42f836a5a23b15b9e2bc7acdb7a78bc2f49c1918e29ecefb",
+      "bounds": [
+        24,
+        7,
+        130,
+        154
+      ],
+      "helmetAnchorX": 77.77107438016529,
+      "headScale": 0.5626458076025799,
+      "bodyScaleY": 0.6185689644917624,
+      "scale": 0.5676381035232709,
+      "scaleX": 0.703871248368856,
+      "widthScale": 1.24,
+      "exposureGain": 1.0018368942003333,
+      "sourceBounds": [
+        53,
+        6,
+        200,
+        247
+      ],
+      "sourceBootCenter": 131.16666666666666,
+      "mortarPixels": 6118
+    },
+    {
+      "direction": "East",
+      "frame": "LeftSecond",
+      "outputGuid": "23eb708bd9465b4089408458a9812872",
+      "sourceSha256": "c2d49c199139ba50eab6343c938201634c84cac3d1359f5d3eb9588ba084227d",
+      "outputSha256": "fc95646c1855ed46bc500f180cc9d4c634d936f447ec7b747ecde19c9db278af",
+      "bounds": [
+        36,
+        7,
+        122,
+        154
+      ],
+      "helmetAnchorX": 77.77107438016529,
+      "headScale": 0.5681030899265622,
+      "bodyScaleY": 0.6547881382610339,
+      "scale": 0.5676381035232709,
+      "scaleX": 0.703871248368856,
+      "widthScale": 1.24,
+      "exposureGain": 1.0018368942003333,
+      "sourceBounds": [
+        70,
+        10,
+        189,
+        241
+      ],
+      "sourceBootCenter": 131.16666666666666,
+      "mortarPixels": 4690
+    },
+    {
+      "direction": "East",
+      "frame": "RightFirst",
+      "outputGuid": "9bcbe707842b5043b5e8b7f7a161bec9",
+      "sourceSha256": "c99d52326268bb4a510fac4c7b7b6ff6d245c017b6eeae838ab26d67b44c114a",
+      "outputSha256": "d923d477a4db6578cc4fb8406255743429fadfe901c624a69bd9180f8345ceab",
+      "bounds": [
+        29,
+        7,
+        125,
+        154
+      ],
+      "helmetAnchorX": 77.77107438016529,
+      "headScale": 0.5855086606489387,
+      "bodyScaleY": 0.7347371610362068,
+      "scale": 0.5829796738887648,
+      "scaleX": 0.7228947956220684,
+      "widthScale": 1.24,
+      "exposureGain": 1.0018368942003333,
+      "sourceBounds": [
+        61,
+        20,
+        191,
+        234
+      ],
+      "sourceBootCenter": 130.08333333333334,
+      "mortarPixels": 5392
+    },
+    {
+      "direction": "East",
+      "frame": "RightSecond",
+      "outputGuid": "9c6609bf69605dd5aa6b699f39bea355",
+      "sourceSha256": "6efbf8ba9561a2367b7052aa12606034a20ceed9ebd7537feb6d82332c9a89e2",
+      "outputSha256": "c0630a4c0977e5cf84e27533d755ee723c3a542959132799aa92a9649c00c1ab",
+      "bounds": [
+        36,
+        7,
+        123,
+        154
+      ],
+      "helmetAnchorX": 77.77107438016529,
+      "headScale": 0.5785920925747348,
+      "bodyScaleY": 0.6264825740526732,
+      "scale": 0.5752066115702479,
+      "scaleX": 0.7132561983471074,
+      "widthScale": 1.24,
+      "exposureGain": 1.0018368942003333,
+      "sourceBounds": [
+        67,
+        11,
+        186,
+        248
+      ],
+      "sourceBootCenter": 127.625,
+      "mortarPixels": 4882
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "LeftFirst",
+      "outputGuid": "289bc29b0ee75335b6681ee528fc90f8",
+      "sourceSha256": "589477b99f86ebc28a12c3bd83f264afe4243b6e8e6eefab378a6f5f75b2d223",
+      "outputSha256": "0c2cfd3d79732830ba0fd19330501c31f838c488e449b9c7a87a4d86aeceb104",
+      "bounds": [
+        11,
+        7,
+        152,
+        154
+      ],
+      "helmetAnchorX": 78.53224489795919,
+      "headScale": 0.6239364719228587,
+      "bodyScaleY": 0.6103456611070824,
+      "scale": 0.6191522762951335,
+      "scaleX": 0.7677488226059656,
+      "widthScale": 1.24,
+      "exposureGain": 0.9831143605387161,
+      "sourceBounds": [
+        32,
+        7,
+        212,
+        243
+      ],
+      "sourceBootCenter": 120.41176470588235,
+      "mortarPixels": 7984
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "LeftSecond",
+      "outputGuid": "06773db9faf0515697ced8053aac15a3",
+      "sourceSha256": "29974b360de099d5767614b36ff79efb3696dbbdbb5afbe8d978f1dc9458d571",
+      "outputSha256": "3bfca556a818c3b29faa6e8616c0f0ec9d42d959193b0b36ff771eaeedbc023e",
+      "bounds": [
+        22,
+        7,
+        139,
+        154
+      ],
+      "helmetAnchorX": 78.53224489795919,
+      "headScale": 0.5884001120762119,
+      "bodyScaleY": 0.6333784282376091,
+      "scale": 0.5918367346938775,
+      "scaleX": 0.7338775510204082,
+      "widthScale": 1.24,
+      "exposureGain": 0.9831143605387161,
+      "sourceBounds": [
+        42,
+        11,
+        199,
+        245
+      ],
+      "sourceBootCenter": 120.0,
+      "mortarPixels": 7144
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "RightFirst",
+      "outputGuid": "50808e07b175535693e1ff9a0d03487b",
+      "sourceSha256": "f691d2d0593f05d8bdace6fecc4a91c09971eda1eb79aee56c7303cb8f501685",
+      "outputSha256": "1d722ddb41305c3543b08b86206e1bd2d3838d74bf391ab95824ec38ad23d7ff",
+      "bounds": [
+        27,
+        7,
+        141,
+        154
+      ],
+      "helmetAnchorX": 78.53224489795919,
+      "headScale": 0.6103619588360539,
+      "bodyScaleY": 0.6198723792160438,
+      "scale": 0.6097711811997526,
+      "scaleX": 0.7561162646876932,
+      "widthScale": 1.24,
+      "exposureGain": 0.9831143605387161,
+      "sourceBounds": [
+        52,
+        11,
+        199,
+        246
+      ],
+      "sourceBootCenter": 119.94117647058823,
+      "mortarPixels": 6915
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "RightSecond",
+      "outputGuid": "427d546cd32a54f889a9c7749297e02e",
+      "sourceSha256": "49f4ad542d5c4a64f6fdcb6aa1c627039f88cdf568586d58d0cdd35ca5403743",
+      "outputSha256": "692f050fe4b8e6229df7950c96d800248d93aa9a01af4798742ac9509f61bf02",
+      "bounds": [
+        31,
+        7,
+        144,
+        154
+      ],
+      "helmetAnchorX": 78.53224489795919,
+      "headScale": 0.5943956977073309,
+      "bodyScaleY": 0.6155133261623043,
+      "scale": 0.5918367346938775,
+      "scaleX": 0.7338775510204082,
+      "widthScale": 1.24,
+      "exposureGain": 0.9831143605387161,
+      "sourceBounds": [
+        52,
+        11,
+        203,
+        249
+      ],
+      "sourceBootCenter": 117.0,
+      "mortarPixels": 7421
+    },
+    {
+      "direction": "South",
+      "frame": "LeftFirst",
+      "outputGuid": "c2246e9e88fc598c85c0cc39b85d16c4",
+      "sourceSha256": "a7d1dda7bbffcc55e06116d81d538c4739f77040c98ee083a0329215b1e4194c",
+      "outputSha256": "f3bf882f6092afb91df68204bed01bd002098ae3bff00990c4200c92cbd2bfb6",
+      "bounds": [
+        30,
+        7,
+        134,
+        154
+      ],
+      "helmetAnchorX": 76.5274678111588,
+      "headScale": 0.6170242602720516,
+      "bodyScaleY": 0.6246521120662997,
+      "scale": 0.6130292742297099,
+      "scaleX": 0.7601563000448402,
+      "widthScale": 1.24,
+      "exposureGain": 0.9678049254106412,
+      "sourceBounds": [
+        59,
+        12,
+        192,
+        245
+      ],
+      "sourceBootCenter": 123.06818181818181,
+      "mortarPixels": 4600
+    },
+    {
+      "direction": "South",
+      "frame": "LeftSecond",
+      "outputGuid": "2359c199f895565499d9c3609a37dd36",
+      "sourceSha256": "ffe0e223823d1420e0d187f3bba2796c7ede93a8fc5258179382480514c8d47d",
+      "outputSha256": "5c2932dc1b7742219e9d69959e88e0f1e643d858fdfb34957a85b3d8c6d503ef",
+      "bounds": [
+        28,
+        7,
+        137,
+        154
+      ],
+      "helmetAnchorX": 76.5274678111588,
+      "headScale": 0.6505710568165389,
+      "bodyScaleY": 0.6179323981956375,
+      "scale": 0.6519517678315963,
+      "scaleX": 0.8084201921111793,
+      "widthScale": 1.24,
+      "exposureGain": 0.9678049254106412,
+      "sourceBounds": [
+        60,
+        12,
+        192,
+        243
+      ],
+      "sourceBootCenter": 122.79545454545455,
+      "mortarPixels": 4589
+    },
+    {
+      "direction": "South",
+      "frame": "RightFirst",
+      "outputGuid": "4748cccf0fb359c8b408ee164e615bc2",
+      "sourceSha256": "e4b62434dd2ba3ab6feeb7d25b633e0e09a9e865ab0d88975b07976f531ae549",
+      "outputSha256": "3f6f72a47883303ae514ded6d7e66ad9db899077378df5bcac9c0cf8cca090cd",
+      "bounds": [
+        29,
+        7,
+        137,
+        154
+      ],
+      "helmetAnchorX": 76.5274678111588,
+      "headScale": 0.6253474152306836,
+      "bodyScaleY": 0.6408613176108691,
+      "scale": 0.6318917134367779,
+      "scaleX": 0.7835457246616045,
+      "widthScale": 1.24,
+      "exposureGain": 0.9678049254106412,
+      "sourceBounds": [
+        60,
+        12,
+        194,
+        240
+      ],
+      "sourceBootCenter": 122.93181818181817,
+      "mortarPixels": 4676
+    },
+    {
+      "direction": "South",
+      "frame": "RightSecond",
+      "outputGuid": "cd9c6543feb65a43a24c93d0b5dbf859",
+      "sourceSha256": "fca8ca279fb3e3a344e9967802aeaad13b130718921d301f4aa9a888ee2dd284",
+      "outputSha256": "c49f21a43f1e650afdfb25ad32c26c46da3598fa96cd45e1161e37fec61a2d79",
+      "bounds": [
+        27,
+        7,
+        137,
+        154
+      ],
+      "helmetAnchorX": 76.5274678111588,
+      "headScale": 0.6375092661230541,
+      "bodyScaleY": 0.6087735004476276,
+      "scale": 0.6417650214592275,
+      "scaleX": 0.7957886266094422,
+      "widthScale": 1.24,
+      "exposureGain": 0.9678049254106412,
+      "sourceBounds": [
+        59,
+        12,
+        194,
+        247
+      ],
+      "sourceBootCenter": 123.36363636363636,
+      "mortarPixels": 4505
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "LeftFirst",
+      "outputGuid": "cd44c64d59655e5ba435d0155478ba2c",
+      "sourceSha256": "b447b3ce0eb3451c8127a8014307f078f3924bcda0ccc7b7894133b3563a4942",
+      "outputSha256": "27615b05a7c3e478bd24104d1a45d0fc2a14b71e244287449e30f05d5333ff41",
+      "bounds": [
+        30,
+        7,
+        136,
+        154
+      ],
+      "helmetAnchorX": 73.78739837398373,
+      "headScale": 0.6406605922551252,
+      "bodyScaleY": 0.6181998021760633,
+      "scale": 0.6411353587220083,
+      "scaleX": 0.7950078448152903,
+      "widthScale": 1.24,
+      "exposureGain": 1.0047910753177203,
+      "sourceBounds": [
+        50,
+        14,
+        181,
+        246
+      ],
+      "sourceBootCenter": 111.31451612903227,
+      "mortarPixels": 6284
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "LeftSecond",
+      "outputGuid": "7642348aec1e5402b7b3938ab947b98a",
+      "sourceSha256": "71cc2b30e52a702863c3821bdd790a1c93afb534e9730333d895aea794f621b1",
+      "outputSha256": "eff2a1b3a5603ba45fe1132aafbaedcb69b360704e6dc7342e5b286c26b8b959",
+      "bounds": [
+        26,
+        7,
+        140,
+        154
+      ],
+      "helmetAnchorX": 73.78739837398373,
+      "headScale": 0.6590940961996915,
+      "bodyScaleY": 0.6060980889356176,
+      "scale": 0.6644493717664449,
+      "scaleX": 0.8239172209903917,
+      "widthScale": 1.24,
+      "exposureGain": 1.0047910753177203,
+      "sourceBounds": [
+        44,
+        15,
+        179,
+        248
+      ],
+      "sourceBootCenter": 108.04032258064517,
+      "mortarPixels": 6431
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "RightFirst",
+      "outputGuid": "f37417537e0e59d491f8baf1c842663d",
+      "sourceSha256": "f6d6d29345e0d20866a5b6066df662cd4b8bef5cb017734fa105a00976ba98bf",
+      "outputSha256": "10e87ac67c873be50ac62f9a7ad2263c7c730247aad803a66f1a83c7f2bc20f9",
+      "bounds": [
+        28,
+        7,
+        140,
+        154
+      ],
+      "helmetAnchorX": 73.78739837398373,
+      "headScale": 0.6575185820468838,
+      "bodyScaleY": 0.6264236902050114,
+      "scale": 0.6644493717664449,
+      "scaleX": 0.8239172209903917,
+      "widthScale": 1.24,
+      "exposureGain": 1.0047910753177203,
+      "sourceBounds": [
+        47,
+        10,
+        180,
+        238
+      ],
+      "sourceBootCenter": 109.04032258064517,
+      "mortarPixels": 6168
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "RightSecond",
+      "outputGuid": "a3304bc6d7445dec840fcbf57476ea0b",
+      "sourceSha256": "8043de3f5b0f0ffa05227b8383b57875c26cb15c36ca381cbc54a6f6f446f11c",
+      "outputSha256": "4f719486bb8680cd8842579ee38c981418de2c3106a688686740785590695fdc",
+      "bounds": [
+        28,
+        7,
+        139,
+        154
+      ],
+      "helmetAnchorX": 73.78739837398373,
+      "headScale": 0.6590940961996915,
+      "bodyScaleY": 0.6060980889356176,
+      "scale": 0.6525842044134728,
+      "scaleX": 0.8092044134727062,
+      "widthScale": 1.24,
+      "exposureGain": 1.0047910753177203,
+      "sourceBounds": [
+        47,
+        9,
+        181,
+        242
+      ],
+      "sourceBootCenter": 109.67741935483872,
+      "mortarPixels": 6711
+    },
+    {
+      "direction": "West",
+      "frame": "LeftFirst",
+      "outputGuid": "4133cbc0c38957fdaba81e07de78ce0b",
+      "sourceSha256": "289aaa986f4bb26e898a93f526dd5527370fec68846ee328a7678c9bd8b4b3db",
+      "outputSha256": "dcc88f264b92a84ffa85171cb8925fd4d8908792a37a00ce2ce7cd2bd757b23a",
+      "bounds": [
+        40,
+        7,
+        147,
+        154
+      ],
+      "helmetAnchorX": 80.73991769547325,
+      "headScale": 0.5278063851699278,
+      "bodyScaleY": 0.7107709130672499,
+      "scale": 0.5278569167458056,
+      "scaleX": 0.6545425767647989,
+      "widthScale": 1.24,
+      "exposureGain": 0.9981698294589717,
+      "sourceBounds": [
+        61,
+        22,
+        220,
+        246
+      ],
+      "sourceBootCenter": 119.8695652173913,
+      "mortarPixels": 4243
+    },
+    {
+      "direction": "West",
+      "frame": "LeftSecond",
+      "outputGuid": "724f5301bbde5a059b5c2f69df28a44c",
+      "sourceSha256": "2339882628ec0173b89f246c483a830176f98caea78b1d629b6cddbdd4481833",
+      "outputSha256": "a17d032aa54fe57136401795b50fe75d808d48d04748f234ec7fffc28ed107a1",
+      "bounds": [
+        36,
+        7,
+        123,
+        154
+      ],
+      "helmetAnchorX": 80.73991769547325,
+      "headScale": 0.6212001057361882,
+      "bodyScaleY": 0.6036713071331773,
+      "scale": 0.6238309016086793,
+      "scaleX": 0.7735503179947623,
+      "widthScale": 1.24,
+      "exposureGain": 0.9981698294589717,
+      "sourceBounds": [
+        75,
+        12,
+        184,
+        250
+      ],
+      "sourceBootCenter": 130.04347826086956,
+      "mortarPixels": 5537
+    },
+    {
+      "direction": "West",
+      "frame": "RightFirst",
+      "outputGuid": "fa7a44750ba357e585315bdb2b786107",
+      "sourceSha256": "68431650e45deaffb437858d771f22d4f54bc44c7f9781d5206435bfab0c88f0",
+      "outputSha256": "0a575af676a17b16f1c1bf7764245d354e1eab8d616502cdc0def9fcf226f880",
+      "bounds": [
+        23,
+        7,
+        138,
+        154
+      ],
+      "helmetAnchorX": 80.73991769547325,
+      "headScale": 0.585316197989566,
+      "bodyScaleY": 0.6249605454201124,
+      "scale": 0.5881834215167547,
+      "scaleX": 0.7293474426807759,
+      "widthScale": 1.24,
+      "exposureGain": 0.9981698294589717,
+      "sourceBounds": [
+        50,
+        10,
+        205,
+        247
+      ],
+      "sourceBootCenter": 126.98550724637681,
+      "mortarPixels": 5825
+    },
+    {
+      "direction": "West",
+      "frame": "RightSecond",
+      "outputGuid": "2854946e13295b71b8fc1c0e6ff00b64",
+      "sourceSha256": "46e32599c3d7748e7ca668d71bf94ef329ea6ce2e915f0cbfbfbd50c2265c89e",
+      "outputSha256": "ff77d26d60dcde2a1e7a9fa739bdd100bc3ade63f6364e735054d70eb756497b",
+      "bounds": [
+        41,
+        7,
+        141,
+        154
+      ],
+      "helmetAnchorX": 80.73991769547325,
+      "headScale": 0.5391849529780565,
+      "bodyScaleY": 0.7022375215146299,
+      "scale": 0.534712201378868,
+      "scaleX": 0.6630431297097963,
+      "widthScale": 1.24,
+      "exposureGain": 0.9981698294589717,
+      "sourceBounds": [
+        64,
+        21,
+        212,
+        246
+      ],
+      "sourceBootCenter": 121.38405797101449,
+      "mortarPixels": 4527
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "LeftFirst",
+      "outputGuid": "f2529546dc2f5cbfa0cc2740b37c205f",
+      "sourceSha256": "ac88bc55c00a4e25b79535a29953d07f4183f95a6558dca627798217325a19d8",
+      "outputSha256": "305b9bf46f2e92517c8f3d539fb068bbea40945147b1c8581532b527012c5b01",
+      "bounds": [
+        20,
+        7,
+        123,
+        154
+      ],
+      "helmetAnchorX": 81.14765957446808,
+      "headScale": 0.6014434643143544,
+      "bodyScaleY": 0.6614631565021828,
+      "scale": 0.6001165840862722,
+      "scaleX": 0.7441445642669775,
+      "widthScale": 1.24,
+      "exposureGain": 1.0306717084691457,
+      "sourceBounds": [
+        61,
+        8,
+        196,
+        234
+      ],
+      "sourceBootCenter": 139.95774647887325,
+      "mortarPixels": 6649
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "LeftSecond",
+      "outputGuid": "082993266aa25fd2b2b9ab05a033f99a",
+      "sourceSha256": "1b2b41b1045d657e36cf0fe9c6e4156b46d3fd9b70724db11781c15975bcfb6e",
+      "outputSha256": "e1ba8485b1d48e7a29c59a198d6e5497ce4d2cc1151b0d337c8662faa5c26a0d",
+      "bounds": [
+        20,
+        7,
+        127,
+        154
+      ],
+      "helmetAnchorX": 81.14765957446808,
+      "headScale": 0.6014434643143544,
+      "bodyScaleY": 0.6614631565021828,
+      "scale": 0.6001165840862722,
+      "scaleX": 0.7441445642669775,
+      "widthScale": 1.24,
+      "exposureGain": 1.0306717084691457,
+      "sourceBounds": [
+        60,
+        8,
+        201,
+        234
+      ],
+      "sourceBootCenter": 139.95774647887325,
+      "mortarPixels": 6273
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "RightFirst",
+      "outputGuid": "7c01b90858025e5ba0befcdb26bb2df4",
+      "sourceSha256": "8afd96e3c93c6a9ce5a91097b9983876b0db965eaf332c32a40a4b2e4962a80c",
+      "outputSha256": "29afec28aa8e78cce28900b22b354131b61c00041ccaf4d61cd1e3648cb01016",
+      "bounds": [
+        19,
+        7,
+        123,
+        154
+      ],
+      "helmetAnchorX": 81.14765957446808,
+      "headScale": 0.5997600959616154,
+      "bodyScaleY": 0.6494771708774436,
+      "scale": 0.6001165840862722,
+      "scaleX": 0.7441445642669775,
+      "widthScale": 1.24,
+      "exposureGain": 1.0306717084691457,
+      "sourceBounds": [
+        61,
+        10,
+        197,
+        239
+      ],
+      "sourceBootCenter": 140.95774647887325,
+      "mortarPixels": 4763
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "RightSecond",
+      "outputGuid": "996913b81bb45e66bd547ba5350b503e",
+      "sourceSha256": "239ea36e3beb7df13355c9fe12997ff68d8d8547b20320d296a45443828dbfc2",
+      "outputSha256": "3fc60fe62c538a89ae21287d7e0f3d9f02e098fb3fbe957069055096667277df",
+      "bounds": [
+        20,
+        7,
+        122,
+        154
+      ],
+      "helmetAnchorX": 81.14765957446808,
+      "headScale": 0.6036493346138017,
+      "bodyScaleY": 0.6553760301083641,
+      "scale": 0.6001165840862722,
+      "scaleX": 0.7441445642669775,
+      "widthScale": 1.24,
+      "exposureGain": 1.0306717084691457,
+      "sourceBounds": [
+        61,
+        12,
+        196,
+        239
+      ],
+      "sourceBootCenter": 140.95774647887325,
+      "mortarPixels": 4685
+    }
+  ]
+}

@@ -130,7 +130,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 100}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2478258673516694977}
@@ -235,13 +235,13 @@ MonoBehaviour:
   defaultLungeDuration: 0.3
   defaultSlamJumpDuration: 1
   defaultSlamRecoveryDuration: 0.4
-  bodySize: {x: 1.3, y: 2.25}
+  bodySize: {x: 1.612, y: 2.25}
   homeAreaRadius: 12
   detectionRange: 12
   loseTargetRange: 26
   loseTargetGraceDuration: 3
   damageAggroDuration: 5
-  groundBodySize: {x: 1.3, y: 0.5}
+  groundBodySize: {x: 1.612, y: 0.5}
   groundBodyOffset: {x: 0, y: -0.6}
   bodyOffset: {x: 0, y: 0.32}
   bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
@@ -310,6 +310,13 @@ MonoBehaviour:
   directions:
   - direction: 0
     sprite: {fileID: 21300000, guid: ed03ac2cef0252f1ac243ac15a3ee198, type: 3}
+    walk:
+    - {fileID: 21300000, guid: ed03ac2cef0252f1ac243ac15a3ee198, type: 3}
+    - {fileID: 21300000, guid: 04b37897556657648b4cd751f80a4be7, type: 3}
+    - {fileID: 21300000, guid: 7a27533703555708944e5aa2ac3d75ad, type: 3}
+    - {fileID: 21300000, guid: ed03ac2cef0252f1ac243ac15a3ee198, type: 3}
+    - {fileID: 21300000, guid: 0dbf73ef72315b3dbebdc6fa33c6b887, type: 3}
+    - {fileID: 21300000, guid: de95bcb9f4e25d90b4430a35e61188d6, type: 3}
     death:
     - {fileID: 21300000, guid: fde0eb2d16ba5d219d123c867add2eea, type: 3}
     - {fileID: 21300000, guid: 27cc622bf77b5f20a782d0107c44f75f, type: 3}
@@ -321,6 +328,13 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 6b00647b165c5d20ad111b4f0bebd58c, type: 3}
   - direction: 1
     sprite: {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
+    walk:
+    - {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
+    - {fileID: 21300000, guid: d3f8c29100a65323b62bcdeb4bad9097, type: 3}
+    - {fileID: 21300000, guid: 5a1cb9fee39c5dc49a89e0cfe92c42e4, type: 3}
+    - {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
+    - {fileID: 21300000, guid: 3d7cef962b2f5e0f8b4ef24afc6f3165, type: 3}
+    - {fileID: 21300000, guid: b4897a62d7dc5bad9ca883252a2ed315, type: 3}
     death:
     - {fileID: 21300000, guid: 5ff4eb4929c15722971ed5334f8090e5, type: 3}
     - {fileID: 21300000, guid: 64b5878c957554ecb850682adec8dec3, type: 3}
@@ -332,6 +346,13 @@ MonoBehaviour:
     - {fileID: 21300000, guid: fd5455715f2051208db4fad6565a401b, type: 3}
   - direction: 2
     sprite: {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
+    - {fileID: 21300000, guid: 7bc7c08a09555712a59d290809d5bdfd, type: 3}
+    - {fileID: 21300000, guid: 23eb708bd9465b4089408458a9812872, type: 3}
+    - {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
+    - {fileID: 21300000, guid: 9bcbe707842b5043b5e8b7f7a161bec9, type: 3}
+    - {fileID: 21300000, guid: 9c6609bf69605dd5aa6b699f39bea355, type: 3}
     death:
     - {fileID: 21300000, guid: b5345f9d63ad5a2c9c5c9d7d2d13e21b, type: 3}
     - {fileID: 21300000, guid: 97e9c75c6d375904bb7e5e4cc400716c, type: 3}
@@ -343,6 +364,13 @@ MonoBehaviour:
     - {fileID: 21300000, guid: dd59b7f88bb45087a00121ab930d9dd7, type: 3}
   - direction: 3
     sprite: {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
+    walk:
+    - {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
+    - {fileID: 21300000, guid: 289bc29b0ee75335b6681ee528fc90f8, type: 3}
+    - {fileID: 21300000, guid: 06773db9faf0515697ced8053aac15a3, type: 3}
+    - {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
+    - {fileID: 21300000, guid: 50808e07b175535693e1ff9a0d03487b, type: 3}
+    - {fileID: 21300000, guid: 427d546cd32a54f889a9c7749297e02e, type: 3}
     death:
     - {fileID: 21300000, guid: 2f10b11903ae5c02a68f6a0066867e18, type: 3}
     - {fileID: 21300000, guid: be3518499ee95e56b0574d0a9bc24709, type: 3}
@@ -354,6 +382,13 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 6d31235ec33c5dae86f6e0b2dc7cf31f, type: 3}
   - direction: 4
     sprite: {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+    - {fileID: 21300000, guid: c2246e9e88fc598c85c0cc39b85d16c4, type: 3}
+    - {fileID: 21300000, guid: 2359c199f895565499d9c3609a37dd36, type: 3}
+    - {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+    - {fileID: 21300000, guid: 4748cccf0fb359c8b408ee164e615bc2, type: 3}
+    - {fileID: 21300000, guid: cd9c6543feb65a43a24c93d0b5dbf859, type: 3}
     death:
     - {fileID: 21300000, guid: 2cbb472f211d5b6daa931cfc69f18098, type: 3}
     - {fileID: 21300000, guid: 220589cd746a5c0aa102e0b18e2a00b3, type: 3}
@@ -365,6 +400,13 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 4df1d4aa19af576fae5c62bd1acf9745, type: 3}
   - direction: 5
     sprite: {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
+    - {fileID: 21300000, guid: cd44c64d59655e5ba435d0155478ba2c, type: 3}
+    - {fileID: 21300000, guid: 7642348aec1e5402b7b3938ab947b98a, type: 3}
+    - {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
+    - {fileID: 21300000, guid: f37417537e0e59d491f8baf1c842663d, type: 3}
+    - {fileID: 21300000, guid: a3304bc6d7445dec840fcbf57476ea0b, type: 3}
     death:
     - {fileID: 21300000, guid: 4013cadc42025b029a2db5d4e002f888, type: 3}
     - {fileID: 21300000, guid: 5dc22f51c59c5f8bbd85aa1ac6f07647, type: 3}
@@ -376,6 +418,13 @@ MonoBehaviour:
     - {fileID: 21300000, guid: a3248b496381596da8802b85efa6320e, type: 3}
   - direction: 6
     sprite: {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+    walk:
+    - {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+    - {fileID: 21300000, guid: 4133cbc0c38957fdaba81e07de78ce0b, type: 3}
+    - {fileID: 21300000, guid: 724f5301bbde5a059b5c2f69df28a44c, type: 3}
+    - {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+    - {fileID: 21300000, guid: fa7a44750ba357e585315bdb2b786107, type: 3}
+    - {fileID: 21300000, guid: 2854946e13295b71b8fc1c0e6ff00b64, type: 3}
     death:
     - {fileID: 21300000, guid: 9655c29556bd55fabdb213fad1837edb, type: 3}
     - {fileID: 21300000, guid: cba26592cf205c809767a46ba7b792be, type: 3}
@@ -387,6 +436,13 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 82a3d65a517e54ee9312cfcd7bfe1501, type: 3}
   - direction: 7
     sprite: {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
+    walk:
+    - {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
+    - {fileID: 21300000, guid: f2529546dc2f5cbfa0cc2740b37c205f, type: 3}
+    - {fileID: 21300000, guid: 082993266aa25fd2b2b9ab05a033f99a, type: 3}
+    - {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
+    - {fileID: 21300000, guid: 7c01b90858025e5ba0befcdb26bb2df4, type: 3}
+    - {fileID: 21300000, guid: 996913b81bb45e66bd547ba5350b503e, type: 3}
     death:
     - {fileID: 21300000, guid: 2729b8d28a345df9be17b7299374b0bb, type: 3}
     - {fileID: 21300000, guid: 1ea5b1d68c995f1ca9a62c957c74d9ff, type: 3}
@@ -398,6 +454,9 @@ MonoBehaviour:
     - {fileID: 21300000, guid: fe98408e959e52bb9c158b4503ca4be2, type: 3}
   directionCamera: {fileID: 0}
   directionHysteresis: 7
+  turnStepDuration: 0.065
+  walkFramesPerSecond: 6
+  sprintFramesPerSecond: 14
   walkFrames: []
   attackFrames: []
   framesPerSecond: 6

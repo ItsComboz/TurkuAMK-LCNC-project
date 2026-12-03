@@ -108,13 +108,15 @@ public sealed class SlabMihailAttack : MonoBehaviour
         if (direction == Vector2.zero) yield break;
 
         movement.BeginSlamWindup();
+        GetComponent<SlabMihailAnimator>()?.Face(direction);
         float windup = ScaledDuration(lungeWindup);
         float duration = ScaledDuration(lungeDuration);
         yield return new WaitForSeconds(windup);
         direction=DirectionTo(target);
         if(!movement.IsEngaged || direction.sqrMagnitude<.0001f){movement.CancelAttackMovement();yield break;}
         direction.Normalize();
-        GetComponent<SlabMihailAnimator>()?.Face(direction);
+        yield return FaceBeforeStrike(direction);
+        if (!movement.IsEngaged) { movement.CancelAttackMovement(); yield break; }
 
         if (!movement.BeginLunge(direction, lungeDistance, duration))
         {
@@ -144,6 +146,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
         PlayUltimateVoice();
         yield return Aim(target,windup,slamRadius,true,jumpDuration);
         landingPoint=aimedPoint;
+        yield return FaceBeforeStrike(landingPoint - movement.GroundPosition);
         if(!movement.IsEngaged){ClearTarget();movement.CancelAttackMovement();yield break;}
 
         if (!movement.BeginSlam(landingPoint, jumpDuration, recovery))
@@ -170,12 +173,14 @@ public sealed class SlabMihailAttack : MonoBehaviour
 
         movement.BeginSlamWindup();
         Vector2 origin = movement.BodyCenter;
+        GetComponent<SlabMihailAnimator>()?.Face(direction);
         float windup = ScaledDuration(sludgeWindup);
         yield return new WaitForSeconds(windup);
         direction=DirectionTo(target);
         if(!movement.IsEngaged || direction.sqrMagnitude<.0001f){movement.CancelAttackMovement();yield break;}
         direction.Normalize();
-        GetComponent<SlabMihailAnimator>()?.Face(direction);
+        yield return FaceBeforeStrike(direction);
+        if (!movement.IsEngaged) { movement.CancelAttackMovement(); yield break; }
 
         if (!movement.IsDead)
         {
@@ -196,10 +201,20 @@ public sealed class SlabMihailAttack : MonoBehaviour
         lastUltimateClip=selected;ultimateVoice.clip=clip;ultimateVoice.volume=ultimateVolume;ultimateVoice.Play();
     }
 
+    private IEnumerator FaceBeforeStrike(Vector2 direction)
+    {
+        var visual = GetComponent<SlabMihailAnimator>();
+        if (!visual || !visual.isActiveAndEnabled) yield break;
+        visual.Face(direction);
+        while (visual && visual.isActiveAndEnabled && visual.IsTurning && !movement.IsDead) yield return null;
+    }
+
     private IEnumerator Aim(Transform target,float duration,float radius,bool safeLanding,float hold=0)
     {
         ClearTarget();aimedPoint=target ? (Vector2)target.position : movement.GroundPosition;
-        activeTarget=SlabMihailTelegraph.Target(targetingSprite,aimedPoint,radius,duration+hold+.2f,targetingSortingOrder);
+        var visual = GetComponent<SlabMihailAnimator>();
+        float turnAllowance = visual ? visual.MaximumTurnDuration : 0;
+        activeTarget=SlabMihailTelegraph.Target(targetingSprite,aimedPoint,radius,duration+hold+turnAllowance+.2f,targetingSortingOrder);
         for(float elapsed=0;elapsed<duration;elapsed+=Time.deltaTime)
         {
             if(!movement.IsEngaged || !target){ClearTarget();yield break;}

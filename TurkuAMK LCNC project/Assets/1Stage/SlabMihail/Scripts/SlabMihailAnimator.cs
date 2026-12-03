@@ -14,6 +14,12 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     [Header("Facing")]
     [SerializeField] private Camera directionCamera;
     [SerializeField, Range(0, 20)] private float directionHysteresis = 7;
+    [SerializeField, Min(.01f)] private float turnStepDuration = .065f;
+    [Header("Directional walking")]
+    [SerializeField, Min(.1f)] private float walkFramesPerSecond = 6;
+    [Header("Ground sprint / lunge")]
+    [Tooltip("Faster stride using the moving walk poses, without the idle holds. Never used for the jump ultimate.")]
+    [SerializeField, Min(.1f)] private float sprintFramesPerSecond = 14;
     [Header("Optional legacy cycles")]
     [SerializeField] private Sprite[] walkFrames;
     [SerializeField] private Sprite[] attackFrames;
@@ -32,12 +38,16 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     {
         public SlabMihailDirection direction;
         public Sprite sprite;
+        [Tooltip("A full stride: idle, left lift, left step, idle, right lift, right step.")]
+        public Sprite[] walk;
         [Tooltip("First through Eighth, played once in the direction at death.")]
         public Sprite[] death;
     }
 
     public SlabMihailDirection Facing { get; private set; } = SlabMihailDirection.South;
     public bool IsDying { get; private set; }
+    public bool IsTurning => Facing != requestedFacing && !IsDying;
+    public float MaximumTurnDuration => 4 * Mathf.Max(.01f, turnStepDuration);
     private SlabMihailMovement movement;
     private Sprite fallbackSprite;
     private MaterialPropertyBlock properties;
@@ -49,6 +59,9 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     private double deathStart;
     private bool fadingCorpse;
     private Color corpseColor;
+    private SlabMihailDirection requestedFacing = SlabMihailDirection.South;
+    private float nextTurnStep, walkTime;
+    private bool wasWalking, wasSprinting;
     private void Awake()
     {
         movement = GetComponent<SlabMihailMovement>();
@@ -92,8 +105,19 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         if (!movement || movement.IsDead || !spriteRenderer) return;
         if (movement.Target && !movement.IsBusy) Face(movement.TargetCenter - movement.BodyCenter);
         else if(movement.IsMoving && (!movement.IsBusy || movement.IsReturningHome))Face(movement.Velocity);
-        Sprite directional = FindSprite(Facing);
-        if (directional) Show(directional);
+        AdvanceFacing();
+        var view = FindView(Facing);
+        bool sprinting = movement.State == SlabMihailMovement.MovementState.Lunge;
+        bool walking = !IsTurning && !movement.IsAirborne && movement.IsMoving &&
+            (!movement.IsBusy || movement.IsReturningHome || sprinting);
+        if (!walking || !wasWalking || sprinting != wasSprinting) walkTime = 0;
+        if (walking && view?.walk != null && view.walk.Length > 0)
+        {
+            if (sprinting) Show(SprintPose(view));
+            else Show(view.walk[Mathf.FloorToInt(walkTime * walkFramesPerSecond) % view.walk.Length]);
+            walkTime += Time.deltaTime;
+        }
+        else if (view?.sprite) Show(view.sprite);
         else
         {
             Sprite[] cycle = movement.IsBusy && !movement.IsReturningHome ? attackFrames : movement.IsMoving ? walkFrames : null;
@@ -101,7 +125,22 @@ public sealed class SlabMihailAnimator : MonoBehaviour
                 Show(cycle[Mathf.FloorToInt(Time.time * framesPerSecond) % cycle.Length]);
             else if (idleSprite) Show(idleSprite);
         }
+        wasWalking = walking;
+        wasSprinting = sprinting;
         PositionVisual();
+    }
+
+    private Sprite SprintPose(DirectionSprite view)
+    {
+        // Walk cycles contain idle holds between steps. A committed sprint
+        // uses just the four moving poses, preserving their stride order.
+        int movingPoses = 0;
+        foreach (var frame in view.walk) if (frame && frame != view.sprite) movingPoses++;
+        if (movingPoses == 0) return view.sprite;
+        int selected = Mathf.FloorToInt(walkTime * Mathf.Max(.1f, sprintFramesPerSecond)) % movingPoses;
+        foreach (var frame in view.walk)
+            if (frame && frame != view.sprite && selected-- == 0) return frame;
+        return view.sprite;
     }
 
     public void Face(Vector2 direction)
@@ -111,22 +150,39 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         Vector2 right = directionCamera ? (Vector2)directionCamera.transform.right : Vector2.right;
         Vector2 up = directionCamera ? (Vector2)directionCamera.transform.up : Vector2.up;
         float angle = Mathf.Atan2(Vector2.Dot(direction, right), Vector2.Dot(direction, up)) * Mathf.Rad2Deg;
-        if (Mathf.Abs(Mathf.DeltaAngle((int)Facing * 45, angle)) < 22.5f + directionHysteresis) return;
-        Facing = (SlabMihailDirection)Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        if (Mathf.Abs(Mathf.DeltaAngle((int)requestedFacing * 45, angle)) < 22.5f + directionHysteresis) return;
+        requestedFacing = (SlabMihailDirection)Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
     }
 
-    private Sprite FindSprite(SlabMihailDirection direction)
+    private void AdvanceFacing()
+    {
+        if (!IsTurning || Time.time < nextTurnStep) return;
+        int clockwise = ((int)requestedFacing - (int)Facing + 8) % 8;
+        int step = clockwise <= 4 ? 1 : -1;
+        Facing = (SlabMihailDirection)(((int)Facing + step + 8) % 8);
+        // Never catch up by skipping sectors after a slow frame. Every view is
+        // presented for a full interval, including when a turn is redirected.
+        nextTurnStep = Time.time + Mathf.Max(.01f, turnStepDuration);
+        walkTime = 0;
+        wasWalking = false;
+    }
+
+    private DirectionSprite FindView(SlabMihailDirection direction)
     {
         if (directions != null)
             foreach (var view in directions)
-                if (view != null && view.direction == direction) return view.sprite;
+                if (view != null && view.direction == direction) return view;
         return null;
     }
+
+    private Sprite FindSprite(SlabMihailDirection direction) => FindView(direction)?.sprite;
 
     public float BeginDeath()
     {
         if (IsDying) return 0;
         IsDying = true;
+        requestedFacing = Facing;
+        wasWalking = false;
         deathStart = Time.unscaledTimeAsDouble;
         if (directions != null)
             foreach (var view in directions)

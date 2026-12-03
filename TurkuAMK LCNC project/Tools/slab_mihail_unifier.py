@@ -2,8 +2,8 @@
 
 python Tools/slab_mihail_unifier.py --wire-prefab --update-readme
 Requires Pillow, NumPy and SciPy, like the other actor unifiers.
-Source PNGs are read only. Proportional scaling/translation only:
-no limb warping, invented poses or hardcoded shirt repairs.
+Source PNGs are read only. One fixed, slightly broader build in every pose:
+no per-limb warping, invented poses or hardcoded shirt repairs.
 """
 from __future__ import annotations
 
@@ -28,11 +28,15 @@ OUTPUT = ACTOR / "SpriteFrames/Default"
 PREFAB = ACTOR / "SlabMihail.prefab"
 REVIEW = ROOT / "Tools/outputs/slab-mihail-default-v2"
 DIRECTIONS = ("North", "NorthEast", "East", "SouthEast", "South", "SouthWest", "West", "NorthWest")
-FRAME_SIZE = 128
-BODY_HEIGHT = 116
-BASELINE = 122
+FRAME_SIZE = 160
+PIXELS_PER_UNIT = 160
+BODY_HEIGHT = 145
+BASELINE = 153
+BODY_WIDTH_SCALE = 1.24
+WALK_ORDER = ("LeftFirst", "LeftSecond", "RightFirst", "RightSecond")
+WALK_CYCLE = ("Default", "LeftFirst", "LeftSecond", "Default", "RightFirst", "RightSecond")
 OUTLINE_PIXELS = 2
-DEATH_FRAME_SIZE = 160  # Extra transparent headroom, with the same 128 pixels/unit.
+DEATH_FRAME_SIZE = 200  # Extra transparent headroom, with the same pixel density.
 DEATH_BASELINE = BASELINE + DEATH_FRAME_SIZE - FRAME_SIZE
 DEATH_ORDER = ("First", "Second", "Third", "Fourth", "Fifth", "Sixth", "Seventh", "Eighth")
 # These three originals contain a stray slice of another object at the right
@@ -122,11 +126,18 @@ def prepare(frame, exposure, reference, geometry=None):
     canvas, baseline, anchor = FRAME_SIZE, BASELINE, frame["anchor"]
     if geometry is not None:
         scale, canvas, baseline, anchor = geometry
-    # One affine transform for the entire view, including the weapon and boots.
-    transform = (1 / scale, 0, anchor - canvas / (2 * scale),
+    # One fixed broader build for the entire actor, including every death pose.
+    # Resample before drawing the contour so pixels and outlines stay square.
+    scale_x = scale * BODY_WIDTH_SCALE
+    transform = (1 / scale_x, 0, anchor - canvas / (2 * scale_x),
                  0, 1 / scale, bottom - baseline / scale)
-    image = Image.fromarray(data).convert("RGBa").transform(
-        (canvas, canvas), Image.Transform.AFFINE, transform, Image.Resampling.BICUBIC).convert("RGBA")
+    source_image = Image.fromarray(data).convert("RGBa")
+    if "walkMesh" in frame:
+        image = source_image.transform((canvas, canvas), Image.Transform.MESH,
+            frame["walkMesh"], Image.Resampling.BICUBIC).convert("RGBA")
+    else:
+        image = source_image.transform((canvas, canvas), Image.Transform.AFFINE,
+            transform, Image.Resampling.BICUBIC).convert("RGBA")
     small = np.array(image)
     solid = small[:, :, 3] >= 96
     # Fix precisely the same two-pixel contour in every direction: one outside
@@ -137,7 +148,7 @@ def prepare(frame, exposure, reference, geometry=None):
     small[:, :, 3] = expanded * 255
     small[ring, :3] = STROKE
     small[~expanded] = 0
-    return small, solid, core, ring, dict(scale=scale, exposureGain=gain,
+    return small, solid, core, ring, dict(scale=scale, scaleX=scale_x, widthScale=BODY_WIDTH_SCALE, exposureGain=gain,
         sourceBounds=list(frame["bounds"]), sourceBootCenter=anchor, mortarPixels=int(mortar.sum()))
 
 
@@ -149,7 +160,7 @@ def common_palette(prepared):
     return np.unique(np.maximum(palette, np.asarray(STROKE) + 6), axis=0)
 
 
-def metadata(source, target, maximum=128):
+def metadata(source, target, maximum=256):
     target_meta = Path(str(target) + ".meta")
     if target_meta.exists():
         text = target_meta.read_text()
@@ -163,7 +174,7 @@ def metadata(source, target, maximum=128):
         text = re.sub(r"(?m)^guid: \w+", "guid: " + generated, text)
     guid = re.search(r"^guid: (\w+)", text, re.M).group(1)
     for field, value in (("maxTextureSize", maximum), ("filterMode", 0), ("enableMipMap", 0),
-                         ("textureCompression", 0), ("spritePixelsToUnits", 128), ("spriteMode", 1),
+                         ("textureCompression", 0), ("spritePixelsToUnits", PIXELS_PER_UNIT), ("spriteMode", 1),
                          ("spriteMeshType", 0), ("alphaIsTransparency", 1)):
         text = re.sub(r"(?m)^(\s*" + field + r":) [^\r\n]+", lambda match: match[1] + " " + str(value), text)
     text = re.sub(r"spritePivot: \{[^}]+\}", "spritePivot: {x: 0.5, y: 0}", text)
@@ -179,11 +190,95 @@ def folder_metadata(path):
         meta.write_text(f"fileFormatVersion: 2\nguid: {guid}\nfolderAsset: yes\nDefaultImporter:\n  externalObjects: {{}}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n")
 
 
+def helmet_anchor(frame, front_view=False):
+    data = frame["data"]
+    r, g, b = np.moveaxis(data[:, :, :3].astype(float), -1, 0)
+    _, top, _, bottom = frame["bounds"]
+    mask = (data[:, :, 3] >= 128) & (r > 140) & (g > 85) & (b < g * .65) & (r < g * 2.8)
+    # Front-facing skin can join the helmet's yellow band after closing. Use
+    # saturated gold only there, so cheek width never changes the body scale.
+    if front_view:
+        mask &= (r > 170) & (g > 110) & (b < g * .42) & (r < g * 2.2)
+    mask &= np.indices(mask.shape)[0] < top + .31 * (bottom - top)
+    labels, count = ndimage.label(ndimage.binary_closing(mask, NEIGHBOURS), NEIGHBOURS)
+    candidates = []
+    for label in range(1, count + 1):
+        y, x = np.where(labels == label)
+        if len(x) > 35:
+            candidates.append((int(y.min()), int(x.min()), int(x.max() + 1), int(y.max() + 1)))
+    first_y, left, right, last_y = min(candidates)
+    return (left + right) / 2, right - left, first_y, last_y
+
+
+def walk_sequences(source, output, review, reference, exposure, palette, defaults, selected=None):
+    bindings, records, hashes = {}, [], {}
+    folders = [name for name in DIRECTIONS if (selected is None or name in selected)
+        and all((source / name / (step + ".png")).exists() for step in WALK_ORDER)]
+    if selected is not None and set(folders) != set(selected):
+        raise ValueError("Every selected walk direction must have all four source poses")
+    if not folders:
+        return bindings
+    folder_metadata(output); review.mkdir(parents=True, exist_ok=True)
+    tree = cKDTree(lab(palette))
+    sheet = Image.new("RGB", (FRAME_SIZE * 5, (FRAME_SIZE + 22) * len(folders)), (55, 57, 62))
+    draw = ImageDraw.Draw(sheet)
+    for row, name in enumerate(folders):
+        default = defaults[DIRECTIONS.index(name)]
+        default_scale = BODY_HEIGHT / (default["bounds"][3] - default["bounds"][1])
+        front_view = name in ("NorthEast", "South", "SouthEast", "SouthWest")
+        hx, hw, _, _ = helmet_anchor(default, front_view)
+        helmet_x = FRAME_SIZE / 2 + (hx - default["anchor"]) * default_scale * BODY_WIDTH_SCALE
+        folder = output / name; folder_metadata(folder); bindings[name] = {}
+        idle = Image.open(OUTPUT / (name + ".png")).convert("RGBA")
+        sheet.paste(idle, (0, row * (FRAME_SIZE + 22) + 22), idle)
+        draw.text((3, row * (FRAME_SIZE + 22) + 4), name + " Default", fill="white")
+        for column, step in enumerate(WALK_ORDER, 1):
+            path = source / name / (step + ".png"); hashes[path] = digest(path)
+            frame = load(path)
+            px, pw, _, py_bottom = helmet_anchor(frame, front_view)
+            scale = default_scale * hw / pw
+            scale_x = scale * BODY_WIDTH_SCALE
+            anchor = px - (helmet_x - FRAME_SIZE / 2) / scale_x
+            left, top, right, bottom = frame["bounds"]
+            # Keep the helmet/face proportional and stationary. Compensate for
+            # inconsistent source body height below the neck, in one continuous
+            # mapping; never resize a head to normalize a raised boot or knee.
+            neck = min(bottom - 35, py_bottom + .07 * (bottom - top))
+            output_top = BASELINE - BODY_HEIGHT
+            split = round(output_top + (neck - top) * scale)
+            head_scale = (split - output_top) / (neck - top)
+            body_scale = (BASELINE - split) / (bottom - neck)
+            x0, x1 = anchor - FRAME_SIZE / (2 * scale_x), anchor + FRAME_SIZE / (2 * scale_x)
+            y0, y2 = top - output_top / head_scale, neck + (FRAME_SIZE - split) / body_scale
+            frame["walkMesh"] = [((0, 0, FRAME_SIZE, split), (x0, y0, x0, neck, x1, neck, x1, y0)),
+                ((0, split, FRAME_SIZE, FRAME_SIZE), (x0, neck, x0, y2, x1, y2, x1, neck))]
+            frame.update(anchor=anchor, exposure=default["exposure"])
+            data, solid, core, ring, metrics = prepare(frame, exposure, reference,
+                (scale, FRAME_SIZE, BASELINE, anchor))
+            _, closest = tree.query(lab(data[core, :3])); data[core, :3] = palette[closest]
+            image = Image.fromarray(data); bounds = image.getbbox()
+            assert min(bounds[0], bounds[1], FRAME_SIZE - bounds[2], FRAME_SIZE - bounds[3]) >= 3, (path, bounds)
+            assert np.all(data[ring, :3] == STROKE) and np.all(data[core, 3] == 255)
+            target = folder / path.name; image.save(target); guid = metadata(path, target)
+            bindings[name][step] = guid
+            sheet.paste(image, (column * FRAME_SIZE, row * (FRAME_SIZE + 22) + 22), image)
+            draw.text((column * FRAME_SIZE + 3, row * (FRAME_SIZE + 22) + 4), step, fill="white")
+            records.append(dict(direction=name, frame=step, outputGuid=guid, sourceSha256=hashes[path],
+                outputSha256=digest(target), bounds=list(bounds), helmetAnchorX=helmet_x,
+                headScale=head_scale, bodyScaleY=body_scale, **metrics))
+    sheet.save(review / "unified-walk.png")
+    (review / "manifest.json").write_text(json.dumps(dict(frameSize=FRAME_SIZE, pixelsPerUnit=PIXELS_PER_UNIT,
+        widthScale=BODY_WIDTH_SCALE, baseline=BASELINE, cycle=WALK_CYCLE, frames=records), indent=2))
+    assert all(digest(path) == old for path, old in hashes.items()), "Walk source artwork changed"
+    return bindings
+
+
 def death_sequences(source, output, review, reference, exposure, palette):
     records, bindings, hashes = [], {}, {}
     tree = cKDTree(lab(palette))
     folder_metadata(output)
-    sheet = Image.new("RGB", (DEATH_FRAME_SIZE * 9, (DEATH_FRAME_SIZE + 22) * 8), (55, 57, 62))
+    row_height = DEATH_FRAME_SIZE + 22
+    sheet = Image.new("RGB", (DEATH_FRAME_SIZE * 9, row_height * 8), (55, 57, 62))
     draw = ImageDraw.Draw(sheet)
     for row, name in enumerate(DIRECTIONS):
         paths = [source / name / (step + ".png") for step in DEATH_ORDER]
@@ -195,8 +290,8 @@ def death_sequences(source, output, review, reference, exposure, palette):
         geometry = (scale, DEATH_FRAME_SIZE, DEATH_BASELINE, opening["anchor"])
         folder = output / name; folder_metadata(folder); bindings[name] = []
         idle = Image.open(OUTPUT / (name + ".png")).convert("RGBA")
-        sheet.paste(idle, (16, row * 182 + 22 + 32), idle)
-        draw.text((3, row * 182 + 4), name, fill="white")
+        sheet.paste(idle, ((DEATH_FRAME_SIZE - FRAME_SIZE) // 2, row * row_height + 22 + DEATH_FRAME_SIZE - FRAME_SIZE), idle)
+        draw.text((3, row * row_height + 4), name, fill="white")
         for column, path in enumerate(paths, 1):
             frame = load(path, anchors=False)
             cleaned = 0
@@ -212,21 +307,21 @@ def death_sequences(source, output, review, reference, exposure, palette):
             assert np.all(data[ring, :3] == STROKE) and np.all(data[core, 3] == 255)
             target = folder / path.name; image.save(target)
             guid = metadata(path, target, maximum=256); bindings[name].append(guid)
-            sheet.paste(image, (column * DEATH_FRAME_SIZE, row * 182 + 22), image)
-            draw.text((column * DEATH_FRAME_SIZE + 3, row * 182 + 4), path.stem, fill="white")
+            sheet.paste(image, (column * DEATH_FRAME_SIZE, row * row_height + 22), image)
+            draw.text((column * DEATH_FRAME_SIZE + 3, row * row_height + 4), path.stem, fill="white")
             records.append(dict(direction=name, frame=path.stem, outputGuid=guid, sourceSha256=hashes[path],
                 outputSha256=digest(target), bounds=list(bounds), cleanedEdgePixels=cleaned, **metrics))
     review.mkdir(parents=True, exist_ok=True); sheet.save(review / "unified-death-contact.png")
-    (review / "manifest.json").write_text(json.dumps(dict(frameSize=DEATH_FRAME_SIZE, pixelsPerUnit=128,
+    (review / "manifest.json").write_text(json.dumps(dict(frameSize=DEATH_FRAME_SIZE, pixelsPerUnit=PIXELS_PER_UNIT,
         baseline=DEATH_BASELINE, outlinePixels=OUTLINE_PIXELS, palette=palette.tolist(),
-        scalePolicy="One proportional scale and boot centre per direction; fixed exposure throughout death",
+        scalePolicy=f"One fixed {BODY_WIDTH_SCALE:g} width factor and boot centre per direction; fixed scale/exposure throughout death",
         frames=records), indent=2))
     assert len(set(guid for sequence in bindings.values() for guid in sequence)) == 64
     assert all(digest(path) == old for path, old in hashes.items()), "Death source artwork changed"
     return bindings
 
 
-def update_readme():
+def update_readme(walks):
     readme = ACTOR / "README.md"
     text = readme.read_text(encoding="utf-8")
     start, end = "<!-- slab-mihail-death:start -->", "<!-- slab-mihail-death:end -->"
@@ -240,14 +335,30 @@ def update_readme():
         lines += ["</p>", ""]
     lines += ["### Unified game frames", "",
         "Run `python Tools/slab_mihail_unifier.py --wire-prefab --update-readme` from the Unity project directory.", "",
-        "Sources stay in `SourceSpriteFrames`. Game assets are in `SpriteFrames/Default` and `SpriteFrames/Death`.",
-        "Default uses a 128 × 128 canvas. Death uses a 160 × 160 canvas with extra transparent padding for the airborne weapon; both use 128 pixels per unit, Point filtering and the same palette and two-pixel outline.",
+        "Sources stay in `SourceSpriteFrames`. Game assets are in `SpriteFrames/Default`, `SpriteFrames/Walk` and `SpriteFrames/Death`.",
+        f"Default uses a {FRAME_SIZE} × {FRAME_SIZE} canvas. Death uses a {DEATH_FRAME_SIZE} × {DEATH_FRAME_SIZE} canvas with extra transparent padding for the airborne weapon; both use {PIXELS_PER_UNIT} pixels per unit, Point filtering and the same palette and two-pixel outline.",
+        f"A fixed {(BODY_WIDTH_SCALE - 1) * 100:.0f}% broader build is applied to every pose before the two-pixel contour is drawn. The boss root scale is 1.5, keeping him stocky and roughly 1.4 times the player's height with a similar world-space pixel size.",
         "The death scale stays fixed through each fall. Timing, corpse hold and blur fade are configurable on the prefab.", "", end]
     section = "\n".join(lines)
     if start in text:
         text = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: section, text, flags=re.S)
     else:
         text = text.rstrip() + "\n\n" + section + "\n"
+    walk_start, walk_end = "<!-- slab-mihail-walk:start -->", "<!-- slab-mihail-walk:end -->"
+    walk_lines = [walk_start, "## Walk animations", "",
+        "Available walk artwork: " + ", ".join(walks) + ". Other directions retain their own default pose. Turns visit adjacent default views along the shortest rotation route.", ""]
+    for name in walks:
+        walk_lines += ["### Walk " + name.lower(), "", '<p align="center">']
+        for step in (*WALK_CYCLE, "Default"):
+            path = f"Default/{name}.png" if step == "Default" else f"Walk/{name}/{step}.png"
+            walk_lines.append(f'  <img src="./SourceSpriteFrames/{path}" width="256" />')
+        walk_lines += ["</p>", ""]
+    walk_lines += ["Walk speed and the delay between adjacent turn views are configurable on SlabMihailAnimator.", "", walk_end]
+    walk_section = "\n".join(walk_lines)
+    if walk_start in text:
+        text = re.sub(re.escape(walk_start) + r".*?" + re.escape(walk_end), lambda _: walk_section, text, flags=re.S)
+    else:
+        text = text.rstrip() + "\n\n" + walk_section + "\n"
     readme.write_text(text, encoding="utf-8")
 
 
@@ -258,6 +369,8 @@ def main():
     parser.add_argument("--review", type=Path, default=REVIEW)
     parser.add_argument("--wire-prefab", action="store_true")
     parser.add_argument("--update-readme", action="store_true")
+    parser.add_argument("--walk-directions", nargs="+", choices=DIRECTIONS,
+        help="Process a reviewed set of walk directions; otherwise use all complete four-pose sets")
     args = parser.parse_args()
     source, output = args.source.resolve(), args.output.resolve()
     if source == output or source in output.parents or output in source.parents:
@@ -281,8 +394,8 @@ def main():
         expected = ndimage.binary_dilation(solid, NEIGHBOURS) & ~ndimage.binary_erosion(solid, NEIGHBOURS)
         assert np.array_equal(expected, ring)
         assert np.all(data[ring, :3] == STROKE) and np.all(data[~mask] == 0)
-        assert result.getbbox()[0] >= 3 and result.getbbox()[2] <= 125
-        assert result.getbbox()[1] >= 3 and result.getbbox()[3] <= 125
+        assert result.getbbox()[0] >= 3 and result.getbbox()[2] <= FRAME_SIZE - 3
+        assert result.getbbox()[1] >= 3 and result.getbbox()[3] <= FRAME_SIZE - 3
         assert not np.any(data[core, 3] != 255), "Unintended transparent body pixel"
         large = result.resize((256, 256), Image.Resampling.NEAREST)
         sheet.paste(large, (index * 256, 24), large)
@@ -293,12 +406,16 @@ def main():
     sheet.save(args.review / "unified-directions.png")
     deaths = death_sequences(source.parent / "Death", output.parent / "Death",
         args.review.parent / "slab-mihail-death", reference, exposure, palette)
+    walks = walk_sequences(source.parent / "Walk", output.parent / "Walk",
+        args.review.parent / "slab-mihail-walk", reference, exposure, palette, frames, args.walk_directions)
     if args.wire_prefab:
         text = PREFAB.read_text()
         for index, guid in enumerate(guids):
-            entry = ("  - direction: " + str(index) + "\n    sprite: {fileID: 21300000, guid: " + guid + ", type: 3}\n    death:\n" +
+            walk_guids = [guid if step == "Default" else walks[DIRECTIONS[index]][step] for step in WALK_CYCLE] if DIRECTIONS[index] in walks else []
+            walk_entry = "    walk:" + ("\n" + "".join("    - {fileID: 21300000, guid: " + frame + ", type: 3}\n" for frame in walk_guids) if walk_guids else " []\n")
+            entry = ("  - direction: " + str(index) + "\n    sprite: {fileID: 21300000, guid: " + guid + ", type: 3}\n" + walk_entry + "    death:\n" +
                 "".join("    - {fileID: 21300000, guid: " + frame + ", type: 3}\n" for frame in deaths[DIRECTIONS[index]]))
-            pattern = r"  - direction: " + str(index) + r"\n    sprite: [^\n]+\n(?:    death:\n(?:    - [^\n]+\n)*)?"
+            pattern = r"  - direction: " + str(index) + r"\n    sprite: [^\n]+\n(?:    walk:(?: \[\]\n|\n(?:    - [^\n]+\n)*))?(?:    death:\n(?:    - [^\n]+\n)*)?"
             text, count = re.subn(pattern, lambda _: entry, text)
             assert count == 1, "Could not wire direction " + str(index)
         text = re.sub(r"(  idleSprite: \{fileID: 21300000, guid: )\w+", lambda m: m[1] + guids[4], text)
@@ -311,13 +428,14 @@ def main():
         text = text.replace("groundOffset: {x: 0, y: -0.825}", "groundOffset: {x: 0, y: -0.6}")
         PREFAB.write_text(text)
     if args.update_readme:
-        update_readme()
+        update_readme(walks)
     assert all(digest(path) == old for path, old in hashes.items()), "Source artwork changed"
     (args.review / "manifest.json").write_text(json.dumps(dict(frameSize=FRAME_SIZE,
-        bodyHeight=BODY_HEIGHT, baseline=BASELINE, palette=palette.tolist(), referenceHashes=reference_hashes,
-        policy="Proportional transforms only; source data unchanged; no internal hole filling or body warping",
+        bodyHeight=BODY_HEIGHT, baseline=BASELINE, pixelsPerUnit=PIXELS_PER_UNIT, widthScale=BODY_WIDTH_SCALE,
+        palette=palette.tolist(), referenceHashes=reference_hashes,
+        policy="One fixed broader build; source data unchanged; no internal hole filling or per-limb warping",
         frames=records), indent=2))
-    print("PASS: eight Default views and 64 Death frames, fixed falling scale, shared palette and two-pixel contours; source PNGs unchanged.")
+    print(f"PASS: eight Default views, {len(walks) * len(WALK_ORDER)} Walk frames and 64 Death frames, shared palette and two-pixel contours; source PNGs unchanged.")
     print("Review:", args.review / "unified-directions.png")
 
 
