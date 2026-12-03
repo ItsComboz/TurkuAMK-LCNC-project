@@ -1,0 +1,2112 @@
+{
+  "frameSize": 160,
+  "pixelsPerUnit": 128,
+  "baseline": 154,
+  "outlinePixels": 2,
+  "palette": [
+    [
+      39,
+      33,
+      32
+    ],
+    [
+      40,
+      33,
+      32
+    ],
+    [
+      49,
+      33,
+      32
+    ],
+    [
+      55,
+      33,
+      32
+    ],
+    [
+      56,
+      33,
+      32
+    ],
+    [
+      57,
+      33,
+      32
+    ],
+    [
+      62,
+      33,
+      32
+    ],
+    [
+      62,
+      40,
+      32
+    ],
+    [
+      65,
+      35,
+      32
+    ],
+    [
+      71,
+      33,
+      32
+    ],
+    [
+      71,
+      41,
+      32
+    ],
+    [
+      73,
+      36,
+      32
+    ],
+    [
+      74,
+      48,
+      35
+    ],
+    [
+      75,
+      51,
+      39
+    ],
+    [
+      77,
+      40,
+      32
+    ],
+    [
+      79,
+      45,
+      33
+    ],
+    [
+      81,
+      50,
+      37
+    ],
+    [
+      82,
+      54,
+      39
+    ],
+    [
+      87,
+      56,
+      41
+    ],
+    [
+      88,
+      53,
+      40
+    ],
+    [
+      88,
+      55,
+      39
+    ],
+    [
+      89,
+      56,
+      42
+    ],
+    [
+      90,
+      50,
+      32
+    ],
+    [
+      91,
+      33,
+      32
+    ],
+    [
+      91,
+      43,
+      32
+    ],
+    [
+      91,
+      57,
+      42
+    ],
+    [
+      91,
+      58,
+      41
+    ],
+    [
+      91,
+      58,
+      43
+    ],
+    [
+      91,
+      59,
+      44
+    ],
+    [
+      93,
+      60,
+      41
+    ],
+    [
+      95,
+      60,
+      44
+    ],
+    [
+      96,
+      61,
+      45
+    ],
+    [
+      97,
+      62,
+      46
+    ],
+    [
+      97,
+      64,
+      48
+    ],
+    [
+      101,
+      64,
+      46
+    ],
+    [
+      101,
+      65,
+      49
+    ],
+    [
+      103,
+      58,
+      39
+    ],
+    [
+      104,
+      66,
+      48
+    ],
+    [
+      107,
+      73,
+      53
+    ],
+    [
+      113,
+      68,
+      43
+    ],
+    [
+      115,
+      74,
+      53
+    ],
+    [
+      115,
+      78,
+      57
+    ],
+    [
+      115,
+      86,
+      68
+    ],
+    [
+      119,
+      33,
+      32
+    ],
+    [
+      123,
+      56,
+      32
+    ],
+    [
+      125,
+      40,
+      32
+    ],
+    [
+      126,
+      81,
+      53
+    ],
+    [
+      129,
+      87,
+      63
+    ],
+    [
+      132,
+      96,
+      76
+    ],
+    [
+      134,
+      91,
+      64
+    ],
+    [
+      139,
+      89,
+      56
+    ],
+    [
+      141,
+      95,
+      70
+    ],
+    [
+      143,
+      98,
+      72
+    ],
+    [
+      143,
+      102,
+      79
+    ],
+    [
+      145,
+      109,
+      88
+    ],
+    [
+      146,
+      107,
+      81
+    ],
+    [
+      149,
+      103,
+      73
+    ],
+    [
+      152,
+      111,
+      89
+    ],
+    [
+      152,
+      116,
+      93
+    ],
+    [
+      156,
+      87,
+      40
+    ],
+    [
+      157,
+      109,
+      69
+    ],
+    [
+      159,
+      132,
+      115
+    ],
+    [
+      160,
+      41,
+      32
+    ],
+    [
+      162,
+      118,
+      83
+    ],
+    [
+      175,
+      57,
+      32
+    ],
+    [
+      175,
+      137,
+      98
+    ],
+    [
+      183,
+      45,
+      32
+    ],
+    [
+      189,
+      82,
+      50
+    ],
+    [
+      194,
+      98,
+      39
+    ],
+    [
+      195,
+      56,
+      32
+    ],
+    [
+      196,
+      165,
+      132
+    ],
+    [
+      203,
+      147,
+      63
+    ],
+    [
+      206,
+      113,
+      32
+    ],
+    [
+      207,
+      55,
+      32
+    ],
+    [
+      208,
+      129,
+      32
+    ],
+    [
+      211,
+      63,
+      32
+    ],
+    [
+      227,
+      62,
+      32
+    ],
+    [
+      227,
+      167,
+      61
+    ],
+    [
+      230,
+      186,
+      120
+    ],
+    [
+      232,
+      68,
+      32
+    ],
+    [
+      232,
+      147,
+      32
+    ],
+    [
+      235,
+      93,
+      35
+    ],
+    [
+      236,
+      74,
+      32
+    ],
+    [
+      236,
+      116,
+      70
+    ],
+    [
+      239,
+      132,
+      60
+    ],
+    [
+      243,
+      74,
+      32
+    ],
+    [
+      243,
+      77,
+      32
+    ],
+    [
+      243,
+      81,
+      32
+    ],
+    [
+      243,
+      166,
+      95
+    ],
+    [
+      243,
+      169,
+      32
+    ],
+    [
+      245,
+      186,
+      32
+    ],
+    [
+      246,
+      147,
+      49
+    ],
+    [
+      247,
+      78,
+      32
+    ],
+    [
+      247,
+      84,
+      32
+    ],
+    [
+      247,
+      150,
+      88
+    ],
+    [
+      248,
+      76,
+      32
+    ],
+    [
+      248,
+      198,
+      60
+    ],
+    [
+      249,
+      79,
+      32
+    ],
+    [
+      249,
+      81,
+      32
+    ],
+    [
+      249,
+      226,
+      114
+    ],
+    [
+      250,
+      162,
+      48
+    ],
+    [
+      250,
+      163,
+      92
+    ],
+    [
+      250,
+      175,
+      32
+    ],
+    [
+      251,
+      79,
+      32
+    ],
+    [
+      251,
+      171,
+      99
+    ],
+    [
+      251,
+      207,
+      56
+    ],
+    [
+      252,
+      81,
+      32
+    ],
+    [
+      253,
+      84,
+      32
+    ],
+    [
+      253,
+      86,
+      32
+    ],
+    [
+      253,
+      185,
+      32
+    ],
+    [
+      253,
+      188,
+      42
+    ],
+    [
+      254,
+      91,
+      32
+    ],
+    [
+      254,
+      198,
+      32
+    ]
+  ],
+  "scalePolicy": "One proportional scale and boot centre per direction; fixed exposure throughout death",
+  "frames": [
+    {
+      "direction": "North",
+      "frame": "First",
+      "outputGuid": "fde0eb2d16ba5d219d123c867add2eea",
+      "sourceSha256": "d41d22774f868e9147beabac540585f4280558d78bc7561c44fa6ab1fa859234",
+      "outputSha256": "28313ca67d27fe71da24f5f990df2aa39a92e68ed5b0b8a3b1259918fa954564",
+      "bounds": [
+        43,
+        37,
+        115,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.48739495798319327,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        57,
+        5,
+        198,
+        243
+      ],
+      "sourceBootCenter": 129.5,
+      "mortarPixels": 5089
+    },
+    {
+      "direction": "North",
+      "frame": "Second",
+      "outputGuid": "27cc622bf77b5f20a782d0107c44f75f",
+      "sourceSha256": "7c462088ff2aaa6402f2e35097161026bfa7fd308646d041061c4b1c8540e222",
+      "outputSha256": "f687dc6abfd634f647b444ed707323ef020c1a8257a938db681659ba76c11008",
+      "bounds": [
+        41,
+        42,
+        118,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.48739495798319327,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        52,
+        16,
+        204,
+        244
+      ],
+      "sourceBootCenter": 129.5,
+      "mortarPixels": 4864
+    },
+    {
+      "direction": "North",
+      "frame": "Third",
+      "outputGuid": "e8ebc120b87b5a2184869c79bbdaa665",
+      "sourceSha256": "73919e8f51752444903f29627023ee5dc3b91f692c971cb9da306dcf2c576532",
+      "outputSha256": "cf3510d7d2cf7b6856faa46cce3c2f529ff67592c52b9131ed71a861ba767419",
+      "bounds": [
+        38,
+        51,
+        120,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.48739495798319327,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        46,
+        35,
+        210,
+        243
+      ],
+      "sourceBootCenter": 129.5,
+      "mortarPixels": 4652
+    },
+    {
+      "direction": "North",
+      "frame": "Fourth",
+      "outputGuid": "4c8320d9a8b85c4fa7e328b89add5ad9",
+      "sourceSha256": "0036d9ee6c0190c066d31eb732cda5fd15a7a2985a2c26bca5e1d22815c374c1",
+      "outputSha256": "52cb47d3b209ffad4b3544d134016f372dd7118767340b0c2efeebc81923658d",
+      "bounds": [
+        33,
+        67,
+        125,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.48739495798319327,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        36,
+        66,
+        220,
+        243
+      ],
+      "sourceBootCenter": 129.5,
+      "mortarPixels": 4040
+    },
+    {
+      "direction": "North",
+      "frame": "Fifth",
+      "outputGuid": "fc5af04a6a4e5365bf66233f41c41253",
+      "sourceSha256": "5bf3611df7ec84a94283a3e14ce51c83f0a8cf56c0fde321dc2e113fda7c51ef",
+      "outputSha256": "0726886d0db3eab4c63a96b72e0da65960923570e6e60fb255bea4fd696771c2",
+      "bounds": [
+        34,
+        68,
+        124,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.48739495798319327,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        37,
+        69,
+        218,
+        244
+      ],
+      "sourceBootCenter": 129.5,
+      "mortarPixels": 3939
+    },
+    {
+      "direction": "North",
+      "frame": "Sixth",
+      "outputGuid": "31c6d9ee79b452dd9382d1b1a74ca799",
+      "sourceSha256": "6ec06f94de4140cc7973917cefd588da6bf0ecbee8868a988c12cb76a4dc4b52",
+      "outputSha256": "7128644b606ed67649db545de082c45abf3b9f5ae8c74d2565efb49592a00686",
+      "bounds": [
+        33,
+        79,
+        125,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.48739495798319327,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        35,
+        92,
+        220,
+        244
+      ],
+      "sourceBootCenter": 129.5,
+      "mortarPixels": 3412
+    },
+    {
+      "direction": "North",
+      "frame": "Seventh",
+      "outputGuid": "0937bc2b9aa5536fb240796c0e2a6909",
+      "sourceSha256": "c543c2eccfe4fc610e3eec276dea31179e107eb788badccc967f609d56c884f3",
+      "outputSha256": "73ab146eb0958ba3d74fedc4525ef77f4212e8e41508af9f48e14be3f34e35b7",
+      "bounds": [
+        27,
+        92,
+        131,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.48739495798319327,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        24,
+        117,
+        232,
+        243
+      ],
+      "sourceBootCenter": 129.5,
+      "mortarPixels": 3183
+    },
+    {
+      "direction": "North",
+      "frame": "Eighth",
+      "outputGuid": "6b00647b165c5d20ad111b4f0bebd58c",
+      "sourceSha256": "835f496f16025e60c61fd0de922d3ef56f4975a7c4d3f39d4cf2cdf7de6fc919",
+      "outputSha256": "9dd8818181505d7c85e45084336eb57b6465dd0f22ad5556c19bfec06ade8b9c",
+      "bounds": [
+        20,
+        96,
+        139,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.48739495798319327,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        8,
+        127,
+        249,
+        243
+      ],
+      "sourceBootCenter": 129.5,
+      "mortarPixels": 3247
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "First",
+      "outputGuid": "5ff4eb4929c15722971ed5334f8090e5",
+      "sourceSha256": "dee70144f894d0ef4c549b3df395c1c87c2eb8f86f9e564ba48782bbe38d8f94",
+      "outputSha256": "71ae54c92b8b8fc31f353875d8387b3c29affd62e0338587cba01e12b4509435",
+      "bounds": [
+        44,
+        37,
+        118,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5446009389671361,
+      "exposureGain": 1.0175503596301498,
+      "sourceBounds": [
+        62,
+        34,
+        195,
+        247
+      ],
+      "sourceBootCenter": 126.5,
+      "mortarPixels": 5789
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "Second",
+      "outputGuid": "64b5878c957554ecb850682adec8dec3",
+      "sourceSha256": "6d1ee32863a8ffde7a1b5f674243b49a7f6d7781e29ad6a9292320db73f09905",
+      "outputSha256": "c94253487505c346691055f0e1af24ffb845c044a9ba59b606a7e21950118d61",
+      "bounds": [
+        42,
+        35,
+        119,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5446009389671361,
+      "exposureGain": 1.0175503596301498,
+      "sourceBounds": [
+        60,
+        31,
+        196,
+        248
+      ],
+      "sourceBootCenter": 126.5,
+      "mortarPixels": 6382
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "Third",
+      "outputGuid": "b34a451b1cd8535a82ce366f870f7da6",
+      "sourceSha256": "5e21326f36c6036bae844ae828e9ab9ffa7c65de733b0f47c0d1de23bac1b7d2",
+      "outputSha256": "0859e2f96e40d2c2fc4b9361a1b5ad0a905f127bd7007fddb4bf902e5c5be4ba",
+      "bounds": [
+        27,
+        26,
+        122,
+        155
+      ],
+      "cleanedEdgePixels": 377,
+      "scale": 0.5446009389671361,
+      "exposureGain": 1.0175503596301498,
+      "sourceBounds": [
+        31,
+        14,
+        225,
+        248
+      ],
+      "sourceBootCenter": 126.5,
+      "mortarPixels": 6155
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "Fourth",
+      "outputGuid": "e1fa1e0622c95780b48d0ee098b4cd5d",
+      "sourceSha256": "37f05a66516985129d8c34c681c690a59b6488d415f5f3059086da23b2cc9bac",
+      "outputSha256": "2461f74449f50e7b251555f858b90be2f76a081aed5cc6a1cf99376d73c5180b",
+      "bounds": [
+        30,
+        22,
+        132,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5446009389671361,
+      "exposureGain": 1.0175503596301498,
+      "sourceBounds": [
+        36,
+        8,
+        220,
+        248
+      ],
+      "sourceBootCenter": 126.5,
+      "mortarPixels": 5434
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "Fifth",
+      "outputGuid": "3f1f94deb83f5605bd1ef17992fd43fb",
+      "sourceSha256": "614f1231eec25e351aab1bdf7b29c99d36a08258c80bd04b648f231bcf7cc68e",
+      "outputSha256": "2a05b5c609d8fa677802fb1bde2910b84cd79b7b2ecb2d545793e3761bca2144",
+      "bounds": [
+        25,
+        29,
+        129,
+        155
+      ],
+      "cleanedEdgePixels": 281,
+      "scale": 0.5446009389671361,
+      "exposureGain": 1.0175503596301498,
+      "sourceBounds": [
+        28,
+        20,
+        228,
+        248
+      ],
+      "sourceBootCenter": 126.5,
+      "mortarPixels": 4762
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "Sixth",
+      "outputGuid": "11ed7f3c87c75de6825a2449e2bf5457",
+      "sourceSha256": "11d52aed69ae5a2190013671a6a4a7cc512fbcd7507840d20d60d13b6d5e6440",
+      "outputSha256": "aa848f3b888b02b38e185181cfa5a379732af56c82735e6b52c140514a0e2615",
+      "bounds": [
+        25,
+        38,
+        128,
+        155
+      ],
+      "cleanedEdgePixels": 384,
+      "scale": 0.5446009389671361,
+      "exposureGain": 1.0175503596301498,
+      "sourceBounds": [
+        27,
+        36,
+        229,
+        248
+      ],
+      "sourceBootCenter": 126.5,
+      "mortarPixels": 4418
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "Seventh",
+      "outputGuid": "e797728133905ff88c845deb27d4d262",
+      "sourceSha256": "f489fa74df5e9791ca272b862e5d6239e93ee6807aec3d717d9f034cf017a4fe",
+      "outputSha256": "4ea7432f19ec96903a4d4becfcad504315b22973c7bda0a9b29414541f8b582a",
+      "bounds": [
+        27,
+        70,
+        135,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5446009389671361,
+      "exposureGain": 1.0175503596301498,
+      "sourceBounds": [
+        31,
+        96,
+        225,
+        248
+      ],
+      "sourceBootCenter": 126.5,
+      "mortarPixels": 4537
+    },
+    {
+      "direction": "NorthEast",
+      "frame": "Eighth",
+      "outputGuid": "fd5455715f2051208db4fad6565a401b",
+      "sourceSha256": "c12c602db548f2c893441f997525a3e72776f965a14d74e47d4e7420f190f352",
+      "outputSha256": "4cb02b2d66d4cf1e9df2a94528650bdb921b3e23d417399dd4f3cb0b05b23b8e",
+      "bounds": [
+        26,
+        77,
+        136,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5446009389671361,
+      "exposureGain": 1.0175503596301498,
+      "sourceBounds": [
+        29,
+        108,
+        227,
+        248
+      ],
+      "sourceBootCenter": 126.5,
+      "mortarPixels": 4097
+    },
+    {
+      "direction": "East",
+      "frame": "First",
+      "outputGuid": "b5345f9d63ad5a2c9c5c9d7d2d13e21b",
+      "sourceSha256": "b24550441ac57b34a0d578619e331731af814d14dcc566c783d9565e360772b7",
+      "outputSha256": "460679351ca34d25754f7d557830c9573b54cdef4d46f6ea41beea186e9ba925",
+      "bounds": [
+        54,
+        37,
+        114,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.0104102940211916,
+      "sourceBounds": [
+        69,
+        7,
+        188,
+        249
+      ],
+      "sourceBootCenter": 120.0,
+      "mortarPixels": 6245
+    },
+    {
+      "direction": "East",
+      "frame": "Second",
+      "outputGuid": "97e9c75c6d375904bb7e5e4cc400716c",
+      "sourceSha256": "74a957eca339982c2b33f9b5cf4bead1e1c854e7a4978424a9a62f17a649b227",
+      "outputSha256": "e69423934517dfda1a2bdad1a3c07a1d8738263da5e425c2c12957934e1dab74",
+      "bounds": [
+        52,
+        38,
+        115,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.0104102940211916,
+      "sourceBounds": [
+        64,
+        9,
+        190,
+        249
+      ],
+      "sourceBootCenter": 120.0,
+      "mortarPixels": 6015
+    },
+    {
+      "direction": "East",
+      "frame": "Third",
+      "outputGuid": "87cfc2932118557d9bfbef1fdbdae03d",
+      "sourceSha256": "89083848eecf3292a00337554bb924b648a462d8e60c05e98004ffa39b3fe9e1",
+      "outputSha256": "138a90a6241d7d6afa752b96706f6be56ffd36fa7def148d406fabe953048ab5",
+      "bounds": [
+        49,
+        42,
+        118,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.0104102940211916,
+      "sourceBounds": [
+        58,
+        19,
+        197,
+        250
+      ],
+      "sourceBootCenter": 120.0,
+      "mortarPixels": 5677
+    },
+    {
+      "direction": "East",
+      "frame": "Fourth",
+      "outputGuid": "0d1d8f9721f356a1a0132c65b908fe5d",
+      "sourceSha256": "faedd4c3a01fcc65c44a45f3d9b67353ac2b95a8d180e564a7f0926383e30812",
+      "outputSha256": "53128e4ea57bd42ee485154bbcf446bd07cbe66a42e140df6d856e29cddf4d8b",
+      "bounds": [
+        43,
+        54,
+        125,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.0104102940211916,
+      "sourceBounds": [
+        45,
+        43,
+        211,
+        249
+      ],
+      "sourceBootCenter": 120.0,
+      "mortarPixels": 5099
+    },
+    {
+      "direction": "East",
+      "frame": "Fifth",
+      "outputGuid": "4b0841019289549ca3d3e98d7fb17022",
+      "sourceSha256": "a46b052f0b4533cee6078688ec9cb7dec92c88a1625aa998f59d892a8e714183",
+      "outputSha256": "612ce5b5a5c2b48188f11926643de5be6233a3aca50affabcc1465b67c879567",
+      "bounds": [
+        42,
+        62,
+        125,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.0104102940211916,
+      "sourceBounds": [
+        43,
+        60,
+        212,
+        249
+      ],
+      "sourceBootCenter": 120.0,
+      "mortarPixels": 4439
+    },
+    {
+      "direction": "East",
+      "frame": "Sixth",
+      "outputGuid": "4fa7330230c55e64ba4c730d0d968cc0",
+      "sourceSha256": "3866535c8049eebd8a56f9295b094ef43012adf790d08248769b29f0c5d94859",
+      "outputSha256": "38456db5ddd65da82b3232f00dfdca8d8e408010dbf81f058952a32752abe634",
+      "bounds": [
+        43,
+        82,
+        123,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.0104102940211916,
+      "sourceBounds": [
+        46,
+        101,
+        208,
+        249
+      ],
+      "sourceBootCenter": 120.0,
+      "mortarPixels": 3823
+    },
+    {
+      "direction": "East",
+      "frame": "Seventh",
+      "outputGuid": "c3d5dd1eacd756bdb8d6442d03aa2c27",
+      "sourceSha256": "782660421946cb16345f9e7a5ff268e20e4ba490cea9bb3d4475693fe6fe0e3a",
+      "outputSha256": "c65322cf8dbf2788f44d0f03cb0d4b7a7213cc2cc7ad96bf9d76b46d6df2f81a",
+      "bounds": [
+        40,
+        99,
+        128,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.0104102940211916,
+      "sourceBounds": [
+        39,
+        136,
+        217,
+        249
+      ],
+      "sourceBootCenter": 120.0,
+      "mortarPixels": 3669
+    },
+    {
+      "direction": "East",
+      "frame": "Eighth",
+      "outputGuid": "dd59b7f88bb45087a00121ab930d9dd7",
+      "sourceSha256": "83be6f03f56e1869a6da8b88abf135bc3f378401e9dcb8f4c1ef83ec493404c8",
+      "outputSha256": "d7e33c8ed9be8d1919be8a3b3e414d2a2a2fedc62e0e5348c42948358f0fca4e",
+      "bounds": [
+        36,
+        107,
+        131,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.0104102940211916,
+      "sourceBounds": [
+        31,
+        152,
+        223,
+        249
+      ],
+      "sourceBootCenter": 120.0,
+      "mortarPixels": 3890
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "First",
+      "outputGuid": "2f10b11903ae5c02a68f6a0066867e18",
+      "sourceSha256": "eb5f4a83294bed60338b29d2f032e7edfa6347f2e15934b3547b52bb63e83160",
+      "outputSha256": "0708956019e8551f1ed402ba3d4c5be214b93047d18671459359179f42b0518f",
+      "bounds": [
+        46,
+        37,
+        123,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.01149833520963,
+      "sourceBounds": [
+        49,
+        8,
+        206,
+        250
+      ],
+      "sourceBootCenter": 118.0,
+      "mortarPixels": 8891
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "Second",
+      "outputGuid": "be3518499ee95e56b0574d0a9bc24709",
+      "sourceSha256": "30921d73bce4639d26f22ea0c74af80bbbe892e053bc3d15083a08395508a4aa",
+      "outputSha256": "66347c647e614db1693967f0b9a496a470ef122347360bd0ba58f2ce5b62a229",
+      "bounds": [
+        43,
+        40,
+        126,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.01149833520963,
+      "sourceBounds": [
+        44,
+        14,
+        211,
+        250
+      ],
+      "sourceBootCenter": 118.0,
+      "mortarPixels": 8651
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "Third",
+      "outputGuid": "d350a1da6b5d50caadb6918390596362",
+      "sourceSha256": "646fe2b14aeb92db21f6b08fd5725e2c479d658923f01a862f7488ba639bcee5",
+      "outputSha256": "6a52ecfabb8504ac382537ee2d74dec8a98fba5b133aadfeedaa16c62941f10a",
+      "bounds": [
+        43,
+        45,
+        127,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.01149833520963,
+      "sourceBounds": [
+        43,
+        24,
+        213,
+        250
+      ],
+      "sourceBootCenter": 118.0,
+      "mortarPixels": 7944
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "Fourth",
+      "outputGuid": "9aee323dd1d55a77beaa7879a1dbc76a",
+      "sourceSha256": "4f8b2bdd94d02a1d99b5d3d584639a9ed0aad0d294eef2f50a7b054683d366d6",
+      "outputSha256": "88576adaa6beb2e1ab710b38d584cfe22a92fd16d63bb4307b0733970f561a0b",
+      "bounds": [
+        35,
+        61,
+        134,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.01149833520963,
+      "sourceBounds": [
+        27,
+        59,
+        228,
+        250
+      ],
+      "sourceBootCenter": 118.0,
+      "mortarPixels": 7721
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "Fifth",
+      "outputGuid": "cce59d3d1ab75847b947ec06dfd7204a",
+      "sourceSha256": "fc1397d2111a7a11023d10788ebb7d22c58be57b8b9e24b3e4e37e4a07f6b7e5",
+      "outputSha256": "be16317aeae48e65dea08c19aa27c63b561b5f9fe4f26be42eb96aa11b43f5aa",
+      "bounds": [
+        33,
+        64,
+        136,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.01149833520963,
+      "sourceBounds": [
+        23,
+        65,
+        232,
+        250
+      ],
+      "sourceBootCenter": 118.0,
+      "mortarPixels": 8259
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "Sixth",
+      "outputGuid": "2e0a11a406e25fae85e172e82f8f494d",
+      "sourceSha256": "4afe01a18862805db5077a8402959e7f62e214371e95be78e144a611789e3d0b",
+      "outputSha256": "d7393cd9e598b448f20a6a51e056705a8073dc2c2952108db4a0ba76ee7c6edd",
+      "bounds": [
+        32,
+        72,
+        138,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.01149833520963,
+      "sourceBounds": [
+        20,
+        81,
+        236,
+        250
+      ],
+      "sourceBootCenter": 118.0,
+      "mortarPixels": 7783
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "Seventh",
+      "outputGuid": "231b257a7b3f55249ec6ab767da00ac6",
+      "sourceSha256": "115f84e51354ea0da962afcaf7b24a15afb9ce93e87d0730f9cbd9af960b0b54",
+      "outputSha256": "44fbbf0e419241fc17e28174c27e5a99317bd0edd867f0d869592f2a4f86a2c9",
+      "bounds": [
+        29,
+        77,
+        140,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.01149833520963,
+      "sourceBounds": [
+        14,
+        91,
+        242,
+        250
+      ],
+      "sourceBootCenter": 118.0,
+      "mortarPixels": 7763
+    },
+    {
+      "direction": "SouthEast",
+      "frame": "Eighth",
+      "outputGuid": "6d31235ec33c5dae86f6e0b2dc7cf31f",
+      "sourceSha256": "437dd255c42d989d42a79226e008af05f2a6ee92b19e4d59b7dd0c3b1aed096d",
+      "outputSha256": "7bfb707286bd0168e77ff2e91ed76251e325be10e8ec9a1f142d2086f5c4d9bc",
+      "bounds": [
+        27,
+        83,
+        142,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.01149833520963,
+      "sourceBounds": [
+        9,
+        105,
+        246,
+        251
+      ],
+      "sourceBootCenter": 118.0,
+      "mortarPixels": 7493
+    },
+    {
+      "direction": "South",
+      "frame": "First",
+      "outputGuid": "2cbb472f211d5b6daa931cfc69f18098",
+      "sourceSha256": "86bafba07e39f4afbdbceea2d3b6063b8505d359cfdfa8ba57e35cd366cf3692",
+      "outputSha256": "1abd073c61485973206a3680a90d9626d00c910bd92ee630d3d4da7bd42c10a4",
+      "bounds": [
+        44,
+        37,
+        119,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5631067961165048,
+      "exposureGain": 1.0021592077109325,
+      "sourceBounds": [
+        63,
+        34,
+        192,
+        240
+      ],
+      "sourceBootCenter": 124.5,
+      "mortarPixels": 6193
+    },
+    {
+      "direction": "South",
+      "frame": "Second",
+      "outputGuid": "220589cd746a5c0aa102e0b18e2a00b3",
+      "sourceSha256": "ca10839e5db99ff793fc3de8103924b622299858c9b1b01d1c492ee64e8e1ceb",
+      "outputSha256": "ca1976343c3af6d3f446390528130e9fe5dcb1c1acf039914a32431bad90dbb0",
+      "bounds": [
+        46,
+        41,
+        119,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5631067961165048,
+      "exposureGain": 1.0021592077109325,
+      "sourceBounds": [
+        65,
+        40,
+        191,
+        239
+      ],
+      "sourceBootCenter": 124.5,
+      "mortarPixels": 5803
+    },
+    {
+      "direction": "South",
+      "frame": "Third",
+      "outputGuid": "fe9849aaed005ae69b50a25523271fbf",
+      "sourceSha256": "00065d017a8d92d5fca58eee40982e8f7c3958c34544c47add248bd09ba50a62",
+      "outputSha256": "3c3bf5f6c76c7f61e25df9eb84531e340701a8ec5831b3acd3e45f61c3fbee51",
+      "bounds": [
+        43,
+        42,
+        121,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5631067961165048,
+      "exposureGain": 1.0021592077109325,
+      "sourceBounds": [
+        60,
+        43,
+        196,
+        240
+      ],
+      "sourceBootCenter": 124.5,
+      "mortarPixels": 5593
+    },
+    {
+      "direction": "South",
+      "frame": "Fourth",
+      "outputGuid": "b9244b80cd115dbb88e173b8bf8a1281",
+      "sourceSha256": "7365ecfc8f1d6d6a7d6243b0b893851aac63d8673967e9bcd589f912de4f5b8c",
+      "outputSha256": "1bdce076d4d9b576af60d4e4615d4031942e8681cd3a34d6bb3d929e54833344",
+      "bounds": [
+        40,
+        27,
+        123,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5631067961165048,
+      "exposureGain": 1.0021592077109325,
+      "sourceBounds": [
+        56,
+        20,
+        199,
+        243
+      ],
+      "sourceBootCenter": 124.5,
+      "mortarPixels": 5565
+    },
+    {
+      "direction": "South",
+      "frame": "Fifth",
+      "outputGuid": "c80f3045babe5311bfe9b7117d117e37",
+      "sourceSha256": "df8f33e23d4af18cb8f2accd8de861ce330d7d33e182e7c5ffb1ef450dffad2c",
+      "outputSha256": "2cd1d6a2bb284ba9d979cad604862fd13ccb8dc3d7a5876936f316e3999e4c9d",
+      "bounds": [
+        38,
+        20,
+        125,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5631067961165048,
+      "exposureGain": 1.0021592077109325,
+      "sourceBounds": [
+        53,
+        6,
+        203,
+        242
+      ],
+      "sourceBootCenter": 124.5,
+      "mortarPixels": 5037
+    },
+    {
+      "direction": "South",
+      "frame": "Sixth",
+      "outputGuid": "b8aa4cead4e15abbab31d68e753ba66f",
+      "sourceSha256": "fe91b8c5a3036ea5ed6fb255265ae13a72ebad44c8f3884082182bd3c1886ced",
+      "outputSha256": "62ec65e2a669bac800dce3bd9300796931dfea3b95814de3dbb67604cfcb91ef",
+      "bounds": [
+        36,
+        29,
+        128,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5631067961165048,
+      "exposureGain": 1.0021592077109325,
+      "sourceBounds": [
+        48,
+        26,
+        208,
+        246
+      ],
+      "sourceBootCenter": 124.5,
+      "mortarPixels": 4819
+    },
+    {
+      "direction": "South",
+      "frame": "Seventh",
+      "outputGuid": "394ef632986952db9491a7f503c0ca4f",
+      "sourceSha256": "b96e1f3d28d271ecc38773b5704d7520018584edb98e559681cec611d8ef6294",
+      "outputSha256": "57f7e8856458f0e426e75da31a1534aa581bf5f208f542a131268e3197c6633b",
+      "bounds": [
+        32,
+        55,
+        131,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5631067961165048,
+      "exposureGain": 1.0021592077109325,
+      "sourceBounds": [
+        41,
+        77,
+        214,
+        250
+      ],
+      "sourceBootCenter": 124.5,
+      "mortarPixels": 3715
+    },
+    {
+      "direction": "South",
+      "frame": "Eighth",
+      "outputGuid": "4df1d4aa19af576fae5c62bd1acf9745",
+      "sourceSha256": "2950b3c59b1af3e4099d3e4159dd46b3e51a52fed37abdf6675aed0d8364404b",
+      "outputSha256": "561f4583f52369b96606da6a125d68916fc6495bffd045503c4faeb62ec4066d",
+      "bounds": [
+        27,
+        86,
+        136,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5631067961165048,
+      "exposureGain": 1.0021592077109325,
+      "sourceBounds": [
+        33,
+        131,
+        222,
+        250
+      ],
+      "sourceBootCenter": 124.5,
+      "mortarPixels": 3066
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "First",
+      "outputGuid": "4013cadc42025b029a2db5d4e002f888",
+      "sourceSha256": "918f747b5213fc111049ea48b0336f4d673b44af35d6bf02d415d6b6a68c7859",
+      "outputSha256": "39d72696901edef29cb9366668cdc300bb7dfbe003d5955e8f4f603aaf5375f4",
+      "bounds": [
+        50,
+        37,
+        118,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.49361702127659574,
+      "exposureGain": 1.0405313464436285,
+      "sourceBounds": [
+        61,
+        11,
+        195,
+        246
+      ],
+      "sourceBootCenter": 119.0,
+      "mortarPixels": 5815
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "Second",
+      "outputGuid": "5dc22f51c59c5f8bbd85aa1ac6f07647",
+      "sourceSha256": "9c0ca208746aea01d18f5f3b660a50122ce267bdb9f6306dfd4bfdf0866ab20f",
+      "outputSha256": "1745690f1a70c9a96996c478476609069cd2938b93b491d0e361f13c18b70753",
+      "bounds": [
+        50,
+        38,
+        119,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.49361702127659574,
+      "exposureGain": 1.0405313464436285,
+      "sourceBounds": [
+        60,
+        13,
+        196,
+        246
+      ],
+      "sourceBootCenter": 119.0,
+      "mortarPixels": 5505
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "Third",
+      "outputGuid": "f6188a10a9fa573ca7937ce6b3892048",
+      "sourceSha256": "0d5d8ff488f447bc3d67658334c8d94f2d4a95f9833de3d3ec65399c9c1c68b3",
+      "outputSha256": "e12d135593420c76bfe002957ab37b4f7377b6f27650679cf6e03ad304e5f4ad",
+      "bounds": [
+        46,
+        42,
+        123,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.49361702127659574,
+      "exposureGain": 1.0405313464436285,
+      "sourceBounds": [
+        52,
+        21,
+        203,
+        246
+      ],
+      "sourceBootCenter": 119.0,
+      "mortarPixels": 5145
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "Fourth",
+      "outputGuid": "ab05d96abe925d3c83303a5868bececf",
+      "sourceSha256": "84397e9abc95d3dff50db64b4fdebfe0f1768943e8dc0ed607297902cb899199",
+      "outputSha256": "76496c0dba14f4562ea9576bfc5523c4b1a7bccadbb2ec5f6072be7eced49681",
+      "bounds": [
+        38,
+        47,
+        130,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.49361702127659574,
+      "exposureGain": 1.0405313464436285,
+      "sourceBounds": [
+        37,
+        32,
+        218,
+        246
+      ],
+      "sourceBootCenter": 119.0,
+      "mortarPixels": 4624
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "Fifth",
+      "outputGuid": "b8618c19fc6c533787612de372fade5f",
+      "sourceSha256": "85829a669c5b10245ee154077ca957e0f1c7bb95d0c5acb6f5a65b7d928ca75a",
+      "outputSha256": "118ab34047570447bf8ba27f7cdccc512f49cc3786e25065429bfcbda11a3571",
+      "bounds": [
+        34,
+        63,
+        135,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.49361702127659574,
+      "exposureGain": 1.0405313464436285,
+      "sourceBounds": [
+        28,
+        63,
+        228,
+        246
+      ],
+      "sourceBootCenter": 119.0,
+      "mortarPixels": 3849
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "Sixth",
+      "outputGuid": "e5d2b67d963354369299967841369467",
+      "sourceSha256": "2e1e00ca1c9f71c7d0729603d4304301f66d4c7cf1eb6cd22882edd8e57bc203",
+      "outputSha256": "8c0698ae2cf3e645deef157547aecad2c4a9f1235d2ba443b8113283efcfe7fc",
+      "bounds": [
+        36,
+        71,
+        132,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.49361702127659574,
+      "exposureGain": 1.0405313464436285,
+      "sourceBounds": [
+        32,
+        80,
+        223,
+        246
+      ],
+      "sourceBootCenter": 119.0,
+      "mortarPixels": 3503
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "Seventh",
+      "outputGuid": "583831e1608958a4aeb3025f25c587fa",
+      "sourceSha256": "cc5332c37a94e8bbec24bd364b2ca7fed824190c440050a07d8461922c64dd6f",
+      "outputSha256": "0599debec34076a751c8058ce8e38a7f270697f4fce7a0cb8254d1e7d6f62638",
+      "bounds": [
+        37,
+        86,
+        132,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.49361702127659574,
+      "exposureGain": 1.0405313464436285,
+      "sourceBounds": [
+        33,
+        110,
+        222,
+        246
+      ],
+      "sourceBootCenter": 119.0,
+      "mortarPixels": 2965
+    },
+    {
+      "direction": "SouthWest",
+      "frame": "Eighth",
+      "outputGuid": "a3248b496381596da8802b85efa6320e",
+      "sourceSha256": "77f6a96045339ccf31ce833288b99875743e23f1aad2260876436bce0710af20",
+      "outputSha256": "b94a09a5dddcc2382a33e9ac53ef2a4ecfb5025ad23226967a6734fc24af5550",
+      "bounds": [
+        37,
+        97,
+        132,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.49361702127659574,
+      "exposureGain": 1.0405313464436285,
+      "sourceBounds": [
+        34,
+        133,
+        222,
+        246
+      ],
+      "sourceBootCenter": 119.0,
+      "mortarPixels": 2704
+    },
+    {
+      "direction": "West",
+      "frame": "First",
+      "outputGuid": "9655c29556bd55fabdb213fad1837edb",
+      "sourceSha256": "7d1b639b7042f61b230fe48afcf74863d9527fd240d73ae2ddd9884851e74b98",
+      "outputSha256": "7d123fcd92516ad3e55efcfa2377425f3aafda83c08479267b9d43f10a58b53b",
+      "bounds": [
+        49,
+        37,
+        107,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4978540772532189,
+      "exposureGain": 1.0263475077647652,
+      "sourceBounds": [
+        71,
+        13,
+        184,
+        246
+      ],
+      "sourceBootCenter": 131.5,
+      "mortarPixels": 5767
+    },
+    {
+      "direction": "West",
+      "frame": "Second",
+      "outputGuid": "cba26592cf205c809767a46ba7b792be",
+      "sourceSha256": "aab5ff15b5578cc255c75773f5ceb592ccaf2540623cd59114d33b5937224527",
+      "outputSha256": "7af8a11e14ede8de616c1033e518d883c050239f3884e0245d6d1ededd81692b",
+      "bounds": [
+        43,
+        37,
+        113,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4978540772532189,
+      "exposureGain": 1.0263475077647652,
+      "sourceBounds": [
+        59,
+        13,
+        196,
+        246
+      ],
+      "sourceBootCenter": 131.5,
+      "mortarPixels": 5931
+    },
+    {
+      "direction": "West",
+      "frame": "Third",
+      "outputGuid": "a13f49f322f05698a2ab0429b9de1ac9",
+      "sourceSha256": "230c5cea091049b6e07230978b874a94f9aada7cd850008d903e9a842be00780",
+      "outputSha256": "ae9aa83d4832fb71d72d4cfd4d5a9e4e1e862eb7e42d3e32a05fa302df565036",
+      "bounds": [
+        37,
+        41,
+        119,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4978540772532189,
+      "exposureGain": 1.0263475077647652,
+      "sourceBounds": [
+        48,
+        21,
+        207,
+        246
+      ],
+      "sourceBootCenter": 131.5,
+      "mortarPixels": 5459
+    },
+    {
+      "direction": "West",
+      "frame": "Fourth",
+      "outputGuid": "ad10c406202956bdb1378bde2572f758",
+      "sourceSha256": "56e0c4e4fcfb4e3ef1d69ff3e9f2254e2e4c2fa27896be63005b4548293db2aa",
+      "outputSha256": "c56746eda131ea1137a6d470e3ac2d862bb378fae1c665793105a36adc816e8c",
+      "bounds": [
+        32,
+        50,
+        125,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4978540772532189,
+      "exposureGain": 1.0263475077647652,
+      "sourceBounds": [
+        36,
+        39,
+        220,
+        246
+      ],
+      "sourceBootCenter": 131.5,
+      "mortarPixels": 5611
+    },
+    {
+      "direction": "West",
+      "frame": "Fifth",
+      "outputGuid": "efb29d6d9e295da59a717b38d98ae631",
+      "sourceSha256": "b9d4e606f293360de8f4df4c93fc4554eee7c9f3105906d5fcf66e5a760131f8",
+      "outputSha256": "f6292231d89d3d78131a66d943d0f30b192f5149a7d8c3472d66100729292002",
+      "bounds": [
+        28,
+        58,
+        129,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4978540772532189,
+      "exposureGain": 1.0263475077647652,
+      "sourceBounds": [
+        29,
+        56,
+        228,
+        246
+      ],
+      "sourceBootCenter": 131.5,
+      "mortarPixels": 4932
+    },
+    {
+      "direction": "West",
+      "frame": "Sixth",
+      "outputGuid": "1dc0b5bdbdd154c78b96bd13f79f561f",
+      "sourceSha256": "eb16279df88d4aabc4d5d45b83c1fd7cdf582e096b01e5742bb2b6c45a19d6a2",
+      "outputSha256": "d3124b72f4dc48fde52dd56d4b7e00b9f3cb58aa3d40423bdd902f2dcada2b5d",
+      "bounds": [
+        26,
+        60,
+        130,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4978540772532189,
+      "exposureGain": 1.0263475077647652,
+      "sourceBounds": [
+        26,
+        60,
+        230,
+        246
+      ],
+      "sourceBootCenter": 131.5,
+      "mortarPixels": 5143
+    },
+    {
+      "direction": "West",
+      "frame": "Seventh",
+      "outputGuid": "d1d0b069182b501b9177c960f0e925f2",
+      "sourceSha256": "2bb88c4d339080f37b8afc694b2d4a70eb6f8c4bc505825e645f22f582ec115d",
+      "outputSha256": "8e30e8490ebb3e4b5c3b306212a883e341056a112129dfc4c7421c1cb6c72410",
+      "bounds": [
+        21,
+        69,
+        135,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4978540772532189,
+      "exposureGain": 1.0263475077647652,
+      "sourceBounds": [
+        16,
+        77,
+        240,
+        246
+      ],
+      "sourceBootCenter": 131.5,
+      "mortarPixels": 5373
+    },
+    {
+      "direction": "West",
+      "frame": "Eighth",
+      "outputGuid": "82a3d65a517e54ee9312cfcd7bfe1501",
+      "sourceSha256": "3eb5f6a0b9a69247782544edd2c6cecb8a100dfc111b1cc80a2549671f9dc129",
+      "outputSha256": "284b5fc9a240ccfd0a092e6434fa4978a669968d68e5ad0184a2970cde5f04a5",
+      "bounds": [
+        18,
+        77,
+        138,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.4978540772532189,
+      "exposureGain": 1.0263475077647652,
+      "sourceBounds": [
+        10,
+        93,
+        246,
+        246
+      ],
+      "sourceBootCenter": 131.5,
+      "mortarPixels": 5330
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "First",
+      "outputGuid": "2729b8d28a345df9be17b7299374b0bb",
+      "sourceSha256": "2023ffe8bc36aae161ea97350e0da5702dd8b00f60b0d2b485323b2893c3edab",
+      "outputSha256": "eacdd1e73306019753df46e70260500706187de6e9a254e5053678f7f2b69137",
+      "bounds": [
+        41,
+        37,
+        113,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5132743362831859,
+      "exposureGain": 1.0560859203418267,
+      "sourceBounds": [
+        60,
+        20,
+        195,
+        246
+      ],
+      "sourceBootCenter": 133.5,
+      "mortarPixels": 6517
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "Second",
+      "outputGuid": "1ea5b1d68c995f1ca9a62c957c74d9ff",
+      "sourceSha256": "c9c8c8e48f3f70df891d86ad8f90441314fa3a007e524963213db1e3181feece",
+      "outputSha256": "9103cc9f4f1d22f3aa624b34dcb70c6fb846be3adc13d9c3180235e2adc84cd0",
+      "bounds": [
+        38,
+        49,
+        116,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5132743362831859,
+      "exposureGain": 1.0560859203418267,
+      "sourceBounds": [
+        53,
+        42,
+        202,
+        245
+      ],
+      "sourceBootCenter": 133.5,
+      "mortarPixels": 6038
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "Third",
+      "outputGuid": "98ae6c9ab25e564ca204dd7b6b97da4a",
+      "sourceSha256": "d6b523c326b1313015074ed1a131aaa29733d6d83e8f5bce823bb19d48e870ab",
+      "outputSha256": "dc99cf788ac52e66b1f0e5451aa3db2cc0afac5985afefbd04ee17ba82f1a231",
+      "bounds": [
+        28,
+        54,
+        126,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5132743362831859,
+      "exposureGain": 1.0560859203418267,
+      "sourceBounds": [
+        35,
+        53,
+        220,
+        245
+      ],
+      "sourceBootCenter": 133.5,
+      "mortarPixels": 5813
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "Fourth",
+      "outputGuid": "f6ce95a340f65a65adc680afb2bf5003",
+      "sourceSha256": "4c81f44ba06331698b393be1273c71e685e9f125ab2892dbdf63a81f28dd4de5",
+      "outputSha256": "dd8636a1801f347e64ec5d834490bff49ed3286d5da19ff6bfb1fc73f919e1be",
+      "bounds": [
+        29,
+        69,
+        125,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5132743362831859,
+      "exposureGain": 1.0560859203418267,
+      "sourceBounds": [
+        35,
+        83,
+        220,
+        246
+      ],
+      "sourceBootCenter": 133.5,
+      "mortarPixels": 4561
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "Fifth",
+      "outputGuid": "c3e2b9e7dfb35644a8d5ffc7d21c01da",
+      "sourceSha256": "ee13126ceca46d6217b8bbfba986aafcc063ecf7b27dd157f76a641f6b8f5fa2",
+      "outputSha256": "1fbe7ec16ecea2d3a4dbd0d38fc2cb8a1d046b3eb3909520ece9f107010ef77f",
+      "bounds": [
+        26,
+        79,
+        128,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5132743362831859,
+      "exposureGain": 1.0560859203418267,
+      "sourceBounds": [
+        31,
+        100,
+        224,
+        245
+      ],
+      "sourceBootCenter": 133.5,
+      "mortarPixels": 4227
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "Sixth",
+      "outputGuid": "0340c90c936e59f98bace1e81bd1e49d",
+      "sourceSha256": "5d5ba7f8f41aca32b38f4c0a8bda559da65092b3a4036f7c8469055a7a418257",
+      "outputSha256": "133b42c820782c36d3b618b42ecae54a9ba2615a909d52719c6affe792c11af3",
+      "bounds": [
+        22,
+        88,
+        132,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5132743362831859,
+      "exposureGain": 1.0560859203418267,
+      "sourceBounds": [
+        23,
+        118,
+        233,
+        245
+      ],
+      "sourceBootCenter": 133.5,
+      "mortarPixels": 5205
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "Seventh",
+      "outputGuid": "99dc83ae9ab753348088bd2e89564aaf",
+      "sourceSha256": "7b3dc15fc62f9b4b3f0324bdd7c1219af4eb31e7f5d16080b0c2a42d7ee3b8b3",
+      "outputSha256": "14dfb0ff28e92962cdce8978841fe08d8085b3efc626acbe44b76fb171d4e263",
+      "bounds": [
+        19,
+        93,
+        135,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5132743362831859,
+      "exposureGain": 1.0560859203418267,
+      "sourceBounds": [
+        16,
+        128,
+        239,
+        245
+      ],
+      "sourceBootCenter": 133.5,
+      "mortarPixels": 4740
+    },
+    {
+      "direction": "NorthWest",
+      "frame": "Eighth",
+      "outputGuid": "fe98408e959e52bb9c158b4503ca4be2",
+      "sourceSha256": "5c071a0d9ae9658d53afab43224cdaf930d742d279ff4f44d54454cba51f2d64",
+      "outputSha256": "59b8d14bc8ac65c95ffa879c6e0bbac1ac430a3533e45dc31fa9ee4abfb47167",
+      "bounds": [
+        17,
+        98,
+        137,
+        155
+      ],
+      "cleanedEdgePixels": 0,
+      "scale": 0.5132743362831859,
+      "exposureGain": 1.0560859203418267,
+      "sourceBounds": [
+        13,
+        139,
+        243,
+        245
+      ],
+      "sourceBootCenter": 133.5,
+      "mortarPixels": 4925
+    }
+  ]
+}

@@ -14,9 +14,9 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
     [Header("Damage feedback")]
     [SerializeField, Min(0)] private float damageFlashDuration = .12f;
     [SerializeField] private Color damageFlashColor = new Color(1, .35f, .25f, 1);
-    [Header("Removal")]
-    [SerializeField, Min(0)] private float corpseHoldDuration = .15f;
-    [SerializeField, Min(.01f)] private float corpseFadeDuration = .5f;
+    [Header("Corpse timing after the death animation (unscaled seconds)")]
+    [SerializeField, Min(0)] private float corpseHoldDuration = .2f;
+    [SerializeField, Min(.01f)] private float corpseFadeDuration = .55f;
 
     public int CurrentHealth { get; private set; }
     public bool IsAlive => CurrentHealth > 0;
@@ -55,10 +55,12 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
             var attack = GetComponent<SlabMihailAttack>();
             if (attack) attack.enabled = false;
             GetComponent<SlabMihailMovement>()?.BeginDeath();
-            var visual = GetComponent<SlabMihailAnimator>(); if (visual) visual.enabled = false;
+            RestoreColors(1);
+            var visual = GetComponent<SlabMihailAnimator>();
+            float animationDuration = visual ? visual.BeginDeath() : 0;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
             TriggerVictorySequence();
-            feedback = StartCoroutine(RemoveCorpse());
+            feedback = StartCoroutine(RemoveCorpse(visual, animationDuration));
         }
         else
         {
@@ -84,12 +86,20 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
             if (sprites[i]) { Color color = colors[i]; color.a *= alpha; sprites[i].color = color; }
     }
 
-    private IEnumerator RemoveCorpse()
+    private IEnumerator RemoveCorpse(SlabMihailAnimator visual, float animationDuration)
     {
-        RestoreColors(1);
-        yield return new WaitForSeconds(corpseHoldDuration);
-        for (float elapsed = 0; elapsed < corpseFadeDuration; elapsed += Time.deltaTime)
-        { RestoreColors(1 - Mathf.SmoothStep(0, 1, elapsed / corpseFadeDuration)); yield return null; }
+        // Victory pauses gameplay when its title enters. The death cycle and
+        // final blur must still finish, even if its timing is changed later.
+        yield return new WaitForSecondsRealtime(animationDuration + corpseHoldDuration);
+        if (visual) visual.BeginCorpseFade();
+        float duration = Mathf.Max(.01f, corpseFadeDuration);
+        for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+        {
+            if (visual) visual.SetCorpseFade(elapsed / duration);
+            else RestoreColors(1 - Mathf.SmoothStep(0, 1, elapsed / duration));
+            yield return null;
+        }
+        if (visual) visual.SetCorpseFade(1);
         Destroy(gameObject);
     }
 }

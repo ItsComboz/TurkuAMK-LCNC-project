@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum SlabMihailDirection { North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest }
 
-/// <summary>Eight static views, facing the target in screen space.</summary>
+/// <summary>Eight directional views and a single, grounded death cycle.</summary>
 [DefaultExecutionOrder(-100), DisallowMultipleComponent]
 public sealed class SlabMihailAnimator : MonoBehaviour
 {
@@ -18,6 +18,10 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     [SerializeField] private Sprite[] walkFrames;
     [SerializeField] private Sprite[] attackFrames;
     [SerializeField, Min(.1f)] private float framesPerSecond = 6;
+    [Header("Death and corpse fade (unscaled seconds)")]
+    [SerializeField, Min(.1f)] private float deathFramesPerSecond = 9;
+    [SerializeField] private Material corpseFadeMaterial;
+    [SerializeField, Range(0, 3)] private float corpseBlurPixels = 1.4f;
     [Header("Placement")]
     [SerializeField] private Vector2 visualOffset = new Vector2(0, -.925f);
     [SerializeField, Min(.01f)] private float visualScale = 2.5f;
@@ -28,13 +32,23 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     {
         public SlabMihailDirection direction;
         public Sprite sprite;
+        [Tooltip("First through Eighth, played once in the direction at death.")]
+        public Sprite[] death;
     }
 
     public SlabMihailDirection Facing { get; private set; } = SlabMihailDirection.South;
+    public bool IsDying { get; private set; }
     private SlabMihailMovement movement;
     private Sprite fallbackSprite;
     private MaterialPropertyBlock properties;
     private static readonly int MainTex = Shader.PropertyToID("_MainTex");
+    private static readonly int MainTexelSize = Shader.PropertyToID("_MainTex_TexelSize");
+    private static readonly int DeathBlur = Shader.PropertyToID("_DeathBlur");
+    private static readonly int DeathFade = Shader.PropertyToID("_DeathFade");
+    private Sprite[] deathFrames;
+    private double deathStart;
+    private bool fadingCorpse;
+    private Color corpseColor;
     private void Awake()
     {
         movement = GetComponent<SlabMihailMovement>();
@@ -65,6 +79,16 @@ public sealed class SlabMihailAnimator : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (IsDying)
+        {
+            if (!fadingCorpse && deathFrames != null && deathFrames.Length > 0)
+            {
+                int frame = Mathf.Clamp((int)((Time.unscaledTimeAsDouble - deathStart) * deathFramesPerSecond), 0, deathFrames.Length - 1);
+                Show(deathFrames[frame]);
+            }
+            PositionVisual();
+            return;
+        }
         if (!movement || movement.IsDead || !spriteRenderer) return;
         if (movement.Target && !movement.IsBusy) Face(movement.TargetCenter - movement.BodyCenter);
         else if(movement.IsMoving && (!movement.IsBusy || movement.IsReturningHome))Face(movement.Velocity);
@@ -82,7 +106,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
 
     public void Face(Vector2 direction)
     {
-        if (direction.sqrMagnitude < .0001f) return;
+        if (IsDying || direction.sqrMagnitude < .0001f) return;
         if (!directionCamera) directionCamera = Camera.main;
         Vector2 right = directionCamera ? (Vector2)directionCamera.transform.right : Vector2.right;
         Vector2 up = directionCamera ? (Vector2)directionCamera.transform.up : Vector2.up;
@@ -97,6 +121,49 @@ public sealed class SlabMihailAnimator : MonoBehaviour
             foreach (var view in directions)
                 if (view != null && view.direction == direction) return view.sprite;
         return null;
+    }
+
+    public float BeginDeath()
+    {
+        if (IsDying) return 0;
+        IsDying = true;
+        deathStart = Time.unscaledTimeAsDouble;
+        if (directions != null)
+            foreach (var view in directions)
+                if (view != null && view.direction == Facing) { deathFrames = view.death; break; }
+        PositionVisual();
+        if (deathFrames == null || deathFrames.Length == 0) return 0;
+        Show(deathFrames[0]);
+        return deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond);
+    }
+
+    public void BeginCorpseFade()
+    {
+        if (fadingCorpse || !spriteRenderer) return;
+        if (deathFrames != null && deathFrames.Length > 0) Show(deathFrames[deathFrames.Length - 1]);
+        fadingCorpse = true;
+        corpseColor = spriteRenderer.color;
+        // Generated death imports use Full Rect, including transparent blur padding.
+        if (corpseFadeMaterial) spriteRenderer.sharedMaterial = corpseFadeMaterial;
+        SetCorpseFade(0);
+    }
+
+    public void SetCorpseFade(float progress)
+    {
+        if (!fadingCorpse || !spriteRenderer) return;
+        float eased = Mathf.SmoothStep(0, 1, Mathf.Clamp01(progress));
+        if (!corpseFadeMaterial)
+        {
+            Color color = corpseColor; color.a *= 1 - eased; spriteRenderer.color = color;
+            return;
+        }
+        if (properties == null) properties = new MaterialPropertyBlock();
+        spriteRenderer.GetPropertyBlock(properties);
+        properties.SetFloat(DeathBlur, corpseBlurPixels * eased);
+        properties.SetFloat(DeathFade, 1 - eased);
+        var texture = spriteRenderer.sprite.texture;
+        properties.SetVector(MainTexelSize, new Vector4(1f / texture.width, 1f / texture.height, texture.width, texture.height));
+        spriteRenderer.SetPropertyBlock(properties);
     }
 
     private void Show(Sprite sprite)

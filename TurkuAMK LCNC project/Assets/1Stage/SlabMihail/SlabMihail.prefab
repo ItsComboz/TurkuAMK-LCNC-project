@@ -310,25 +310,100 @@ MonoBehaviour:
   directions:
   - direction: 0
     sprite: {fileID: 21300000, guid: ed03ac2cef0252f1ac243ac15a3ee198, type: 3}
+    death:
+    - {fileID: 21300000, guid: fde0eb2d16ba5d219d123c867add2eea, type: 3}
+    - {fileID: 21300000, guid: 27cc622bf77b5f20a782d0107c44f75f, type: 3}
+    - {fileID: 21300000, guid: e8ebc120b87b5a2184869c79bbdaa665, type: 3}
+    - {fileID: 21300000, guid: 4c8320d9a8b85c4fa7e328b89add5ad9, type: 3}
+    - {fileID: 21300000, guid: fc5af04a6a4e5365bf66233f41c41253, type: 3}
+    - {fileID: 21300000, guid: 31c6d9ee79b452dd9382d1b1a74ca799, type: 3}
+    - {fileID: 21300000, guid: 0937bc2b9aa5536fb240796c0e2a6909, type: 3}
+    - {fileID: 21300000, guid: 6b00647b165c5d20ad111b4f0bebd58c, type: 3}
   - direction: 1
     sprite: {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
+    death:
+    - {fileID: 21300000, guid: 5ff4eb4929c15722971ed5334f8090e5, type: 3}
+    - {fileID: 21300000, guid: 64b5878c957554ecb850682adec8dec3, type: 3}
+    - {fileID: 21300000, guid: b34a451b1cd8535a82ce366f870f7da6, type: 3}
+    - {fileID: 21300000, guid: e1fa1e0622c95780b48d0ee098b4cd5d, type: 3}
+    - {fileID: 21300000, guid: 3f1f94deb83f5605bd1ef17992fd43fb, type: 3}
+    - {fileID: 21300000, guid: 11ed7f3c87c75de6825a2449e2bf5457, type: 3}
+    - {fileID: 21300000, guid: e797728133905ff88c845deb27d4d262, type: 3}
+    - {fileID: 21300000, guid: fd5455715f2051208db4fad6565a401b, type: 3}
   - direction: 2
     sprite: {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
+    death:
+    - {fileID: 21300000, guid: b5345f9d63ad5a2c9c5c9d7d2d13e21b, type: 3}
+    - {fileID: 21300000, guid: 97e9c75c6d375904bb7e5e4cc400716c, type: 3}
+    - {fileID: 21300000, guid: 87cfc2932118557d9bfbef1fdbdae03d, type: 3}
+    - {fileID: 21300000, guid: 0d1d8f9721f356a1a0132c65b908fe5d, type: 3}
+    - {fileID: 21300000, guid: 4b0841019289549ca3d3e98d7fb17022, type: 3}
+    - {fileID: 21300000, guid: 4fa7330230c55e64ba4c730d0d968cc0, type: 3}
+    - {fileID: 21300000, guid: c3d5dd1eacd756bdb8d6442d03aa2c27, type: 3}
+    - {fileID: 21300000, guid: dd59b7f88bb45087a00121ab930d9dd7, type: 3}
   - direction: 3
     sprite: {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
+    death:
+    - {fileID: 21300000, guid: 2f10b11903ae5c02a68f6a0066867e18, type: 3}
+    - {fileID: 21300000, guid: be3518499ee95e56b0574d0a9bc24709, type: 3}
+    - {fileID: 21300000, guid: d350a1da6b5d50caadb6918390596362, type: 3}
+    - {fileID: 21300000, guid: 9aee323dd1d55a77beaa7879a1dbc76a, type: 3}
+    - {fileID: 21300000, guid: cce59d3d1ab75847b947ec06dfd7204a, type: 3}
+    - {fileID: 21300000, guid: 2e0a11a406e25fae85e172e82f8f494d, type: 3}
+    - {fileID: 21300000, guid: 231b257a7b3f55249ec6ab767da00ac6, type: 3}
+    - {fileID: 21300000, guid: 6d31235ec33c5dae86f6e0b2dc7cf31f, type: 3}
   - direction: 4
     sprite: {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+    death:
+    - {fileID: 21300000, guid: 2cbb472f211d5b6daa931cfc69f18098, type: 3}
+    - {fileID: 21300000, guid: 220589cd746a5c0aa102e0b18e2a00b3, type: 3}
+    - {fileID: 21300000, guid: fe9849aaed005ae69b50a25523271fbf, type: 3}
+    - {fileID: 21300000, guid: b9244b80cd115dbb88e173b8bf8a1281, type: 3}
+    - {fileID: 21300000, guid: c80f3045babe5311bfe9b7117d117e37, type: 3}
+    - {fileID: 21300000, guid: b8aa4cead4e15abbab31d68e753ba66f, type: 3}
+    - {fileID: 21300000, guid: 394ef632986952db9491a7f503c0ca4f, type: 3}
+    - {fileID: 21300000, guid: 4df1d4aa19af576fae5c62bd1acf9745, type: 3}
   - direction: 5
     sprite: {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
+    death:
+    - {fileID: 21300000, guid: 4013cadc42025b029a2db5d4e002f888, type: 3}
+    - {fileID: 21300000, guid: 5dc22f51c59c5f8bbd85aa1ac6f07647, type: 3}
+    - {fileID: 21300000, guid: f6188a10a9fa573ca7937ce6b3892048, type: 3}
+    - {fileID: 21300000, guid: ab05d96abe925d3c83303a5868bececf, type: 3}
+    - {fileID: 21300000, guid: b8618c19fc6c533787612de372fade5f, type: 3}
+    - {fileID: 21300000, guid: e5d2b67d963354369299967841369467, type: 3}
+    - {fileID: 21300000, guid: 583831e1608958a4aeb3025f25c587fa, type: 3}
+    - {fileID: 21300000, guid: a3248b496381596da8802b85efa6320e, type: 3}
   - direction: 6
     sprite: {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+    death:
+    - {fileID: 21300000, guid: 9655c29556bd55fabdb213fad1837edb, type: 3}
+    - {fileID: 21300000, guid: cba26592cf205c809767a46ba7b792be, type: 3}
+    - {fileID: 21300000, guid: a13f49f322f05698a2ab0429b9de1ac9, type: 3}
+    - {fileID: 21300000, guid: ad10c406202956bdb1378bde2572f758, type: 3}
+    - {fileID: 21300000, guid: efb29d6d9e295da59a717b38d98ae631, type: 3}
+    - {fileID: 21300000, guid: 1dc0b5bdbdd154c78b96bd13f79f561f, type: 3}
+    - {fileID: 21300000, guid: d1d0b069182b501b9177c960f0e925f2, type: 3}
+    - {fileID: 21300000, guid: 82a3d65a517e54ee9312cfcd7bfe1501, type: 3}
   - direction: 7
     sprite: {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
+    death:
+    - {fileID: 21300000, guid: 2729b8d28a345df9be17b7299374b0bb, type: 3}
+    - {fileID: 21300000, guid: 1ea5b1d68c995f1ca9a62c957c74d9ff, type: 3}
+    - {fileID: 21300000, guid: 98ae6c9ab25e564ca204dd7b6b97da4a, type: 3}
+    - {fileID: 21300000, guid: f6ce95a340f65a65adc680afb2bf5003, type: 3}
+    - {fileID: 21300000, guid: c3e2b9e7dfb35644a8d5ffc7d21c01da, type: 3}
+    - {fileID: 21300000, guid: 0340c90c936e59f98bace1e81bd1e49d, type: 3}
+    - {fileID: 21300000, guid: 99dc83ae9ab753348088bd2e89564aaf, type: 3}
+    - {fileID: 21300000, guid: fe98408e959e52bb9c158b4503ca4be2, type: 3}
   directionCamera: {fileID: 0}
   directionHysteresis: 7
   walkFrames: []
   attackFrames: []
   framesPerSecond: 6
+  deathFramesPerSecond: 9
+  corpseFadeMaterial: {fileID: 2100000, guid: dbbccf952d9e5a30936493bf4563a586, type: 2}
+  corpseBlurPixels: 1.4
   visualOffset: {x: 0, y: -0.925}
   visualScale: 2.5
   jumpHeight: 1.8
@@ -349,8 +424,8 @@ MonoBehaviour:
   criticalAttackSpeedMultiplier: 1.8
   damageFlashDuration: 0.12
   damageFlashColor: {r: 1, g: 0.35, b: 0.25, a: 1}
-  corpseHoldDuration: 0.15
-  corpseFadeDuration: 0.5
+  corpseHoldDuration: 0.2
+  corpseFadeDuration: 0.55
 --- !u!210 &3423696080267568834
 SortingGroup:
   m_ObjectHideFlags: 0
