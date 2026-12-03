@@ -19,7 +19,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     [SerializeField] private Sprite[] attackFrames;
     [SerializeField, Min(.1f)] private float framesPerSecond = 6;
     [Header("Placement")]
-    [SerializeField] private Vector2 visualOffset = new Vector2(0, -.825f);
+    [SerializeField] private Vector2 visualOffset = new Vector2(0, -.925f);
     [SerializeField, Min(.01f)] private float visualScale = 2.5f;
     [SerializeField, Min(0)] private float jumpHeight = 1.8f;
 

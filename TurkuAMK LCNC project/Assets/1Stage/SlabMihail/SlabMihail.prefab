@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1913658242781299565}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.825, z: 0}
+  m_LocalPosition: {x: 0, y: -0.925, z: 0}
   m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -235,14 +235,14 @@ MonoBehaviour:
   defaultLungeDuration: 0.3
   defaultSlamJumpDuration: 1
   defaultSlamRecoveryDuration: 0.4
-  bodySize: {x: 1.9, y: 2.2}
+  bodySize: {x: 1.3, y: 2.25}
   homeAreaRadius: 12
   detectionRange: 12
   loseTargetRange: 26
   loseTargetGraceDuration: 3
   damageAggroDuration: 5
-  groundBodySize: {x: 1.9, y: 0.65}
-  groundBodyOffset: {x: 0, y: -0.7}
+  groundBodySize: {x: 1.3, y: 0.5}
+  groundBodyOffset: {x: 0, y: -0.6}
   bodyOffset: {x: 0, y: 0.32}
   bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
   knockbackDuration: 0.12
@@ -329,7 +329,7 @@ MonoBehaviour:
   walkFrames: []
   attackFrames: []
   framesPerSecond: 6
-  visualOffset: {x: 0, y: -0.825}
+  visualOffset: {x: 0, y: -0.925}
   visualScale: 2.5
   jumpHeight: 1.8
 --- !u!114 &1621666651950583729
@@ -376,7 +376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 826e466bf17152bab29d42083da7ae5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActorDepthSorting
-  groundOffset: {x: 0, y: -0.825}
+  groundOffset: {x: 0, y: -0.6}
   sortingCamera: {fileID: 0}
   baseSortingOrder: 1000
   depthPrecision: 0.01

@@ -1,0 +1,814 @@
+{
+  "frameSize": 128,
+  "bodyHeight": 116,
+  "baseline": 122,
+  "palette": [
+    [
+      39,
+      33,
+      32
+    ],
+    [
+      40,
+      33,
+      32
+    ],
+    [
+      49,
+      33,
+      32
+    ],
+    [
+      55,
+      33,
+      32
+    ],
+    [
+      56,
+      33,
+      32
+    ],
+    [
+      57,
+      33,
+      32
+    ],
+    [
+      62,
+      33,
+      32
+    ],
+    [
+      62,
+      40,
+      32
+    ],
+    [
+      65,
+      35,
+      32
+    ],
+    [
+      71,
+      33,
+      32
+    ],
+    [
+      71,
+      41,
+      32
+    ],
+    [
+      73,
+      36,
+      32
+    ],
+    [
+      74,
+      48,
+      35
+    ],
+    [
+      75,
+      51,
+      39
+    ],
+    [
+      77,
+      40,
+      32
+    ],
+    [
+      79,
+      45,
+      33
+    ],
+    [
+      81,
+      50,
+      37
+    ],
+    [
+      82,
+      54,
+      39
+    ],
+    [
+      87,
+      56,
+      41
+    ],
+    [
+      88,
+      53,
+      40
+    ],
+    [
+      88,
+      55,
+      39
+    ],
+    [
+      89,
+      56,
+      42
+    ],
+    [
+      90,
+      50,
+      32
+    ],
+    [
+      91,
+      33,
+      32
+    ],
+    [
+      91,
+      43,
+      32
+    ],
+    [
+      91,
+      57,
+      42
+    ],
+    [
+      91,
+      58,
+      41
+    ],
+    [
+      91,
+      58,
+      43
+    ],
+    [
+      91,
+      59,
+      44
+    ],
+    [
+      93,
+      60,
+      41
+    ],
+    [
+      95,
+      60,
+      44
+    ],
+    [
+      96,
+      61,
+      45
+    ],
+    [
+      97,
+      62,
+      46
+    ],
+    [
+      97,
+      64,
+      48
+    ],
+    [
+      101,
+      64,
+      46
+    ],
+    [
+      101,
+      65,
+      49
+    ],
+    [
+      103,
+      58,
+      39
+    ],
+    [
+      104,
+      66,
+      48
+    ],
+    [
+      107,
+      73,
+      53
+    ],
+    [
+      113,
+      68,
+      43
+    ],
+    [
+      115,
+      74,
+      53
+    ],
+    [
+      115,
+      78,
+      57
+    ],
+    [
+      115,
+      86,
+      68
+    ],
+    [
+      119,
+      33,
+      32
+    ],
+    [
+      123,
+      56,
+      32
+    ],
+    [
+      125,
+      40,
+      32
+    ],
+    [
+      126,
+      81,
+      53
+    ],
+    [
+      129,
+      87,
+      63
+    ],
+    [
+      132,
+      96,
+      76
+    ],
+    [
+      134,
+      91,
+      64
+    ],
+    [
+      139,
+      89,
+      56
+    ],
+    [
+      141,
+      95,
+      70
+    ],
+    [
+      143,
+      98,
+      72
+    ],
+    [
+      143,
+      102,
+      79
+    ],
+    [
+      145,
+      109,
+      88
+    ],
+    [
+      146,
+      107,
+      81
+    ],
+    [
+      149,
+      103,
+      73
+    ],
+    [
+      152,
+      111,
+      89
+    ],
+    [
+      152,
+      116,
+      93
+    ],
+    [
+      156,
+      87,
+      40
+    ],
+    [
+      157,
+      109,
+      69
+    ],
+    [
+      159,
+      132,
+      115
+    ],
+    [
+      160,
+      41,
+      32
+    ],
+    [
+      162,
+      118,
+      83
+    ],
+    [
+      175,
+      57,
+      32
+    ],
+    [
+      175,
+      137,
+      98
+    ],
+    [
+      183,
+      45,
+      32
+    ],
+    [
+      189,
+      82,
+      50
+    ],
+    [
+      194,
+      98,
+      39
+    ],
+    [
+      195,
+      56,
+      32
+    ],
+    [
+      196,
+      165,
+      132
+    ],
+    [
+      203,
+      147,
+      63
+    ],
+    [
+      206,
+      113,
+      32
+    ],
+    [
+      207,
+      55,
+      32
+    ],
+    [
+      208,
+      129,
+      32
+    ],
+    [
+      211,
+      63,
+      32
+    ],
+    [
+      227,
+      62,
+      32
+    ],
+    [
+      227,
+      167,
+      61
+    ],
+    [
+      230,
+      186,
+      120
+    ],
+    [
+      232,
+      68,
+      32
+    ],
+    [
+      232,
+      147,
+      32
+    ],
+    [
+      235,
+      93,
+      35
+    ],
+    [
+      236,
+      74,
+      32
+    ],
+    [
+      236,
+      116,
+      70
+    ],
+    [
+      239,
+      132,
+      60
+    ],
+    [
+      243,
+      74,
+      32
+    ],
+    [
+      243,
+      77,
+      32
+    ],
+    [
+      243,
+      81,
+      32
+    ],
+    [
+      243,
+      166,
+      95
+    ],
+    [
+      243,
+      169,
+      32
+    ],
+    [
+      245,
+      186,
+      32
+    ],
+    [
+      246,
+      147,
+      49
+    ],
+    [
+      247,
+      78,
+      32
+    ],
+    [
+      247,
+      84,
+      32
+    ],
+    [
+      247,
+      150,
+      88
+    ],
+    [
+      248,
+      76,
+      32
+    ],
+    [
+      248,
+      198,
+      60
+    ],
+    [
+      249,
+      79,
+      32
+    ],
+    [
+      249,
+      81,
+      32
+    ],
+    [
+      249,
+      226,
+      114
+    ],
+    [
+      250,
+      162,
+      48
+    ],
+    [
+      250,
+      163,
+      92
+    ],
+    [
+      250,
+      175,
+      32
+    ],
+    [
+      251,
+      79,
+      32
+    ],
+    [
+      251,
+      171,
+      99
+    ],
+    [
+      251,
+      207,
+      56
+    ],
+    [
+      252,
+      81,
+      32
+    ],
+    [
+      253,
+      84,
+      32
+    ],
+    [
+      253,
+      86,
+      32
+    ],
+    [
+      253,
+      185,
+      32
+    ],
+    [
+      253,
+      188,
+      42
+    ],
+    [
+      254,
+      91,
+      32
+    ],
+    [
+      254,
+      198,
+      32
+    ]
+  ],
+  "referenceHashes": {
+    "Assets\\1Stage\\PourGuy\\SpriteFrames\\Default\\East.png": "66ab38654dbb446f70c045ded03f57f2cda1d1d9643f4908613077e650eda3b3",
+    "Assets\\1Stage\\PourGuy\\SpriteFrames\\Default\\North.png": "29975856c953036e42314e563002a1b1d5c4c09b4e875fc958cb5286de09e616",
+    "Assets\\1Stage\\PourGuy\\SpriteFrames\\Default\\NorthEast.png": "4bb63799c652711f21038b493d22399550aec8a807fbd0cc8840be66eab1a80a",
+    "Assets\\1Stage\\PourGuy\\SpriteFrames\\Default\\South.png": "c234a6d396aadc6949fdbbf5746bc2f850efc33f6e74fa788acbb61f6b8013e1",
+    "Assets\\1Stage\\PourGuy\\SpriteFrames\\Default\\SouthEast.png": "aeec2f65263f09de904ffe495921d5e75c015d3267423fcca1c9d2b1d540f377",
+    "Assets\\1Stage\\TrowelManiac\\SpriteFrames\\Default\\East.png": "ff47dcd91d032e6c26a77a31a1d9fb14bfc00e35a3e2dd784cd618f0c07dcd61",
+    "Assets\\1Stage\\TrowelManiac\\SpriteFrames\\Default\\North.png": "af2a3684410d142684d90038b94a364cc5dae19cd609fb070f6a93f32816fdd8",
+    "Assets\\1Stage\\TrowelManiac\\SpriteFrames\\Default\\NorthEast.png": "16d384a2329b1319ea8f821bdbf7f3aaeb3939d7a8cedc7319b029018162c95b",
+    "Assets\\1Stage\\TrowelManiac\\SpriteFrames\\Default\\NorthWest.png": "cce2c4177b43e0a76158235615effd4a3cfcdc23f6137eb4b45a97ab2bf630ac",
+    "Assets\\1Stage\\TrowelManiac\\SpriteFrames\\Default\\South.png": "8991efc657c0d5f2fc68ac986378474660b48681a904a4c946ed2e58ad6d4659",
+    "Assets\\1Stage\\TrowelManiac\\SpriteFrames\\Default\\SouthEast.png": "ae6146cac13b76dfcf8569613ec15287766415d4f88a3a8edfc4ba12d85380ca",
+    "Assets\\1Stage\\TrowelManiac\\SpriteFrames\\Default\\SouthWest.png": "22855f485f9ebcfda570cde55437179b0c1392bf4bf27bae4cc45deec7bf7a12",
+    "Assets\\1Stage\\TrowelManiac\\SpriteFrames\\Default\\West.png": "d30028a2bc9ba6db0f86f8e71818aa4a68020a0d6b0db1932af5ab78322aa000"
+  },
+  "policy": "Proportional transforms only; source data unchanged; no internal hole filling or body warping",
+  "frames": [
+    {
+      "direction": "North",
+      "sourceSha256": "5ea81913e8cfa2222bc576d386817e090a89eb49ebce7a2e36f6b3b27156cdb9",
+      "outputSha256": "9a1d57c753b30e41b101089dd26b202e6c15a2bdbdeb323898d96494cbb86ace",
+      "outputGuid": "ed03ac2cef0252f1ac243ac15a3ee198",
+      "bounds": [
+        26,
+        5,
+        98,
+        123
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.48945147679324896,
+      "exposureGain": 1.0459197655528618,
+      "sourceBounds": [
+        53,
+        4,
+        197,
+        241
+      ],
+      "sourceBootCenter": 128.5,
+      "mortarPixels": 7121
+    },
+    {
+      "direction": "NorthEast",
+      "sourceSha256": "c50fbbd7b07b15caf8007078e8351b2904b4fe82f1f802eb2b694d96994859c6",
+      "outputSha256": "a1b0c7ba2257054f7bc4bce86c0976b9a37425e3d1b3bf8f78e8b884d003c904",
+      "outputGuid": "c6ddfd59b26e553bb808ca1134d4cd51",
+      "bounds": [
+        28,
+        5,
+        99,
+        123
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.4915254237288136,
+      "exposureGain": 0.9911440085629559,
+      "sourceBounds": [
+        56,
+        5,
+        196,
+        241
+      ],
+      "sourceBootCenter": 128.0,
+      "mortarPixels": 6208
+    },
+    {
+      "direction": "East",
+      "sourceSha256": "f26fe76471f7a531338f82a3c481da0e43e72bd8231246cd278e31f6b072a9b5",
+      "outputSha256": "043c75003036b47a950c56d93755494dadbf1bd9a2fef99622fc1303c535fc2a",
+      "outputGuid": "18366c7474485ee69969f68d3e280739",
+      "bounds": [
+        38,
+        5,
+        94,
+        123
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.4793388429752066,
+      "exposureGain": 1.0018368942003333,
+      "sourceBounds": [
+        77,
+        5,
+        189,
+        247
+      ],
+      "sourceBootCenter": 128.0,
+      "mortarPixels": 6279
+    },
+    {
+      "direction": "SouthEast",
+      "sourceSha256": "1823d26a02af153190f5ba6b1c78051956be982bb759aca4cfb3153d0aa7858e",
+      "outputSha256": "9ac68c6a719982efbc1a668dcc68537458afde1f7216d5542915a3b9ae775325",
+      "outputGuid": "fb2e1db7bd8657469e4f18272cd1e263",
+      "bounds": [
+        29,
+        5,
+        102,
+        123
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.47346938775510206,
+      "exposureGain": 0.9831143605387161,
+      "sourceBounds": [
+        57,
+        5,
+        205,
+        250
+      ],
+      "sourceBootCenter": 128.0,
+      "mortarPixels": 7717
+    },
+    {
+      "direction": "South",
+      "sourceSha256": "3fab2354bdc8c490ff5115260e33d3cf9df6a53b05d8619b65f55abb131610c6",
+      "outputSha256": "a361aa098de63107096756c8725ef4b33c48c555c412f3d0ad805f9f5767d91e",
+      "outputGuid": "401a4adaee4e52a184a7c7b27203ef10",
+      "bounds": [
+        28,
+        5,
+        101,
+        123
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.4978540772532189,
+      "exposureGain": 0.9678049254106412,
+      "sourceBounds": [
+        58,
+        5,
+        201,
+        238
+      ],
+      "sourceBootCenter": 128.5,
+      "mortarPixels": 7846
+    },
+    {
+      "direction": "SouthWest",
+      "sourceSha256": "03baa1466de90cf0f5da15239b8a5ada7915aa1cd47a6d778dd092c0f2a4cd15",
+      "outputSha256": "6e768f2c765c30d0d04d07adcbe88970591f5a690e618317c72ccfc3516171a2",
+      "outputGuid": "857bb131dd025226a8aae0ba136e58a9",
+      "bounds": [
+        32,
+        5,
+        99,
+        123
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.4715447154471545,
+      "exposureGain": 1.0047910753177203,
+      "sourceBounds": [
+        62,
+        5,
+        200,
+        251
+      ],
+      "sourceBootCenter": 128.5,
+      "mortarPixels": 7763
+    },
+    {
+      "direction": "West",
+      "sourceSha256": "6f1ac4f916e7984d3429e92e7c5c764458d2b532d6fec4865aeed90dca8cf26c",
+      "outputSha256": "ccfada299db3ca9d65488c33c45ddc774b98a530ddae4eac99661a514a71b7e5",
+      "outputGuid": "fc0d89d5c41d5f24a14deb7cb024490f",
+      "bounds": [
+        32,
+        5,
+        91,
+        123
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.4773662551440329,
+      "exposureGain": 0.9981698294589717,
+      "sourceBounds": [
+        65,
+        4,
+        183,
+        247
+      ],
+      "sourceBootCenter": 128.5,
+      "mortarPixels": 6281
+    },
+    {
+      "direction": "NorthWest",
+      "sourceSha256": "fc1963c8f2e58a2a4fb57462a569c43423e040ee82e36d907c1cff8d84006ab9",
+      "outputSha256": "a3a6cbcd39acaf88c7b6fc683ae8f643ded778eb6ba20ef4f6521567af516538",
+      "outputGuid": "a0801624cd515bbd80a423eaf3825197",
+      "bounds": [
+        24,
+        5,
+        98,
+        123
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.49361702127659574,
+      "exposureGain": 1.0306717084691457,
+      "sourceBounds": [
+        50,
+        5,
+        194,
+        240
+      ],
+      "sourceBootCenter": 128.0,
+      "mortarPixels": 7260
+    }
+  ]
+}

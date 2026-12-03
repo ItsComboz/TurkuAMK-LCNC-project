@@ -43,7 +43,7 @@ public sealed class PlayerDeathSequence : MonoBehaviour
     private AudioClip activeSound;
     private float activeSoundVolume;
     private float progress, previousTimeScale;
-    private bool ownsPause;
+    private bool ownsPause, soundStarted;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetState() => active = null;
@@ -83,10 +83,10 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         previousTimeScale = Time.timeScale;
         ownsPause = true;
         progress = 0;
+        soundStarted = false;
         CreateOverlay(win ? "You Win (generated)" : "Game Over (generated)");
-        // The voice belongs to the event, not to the later title drop.
-        audioSource.Play();
-        audioSource.SetScheduledEndTime(AudioSettings.dspTime + returnAfter);
+        // Death reacts immediately; victory accompanies the descending title.
+        if (!win) StartVoice(returnAfter);
         var stageSounds = new List<AudioSource>();
         foreach (var stage in FindObjectsByType<StagePresentation>())
         {
@@ -99,6 +99,14 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         foreach (var quit in FindObjectsByType<StageQuitButton>()) quit.enabled = false;
         StartCoroutine(PlaySequence(stageSounds, started, returnAfter));
         return true;
+    }
+
+    private void StartVoice(float remainingSeconds)
+    {
+        if (soundStarted || !audioSource) return;
+        soundStarted = true;
+        audioSource.Play();
+        audioSource.SetScheduledEndTime(AudioSettings.dspTime + Mathf.Max(.01f, remainingSeconds));
     }
 
     private void CreateOverlay(string overlayName)
@@ -155,10 +163,13 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         while (Time.unscaledTimeAsDouble-started < returnAfter)
         {
             float elapsed = (float)(Time.unscaledTimeAsDouble-started);
-            // Let the character's death animation finish, while the voice and
-            // background-music fade already run from the triggering frame.
+            // Let the character's animation finish before the title enters.
             float titleElapsed = elapsed - Mathf.Max(0, titleDelay);
-            if (titleElapsed >= 0) Time.timeScale = 0;
+            if (titleElapsed >= 0)
+            {
+                StartVoice(returnAfter - elapsed);
+                Time.timeScale = 0;
+            }
             float t = Mathf.Clamp01(titleElapsed/Mathf.Max(.01f,dropDuration));
             progress = 1-Mathf.Pow(1-t,3);
             titleOpacity.alpha = Mathf.SmoothStep(0,1,t*3);
