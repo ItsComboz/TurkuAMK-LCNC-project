@@ -20,7 +20,7 @@ from scipy import ndimage
 from scipy.spatial import cKDTree
 
 from nail_gunner_unifier import lab
-from slab_mihail_weapon import calibrate as calibrate_weapon, layout as weapon_layout
+from slab_mihail_weapon import calibrate as calibrate_weapon, layout as weapon_layout, normalize_pin_row, mask_polygon
 
 ROOT = Path(__file__).resolve().parents[1]
 ACTOR = ROOT / "Assets/1Stage/SlabMihail"
@@ -40,10 +40,10 @@ ATTACK_FRAME_SIZE = 224
 ATTACK_BASELINE = BASELINE + ATTACK_FRAME_SIZE - FRAME_SIZE
 ATTACK_ORDER = ("First", "Second", "Third")
 ATTACK_CONTACT = {"North": (85, 110), "NorthEast": (221, 122), "East": (218, 127),
-                  "South": (182, 125), "SouthWest": (177, 152), "West": (32, 109)}
+                  "SouthEast": (151, 141), "South": (182, 125), "SouthWest": (177, 152), "West": (32, 109)}
 ATTACK_CANVAS = {"West": 256}  # Transparent room for the fully extended hammer.
 ATTACK_RECOVERY = {"West": ("Second", "Default"), "South": ("Second", "Default"),
-                   "SouthWest": ("Second", "Default")}
+                   "SouthWest": ("Second", "Default"), "SouthEast": ("Second", "Default")}
 OUTLINE_PIXELS = 2
 DEATH_FRAME_SIZE = 200  # Extra transparent headroom, with the same pixel density.
 DEATH_BASELINE = BASELINE + DEATH_FRAME_SIZE - FRAME_SIZE
@@ -117,6 +117,8 @@ def prepare(frame, exposure, reference, geometry=None):
     if reviewed is None or reviewed["rgbaSha256"] != frame["sourceRgbaSha256"]:
         raise ValueError("Weapon landmarks need visual review for changed source: " + frame["sourceKey"])
     data = frame["data"].copy()
+    if 'pinRow' in reviewed:
+        data,_=normalize_pin_row(data,reviewed['pinRow'])
     rgb = data[:, :, :3].astype(float)
     gain = float(np.clip(exposure / frame["exposure"], 1 - LIGHTING_GAIN_LIMIT, 1 + LIGHTING_GAIN_LIMIT))
     rgb = np.clip(rgb * gain, 0, 255)
@@ -131,6 +133,12 @@ def prepare(frame, exposure, reference, geometry=None):
     weight = (tone - lo)[..., None]
     mud = MUD_COLORS[lo] * (1 - weight) + MUD_COLORS[hi] * weight
     rgb[mortar] = rgb[mortar] * (1 - CONCRETE_STRENGTH) + mud[mortar] * CONCRETE_STRENGTH
+    if 'neutralConcretePolygon' in reviewed:
+        # A stray silver collar in the new contact pose belongs to the same
+        # earthy concrete head. Limit recolouring to that reviewed head patch.
+        neutral=mask_polygon(data.shape,reviewed['neutralConcretePolygon']) & (data[:,:,3]>=128)
+        neutral &= (g>90)&(r<g*1.24)&(b>g*.75)
+        rgb[neutral]=rgb[neutral]*.08+mud[neutral]*.92
     mask = data[:, :, 3] >= 128
     _, indices = cKDTree(lab(reference)).query(lab(rgb[mask]))
     rgb[mask] = rgb[mask] * (1 - STYLE_GUIDANCE) + reference[indices] * STYLE_GUIDANCE
@@ -382,7 +390,7 @@ def attack_sequences(wire_prefab=True):
         baseline = BASELINE + canvas - FRAME_SIZE
         default = defaults[DIRECTIONS.index(name)]
         default_scale = BODY_HEIGHT / (default["bounds"][3] - default["bounds"][1])
-        front_view = name in ("South", "NorthEast", "SouthWest")
+        front_view = name in ("South", "NorthEast", "SouthWest", "SouthEast")
         hx, hw, _, _ = helmet_anchor(default, front_view)
         helmet_x = canvas/2 + (hx-default["anchor"])*default_scale*BODY_WIDTH_SCALE
         folder = output/name; folder_metadata(folder); poses = []

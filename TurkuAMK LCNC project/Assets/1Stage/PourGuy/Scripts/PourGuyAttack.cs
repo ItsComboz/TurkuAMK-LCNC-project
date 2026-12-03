@@ -62,6 +62,8 @@ public sealed class PourGuyAttack : MonoBehaviour
             var collider = player.GetComponent<Collider2D>();
             Vector2 target = collider ? (Vector2)collider.bounds.center : (Vector2)player.position;
             if (Vector2.Distance(movement.BodyCenter, target) > attackRange) return;
+            var navigation = GetComponent<EnemyNavigationAgent>();
+            if (navigation && !navigation.CanSee(target)) return;
             committedTarget = target;
             throwTarget = player;
             phase = Phase.Windup; phaseEnd = Time.time + windupDuration;

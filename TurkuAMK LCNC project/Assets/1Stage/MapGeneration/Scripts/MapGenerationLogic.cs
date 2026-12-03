@@ -181,6 +181,13 @@ public sealed class MapGenerationLogic : MonoBehaviour
             boss.SetArenaBounds(new Bounds(transform.position,new Vector3(PlayableHalfExtent*2*Mathf.Abs(scale.x),PlayableHalfExtent*2*Mathf.Abs(scale.y),1)));
         }
         if (artStyle) artStyle.PrepareGeometry(generatedObjectsRoot,playerAreaRoot);
+        if (enemyPlacement)
+        {
+            var navigation = GetComponent<Stage1NavigationWorld>();
+            if (!navigation) navigation = gameObject.AddComponent<Stage1NavigationWorld>();
+            Vector3 scale = transform.lossyScale;
+            navigation.SetBounds(new Bounds(transform.position,new Vector3(PlayableHalfExtent*2*Mathf.Abs(scale.x),PlayableHalfExtent*2*Mathf.Abs(scale.y),10)));
+        }
         PlacePlayersAtSpawn();
         PlaceBackgroundForest();
         PlaceBackgroundGrass();

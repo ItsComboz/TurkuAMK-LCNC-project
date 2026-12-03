@@ -1,0 +1,16 @@
+{
+  "poses": 3,
+  "unityResult": "SLAB_ATTACK_PASS",
+  "pixelsPerUnit": 160,
+  "canvas": 224,
+  "outlinePixels": 2,
+  "sourceArtworkUnchanged": true,
+  "previous18AttackPosesUnchanged": true,
+  "pinRow": "Three original painted pins, source extra pin removed, texture repaired only at original pin roots",
+  "collar": "Earthy concrete, eyes and safety reflectors untouched",
+  "recovery": [
+    "Second",
+    "Default"
+  ],
+  "projectile": "Exactly one ball at painted hammer on contact pose; converges on target"
+}

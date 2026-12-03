@@ -14,6 +14,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     [Header("Facing")]
     [SerializeField] private Camera directionCamera;
     [SerializeField, Range(0, 20)] private float directionHysteresis = 7;
+    [SerializeField, Min(0)] private float facingConfirmationTime = .14f;
     [SerializeField, Min(.01f)] private float turnStepDuration = .065f;
     [Header("Directional walking")]
     [SerializeField, Min(.1f)] private float walkFramesPerSecond = 5;
@@ -47,7 +48,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         public Sprite[] walk;
         [Tooltip("First: preparation; Second: extension; Third: contact. Recovery visits Second and First in reverse.")]
         public Sprite[] attack;
-        [Tooltip("Optional recovery poses in order. South, SouthWest and West use Second then Default, omitting First on the return.")]
+        [Tooltip("Optional recovery poses in order. SouthEast, South, SouthWest and West use Second then Default, omitting First on the return.")]
         public Sprite[] attackRecovery;
         [Tooltip("Hammer contact point, in pixels from the attack texture's top-left corner.")]
         public Vector2 attackHammerPixel;
@@ -63,6 +64,8 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     public bool IsTurning => Facing != requestedFacing && !IsDying;
     public float MaximumTurnDuration => 4 * Mathf.Max(.01f, turnStepDuration);
     private SlabMihailMovement movement;
+    private EnemyNavigationAgent navigation;
+    private readonly EnemyFacingStability facingStability = new EnemyFacingStability();
     private Sprite fallbackSprite;
     private MaterialPropertyBlock properties;
     private static readonly int MainTex = Shader.PropertyToID("_MainTex");
@@ -84,6 +87,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<SlabMihailMovement>();
+        navigation = GetComponent<EnemyNavigationAgent>();
         if (!spriteRenderer) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (!spriteRenderer)
         {
@@ -128,8 +132,9 @@ public sealed class SlabMihailAnimator : MonoBehaviour
             PositionVisual();
             return;
         }
-        if (movement.Target && !movement.IsBusy) Face(movement.TargetCenter - movement.BodyCenter);
-        else if(movement.IsMoving && (!movement.IsBusy || movement.IsReturningHome))Face(movement.Velocity);
+        if(navigation && navigation.IsWaitingForDirection && !movement.IsBusy) facingStability.Reset();
+        else if(movement.IsMoving && (!movement.IsBusy || movement.IsReturningHome))Face(movement.Velocity, false);
+        else if (movement.Target && !movement.IsBusy) Face(movement.TargetCenter - movement.BodyCenter, false);
         AdvanceFacing();
         var view = FindView(Facing);
         bool sprinting = movement.State == SlabMihailMovement.MovementState.Lunge;
@@ -188,15 +193,19 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         return view.sprite;
     }
 
-    public void Face(Vector2 direction)
+    // Explicit attack requests commit immediately; ordinary locomotion confirms first.
+    public void Face(Vector2 direction, bool force = true)
     {
         if (IsDying || basicAttack || direction.sqrMagnitude < .0001f) return;
         if (!directionCamera) directionCamera = Camera.main;
         Vector2 right = directionCamera ? (Vector2)directionCamera.transform.right : Vector2.right;
         Vector2 up = directionCamera ? (Vector2)directionCamera.transform.up : Vector2.up;
         float angle = Mathf.Atan2(Vector2.Dot(direction, right), Vector2.Dot(direction, up)) * Mathf.Rad2Deg;
-        if (Mathf.Abs(Mathf.DeltaAngle((int)requestedFacing * 45, angle)) < 22.5f + directionHysteresis) return;
-        requestedFacing = (SlabMihailDirection)Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        if (Mathf.Abs(Mathf.DeltaAngle((int)requestedFacing * 45, angle)) < 22.5f + directionHysteresis)
+        { facingStability.Reset(); return; }
+        int requested = Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        if (facingStability.Confirm((int)requestedFacing,requested,facingConfirmationTime,force))
+            requestedFacing = (SlabMihailDirection)requested;
     }
 
     private void AdvanceFacing()

@@ -363,3 +363,15 @@
   <img src="./SpriteFrames/Attack/East/First.png" width="128" />
   <img src="./SpriteFrames/Default/East.png" width="128" />
 </p>
+
+### Attack south-east
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthEast/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthEast/Second.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthEast/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthEast/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/SouthEast/Second.png" width="128" />
+  <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
+</p>

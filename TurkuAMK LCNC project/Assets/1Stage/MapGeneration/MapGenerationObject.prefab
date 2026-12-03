@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1562963113545837087}
   - component: {fileID: 1562963113545837088}
   - component: {fileID: 1140859134768512}
+  - component: {fileID: 11408677191800}
   m_Layer: 0
   m_Name: MapGenerationObject
   m_TagString: Untagged
@@ -191,3 +192,19 @@ MonoBehaviour:
   minimumEnemySeparation: 2.2
   awarenessRadius: 10
   requireLineOfSight: 1
+--- !u!114 &11408677191800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6150925509833667813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d1ec0e229ea5bff948391c251df68a6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Stage1NavigationWorld
+  cellSize: 0.65
+  maximumSearchNodes: 7000
+  obstacleCacheLifetime: 2
+  routePadding: 0.08

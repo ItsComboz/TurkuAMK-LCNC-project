@@ -2,7 +2,7 @@
 
 Landmarks describe the projected head, three pins and visible grip, rather than
 assuming that a side view should have a front view's screen-space dimensions.
-The reviewed layout covers Default/Walk/Death and North/NorthEast/East/South/SouthWest/West attacks.
+The reviewed layout covers Default/Walk/Death and North/NorthEast/East/SouthEast/South/SouthWest/West attacks.
 """
 from functools import lru_cache
 from pathlib import Path
@@ -46,6 +46,59 @@ def mask_polygon(shape, vertices):
     return np.asarray(image) > 0
 
 
+def normalize_pin_row(data, recipe):
+    """Keep three painted cylinders, re-space them and repair only their old roots.
+
+    This is a local tool-material correction. The character, hands, shaft and
+    every original slab pixel outside the four pin footprints are untouched.
+    """
+    edge=np.asarray(recipe['edge'],float);row=unit(edge[1]-edge[0])
+    inside=unit(np.asarray(recipe['inside'],float));roi=mask_polygon(data.shape,recipe['region'])
+    head=mask_polygon(data.shape,recipe['preserveHead'])
+    yy,xx=np.indices(data.shape[:2]);xy=np.stack((xx,yy),-1)
+    r,g,b=np.moveaxis(data[:,:,:3].astype(float),-1,0)
+    gold=(r>170)&(g>110)&(b<g*.42)&(r<g*2.2)&(data[:,:,3]>0)
+    red=(r>85)&(g<r*.56)&(b<g*.9)&(data[:,:,3]>64)
+    character=xx<=recipe.get('preserveCharacterLeftOf',-1)
+    source=np.asarray([[p['base'],p['tip']]for p in recipe['pins']],float)
+    centers=source[:,0]@row;nearest=np.argmin(abs((xy@row)[...,None]-centers),axis=2)
+    masks=[]
+    for i,(base,tip) in enumerate(source):
+        axis=unit(tip-base);normal=np.array([-axis[1],axis[0]])
+        delta=xy-base;along=delta@axis;across=delta@normal
+        footprint=(along>=-2)&(along<=np.linalg.norm(tip-base)+2)&(abs(across)<=recipe['pins'][i]['diameter']/2+2)
+        seeds=red&roi&footprint&(nearest==i)
+        mask=ndimage.binary_dilation(seeds,iterations=2)&roi&footprint&(nearest==i)&~gold&~character
+        masks.append(mask)
+    removed=np.logical_or.reduce(masks)
+    result=data.copy();result[removed&~head]=0
+    # The cylinder roots painted over the slab need its own neighbouring
+    # texture underneath, rather than a transparent hole or a flat colour.
+    valid=head&~removed&~red&~gold&(data[:,:,3]==255)
+    assert valid.any(),'Missing concrete surface for local pin-root repair'
+    _,indices=ndimage.distance_transform_edt(~valid,return_indices=True)
+    repair=removed&head
+    result[repair]=data[indices[0][repair],indices[1][repair]]
+    canvas=Image.new('RGBA',(data.shape[1],data.shape[0]));pins=[]
+    for selected,fraction in zip(recipe['keep'],recipe['fractions']):
+        patch=data.copy();patch[~masks[selected]]=0
+        base=edge[0]*(1-fraction)+edge[1]*fraction+inside*2
+        axis=unit(source[selected,1]-source[selected,0]);length_scale=recipe.get('pinLengthScale',1.)
+        inverse=np.eye(2)+np.outer(axis,axis)*(1/length_scale-1)
+        shift=source[selected,0]-inverse@base
+        moved=Image.fromarray(patch).convert('RGBa').transform((data.shape[1],data.shape[0]),Image.Transform.AFFINE,
+            (inverse[0,0],inverse[0,1],shift[0],inverse[1,0],inverse[1,1],shift[1]),Image.Resampling.BICUBIC).convert('RGBA')
+        canvas.alpha_composite(moved)
+        pins.append(dict(base=base.tolist(),tip=(base+(source[selected,1]-source[selected,0])*length_scale).tolist(),diameter=recipe['pins'][selected]['diameter']))
+    canvas.alpha_composite(Image.fromarray(result));result=np.array(canvas);result[gold|character]=data[gold|character]
+    escaped=np.any(result!=data,axis=2)&~roi
+    assert not escaped.any(),('Pin normalization escaped its reviewed tool region',np.argwhere(escaped).tolist()[:12])
+    untouched=head&~removed&(data[:,:,3]==255)
+    assert np.array_equal(result[untouched],data[untouched]),'Pin repair changed an intact slab surface'
+    assert np.all(result[repair,3]==255),'Transparent hole in repaired pin root'
+    return result,pins
+
+
 def calibrate(image, frame, project):
     """Warp only tool materials; protect the helmet, skin, hands and all legs.
 
@@ -62,8 +115,8 @@ def calibrate(image, frame, project):
     canvas = image.shape[0]
     raw_pins = np.array([[p["base"], p["tip"]] for p in geo["pins"]])
     pins = project(raw_pins.reshape(-1, 2)).reshape(-1, 2, 2) if len(raw_pins) else np.empty((0,2,2))
-    raw_origin = np.mean(raw_pins[:,0],axis=0) if len(raw_pins) else np.mean(geo["frontEdge"],axis=0)
-    origin = pins[:,0].mean(axis=0) if len(pins) else project(np.array([raw_origin]))[0]
+    raw_origin = np.mean(geo["frontEdge"],axis=0) if "frontEdge" in geo else np.mean(raw_pins[:,0],axis=0)
+    origin = pins[:,0].mean(axis=0) if len(pins) and "frontEdge" not in geo else project(np.array([raw_origin]))[0]
     row = unit(project(np.array([geo["rowAxis"]]) + raw_origin)[0] - origin)
     inward = unit(project(np.array([geo["inwardAxis"]]) + raw_origin)[0] - origin)
     old_depth = np.linalg.norm(project(np.array([geo["attach"]]))[0] - origin)
@@ -84,8 +137,9 @@ def calibrate(image, frame, project):
         # drift, retaining that frame's perspective and its original trajectory.
         desired_span = np.clip(desired_span, old_span * .92, old_span * 1.08)
         desired_depth = np.clip(desired_depth, old_depth * .92, old_depth * 1.08)
-    desired_span = np.clip(desired_span, old_span * .82, old_span * 1.18)
-    desired_depth = np.clip(desired_depth, old_depth * .82, old_depth * 1.18)
+    minimum_size = geo.get("minimumHeadSizeRatio",.82)
+    desired_span = np.clip(desired_span, old_span * minimum_size, old_span * 1.18)
+    desired_depth = np.clip(desired_depth, old_depth * minimum_size, old_depth * 1.18)
     anchor = origin + inward * old_depth  # Held/near edge stays at the grip.
     new_origin = anchor - inward * desired_depth
     source, target = [], []
@@ -154,7 +208,7 @@ def calibrate(image, frame, project):
     fixed=~affected | body
     mobile=np.array(source,float);dest=np.array(target,float)
     correction=dest-mobile
-    correction*=np.minimum(1,MAX_CORRECTION_PIXELS/np.maximum(np.linalg.norm(correction,axis=1),.001))[:,None]
+    correction*=np.minimum(1,geo.get("maximumCorrectionPixels",MAX_CORRECTION_PIXELS)/np.maximum(np.linalg.norm(correction,axis=1),.001))[:,None]
     dest=mobile+correction
     # Remove controls covered by hands. A foreground hand is not a tool vertex.
     ix=np.clip(np.rint(mobile).astype(int),0,canvas-1)

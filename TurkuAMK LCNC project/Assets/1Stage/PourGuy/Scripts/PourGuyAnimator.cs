@@ -13,6 +13,7 @@ public sealed class PourGuyAnimator : MonoBehaviour
     [SerializeField] private Vector2 visualOffset = new Vector2(0, -.725f);
     [SerializeField] private Camera directionCamera;
     [SerializeField, Range(0, 20)] private float directionHysteresis = 7;
+    [SerializeField, Min(0)] private float facingConfirmationTime = .14f;
     [Header("Animation")]
     [SerializeField, Min(.1f)] private float walkFramesPerSecond = 9;
     [SerializeField, Min(.1f)] private float deathFramesPerSecond = 10;
@@ -36,6 +37,8 @@ public sealed class PourGuyAnimator : MonoBehaviour
     public bool IsDying { get; private set; }
     public SpriteRenderer Renderer => spriteRenderer;
     private PourGuyMovement movement;
+    private EnemyNavigationAgent navigation;
+    private readonly EnemyFacingStability facingStability = new EnemyFacingStability();
     private float walkTime, attackStart, windup, release, recovery, deathStart;
     private bool wasMoving, attacking;
     private Frame[] deathFrames;
@@ -45,6 +48,7 @@ public sealed class PourGuyAnimator : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<PourGuyMovement>() ?? GetComponentInParent<PourGuyMovement>();
+        if (movement) navigation = movement.GetComponent<EnemyNavigationAgent>();
         if (!spriteRenderer) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         ApplyVisualSettings();
         Show(Find(Facing)?.idle);
@@ -70,8 +74,12 @@ public sealed class PourGuyAnimator : MonoBehaviour
                 Show(deathFrames[Mathf.Min(deathFrames.Length - 1, Mathf.FloorToInt((Time.time - deathStart) * deathFramesPerSecond))]);
             return;
         }
-        if (!attacking && movement && movement.Target)
-            Face((Vector2)movement.Target.position - movement.BodyCenter);
+        if (!attacking && movement)
+        {
+            if (navigation && navigation.IsWaitingForDirection) facingStability.Reset();
+            else if (movement.IsMoving && !movement.IsRetreating) Face(movement.Velocity);
+            else if (movement.Target) Face((Vector2)movement.Target.position - movement.BodyCenter);
+        }
         var frames = Find(Facing);
         if (frames == null) return;
         if (attacking && frames.attack != null && frames.attack.Length > 0)
@@ -107,8 +115,10 @@ public sealed class PourGuyAnimator : MonoBehaviour
         Vector2 up = directionCamera ? (Vector2)directionCamera.transform.up : Vector2.up;
         float angle = Mathf.Atan2(Vector2.Dot(direction, right), Vector2.Dot(direction, up)) * Mathf.Rad2Deg;
         float current = (int)Facing * 45;
-        if (!force && Mathf.Abs(Mathf.DeltaAngle(current, angle)) < 22.5f + directionHysteresis) return;
-        Facing = (PourGuyDirection)Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        if (!force && Mathf.Abs(Mathf.DeltaAngle(current, angle)) < 22.5f + directionHysteresis)
+        { facingStability.Reset(); return; }
+        int requested = Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        if (facingStability.Confirm((int)Facing,requested,facingConfirmationTime,force)) Facing = (PourGuyDirection)requested;
     }
     public void BeginAttack(Vector2 direction, float windupDuration, float releaseDuration, float recoveryDuration)
     {

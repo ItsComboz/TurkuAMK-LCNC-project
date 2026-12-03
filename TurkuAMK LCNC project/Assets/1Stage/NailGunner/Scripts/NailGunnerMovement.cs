@@ -33,6 +33,7 @@ public class NailGunnerMovement : MonoBehaviour
     public bool IsDead { get; private set; }
     public bool IsKnockedBack => knockbackTimer > 0;
     public bool IsMoving { get; private set; }
+    public Vector2 Velocity => body ? body.linearVelocity : Vector2.zero;
     public bool IsRetreating => mode == Positioning.Retreat;
     public Vector2 BodyCenter => bodyCollider ? (Vector2)bodyCollider.bounds.center : body.position;
     public Vector2 TargetCenter => Target ? GetTargetCenter(Target) : BodyCenter;
@@ -42,6 +43,7 @@ public class NailGunnerMovement : MonoBehaviour
     private CapsuleCollider2D bodyCollider;
     private MovementSlowdown slowdown;
     private NailGunnerAttack attack;
+    private EnemyNavigationAgent navigation;
     private Vector2 startingPosition, lastPosition, knockbackDirection;
     private float knockbackTimer, nextTargetRefresh, nextRetreatTime, retreatDeadline, retreatGoal;
     private float lastMovingTime = float.NegativeInfinity;
@@ -54,6 +56,8 @@ public class NailGunnerMovement : MonoBehaviour
         slowdown = GetComponent<MovementSlowdown>();
         attack = GetComponent<NailGunnerAttack>();
         ConfigureBody();
+        navigation = GetComponent<EnemyNavigationAgent>() ?? gameObject.AddComponent<EnemyNavigationAgent>();
+        navigation.Initialize(body,bodyCollider);
         lastPosition = body.position;
     }
     private void Start() => startingPosition = body.position;
@@ -113,7 +117,7 @@ public class NailGunnerMovement : MonoBehaviour
         if (IsKnockedBack)
         {
             float strength = IsDead ? Mathf.SmoothStep(0, 1, knockbackTimer / Mathf.Max(.01f, knockbackDuration)) : 1;
-            body.linearVelocity = knockbackDirection * knockbackSpeed * strength;
+            body.linearVelocity = navigation.ClipVelocity(knockbackDirection * knockbackSpeed * strength);
             knockbackTimer = Mathf.Max(0, knockbackTimer - Time.fixedDeltaTime);
             return;
         }
@@ -136,10 +140,12 @@ public class NailGunnerMovement : MonoBehaviour
             retreatGoal = Mathf.Min(stoppingDistance, distance + retreatDistance);
             retreatDeadline = Time.time + maximumRetreatDuration;
         }
-        else if (mode == Positioning.Approach && distance <= stoppingDistance) mode = Positioning.Hold;
-        else if (mode == Positioning.Hold && distance > stoppingDistance + distanceHysteresis) mode = Positioning.Approach;
+        else if (mode == Positioning.Approach && distance <= stoppingDistance && navigation.CanSee(TargetCenter)) mode = Positioning.Hold;
+        else if (mode == Positioning.Hold && (distance > stoppingDistance + distanceHysteresis || !navigation.CanSee(TargetCenter))) mode = Positioning.Approach;
         Vector2 velocity = offset.normalized * (mode == Positioning.Retreat ? -retreatSpeed : mode == Positioning.Approach ? moveSpeed : 0);
         velocity *= slowdown.SpeedMultiplier;
+        Vector2 destination = mode == Positioning.Retreat ? BodyCenter-offset.normalized*Mathf.Max(.5f,retreatGoal-distance) : TargetCenter;
+        velocity = navigation.VelocityTo(destination,velocity.magnitude);
         if (maxChaseDistance > 0 && velocity.sqrMagnitude > .0001f)
         {
             Vector2 next = body.position + velocity * Time.fixedDeltaTime;

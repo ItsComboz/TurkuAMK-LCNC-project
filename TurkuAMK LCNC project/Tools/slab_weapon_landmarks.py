@@ -7,12 +7,51 @@ import numpy as np
 from scipy import ndimage
 from PIL import Image,ImageDraw
 from slab_weapon_review import detect,BASE,DIRS,ORDER,WALK,OUT
+from slab_mihail_weapon import normalize_pin_row,unit
+
+
+def southeast_geometry(path):
+ data=np.array(Image.open(path).convert('RGBA'));step=path.stem
+ if step in ('First','Second'):
+  if step=='First':
+   edge=[[158,53],[200,78]];inside=[-.481,.877];depth=21.
+   raw=[([155.5,55],[163,43],10),([168,60],[177,49],10),([178.5,65],[186,55],9),([187,71],[193,62],9)]
+   region=[[145,30],[181,40],[207,58],[207,82],[190,88],[143,62]]
+   head=[[145,53],[158,53],[200,78],[199,113],[186,113],[154,89]]
+   shaft=dict(attach=[170,88],tip=[133,139],diameter=11.)
+  else:
+   edge=[[208,71],[237,106]];inside=[-.718,.697];depth=34.
+   raw=[([211,83],[216,77],7),([218,89],[224,83],7),([224,96],[230,90],7),([230,103],[235,97],7)]
+   region=[[198,58],[239,63],[252,90],[252,123],[230,125],[195,84]]
+   head=[[191,74],[208,71],[237,106],[233,145],[216,151],[184,123]]
+   shaft=dict(attach=[195,114],tip=[144,125],diameter=11.)
+  recipe=dict(edge=edge,inside=inside,region=region,preserveHead=head,keep=[0,1,2],fractions=[.2,.5,.8],
+   pins=[dict(base=base,tip=tip,diameter=diameter)for base,tip,diameter in raw])
+  if step=='First':recipe['preserveCharacterLeftOf']=151
+  else:recipe['pinLengthScale']=1.45
+  _,pins=normalize_pin_row(data,recipe)
+  extra=dict(pinRow=recipe,minimumHeadSizeRatio=.65 if step=='Second' else .82,
+   maximumCorrectionPixels=7. if step=='Second' else 5.)
+ else:
+  # Three cylinders: their rear shafts and front caps are separate red islands,
+  # not five pins. Preserve those complete projected axes and recolour the collar.
+  edge=[[183,117],[145,148]];inside=[-.91,-.415];depth=25.
+  raw=[([176,123],[199,133],10),([163,132],[186,142],11),([153,141],[173,151],13)]
+  pins=[dict(base=base,tip=tip,diameter=diameter)for base,tip,diameter in raw]
+  shaft=dict(attach=[133,123],tip=[86,111],diameter=11.)
+  extra=dict(neutralConcretePolygon=[[149,134],[161,130],[167,142],[167,160],[157,165],[149,152]])
+ edge=np.array(edge,float);inside=unit(np.array(inside,float));origin=edge.mean(axis=0)
+ return data,dict(pins=pins,frontEdge=edge.tolist(),rowAxis=unit(edge[1]-edge[0]).tolist(),inwardAxis=inside.tolist(),
+  span=float(np.linalg.norm(edge[1]-edge[0])),depth=depth,attach=(origin+inside*depth).tolist(),shaft=shaft,
+  rgbaSha256=hashlib.sha256(data.tobytes()).hexdigest(),**extra)
 
 def metal(data):
  r,g,b=np.moveaxis(data[:,:,:3].astype(float),-1,0)
  return (data[:,:,3]>128)&(r>145)&(g<r*.58)&(b>g*.38)&(b<g*1.05)&(g>25)
 
 def geometry(path):
+ if path.relative_to(BASE).parts[:2]==('Attack','SouthEast'):
+  return southeast_geometry(path)
  if path.relative_to(BASE).as_posix()=='Attack/SouthWest/First.png':
   # The head is turned away in this pose: only tiny tips peek over its rim.
   # Use the visible slab edge instead of inventing three exposed pins.
@@ -133,6 +172,6 @@ def main():
  previous=json.loads(target.read_text())['frames'] if target.exists() else {}
  ordered={key:records[key] for key in previous if key in records};ordered.update(records)
  target.write_text(json.dumps(dict(version=1,sourceSize=256,
-  note='Reviewed projected axes and visible material landmarks; source art unchanged; Default/Walk/Death and North/NorthEast/East/South/SouthWest/West Attack.',frames=ordered),indent=2))
+  note='Reviewed projected axes and visible material landmarks; source art unchanged; Default/Walk/Death and North/NorthEast/East/SouthEast/South/SouthWest/West Attack.',frames=ordered),indent=2))
  sheet.save(OUT/'weapon-landmarks.png');print('Saved',len(records),'weapon layouts')
 if __name__=='__main__':main()
