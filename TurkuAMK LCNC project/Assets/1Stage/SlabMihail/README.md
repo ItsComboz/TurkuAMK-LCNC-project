@@ -59,8 +59,6 @@
 <!-- slab-mihail-death:start -->
 ## Death animations
 
-Default pose followed by First through Eighth, once. Each direction has its own frames.
-
 ### Death south
 
 <p align="center">
@@ -173,21 +171,7 @@ Default pose followed by First through Eighth, once. Each direction has its own 
   <img src="./SourceSpriteFrames/Death/SouthEast/Eighth.png" width="256" />
 </p>
 
-### Unified game frames
-
-Run `python Tools/slab_mihail_unifier.py --wire-prefab --update-readme` from the Unity project directory.
-
-Sources stay in `SourceSpriteFrames`. Game assets are in `SpriteFrames/Default`, `SpriteFrames/Walk` and `SpriteFrames/Death`.
-Default uses a 160 × 160 canvas. Death uses a 200 × 200 canvas with extra transparent padding for the airborne weapon; both use 160 pixels per unit, Point filtering and the same palette and two-pixel outline.
-A fixed 24% broader build is applied to every pose before the two-pixel contour is drawn. The boss root scale is 1.5, keeping him stocky and roughly 1.4 times the player's height with a similar world-space pixel size.
-The death scale stays fixed through each fall. Timing, corpse hold and blur fade are configurable on the prefab.
-
-<!-- slab-mihail-death:end -->
-
-<!-- slab-mihail-walk:start -->
 ## Walk animations
-
-Available walk artwork: North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest. Other directions retain their own default pose. Turns visit adjacent default views along the shortest rotation route.
 
 ### Walk north
 
@@ -285,6 +269,21 @@ Available walk artwork: North, NorthEast, East, SouthEast, South, SouthWest, Wes
   <img src="./SourceSpriteFrames/Default/NorthWest.png" width="256" />
 </p>
 
-Walk speed and the delay between adjacent turn views are configurable on SlabMihailAnimator.
 
 <!-- slab-mihail-walk:end -->
+
+
+## Attack animations
+
+### Attack east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/East.png" width="256" />
+  <img src="./SourceSpriteFrames/Attack/East/First.png" width="256" />
+  <img src="./SourceSpriteFrames/Attack/East/Second.png" width="256" />
+  <img src="./SourceSpriteFrames/Attack/East/Third.png" width="256" />
+  <img src="./SourceSpriteFrames/Attack/East/Third.png" width="256" />
+  <img src="./SourceSpriteFrames/Attack/East/Second.png" width="256" />
+  <img src="./SourceSpriteFrames/Attack/East/First.png" width="256" />
+  <img src="./SourceSpriteFrames/Default/East.png" width="256" />
+</p>
