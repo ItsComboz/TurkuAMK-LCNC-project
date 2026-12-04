@@ -1,7 +1,7 @@
 {
   "version": 1,
   "sourceSize": 256,
-  "note": "Reviewed projected axes and visible material landmarks; source art unchanged; Default/Walk/Death and North/NorthEast/East/SouthEast/South/SouthWest/West Attack.",
+  "note": "Reviewed projected tool axes; Default/Walk/Death and all eight attacks, including the four-pose NorthWest swing.",
   "frames": {
     "Default/North.png": {
       "pins": [
@@ -7943,6 +7943,224 @@
           152
         ]
       ]
+    },
+    "Attack/NorthWest/First.png": {
+      "pins": [
+        {
+          "base": [
+            73,
+            80
+          ],
+          "tip": [
+            61,
+            73
+          ],
+          "diameter": 12
+        },
+        {
+          "base": [
+            57,
+            96
+          ],
+          "tip": [
+            45,
+            88
+          ],
+          "diameter": 13
+        },
+        {
+          "base": [
+            52,
+            109
+          ],
+          "tip": [
+            39,
+            102
+          ],
+          "diameter": 13
+        }
+      ],
+      "frontEdge": [
+        [
+          75.0,
+          75.0
+        ],
+        [
+          41.0,
+          114.0
+        ]
+      ],
+      "rowAxis": [
+        -0.6571352004324273,
+        0.7537727299077843
+      ],
+      "inwardAxis": [
+        0.9403762257505053,
+        0.3401360816544381
+      ],
+      "span": 51.73973328110612,
+      "depth": 19.0,
+      "attach": [
+        75.8671482892596,
+        100.96258555143433
+      ],
+      "shaft": null,
+      "rgbaSha256": "69b5bd893b697457b4249f9e26e7a2fbd8ef6df3267142c7a615baeb3b0a641a"
+    },
+    "Attack/NorthWest/Second.png": {
+      "pins": [
+        {
+          "base": [
+            22,
+            115
+          ],
+          "tip": [
+            10,
+            122
+          ],
+          "diameter": 12
+        },
+        {
+          "base": [
+            28,
+            128
+          ],
+          "tip": [
+            16,
+            135
+          ],
+          "diameter": 12
+        },
+        {
+          "base": [
+            39,
+            140
+          ],
+          "tip": [
+            26,
+            147
+          ],
+          "diameter": 12
+        }
+      ],
+      "frontEdge": [
+        [
+          20.0,
+          109.0
+        ],
+        [
+          47.0,
+          140.0
+        ]
+      ],
+      "rowAxis": [
+        0.6567807448042019,
+        0.7540815958863059
+      ],
+      "inwardAxis": [
+        0.7412984093203039,
+        -0.6711755868170319
+      ],
+      "span": 41.10960958218893,
+      "depth": 28.0,
+      "attach": [
+        54.25635546096851,
+        105.70708356912311
+      ],
+      "shaft": null,
+      "rgbaSha256": "9403d97e8d7bfe62524a50360fd4aebd667b38e08823312f9156e30585a79142"
+    },
+    "Attack/NorthWest/Third.png": {
+      "pins": [
+        {
+          "base": [
+            28,
+            100
+          ],
+          "tip": [
+            15,
+            108
+          ],
+          "diameter": 12
+        },
+        {
+          "base": [
+            35,
+            113
+          ],
+          "tip": [
+            22,
+            121
+          ],
+          "diameter": 13
+        },
+        {
+          "base": [
+            44,
+            125
+          ],
+          "tip": [
+            31,
+            133
+          ],
+          "diameter": 13
+        }
+      ],
+      "frontEdge": [
+        [
+          24.0,
+          93.0
+        ],
+        [
+          51.0,
+          126.0
+        ]
+      ],
+      "rowAxis": [
+        0.6332377902572627,
+        0.7739572992033211
+      ],
+      "inwardAxis": [
+        0.7599620028497626,
+        -0.649967502437297
+      ],
+      "span": 42.638011210655684,
+      "depth": 28.0,
+      "attach": [
+        58.778936079793354,
+        91.30090993175568
+      ],
+      "shaft": null,
+      "rgbaSha256": "11634491f88f9bc2820b58cb31afd709c3acc6a95e0c88a7c5880d1b4ae61be9"
+    },
+    "Attack/NorthWest/Fourth.png": {
+      "pins": [],
+      "frontEdge": [
+        [
+          14.0,
+          102.0
+        ],
+        [
+          14.0,
+          136.0
+        ]
+      ],
+      "rowAxis": [
+        0.0,
+        1.0
+      ],
+      "inwardAxis": [
+        1.0,
+        0.0
+      ],
+      "span": 34.0,
+      "depth": 36.0,
+      "attach": [
+        50.0,
+        119.0
+      ],
+      "shaft": null,
+      "rgbaSha256": "d66f583e567997d2095d918e89d78ad7f702b61ad9bdc1a8409f738deb63fc0d"
     }
   }
 }

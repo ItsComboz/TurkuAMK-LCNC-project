@@ -1,0 +1,21 @@
+{
+  "previousFramesUnchanged": 125,
+  "frameCount": 4,
+  "canvas": 224,
+  "PPU": 160,
+  "outlinePixels": 2,
+  "outlineColor": [
+    33,
+    27,
+    26
+  ],
+  "sequence": [
+    "Default",
+    "First",
+    "Second",
+    "Third",
+    "Fourth",
+    "Third",
+    "Default"
+  ]
+}

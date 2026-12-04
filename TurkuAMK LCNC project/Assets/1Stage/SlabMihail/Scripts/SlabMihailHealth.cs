@@ -6,6 +6,12 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 1500;
+    [Header("Slow recovery between hits (gameplay seconds)")]
+    [SerializeField] private bool regenerationEnabled = true;
+    [Tooltip("Every damaging hit, including fire and poison ticks, restarts this delay.")]
+    [SerializeField, Min(0)] private float regenerationDelay = 6;
+    [Tooltip("Small fixed recovery rate, both in combat and while returning home. Never resets health on disengagement.")]
+    [SerializeField, Min(0)] private float regenerationHealthPerSecond = 3;
     [Header("Enrage")]
     [Tooltip("Health percentage at which Mihail reaches his maximum attack speed.")]
     [SerializeField, Range(.01f, 1f)] private float criticalHealthThreshold = .2f;
@@ -17,6 +23,8 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
     [Header("Corpse timing after the death animation (unscaled seconds)")]
     [SerializeField, Min(0)] private float corpseHoldDuration = .2f;
     [SerializeField, Min(.01f)] private float corpseFadeDuration = .55f;
+    [Header("Victory after the nearby fight is cleared")]
+    [SerializeField] private Stage1VictoryCondition.Settings victory = new Stage1VictoryCondition.Settings();
 
     public int CurrentHealth { get; private set; }
     public bool IsAlive => CurrentHealth > 0;
@@ -33,6 +41,8 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
     private SpriteRenderer[] sprites;
     private Color[] colors;
     private Coroutine feedback;
+    private double lastDamageTime = double.NegativeInfinity;
+    private float regenerationRemainder;
 
     private void Awake()
     {
@@ -42,10 +52,29 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
         for (int i = 0; i < sprites.Length; i++) colors[i] = sprites[i].color;
     }
 
+    private void Update()
+    {
+        if (!regenerationEnabled || !IsAlive || CurrentHealth >= maxHealth || regenerationHealthPerSecond <= 0)
+        { regenerationRemainder = 0; return; }
+        if (Time.deltaTime <= 0 || SceneTransition.IsTransitioning) return;
+        // Count only the part of this frame after the damage-free delay. Keep
+        // fractional HP so the rate is independent of the frame rate.
+        double now = Time.timeAsDouble;
+        double start = System.Math.Max(now-Time.deltaTime, lastDamageTime+regenerationDelay);
+        float elapsed = Mathf.Max(0, (float)(now-start));
+        regenerationRemainder = Mathf.Min(maxHealth-CurrentHealth,
+            regenerationRemainder+elapsed*regenerationHealthPerSecond);
+        int restored = Mathf.FloorToInt(regenerationRemainder);
+        CurrentHealth += restored;
+        regenerationRemainder -= restored;
+    }
+
     public void TakeDamage(int damage) => TakeItemDamage(damage, transform.position);
     public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true)
     {
         if (!IsAlive || damage <= 0) return 0;
+        lastDamageTime = Time.timeAsDouble;
+        regenerationRemainder = 0;
         int dealt = Mathf.Min(CurrentHealth, damage);
         CurrentHealth -= dealt;
         if (feedback != null) StopCoroutine(feedback);
@@ -59,7 +88,7 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
             var visual = GetComponent<SlabMihailAnimator>();
             float animationDuration = visual ? visual.BeginDeath() : 0;
             foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
-            TriggerVictorySequence();
+            Stage1VictoryCondition.NotifyBossDefeated(this, victory);
             feedback = StartCoroutine(RemoveCorpse(visual, animationDuration));
         }
         else
@@ -70,15 +99,6 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
         }
         return dealt;
     }
-
-    private static void TriggerVictorySequence()
-    {
-        foreach (var deathSequence in FindObjectsByType<PlayerDeathSequence>())
-        {
-            if (deathSequence && deathSequence.PlayWin()) return;
-        }
-    }
-
 
     private void RestoreColors(float alpha)
     {

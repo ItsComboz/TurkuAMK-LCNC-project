@@ -10,6 +10,28 @@ from slab_weapon_review import detect,BASE,DIRS,ORDER,WALK,OUT
 from slab_mihail_weapon import normalize_pin_row,unit
 
 
+def northwest_geometry(path):
+ # Reviewed directly against all four originals. In Third the material
+ # detector mistakes the red handle for three pins; Fourth hides its pins
+ # behind the side-on head. Never turn either into extra visible spikes.
+ data=np.array(Image.open(path).convert('RGBA'));step=path.stem
+ measurements={
+  'First':dict(edge=[[75,75],[41,114]],inside=[.94,.34],depth=19.,
+   pins=[([73,80],[61,73],12),([57,96],[45,88],13),([52,109],[39,102],13)]),
+  'Second':dict(edge=[[20,109],[47,140]],inside=[.74,-.67],depth=28.,
+   pins=[([22,115],[10,122],12),([28,128],[16,135],12),([39,140],[26,147],12)]),
+  'Third':dict(edge=[[24,93],[51,126]],inside=[.76,-.65],depth=28.,
+   pins=[([28,100],[15,108],12),([35,113],[22,121],13),([44,125],[31,133],13)]),
+  'Fourth':dict(edge=[[14,102],[14,136]],inside=[1,0],depth=36.,pins=[]),
+ }
+ spec=measurements[step];edge=np.asarray(spec['edge'],float);inside=unit(np.asarray(spec['inside'],float))
+ return data,dict(pins=[dict(base=base,tip=tip,diameter=diameter)for base,tip,diameter in spec['pins']],
+  frontEdge=edge.tolist(),rowAxis=unit(edge[1]-edge[0]).tolist(),inwardAxis=inside.tolist(),
+  span=float(np.linalg.norm(edge[1]-edge[0])),depth=spec['depth'],
+  attach=(edge.mean(axis=0)+inside*spec['depth']).tolist(),shaft=None,
+  rgbaSha256=hashlib.sha256(data.tobytes()).hexdigest())
+
+
 def southeast_geometry(path):
  data=np.array(Image.open(path).convert('RGBA'));step=path.stem
  if step in ('First','Second'):
@@ -50,6 +72,8 @@ def metal(data):
  return (data[:,:,3]>128)&(r>145)&(g<r*.58)&(b>g*.38)&(b<g*1.05)&(g>25)
 
 def geometry(path):
+ if path.relative_to(BASE).parts[:2]==('Attack','NorthWest'):
+  return northwest_geometry(path)
  if path.relative_to(BASE).parts[:2]==('Attack','SouthEast'):
   return southeast_geometry(path)
  if path.relative_to(BASE).as_posix()=='Attack/SouthWest/First.png':
@@ -155,11 +179,12 @@ def geometry(path):
   rgbaSha256=hashlib.sha256(data.tobytes()).hexdigest())
 
 def main():
- records={};sheet=Image.new('RGB',(16*192,8*216),(55,57,62));dr=ImageDraw.Draw(sheet)
+ records={};sheet=Image.new('RGB',(17*192,8*216),(55,57,62));dr=ImageDraw.Draw(sheet)
  for row,d in enumerate(DIRS):
   paths=[BASE/'Default'/(d+'.png')]+[BASE/'Walk'/d/(s+'.png') for s in WALK]+[BASE/'Death'/d/(s+'.png') for s in ORDER]
-  if all((BASE/'Attack'/d/(s+'.png')).exists() for s in ('First','Second','Third')):
-   paths += [BASE/'Attack'/d/(s+'.png')for s in ('First','Second','Third')]
+  attack_order=('First','Second','Third','Fourth') if d=='NorthWest' else ('First','Second','Third')
+  if all((BASE/'Attack'/d/(s+'.png')).exists() for s in attack_order):
+   paths += [BASE/'Attack'/d/(s+'.png')for s in attack_order]
   for col,p in enumerate(paths):
    data,geo=geometry(p);key=p.relative_to(BASE).as_posix();records[key]=geo
    im=Image.fromarray(data);draw=ImageDraw.Draw(im);o=np.mean([p['base'] for p in geo['pins']] if geo['pins'] else geo['frontEdge'],axis=0);u=np.array(geo['inwardAxis']);v=np.array(geo['rowAxis']);h=geo['span']/2
@@ -172,6 +197,6 @@ def main():
  previous=json.loads(target.read_text())['frames'] if target.exists() else {}
  ordered={key:records[key] for key in previous if key in records};ordered.update(records)
  target.write_text(json.dumps(dict(version=1,sourceSize=256,
-  note='Reviewed projected axes and visible material landmarks; source art unchanged; Default/Walk/Death and North/NorthEast/East/SouthEast/South/SouthWest/West Attack.',frames=ordered),indent=2))
+  note='Reviewed projected axes and visible material landmarks; source art unchanged; Default/Walk/Death and all eight attacks, including four NorthWest poses.',frames=ordered),indent=2))
  sheet.save(OUT/'weapon-landmarks.png');print('Saved',len(records),'weapon layouts')
 if __name__=='__main__':main()

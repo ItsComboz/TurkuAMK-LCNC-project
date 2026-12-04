@@ -37,6 +37,8 @@ public sealed class NailGunnerAnimator : MonoBehaviour
     public SpriteRenderer Renderer => spriteRenderer;
     public Vector2 GroundPoint => transform.TransformPoint(visualOffset);
     private NailGunnerMovement movement;
+    private Stage1EnemyWorkPost workPost;
+    internal void SetWorkPost(Stage1EnemyWorkPost post) => workPost = post;
     private EnemyNavigationAgent navigation;
     private readonly EnemyFacingStability facingStability = new EnemyFacingStability();
     private bool attacking, wasMoving;
@@ -76,9 +78,11 @@ public sealed class NailGunnerAnimator : MonoBehaviour
                     Mathf.FloorToInt((Time.time - deathStart) * deathFramesPerSecond))]);
             return;
         }
+        bool onDuty = workPost && workPost.IsOnDuty;
         if (!attacking && movement)
         {
-            if (navigation && navigation.IsWaitingForDirection) facingStability.Reset();
+            if (onDuty) Face(workPost.LookDirection);
+            else if (navigation && navigation.IsWaitingForDirection) facingStability.Reset();
             else if (movement.IsMoving && !movement.IsRetreating) Face(movement.Velocity);
             else if (movement.Target) Face(movement.TargetCenter - movement.BodyCenter);
         }
@@ -98,14 +102,14 @@ public sealed class NailGunnerAnimator : MonoBehaviour
             }
             return;
         }
-        bool moving = movement && movement.IsMoving && !movement.IsKnockedBack;
+        bool moving = movement && (onDuty ? workPost.IsWalking : movement.IsMoving) && !movement.IsKnockedBack;
         if (!moving || !wasMoving) walkTime = 0;
         if (moving && frames.walk != null && frames.walk.Length > 0)
         {
             int step = Mathf.FloorToInt(walkTime * walkFramesPerSecond) % frames.walk.Length;
-            if (movement.IsRetreating) step = frames.walk.Length - 1 - step;
+            if (!onDuty && movement.IsRetreating) step = frames.walk.Length - 1 - step;
             Show(frames.walk[step]);
-            walkTime += Time.deltaTime;
+            walkTime += Time.deltaTime * (onDuty ? workPost.WalkAnimationSpeed : 1);
         }
         else Show(frames.idle);
         wasMoving = moving;

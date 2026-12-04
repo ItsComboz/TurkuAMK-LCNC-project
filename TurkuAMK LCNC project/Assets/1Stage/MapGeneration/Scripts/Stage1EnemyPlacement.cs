@@ -20,6 +20,8 @@ public sealed class Stage1EnemyPlacement : MonoBehaviour
     [Header("Workers notice nearby players or react immediately to damage")]
     [SerializeField, Min(.1f)] private float awarenessRadius = 10;
     [SerializeField] private bool requireLineOfSight = true;
+    [Header("Quiet workstation idle")]
+    [SerializeField] private Stage1EnemyWorkPost.IdleSettings workerIdle = new Stage1EnemyWorkPost.IdleSettings();
 
     public int TargetPopulation { get; private set; }
     public int ItemRoomEnemyCount { get; private set; }
@@ -200,6 +202,7 @@ public sealed class Stage1EnemyPlacement : MonoBehaviour
     {
         placedPositions.Add(enemy.transform.position);
         var post=enemy.AddComponent<Stage1EnemyWorkPost>();
+        post.ConfigureIdle(workerIdle);
         post.Configure(focus,roomIndex,awarenessRadius,requireLineOfSight);
     }
     private bool Allowed(Vector3 point)

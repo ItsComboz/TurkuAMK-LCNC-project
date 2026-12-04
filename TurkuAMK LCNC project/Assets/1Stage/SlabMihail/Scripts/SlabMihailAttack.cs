@@ -52,7 +52,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [Header("Concrete sludge")]
     [SerializeField] private GameObject sludgePrefab;
     [SerializeField, Min(.05f)] private float sludgeWindup = .65f;
-    [SerializeField, Min(.1f)] private float sludgeSpeed = 5f;
+    [SerializeField, Min(.1f)] private float sludgeSpeed = 12f;
     [SerializeField, Min(0)] private int sludgeDamage = 12;
     [SerializeField, Min(.1f)] private float sludgeSpawnDistance = 1.1f;
     [SerializeField, Min(0)] private float sludgeHammerClearance = .08f;

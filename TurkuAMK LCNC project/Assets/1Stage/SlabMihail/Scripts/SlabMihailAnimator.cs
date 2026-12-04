@@ -46,9 +46,9 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         public Sprite sprite;
         [Tooltip("A continuous stride: left lift, left plant, right lift, right plant. Standing poses are filtered out for older prefabs.")]
         public Sprite[] walk;
-        [Tooltip("First: preparation; Second: extension; Third: contact. Recovery visits Second and First in reverse.")]
+        [Tooltip("Preparation poses followed by contact. NorthWest uses four poses; other directions use three.")]
         public Sprite[] attack;
-        [Tooltip("Optional recovery poses in order. SouthEast, South, SouthWest and West use Second then Default, omitting First on the return.")]
+        [Tooltip("Optional recovery poses in order. NorthWest uses Third then Default; the southern and western views use Second then Default.")]
         public Sprite[] attackRecovery;
         [Tooltip("Hammer contact point, in pixels from the attack texture's top-left corner.")]
         public Vector2 attackHammerPixel;
@@ -247,9 +247,11 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         if (elapsed < attackWindup)
         {
             float t = elapsed / attackWindup;
-            Show(t < .16f ? view.sprite : view.attack[t < .65f ? 0 : 1]);
+            if (view.attack.Length == 3) Show(t < .16f ? view.sprite : view.attack[t < .65f ? 0 : 1]);
+            else Show(t < .16f ? view.sprite : view.attack[Mathf.Clamp(
+                Mathf.FloorToInt((t-.16f)/.84f*(view.attack.Length-1)), 0, view.attack.Length-2)]);
         }
-        else if (elapsed < attackWindup + attackActive) Show(view.attack[2]);
+        else if (elapsed < attackWindup + attackActive) Show(view.attack[view.attack.Length-1]);
         else
         {
             float t = (elapsed - attackWindup - attackActive) / attackRecovery;
@@ -266,7 +268,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         Vector2 pixel = hasPose ? view.attackHammerPixel : view != null ? view.idleHammerPixel : Vector2.zero;
         if (view == null || pixel == Vector2.zero)
             return movement.BodyCenter + committedDirection.normalized * fallbackReach;
-        Show(hasPose ? view.attack[2] : view.sprite);
+        Show(hasPose ? view.attack[view.attack.Length-1] : view.sprite);
         var sprite = spriteRenderer.sprite;
         Vector2 local = new Vector2((pixel.x-sprite.pivot.x)/sprite.pixelsPerUnit,
             (sprite.rect.height-pixel.y-sprite.pivot.y)/sprite.pixelsPerUnit);

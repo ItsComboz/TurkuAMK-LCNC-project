@@ -311,7 +311,7 @@ MonoBehaviour:
   targetingSortingOrder: 3
   targetLockFraction: 0.75
   sludgeWindup: 0.65
-  sludgeSpeed: 5
+  sludgeSpeed: 12
   sludgeDamage: 12
   sludgeSpawnDistance: 1.1
   sludgeHammerClearance: 0.08
@@ -512,6 +512,15 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 0340c90c936e59f98bace1e81bd1e49d, type: 3}
     - {fileID: 21300000, guid: 99dc83ae9ab753348088bd2e89564aaf, type: 3}
     - {fileID: 21300000, guid: fe98408e959e52bb9c158b4503ca4be2, type: 3}
+    attack:
+    - {fileID: 21300000, guid: d980916e3a965da09f81c77af7715b3b, type: 3}
+    - {fileID: 21300000, guid: c28a2cc023cc5fa19f679b507c34c680, type: 3}
+    - {fileID: 21300000, guid: 5f7713210e8d5d7d9b94b8fa349ca95c, type: 3}
+    - {fileID: 21300000, guid: d23cf3703ccf55d2987bf92928bcab2a, type: 3}
+    attackHammerPixel: {x: 29.5694, y: 132.4350}
+    attackRecovery:
+    - {fileID: 21300000, guid: 5f7713210e8d5d7d9b94b8fa349ca95c, type: 3}
+    - {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
     idleHammerPixel: {x: 49.2683, y: 51.8507}
   directionCamera: {fileID: 0}
   directionHysteresis: 7
@@ -543,12 +552,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlabMihailHealth
   maxHealth: 1500
+  regenerationEnabled: 1
+  regenerationDelay: 6
+  regenerationHealthPerSecond: 3
   criticalHealthThreshold: 0.2
   criticalAttackSpeedMultiplier: 1.8
   damageFlashDuration: 0.12
   damageFlashColor: {r: 1, g: 0.35, b: 0.25, a: 1}
   corpseHoldDuration: 0.2
   corpseFadeDuration: 0.55
+  victory:
+    nearbyEnemyRadius: 12
+    viewportPadding: 0.03
+    checkInterval: 0.15
+    clearDelay: 0.5
 --- !u!210 &3423696080267568834
 SortingGroup:
   m_ObjectHideFlags: 0

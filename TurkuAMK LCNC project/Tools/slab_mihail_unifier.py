@@ -39,11 +39,18 @@ WALK_CYCLE = WALK_ORDER
 ATTACK_FRAME_SIZE = 224
 ATTACK_BASELINE = BASELINE + ATTACK_FRAME_SIZE - FRAME_SIZE
 ATTACK_ORDER = ("First", "Second", "Third")
+ATTACK_ORDERS = {"NorthWest": ("First", "Second", "Third", "Fourth")}
 ATTACK_CONTACT = {"North": (85, 110), "NorthEast": (221, 122), "East": (218, 127),
-                  "SouthEast": (151, 141), "South": (182, 125), "SouthWest": (177, 152), "West": (32, 109)}
+                  "SouthEast": (151, 141), "South": (182, 125), "SouthWest": (177, 152), "West": (32, 109),
+                  "NorthWest": (30, 118)}
 ATTACK_CANVAS = {"West": 256}  # Transparent room for the fully extended hammer.
 ATTACK_RECOVERY = {"West": ("Second", "Default"), "South": ("Second", "Default"),
-                   "SouthWest": ("Second", "Default"), "SouthEast": ("Second", "Default")}
+                   "SouthWest": ("Second", "Default"), "SouthEast": ("Second", "Default"),
+                   "NorthWest": ("Third", "Default")}
+# Full helmet silhouettes, reviewed rather than using the variable yellow
+# band/cheek detector. The front planted boot anchors this difficult swing.
+NORTHWEST_HELMETS = {"Default": (92,5,166,64), "First": (91,10,172,76),
+                    "Second": (94,10,176,77), "Third": (98,14,180,79), "Fourth": (104,14,184,80)}
 OUTLINE_PIXELS = 2
 DEATH_FRAME_SIZE = 200  # Extra transparent headroom, with the same pixel density.
 DEATH_BASELINE = BASELINE + DEATH_FRAME_SIZE - FRAME_SIZE
@@ -64,6 +71,61 @@ STYLE_REFERENCES = (ROOT / "Assets/1Stage/PourGuy/SpriteFrames/Default",
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def registered_points(points, registration):
+    points = np.asarray(points, dtype=float)
+    source_y = registration["sourceY"]
+    left = np.interp(points[:,1], source_y, registration["left"])
+    right = np.interp(points[:,1], source_y, registration["right"])
+    return np.column_stack(((points[:,0]-left)/(right-left)*registration["canvas"],
+                            np.interp(points[:,1], source_y, registration["outputY"])))
+
+
+def northwest_registration(frame, default, canvas, baseline):
+    """Continuous three-band registration, preserving whole limbs and boot soles.
+
+    Match the complete helmet, keep the near boot planted, and blend through
+    the torso. No limb-shaped masks, pasted body parts or missing anatomy.
+    """
+    def planted_sole(item):
+        a = item["data"]; rows = np.indices(a.shape[:2])[0]
+        y,x = np.where((a[:,:,3]>=128)&(rows>=item["bounds"][3]-10))
+        return (x.min()+x.max()+1)/2
+    step = Path(frame["sourceKey"]).stem
+    helmet = NORTHWEST_HELMETS[step]; reference = NORTHWEST_HELMETS["Default"]
+    reference_scale = BODY_HEIGHT/(default["bounds"][3]-default["bounds"][1])
+    head_scale = reference_scale*(reference[2]-reference[0])/(helmet[2]-helmet[0])
+    head_xscale = head_scale*BODY_WIDTH_SCALE
+    body_xscale = reference_scale*BODY_WIDTH_SCALE
+    head_x = canvas/2+((reference[0]+reference[2])/2-default["anchor"])*body_xscale
+    head_anchor = (helmet[0]+helmet[2])/2-(head_x-canvas/2)/head_xscale
+    sole_x = canvas/2+(planted_sole(default)-default["anchor"])*body_xscale
+    body_anchor = planted_sole(frame)-(sole_x-canvas/2)/body_xscale
+    top,bottom = frame["bounds"][1],frame["bounds"][3]
+    neck = helmet[3]+17
+    output_top = baseline-BODY_HEIGHT
+    split = round(output_top+(neck-top)*head_scale)
+    body_yscale = (baseline-split)/(bottom-neck)
+    hip = max(neck+15,top+(bottom-top)*.61)
+    hip_output = split+(hip-neck)*body_yscale
+    y0 = top-output_top/head_scale
+    y3 = neck+(canvas-split)/body_yscale
+    source_y = [y0,neck,hip,y3]
+    output_y = [0,split,hip_output,canvas]
+    anchors = [head_anchor,head_anchor,body_anchor,body_anchor]
+    scales = [head_xscale,head_xscale,body_xscale,body_xscale]
+    left = [anchor-canvas/(2*scale) for anchor,scale in zip(anchors,scales)]
+    right = [anchor+canvas/(2*scale) for anchor,scale in zip(anchors,scales)]
+    mesh=[]
+    # Integer mesh boundaries keep the neighbouring quads perfectly joined.
+    output_y=[int(round(y)) for y in output_y]
+    for i in range(3):
+        mesh.append(((0,output_y[i],canvas,output_y[i+1]),
+            (left[i],source_y[i],left[i+1],source_y[i+1],right[i+1],source_y[i+1],right[i],source_y[i])))
+    frame["walkMesh"] = mesh
+    frame["registration"] = dict(sourceY=source_y,outputY=output_y,left=left,right=right,canvas=canvas)
+    return head_scale,head_anchor,head_x,body_yscale
 
 
 def load(path, anchors=True):
@@ -171,6 +233,8 @@ def prepare(frame, exposure, reference, geometry=None):
     frame["protectedMaterials"] = ndimage.binary_dilation(np.asarray(anatomy_image)>0, NEIGHBOURS)
     small = np.array(image)
     def project(points):
+        if "registration" in frame:
+            return registered_points(points,frame["registration"])
         points = np.asarray(points, dtype=float)
         result = np.empty_like(points)
         result[:, 0] = (points[:, 0] - anchor) * scale_x + canvas / 2
@@ -374,18 +438,22 @@ def death_sequences(source, output, review, reference, exposure, palette):
     return bindings
 
 
-def attack_sequences(wire_prefab=True):
+def attack_sequences(wire_prefab=True, selected=None):
     """Reviewed attacks; preserve head size, ground anchor and declared recovery."""
     reference, _ = reference_palette()
     palette = common_palette([]); tree = cKDTree(lab(palette))
     defaults = [load(SOURCE / (name + ".png")) for name in DIRECTIONS]
     exposure = float(np.median([f["exposure"] for f in defaults]))
     output = OUTPUT.parent / "Attack"; folder_metadata(output)
-    review = REVIEW.parent / "slab-mihail-attack"; review.mkdir(parents=True, exist_ok=True)
+    names = [name for name in ATTACK_CONTACT if selected is None or name in selected]
+    review_name = "slab-mihail-attack" + ("-" + "-".join(name.lower() for name in names) if selected else "")
+    review = REVIEW.parent / review_name; review.mkdir(parents=True, exist_ok=True)
     cell = max(ATTACK_FRAME_SIZE, *ATTACK_CANVAS.values())
-    sheet = Image.new("RGB", (cell * 5, (cell + 22) * len(ATTACK_CONTACT)), (48, 50, 54))
+    columns = max(len(ATTACK_ORDERS.get(name,ATTACK_ORDER)) for name in names)+2
+    sheet = Image.new("RGB", (cell * columns, (cell + 22) * len(names)), (48, 50, 54))
     draw = ImageDraw.Draw(sheet); bindings = {}; records = []
-    for row, name in enumerate(ATTACK_CONTACT):
+    for row, name in enumerate(names):
+        order = ATTACK_ORDERS.get(name, ATTACK_ORDER)
         canvas = ATTACK_CANVAS.get(name, ATTACK_FRAME_SIZE)
         baseline = BASELINE + canvas - FRAME_SIZE
         default = defaults[DIRECTIONS.index(name)]
@@ -394,7 +462,7 @@ def attack_sequences(wire_prefab=True):
         hx, hw, _, _ = helmet_anchor(default, front_view)
         helmet_x = canvas/2 + (hx-default["anchor"])*default_scale*BODY_WIDTH_SCALE
         folder = output/name; folder_metadata(folder); poses = []
-        for column, step in enumerate(ATTACK_ORDER, 1):
+        for column, step in enumerate(order, 1):
             path = ACTOR / "SourceSpriteFrames/Attack" / name / (step+".png")
             before = digest(path); frame = load(path)
             px, pw, _, py_bottom = helmet_anchor(frame, front_view)
@@ -411,6 +479,11 @@ def attack_sequences(wire_prefab=True):
             frame["walkMesh"] = [((0,0,canvas,split),(x0,y0,x0,neck,x1,neck,x1,y0)),
                 ((0,split,canvas,canvas),(x0,neck,x0,y2,x1,y2,x1,neck))]
             frame["anchor"] = anchor
+            if name == "NorthWest":
+                scale,anchor,helmet_x,body_scale = northwest_registration(frame,default,canvas,baseline)
+                head_scale = scale
+                scale_x = scale*BODY_WIDTH_SCALE
+                frame["anchor"] = anchor
             if not front_view:
                 # Preserve the accepted North/East/West treatment. Newly reviewed
                 # front-facing attacks use their measured gold-band exposure.
@@ -423,16 +496,16 @@ def attack_sequences(wire_prefab=True):
             target=folder/path.name;image.save(target);poses.append(metadata(path,target))
             sheet.paste(image,(column*cell+(cell-canvas)//2,row*(cell+22)+22+cell-canvas),image)
             draw.text((column*cell+4,row*(cell+22)+4),name+' '+step,fill='white')
-            if step=='Third':
+            if step==order[-1]:
                 sx,sy=ATTACK_CONTACT[name]
-                contact=(canvas/2+(sx-anchor)*scale_x,
-                    (sy-y0)*head_scale if sy<=neck else split+(sy-neck)*body_scale)
+                contact=registered_points([[sx,sy]],frame["registration"])[0] if "registration" in frame else (
+                    canvas/2+(sx-anchor)*scale_x,(sy-y0)*head_scale if sy<=neck else split+(sy-neck)*body_scale)
             assert digest(path)==before,'Source artwork changed'
             records.append(dict(direction=name,frame=step,frameSize=canvas,sourceSha256=before,outputSha256=digest(target),
                 bounds=list(bounds),outlinePixels=OUTLINE_PIXELS,outlineColor=STROKE,
                 helmetAnchorX=helmet_x,headScale=head_scale,bodyScaleY=body_scale,**metrics))
         idle=Image.new('RGBA',(cell,cell));idle.alpha_composite(Image.open(OUTPUT/(name+'.png')).convert('RGBA'),((cell-FRAME_SIZE)//2,cell-FRAME_SIZE))
-        for column in (0,4):sheet.paste(idle,(column*cell,row*(cell+22)+22),idle)
+        for column in (0,len(order)+1):sheet.paste(idle,(column*cell,row*(cell+22)+22),idle)
         bindings[name]=(poses,contact)
     text=PREFAB.read_text()
     for name,(poses,contact) in bindings.items():
@@ -445,7 +518,8 @@ def attack_sequences(wire_prefab=True):
         entry+=f'    attackHammerPixel: {{x: {contact[0]:.4f}, y: {contact[1]:.4f}}}\n'
         if name in ATTACK_RECOVERY:
             block=re.sub(r'    attackRecovery:\n(?:    - [^\n]+\n)*','',block)
-            recovery=[metadata(SOURCE/(name+'.png'),OUTPUT/(name+'.png')) if step=='Default' else poses[ATTACK_ORDER.index(step)] for step in ATTACK_RECOVERY[name]]
+            order=ATTACK_ORDERS.get(name,ATTACK_ORDER)
+            recovery=[metadata(SOURCE/(name+'.png'),OUTPUT/(name+'.png')) if step=='Default' else poses[order.index(step)] for step in ATTACK_RECOVERY[name]]
             entry+='    attackRecovery:\n'+''.join('    - {fileID: 21300000, guid: '+g+', type: 3}\n'for g in recovery)
         text=text[:start]+block+entry+text[end:]
     # Missing attack artwork still fires from the held hammer in its own
@@ -474,11 +548,13 @@ def main():
     parser.add_argument("--review", type=Path, default=REVIEW)
     parser.add_argument("--wire-prefab", action="store_true")
     parser.add_argument("--attack-only", action="store_true", help="Unify and install the reviewed attack poses only")
+    parser.add_argument("--attack-directions", nargs="+", choices=DIRECTIONS,
+        help="Limit an attack-only update to these directions, preserving other generated artwork")
     parser.add_argument("--walk-directions", nargs="+", choices=DIRECTIONS,
         help="Process a reviewed set of walk directions; otherwise use all complete four-pose sets")
     args = parser.parse_args()
     if args.attack_only:
-        attack_sequences(); return
+        attack_sequences(selected=args.attack_directions); return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output or source in output.parents or output in source.parents:
         parser.error("Source and output must be separate")
@@ -535,7 +611,7 @@ def main():
         text = text.replace("groundOffset: {x: 0, y: -0.825}", "groundOffset: {x: 0, y: -0.6}")
         PREFAB.write_text(text)
     if source == SOURCE and output == OUTPUT and all((ACTOR/"SourceSpriteFrames/Attack"/name/(step+".png")).exists()
-            for name in ATTACK_CONTACT for step in ATTACK_ORDER):
+            for name in ATTACK_CONTACT for step in ATTACK_ORDERS.get(name,ATTACK_ORDER)):
         attack_sequences(args.wire_prefab)
     assert all(digest(path) == old for path, old in hashes.items()), "Source artwork changed"
     (args.review / "manifest.json").write_text(json.dumps(dict(frameSize=FRAME_SIZE,

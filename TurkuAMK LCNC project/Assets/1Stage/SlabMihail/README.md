@@ -324,6 +324,19 @@
   <img src="./SpriteFrames/Default/West.png" width="128" />
 </p>
 
+### Attack north-west
+
+<p align="center">
+  <img src="./SpriteFrames/Default/NorthWest.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthWest/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthWest/Second.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthWest/Third.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthWest/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthWest/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Attack/NorthWest/Third.png" width="128" />
+  <img src="./SpriteFrames/Default/NorthWest.png" width="128" />
+</p>
+
 
 ### Attack north
 

@@ -37,6 +37,8 @@ public sealed class PourGuyAnimator : MonoBehaviour
     public bool IsDying { get; private set; }
     public SpriteRenderer Renderer => spriteRenderer;
     private PourGuyMovement movement;
+    private Stage1EnemyWorkPost workPost;
+    internal void SetWorkPost(Stage1EnemyWorkPost post) => workPost = post;
     private EnemyNavigationAgent navigation;
     private readonly EnemyFacingStability facingStability = new EnemyFacingStability();
     private float walkTime, attackStart, windup, release, recovery, deathStart;
@@ -74,9 +76,11 @@ public sealed class PourGuyAnimator : MonoBehaviour
                 Show(deathFrames[Mathf.Min(deathFrames.Length - 1, Mathf.FloorToInt((Time.time - deathStart) * deathFramesPerSecond))]);
             return;
         }
+        bool onDuty = workPost && workPost.IsOnDuty;
         if (!attacking && movement)
         {
-            if (navigation && navigation.IsWaitingForDirection) facingStability.Reset();
+            if (onDuty) Face(workPost.LookDirection);
+            else if (navigation && navigation.IsWaitingForDirection) facingStability.Reset();
             else if (movement.IsMoving && !movement.IsRetreating) Face(movement.Velocity);
             else if (movement.Target) Face((Vector2)movement.Target.position - movement.BodyCenter);
         }
@@ -96,12 +100,12 @@ public sealed class PourGuyAnimator : MonoBehaviour
             }
             return;
         }
-        bool moving = movement && movement.IsMoving && !movement.IsKnockedBack;
+        bool moving = movement && (onDuty ? workPost.IsWalking : movement.IsMoving) && !movement.IsKnockedBack;
         if (!moving || !wasMoving) walkTime = 0;
         if (moving && frames.walk != null && frames.walk.Length > 0)
         {
             Show(frames.walk[Mathf.FloorToInt(walkTime * walkFramesPerSecond) % frames.walk.Length]);
-            walkTime += Time.deltaTime;
+            walkTime += Time.deltaTime * (onDuty ? workPost.WalkAnimationSpeed : 1);
         }
         else Show(frames.idle);
         wasMoving = moving;

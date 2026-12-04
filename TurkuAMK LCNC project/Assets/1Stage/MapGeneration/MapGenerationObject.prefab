@@ -192,6 +192,19 @@ MonoBehaviour:
   minimumEnemySeparation: 2.2
   awarenessRadius: 10
   requireLineOfSight: 1
+  workerIdle:
+    enabled: 1
+    wanderRadius: 1.35
+    walkSpeed: 0.55
+    stepDistance: {x: 0.45, y: 1.05}
+    pauseDuration: {x: 1.8, y: 4}
+    lookInterval: {x: 2, y: 4.5}
+    glanceDuration: {x: 0.9, y: 1.7}
+    maximumLookAngle: 90
+    turnDegreesPerSecond: 90
+    arrivalDistance: 0.12
+    maximumWalkDuration: 5
+    destinationAttempts: 10
 --- !u!114 &11408677191800
 MonoBehaviour:
   m_ObjectHideFlags: 0

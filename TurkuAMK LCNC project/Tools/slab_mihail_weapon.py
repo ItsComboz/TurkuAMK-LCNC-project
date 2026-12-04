@@ -2,7 +2,7 @@
 
 Landmarks describe the projected head, three pins and visible grip, rather than
 assuming that a side view should have a front view's screen-space dimensions.
-The reviewed layout covers Default/Walk/Death and North/NorthEast/East/SouthEast/South/SouthWest/West attacks.
+The reviewed layout covers Default/Walk/Death and all eight attacks, including the four-pose NorthWest swing.
 """
 from functools import lru_cache
 from pathlib import Path
