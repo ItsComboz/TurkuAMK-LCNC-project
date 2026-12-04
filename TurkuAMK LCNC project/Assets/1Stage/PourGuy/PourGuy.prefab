@@ -405,6 +405,24 @@ MonoBehaviour:
       mirror: 0
     - sprite: {fileID: 21300000, guid: 0cdde9de13af5f9399ee1bdf62b30216, type: 3}
       mirror: 0
+    walkPlantFrames: 02000000040000000700000009000000
+    walkPoseWeights: []
+    attackPreparationWeights:
+    - 0.32
+    - 0.68
+    attackRecoveryWeights:
+    - 0.4
+    - 0.4
+    - 0.2
+    deathPoseWeights:
+    - 0.5
+    - 0.7
+    - 1
+    - 1.05
+    - 1.1
+    - 1.05
+    - 1
+    - 1.6
   - direction: 1
     idle:
       sprite: {fileID: 21300000, guid: b957b8a974025b148ef5a5979a78587e, type: 3}
@@ -444,6 +462,23 @@ MonoBehaviour:
       mirror: 0
     - sprite: {fileID: 21300000, guid: 6271b5137aa7504e88ae4fad1186e473, type: 3}
       mirror: 0
+    walkPlantFrames: 0200000005000000
+    walkPoseWeights: []
+    attackPreparationWeights:
+    - 0.32
+    - 0.68
+    attackRecoveryWeights:
+    - 0.4
+    - 0.4
+    - 0.2
+    deathPoseWeights:
+    - 0.55
+    - 0.8
+    - 1
+    - 1.1
+    - 1.1
+    - 1
+    - 1.45
   - direction: 2
     idle:
       sprite: {fileID: 21300000, guid: b4ddb43967815fd3b9fc87bc73fef57e, type: 3}
@@ -479,6 +514,23 @@ MonoBehaviour:
       mirror: 0
     - sprite: {fileID: 21300000, guid: 7920e7dcbdb457ee8d9b6793ab85637b, type: 3}
       mirror: 0
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
+    attackPreparationWeights:
+    - 0.32
+    - 0.68
+    attackRecoveryWeights:
+    - 0.4
+    - 0.4
+    - 0.2
+    deathPoseWeights:
+    - 0.55
+    - 0.8
+    - 1
+    - 1.1
+    - 1.1
+    - 1
+    - 1.45
   - direction: 3
     idle:
       sprite: {fileID: 21300000, guid: 88485a3c6ebf5ce0bdb2f44beed34f06, type: 3}
@@ -520,6 +572,25 @@ MonoBehaviour:
       mirror: 0
     - sprite: {fileID: 21300000, guid: 6ad4498839cb5ffe807552150c68ae6e, type: 3}
       mirror: 0
+    walkPlantFrames: 0200000005000000
+    walkPoseWeights: []
+    attackPreparationWeights:
+    - 0.25
+    - 0.35
+    - 0.4
+    attackRecoveryWeights:
+    - 0.3
+    - 0.28
+    - 0.24
+    - 0.18
+    deathPoseWeights:
+    - 0.55
+    - 0.8
+    - 1
+    - 1.1
+    - 1.1
+    - 1
+    - 1.45
   - direction: 4
     idle:
       sprite: {fileID: 21300000, guid: 575b95414b5151a19ecfcc76931f445b, type: 3}
@@ -567,6 +638,23 @@ MonoBehaviour:
       mirror: 0
     - sprite: {fileID: 21300000, guid: 0cd01896351c506ba877e463eccfa545, type: 3}
       mirror: 0
+    walkPlantFrames: 02000000040000000700000009000000
+    walkPoseWeights: []
+    attackPreparationWeights:
+    - 0.32
+    - 0.68
+    attackRecoveryWeights:
+    - 0.4
+    - 0.4
+    - 0.2
+    deathPoseWeights:
+    - 0.55
+    - 0.8
+    - 1
+    - 1.1
+    - 1.1
+    - 1
+    - 1.45
   - direction: 5
     idle:
       sprite: {fileID: 21300000, guid: 88485a3c6ebf5ce0bdb2f44beed34f06, type: 3}
@@ -608,6 +696,25 @@ MonoBehaviour:
       mirror: 1
     - sprite: {fileID: 21300000, guid: 6ad4498839cb5ffe807552150c68ae6e, type: 3}
       mirror: 1
+    walkPlantFrames: 0200000005000000
+    walkPoseWeights: []
+    attackPreparationWeights:
+    - 0.25
+    - 0.35
+    - 0.4
+    attackRecoveryWeights:
+    - 0.3
+    - 0.28
+    - 0.24
+    - 0.18
+    deathPoseWeights:
+    - 0.55
+    - 0.8
+    - 1
+    - 1.1
+    - 1.1
+    - 1
+    - 1.45
   - direction: 6
     idle:
       sprite: {fileID: 21300000, guid: b4ddb43967815fd3b9fc87bc73fef57e, type: 3}
@@ -643,6 +750,23 @@ MonoBehaviour:
       mirror: 1
     - sprite: {fileID: 21300000, guid: 7920e7dcbdb457ee8d9b6793ab85637b, type: 3}
       mirror: 1
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
+    attackPreparationWeights:
+    - 0.32
+    - 0.68
+    attackRecoveryWeights:
+    - 0.4
+    - 0.4
+    - 0.2
+    deathPoseWeights:
+    - 0.55
+    - 0.8
+    - 1
+    - 1.1
+    - 1.1
+    - 1
+    - 1.45
   - direction: 7
     idle:
       sprite: {fileID: 21300000, guid: b957b8a974025b148ef5a5979a78587e, type: 3}
@@ -682,6 +806,38 @@ MonoBehaviour:
       mirror: 1
     - sprite: {fileID: 21300000, guid: 6271b5137aa7504e88ae4fad1186e473, type: 3}
       mirror: 1
+    walkPlantFrames: 0200000005000000
+    walkPoseWeights: []
+    attackPreparationWeights:
+    - 0.32
+    - 0.68
+    attackRecoveryWeights:
+    - 0.4
+    - 0.4
+    - 0.2
+    deathPoseWeights:
+    - 0.55
+    - 0.8
+    - 1
+    - 1.1
+    - 1.1
+    - 1
+    - 1.45
+  stride:
+    referenceSpeed: 2
+    referencePoseCount: 6
+    stopSettleDuration: 0.06
+    restartDelay: 0.18
+    maximumSpeedMultiplier: 1.6
+  deathPoseWeights:
+  - 0.55
+  - 0.8
+  - 1
+  - 1.1
+  - 1.1
+  - 1
+  - 1.45
+  attackIdleHoldFraction: 0.12
 --- !u!114 &4631460869152740166
 MonoBehaviour:
   m_ObjectHideFlags: 0

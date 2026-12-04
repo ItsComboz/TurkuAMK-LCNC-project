@@ -399,3 +399,21 @@
   <img src="./SpriteFrames/Attack/SouthEast/Second.png" width="128" />
   <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
 </p>
+
+### Ultimate east
+
+<p align="center">
+  <img src="./SourceSpriteFrames/Default/East.png" width="128" />
+  <img src="./SourceSpriteFrames/Ultimate/East/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Ultimate/East/Second.png" width="128" />  
+  <img src="./SourceSpriteFrames/Ultimate/East/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Ultimate/East/Third.png" width="128" />
+  <img src="./SourceSpriteFrames/Ultimate/East/Fourth.png" width="128" />
+  <img src="./SourceSpriteFrames/Ultimate/East/Fifth.png" width="128" />
+  <img src="./SourceSpriteFrames/Ultimate/East/Sixth.png" width="128" />
+  <img src="./SourceSpriteFrames/Ultimate/East/Seventh.png" width="128" />
+  <img src="./SourceSpriteFrames/Ultimate/East/Eighth.png" width="128" />
+  <img src="./SourceSpriteFrames/Ultimate/East/Second.png" width="128" />  
+  <img src="./SourceSpriteFrames/Ultimate/East/First.png" width="128" />
+  <img src="./SourceSpriteFrames/Default/East.png" width="128" />
+</p>

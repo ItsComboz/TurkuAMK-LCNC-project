@@ -106,7 +106,7 @@ def wire_bindings(config=None):
     PREFAB.write_text(text)
 
 
-def run(install=False):
+def run(install=False, wire_prefab=True):
     config=json.loads(RECIPE.read_text()); REVIEW.mkdir(parents=True,exist_ok=True)
     # Validate the whole recipe before installing anything. New artwork cannot
     # target a canonical pose, even if a recipe path is edited accidentally.
@@ -137,7 +137,7 @@ def run(install=False):
             destination=ACTOR/'SpriteFrames'/entry['output']
             if source.resolve()==destination.resolve():raise ValueError('Cannot overwrite a source')
             folder_metadata(destination.parent)
-            image.save(destination); metadata(source,destination)
+            image.save(destination); metadata(source,destination,maximum=512 if image.width>256 else 256)
         assert sha(source)==before,'Raw generated art changed'
         frames=[Image.open(ACTOR/'SpriteFrames'/entry['between'][0]).convert('RGBA'),image,
             Image.open(ACTOR/'SpriteFrames'/entry['between'][1]).convert('RGBA')]
@@ -149,7 +149,7 @@ def run(install=False):
             sheet.paste(large,(col*cell*2,24),large);draw.text((col*cell*2+5,5),label,fill='white')
         sheet.save(REVIEW/(entry['id']+'-comparison.png'))
         records.append(dict(id=entry['id'],approved=bool(entry.get('approved')),**record))
-    if install:wire_bindings(config)
+    if install and wire_prefab:wire_bindings(config)
     (REVIEW/'manifest.json').write_text(json.dumps(records,indent=2))
     print('Reviewed',len(records),'candidates; installed',sum(bool(e.get('approved'))for e in config['frames'])if install else 0)
 

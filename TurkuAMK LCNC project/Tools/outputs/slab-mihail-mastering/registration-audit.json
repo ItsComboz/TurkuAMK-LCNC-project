@@ -1,0 +1,486 @@
+[
+  {
+    "path": "SpriteFrames/Default/North.png",
+    "before": {
+      "centre": 78.0,
+      "goldWidth": 48
+    },
+    "after": {
+      "centre": 78.0,
+      "goldWidth": 48
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/North/LeftFirst.png",
+    "before": {
+      "centre": 77.0,
+      "goldWidth": 50
+    },
+    "after": {
+      "centre": 78.0,
+      "goldWidth": 48
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/North/LeftSecond.png",
+    "before": {
+      "centre": 77.0,
+      "goldWidth": 50
+    },
+    "after": {
+      "centre": 78.5,
+      "goldWidth": 47
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/North/PassingLeft.png",
+    "before": {
+      "centre": 77.0,
+      "goldWidth": 50
+    },
+    "after": {
+      "centre": 78.5,
+      "goldWidth": 47
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/North/PassingRight.png",
+    "before": {
+      "centre": 77.0,
+      "goldWidth": 50
+    },
+    "after": {
+      "centre": 78.5,
+      "goldWidth": 47
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/North/RightFirst.png",
+    "before": {
+      "centre": 76.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 78.0,
+      "goldWidth": 48
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/North/RightSecond.png",
+    "before": {
+      "centre": 77.0,
+      "goldWidth": 50
+    },
+    "after": {
+      "centre": 78.5,
+      "goldWidth": 47
+    }
+  },
+  {
+    "path": "SpriteFrames/Default/NorthEast.png",
+    "before": {
+      "centre": 80.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 80.0,
+      "goldWidth": 54
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/NorthEast/LeftFirst.png",
+    "before": {
+      "centre": 80.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 80.0,
+      "goldWidth": 54
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/NorthEast/LeftSecond.png",
+    "before": {
+      "centre": 80.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 80.0,
+      "goldWidth": 54
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/NorthEast/RightFirst.png",
+    "before": {
+      "centre": 79.5,
+      "goldWidth": 53
+    },
+    "after": {
+      "centre": 79.5,
+      "goldWidth": 53
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/NorthEast/RightSecond.png",
+    "before": {
+      "centre": 79.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 79.0,
+      "goldWidth": 54
+    }
+  },
+  {
+    "path": "SpriteFrames/Default/East.png",
+    "before": {
+      "centre": 77.5,
+      "goldWidth": 53
+    },
+    "after": {
+      "centre": 77.5,
+      "goldWidth": 53
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/East/LeftFirst.png",
+    "before": {
+      "centre": 78.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 77.5,
+      "goldWidth": 53
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/East/LeftSecond.png",
+    "before": {
+      "centre": 77.5,
+      "goldWidth": 53
+    },
+    "after": {
+      "centre": 77.0,
+      "goldWidth": 52
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/East/RightFirst.png",
+    "before": {
+      "centre": 78.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 77.5,
+      "goldWidth": 53
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/East/RightSecond.png",
+    "before": {
+      "centre": 78.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 77.5,
+      "goldWidth": 53
+    }
+  },
+  {
+    "path": "SpriteFrames/Default/SouthEast.png",
+    "before": {
+      "centre": 78.0,
+      "goldWidth": 50
+    },
+    "after": {
+      "centre": 78.0,
+      "goldWidth": 50
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/SouthEast/LeftFirst.png",
+    "before": {
+      "centre": 78.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 78.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/SouthEast/LeftSecond.png",
+    "before": {
+      "centre": 78.5,
+      "goldWidth": 49
+    },
+    "after": {
+      "centre": 78.5,
+      "goldWidth": 49
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/SouthEast/RightFirst.png",
+    "before": {
+      "centre": 78.0,
+      "goldWidth": 50
+    },
+    "after": {
+      "centre": 78.0,
+      "goldWidth": 50
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/SouthEast/RightSecond.png",
+    "before": {
+      "centre": 78.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 78.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Default/South.png",
+    "before": {
+      "centre": 76.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 76.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/South/LeftFirst.png",
+    "before": {
+      "centre": 76.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 76.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/South/LeftSecond.png",
+    "before": {
+      "centre": 76.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 76.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/South/PassingLeft.png",
+    "before": {
+      "centre": 76.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 76.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/South/PassingRight.png",
+    "before": {
+      "centre": 76.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 76.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/South/RightFirst.png",
+    "before": {
+      "centre": 76.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 76.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/South/RightSecond.png",
+    "before": {
+      "centre": 76.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 76.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Default/SouthWest.png",
+    "before": {
+      "centre": 73.5,
+      "goldWidth": 45
+    },
+    "after": {
+      "centre": 73.5,
+      "goldWidth": 45
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/SouthWest/LeftFirst.png",
+    "before": {
+      "centre": 72.5,
+      "goldWidth": 47
+    },
+    "after": {
+      "centre": 72.5,
+      "goldWidth": 47
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/SouthWest/LeftSecond.png",
+    "before": {
+      "centre": 74.0,
+      "goldWidth": 46
+    },
+    "after": {
+      "centre": 74.0,
+      "goldWidth": 46
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/SouthWest/RightFirst.png",
+    "before": {
+      "centre": 74.5,
+      "goldWidth": 45
+    },
+    "after": {
+      "centre": 74.5,
+      "goldWidth": 45
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/SouthWest/RightSecond.png",
+    "before": {
+      "centre": 74.0,
+      "goldWidth": 46
+    },
+    "after": {
+      "centre": 74.0,
+      "goldWidth": 46
+    }
+  },
+  {
+    "path": "SpriteFrames/Default/West.png",
+    "before": {
+      "centre": 80.5,
+      "goldWidth": 51
+    },
+    "after": {
+      "centre": 80.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/West/LeftFirst.png",
+    "before": {
+      "centre": 81.5,
+      "goldWidth": 47
+    },
+    "after": {
+      "centre": 80.0,
+      "goldWidth": 52
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/West/LeftSecond.png",
+    "before": {
+      "centre": 81.0,
+      "goldWidth": 48
+    },
+    "after": {
+      "centre": 81.0,
+      "goldWidth": 52
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/West/RightFirst.png",
+    "before": {
+      "centre": 81.0,
+      "goldWidth": 48
+    },
+    "after": {
+      "centre": 80.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/West/RightSecond.png",
+    "before": {
+      "centre": 81.5,
+      "goldWidth": 47
+    },
+    "after": {
+      "centre": 80.5,
+      "goldWidth": 51
+    }
+  },
+  {
+    "path": "SpriteFrames/Default/NorthWest.png",
+    "before": {
+      "centre": 81.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 81.0,
+      "goldWidth": 54
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/NorthWest/LeftFirst.png",
+    "before": {
+      "centre": 81.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 81.0,
+      "goldWidth": 54
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/NorthWest/LeftSecond.png",
+    "before": {
+      "centre": 81.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 81.0,
+      "goldWidth": 54
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/NorthWest/RightFirst.png",
+    "before": {
+      "centre": 81.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 81.0,
+      "goldWidth": 54
+    }
+  },
+  {
+    "path": "SpriteFrames/Walk/NorthWest/RightSecond.png",
+    "before": {
+      "centre": 81.0,
+      "goldWidth": 54
+    },
+    "after": {
+      "centre": 81.0,
+      "goldWidth": 54
+    }
+  }
+]

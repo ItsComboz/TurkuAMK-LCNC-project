@@ -376,6 +376,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 2313fb16401455129a103bd63bd7b886, type: 3}
     - {fileID: 21300000, guid: 1bc4f7fbd1025b45b97e7341fba52031, type: 3}
     muzzlePixel: {x: 64, y: 36}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 1
     idle: {fileID: 21300000, guid: 21a1bfc9ff765990bdcf37a6e38b3001, type: 3}
     walk:
@@ -398,6 +400,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: f57a2a6ffcdf5c1aa75587b9ddfa6441, type: 3}
     - {fileID: 21300000, guid: 23cfaeb24aec5502aeccedb9e17561d4, type: 3}
     muzzlePixel: {x: 104, y: 37}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 2
     idle: {fileID: 21300000, guid: 468d86a591605233b0974ac6d3ff442b, type: 3}
     walk:
@@ -420,6 +424,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: c5809f5d1d815f80a4fc35e6a2818f4a, type: 3}
     - {fileID: 21300000, guid: c1215f3eaf485f09b3c412a9a9c473d1, type: 3}
     muzzlePixel: {x: 105, y: 46}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 3
     idle: {fileID: 21300000, guid: 08d9c35edede52fa90f188770d95768f, type: 3}
     walk:
@@ -442,6 +448,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 21f49ca15b095da481e01bd8df5211f2, type: 3}
     - {fileID: 21300000, guid: 65d304b971b5558d9c1a993898e72664, type: 3}
     muzzlePixel: {x: 102, y: 42}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 4
     idle: {fileID: 21300000, guid: ee0df3d74cba5c1a961e07641e01a905, type: 3}
     walk:
@@ -464,6 +472,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: efdd233c2af355c4a076094fe80bfae4, type: 3}
     - {fileID: 21300000, guid: e65689e91ecd5874ae6231347c51629e, type: 3}
     muzzlePixel: {x: 64, y: 52}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 5
     idle: {fileID: 21300000, guid: 4650034f83045816afaa444e2f8ed6f5, type: 3}
     walk:
@@ -486,6 +496,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 70ef05d015305bec84a2f8c1b158609a, type: 3}
     - {fileID: 21300000, guid: f98ad57cfb6e566f92253a0a101b6a10, type: 3}
     muzzlePixel: {x: 35, y: 49}
+    walkPlantFrames: 0000000002000000
+    walkPoseWeights: []
   - direction: 6
     idle: {fileID: 21300000, guid: b160dc7b9b89508db5a98184e2545669, type: 3}
     walk:
@@ -508,6 +520,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 5a54ee64131855b5b62795d92b3c7443, type: 3}
     - {fileID: 21300000, guid: 7872977669515519895d4a17c6696846, type: 3}
     muzzlePixel: {x: 24, y: 49}
+    walkPlantFrames: 0000000002000000
+    walkPoseWeights: []
   - direction: 7
     idle: {fileID: 21300000, guid: f8dc7a3829e25911b3f2996909767ff7, type: 3}
     walk:
@@ -530,6 +544,34 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 95c916081a855aa4bfce754f26452f39, type: 3}
     - {fileID: 21300000, guid: a661e18923b35c5c911c9031a7b1cb8b, type: 3}
     muzzlePixel: {x: 28, y: 35}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
+  stride:
+    referenceSpeed: 2.2
+    referencePoseCount: 4
+    stopSettleDuration: 0.06
+    restartDelay: 0.18
+    maximumSpeedMultiplier: 1.6
+  deathPoseWeights:
+  - 0.55
+  - 0.8
+  - 1
+  - 1.1
+  - 1.1
+  - 1
+  - 1.45
+  attackIdleHoldFraction: 0.1
+  attackPreparationWeights:
+  - 0.2
+  - 0.22
+  - 0.28
+  - 0.3
+  attackRecoveryWeights:
+  - 0.25
+  - 0.24
+  - 0.21
+  - 0.18
+  - 0.12
 --- !u!114 &-4304514082806540300
 MonoBehaviour:
   m_ObjectHideFlags: 0

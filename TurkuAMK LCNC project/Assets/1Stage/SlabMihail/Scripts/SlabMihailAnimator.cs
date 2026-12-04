@@ -23,15 +23,22 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     [Tooltip("Briefly finish the current foot plant when coming to a natural stop.")]
     [SerializeField, Range(0, .2f)] private float stopSettleDuration = .07f;
     [SerializeField, Min(.05f)] private float strideResetDelay = .2f;
+    [Tooltip("After a full stop, start with a planted foot rather than appearing halfway through a kick.")]
+    [SerializeField] private bool startWalkGrounded = true;
     [Header("Ground sprint / lunge")]
     [Tooltip("Faster stride using the moving walk poses, without the idle holds. Never used for the jump ultimate.")]
     [SerializeField, Min(.1f)] private float sprintFramesPerSecond = 14;
+    [Header("Basic strike presentation")]
+    [Tooltip("Standing anticipation within the existing wind-up. Changing this does not change hit or projectile timing.")]
+    [SerializeField, Range(0, .35f)] private float attackStandingHoldFraction = .12f;
     [Header("Optional legacy cycles")]
     [SerializeField] private Sprite[] walkFrames;
     [SerializeField] private Sprite[] attackFrames;
     [SerializeField, Min(.1f)] private float framesPerSecond = 6;
     [Header("Death and corpse fade (unscaled seconds)")]
     [SerializeField, Min(.1f)] private float deathFramesPerSecond = 9;
+    [Tooltip("Relative pose durations: quick recoil, accelerating fall, then a short landing hold. Total cycle duration stays unchanged.")]
+    [SerializeField] private float[] deathPoseWeights = { .5f, .7f, 1f, 1.05f, 1.1f, 1.05f, 1f, 1.6f };
     [SerializeField] private Material corpseFadeMaterial;
     [SerializeField, Range(0, 3)] private float corpseBlurPixels = 1.4f;
     [Header("Placement")]
@@ -129,7 +136,8 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         {
             if (!fadingCorpse && deathFrames != null && deathFrames.Length > 0)
             {
-                int frame = Mathf.Clamp((int)((Time.unscaledTimeAsDouble - deathStart) * deathFramesPerSecond), 0, deathFrames.Length - 1);
+                float progress = (float)((Time.unscaledTimeAsDouble - deathStart) / DeathDuration);
+                int frame = WeightedIndex(progress, deathPoseWeights, deathFrames.Length);
                 Show(deathFrames[frame]);
             }
             PositionVisual();
@@ -142,22 +150,24 @@ public sealed class SlabMihailAnimator : MonoBehaviour
             PositionVisual();
             return;
         }
+        bool sprinting = movement.State == SlabMihailMovement.MovementState.Lunge;
         if(navigation && navigation.IsWaitingForDirection && !movement.IsBusy) facingStability.Reset();
-        else if(movement.IsMoving && (!movement.IsBusy || movement.IsReturningHome))Face(movement.Velocity, false);
+        else if(movement.IsMoving && (!movement.IsBusy || movement.IsReturningHome || sprinting))Face(movement.Velocity, false);
         else if (movement.Target && !movement.IsBusy) Face(movement.TargetCenter - movement.BodyCenter, false);
         AdvanceFacing();
         var view = FindView(Facing);
-        bool sprinting = movement.State == SlabMihailMovement.MovementState.Lunge;
         bool walking = !movement.IsAirborne && movement.IsMoving && movement.Velocity.sqrMagnitude > .0016f &&
             (!movement.IsBusy || movement.IsReturningHome || sprinting);
         bool hasCycle = view?.walk != null && MovingPoseCount(view) > 0;
         if (walking && hasCycle)
         {
-            if (!wasWalking && Time.time - stoppedAt >= strideResetDelay) walkTime = 0;
+            if (!wasWalking && Time.time - stoppedAt >= strideResetDelay)
+                walkTime = startWalkGrounded ? WalkPosePhase(view, SettlingPose(view, 0)) : 0;
             // Phase is shared across direction and speed changes. Neither a
             // turn nor a sprint restart the same foot halfway through a stride.
-            if (!IsTurning) Show(MovingPose(view, WalkPoseIndex(view, walkTime)));
-            else if (view.sprite) Show(view.sprite);
+            // Ordered turns change the view, not the action. Showing a standing
+            // pose between moving sectors made each corner visibly hitch.
+            Show(MovingPose(view, WalkPoseIndex(view, walkTime)));
             float cadence = sprinting ? sprintFramesPerSecond :
                 walkFramesPerSecond * Mathf.Clamp(movement.Velocity.magnitude / referenceWalkSpeed, 0, 1.6f);
             walkTime = Mathf.Repeat(walkTime + Time.deltaTime * Mathf.Max(0, cadence), 4);
@@ -168,6 +178,9 @@ public sealed class SlabMihailAnimator : MonoBehaviour
             {
                 stoppedAt = Time.time;
                 settlingPose = SettlingPose(view, WalkPoseIndex(view, walkTime));
+                // A short hesitation resumes from the foot we actually planted,
+                // instead of snapping back to the airborne pose before the stop.
+                if (hasCycle) walkTime = WalkPosePhase(view, settlingPose);
             }
             bool settle = hasCycle && !IsTurning && !movement.IsAirborne && !movement.IsBusy &&
                 Time.time - stoppedAt < stopSettleDuration;
@@ -196,6 +209,17 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     private static int WalkPoseIndex(DirectionSprite view, float phase) =>
         WeightedIndex(phase / 4, view?.walkPoseWeights, MovingPoseCount(view));
 
+    private static float WalkPosePhase(DirectionSprite view, int pose)
+    {
+        int count = MovingPoseCount(view);
+        if (count == 0) return 0;
+        pose = Mathf.Clamp(pose, 0, count - 1);
+        if (!TryWeightTotal(view.walkPoseWeights, count, out double total)) return (pose + .5f) * 4 / count;
+        double position = view.walkPoseWeights[pose] * .5;
+        for (int i = 0; i < pose; i++) position += view.walkPoseWeights[i];
+        return (float)(position / total * 4);
+    }
+
     private static int SettlingPose(DirectionSprite view, int current)
     {
         int count = MovingPoseCount(view);
@@ -215,15 +239,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     {
         if (count <= 1) return 0;
         progress = Mathf.Clamp01(progress);
-        double total = 0;
-        bool valid = weights != null && weights.Length == count;
-        if (valid)
-            foreach (float weight in weights)
-            {
-                if (weight <= 0 || float.IsNaN(weight) || float.IsInfinity(weight)) { valid = false; break; }
-                total += weight;
-            }
-        if (!valid) return Mathf.Min(Mathf.FloorToInt(progress * count), count - 1);
+        if (!TryWeightTotal(weights, count, out double total)) return Mathf.Min(Mathf.FloorToInt(progress * count), count - 1);
         double position = progress * total;
         for (int i = 0; i < count - 1; i++)
         {
@@ -231,6 +247,18 @@ public sealed class SlabMihailAnimator : MonoBehaviour
             position -= weights[i];
         }
         return count - 1;
+    }
+
+    private static bool TryWeightTotal(float[] weights, int count, out double total)
+    {
+        total = 0;
+        if (weights == null || weights.Length != count) return false;
+        foreach (float weight in weights)
+        {
+            if (weight <= 0 || float.IsNaN(weight) || float.IsInfinity(weight)) return false;
+            total += weight;
+        }
+        return total > 0;
     }
 
     private static Sprite MovingPose(DirectionSprite view, int selected)
@@ -297,12 +325,13 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         if (elapsed < attackWindup)
         {
             float t = elapsed / attackWindup;
+            float hold = Mathf.Clamp(attackStandingHoldFraction, 0, .35f);
             if (view.attackPreparation != null && view.attackPreparation.Length > 0)
-                Show(t < .16f ? view.sprite : view.attackPreparation[WeightedIndex(
-                    (t - .16f) / .84f, view.attackPreparationWeights, view.attackPreparation.Length)]);
-            else if (view.attack.Length == 3) Show(t < .16f ? view.sprite : view.attack[t < .65f ? 0 : 1]);
-            else Show(t < .16f ? view.sprite : view.attack[Mathf.Clamp(
-                Mathf.FloorToInt((t-.16f)/.84f*(view.attack.Length-1)), 0, view.attack.Length-2)]);
+                Show(t < hold ? view.sprite : view.attackPreparation[WeightedIndex(
+                    (t - hold) / (1 - hold), view.attackPreparationWeights, view.attackPreparation.Length)]);
+            else if (view.attack.Length == 3) Show(t < hold ? view.sprite : view.attack[t < .65f ? 0 : 1]);
+            else Show(t < hold ? view.sprite : view.attack[Mathf.Clamp(
+                Mathf.FloorToInt((t-hold)/(1-hold)*(view.attack.Length-1)), 0, view.attack.Length-2)]);
         }
         else if (elapsed < attackWindup + attackActive) Show(view.attack[view.attack.Length-1]);
         else
@@ -348,8 +377,10 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         PositionVisual();
         if (deathFrames == null || deathFrames.Length == 0) return 0;
         Show(deathFrames[0]);
-        return deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond);
+        return DeathDuration;
     }
+
+    private float DeathDuration => deathFrames != null ? deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond) : 0;
 
     public void BeginCorpseFade()
     {

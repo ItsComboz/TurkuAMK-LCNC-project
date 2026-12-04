@@ -70,7 +70,7 @@ public sealed class NailGunnerHealth : MonoBehaviour, IItemDamageable, IHealthBa
     private IEnumerator RemoveCorpse(float animationDuration)
     {
         RestoreColors(1);
-        yield return new WaitForSeconds(animationDuration + corpseHoldDuration);
+        yield return new WaitForSecondsRealtime(animationDuration + corpseHoldDuration);
         var animator = GetComponent<NailGunnerAnimator>();
         if (animator) animator.HoldCorpse();
         var fades = new SpriteBlurFade[sprites.Length];
@@ -81,7 +81,7 @@ public sealed class NailGunnerHealth : MonoBehaviour, IItemDamageable, IHealthBa
             fades[i].Begin(sprites[i], corpseFadeMaterial, corpseBlurPixels);
         }
         float duration = Mathf.Max(.01f, corpseFadeDuration);
-        for (float elapsed = 0; elapsed < duration; elapsed += Time.deltaTime)
+        for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
         {
             foreach (var fade in fades) if (fade) fade.SetProgress(elapsed / duration);
             yield return null;

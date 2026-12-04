@@ -1,0 +1,37 @@
+{
+  "scope": [
+    "Player",
+    "TrowelManiac",
+    "PourGuy",
+    "NailGunner",
+    "SlabMihail"
+  ],
+  "sourceAndProcessedPNGsPreservedThisPass": 1056,
+  "directionalWalkAndAttackViewsTested": 32,
+  "orderedPlayerTurnPairsTested": 64,
+  "completeRealTimeDeathSequencesTested": 32,
+  "pauseAndCorpseCleanup": true,
+  "speedDependentStride": true,
+  "stridePhasePersistsAcrossTurnsAndShortStops": true,
+  "pourGuyTenPoseMirroredStridesPreserved": true,
+  "playerEightDirectionHammerContactsAndProjectileOrigins": true,
+  "prefabNonAnimationComponentsPreserved": true,
+  "settingsInstallerIdempotent": true,
+  "playerUnifierInstallerPreservesContactsAndGroundPlants": true,
+  "settingsEditableInInspector": true,
+  "runtimeBindings": [
+    "Player.json",
+    "TrowelManiac.json",
+    "PourGuy.json",
+    "NailGunner.json"
+  ],
+  "unityPasses": [
+    "ACTOR_MASTER_PASS",
+    "PLAYER_ATTACK_PASS",
+    "ENEMY_IDLE_PASS",
+    "ENEMY_DIRECTION_PASS"
+  ],
+  "validationLogs": "Logs/actor-animation-mastering/",
+  "mihailMasteringReport": "../slab-mihail-mastering/verification.json",
+  "reviewPolicy": "Original pivots, fixed world scale, actual Unity bindings including mirror flags, shared GIF palette. No per-pose bounding-box normalization."
+}

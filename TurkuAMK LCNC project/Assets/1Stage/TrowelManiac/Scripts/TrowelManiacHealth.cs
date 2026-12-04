@@ -88,10 +88,10 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
 
     private IEnumerator RemoveCorpse(float animationDuration)
     {
-        yield return new WaitForSeconds(animationDuration+corpseHoldDuration);
+        yield return new WaitForSecondsRealtime(animationDuration+corpseHoldDuration);
         if (spriteAnimator) spriteAnimator.BeginCorpseFade();
         float duration = Mathf.Max(.01f,corpseFadeDuration);
-        for (float elapsed=0;elapsed<duration;elapsed+=Time.deltaTime)
+        for (float elapsed=0;elapsed<duration;elapsed+=Time.unscaledDeltaTime)
         {
             if (spriteAnimator) spriteAnimator.SetCorpseFade(elapsed/duration);
             yield return null;

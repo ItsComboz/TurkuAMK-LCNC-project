@@ -1,0 +1,589 @@
+{
+  "actors": {
+    "Player": {
+      "prefab": "Assets/Player/Prefabs/Player.prefab",
+      "global": {
+        "stride": {
+          "referenceSpeed": 5,
+          "referencePoseCount": 4,
+          "stopSettleDuration": 0.06,
+          "restartDelay": 0.18,
+          "maximumSpeedMultiplier": 1.6
+        },
+        "deathPoseWeights": [
+          0.5,
+          0.7,
+          1,
+          1.05,
+          1.1,
+          1.05,
+          1,
+          1.6
+        ]
+      },
+      "directions": {
+        "North": {
+          "walkPlantFrames": [
+            0,
+            2
+          ],
+          "walkPoseWeights": []
+        },
+        "NorthEast": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "East": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "SouthEast": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "South": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "SouthWest": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "West": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "NorthWest": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        }
+      }
+    },
+    "TrowelManiac": {
+      "prefab": "Assets/1Stage/TrowelManiac/TrowelManiac.prefab",
+      "global": {
+        "stride": {
+          "referenceSpeed": 2,
+          "referencePoseCount": 4,
+          "stopSettleDuration": 0.06,
+          "restartDelay": 0.18,
+          "maximumSpeedMultiplier": 1.6
+        },
+        "deathPoseWeights": [
+          0.55,
+          0.8,
+          1,
+          1.1,
+          1.1,
+          1,
+          1.45
+        ],
+        "attackIdleHoldFraction": 0.12,
+        "attackPreparationWeights": [
+          0.55,
+          0.45
+        ],
+        "attackRecoveryWeights": [
+          0.36,
+          0.44,
+          0.2
+        ]
+      },
+      "directions": {
+        "North": {
+          "walkPlantFrames": [
+            1,
+            2
+          ],
+          "walkPoseWeights": []
+        },
+        "NorthEast": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "East": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "SouthEast": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "South": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "SouthWest": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "West": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "NorthWest": {
+          "walkPlantFrames": [
+            0,
+            3
+          ],
+          "walkPoseWeights": []
+        }
+      }
+    },
+    "PourGuy": {
+      "prefab": "Assets/1Stage/PourGuy/PourGuy.prefab",
+      "global": {
+        "stride": {
+          "referenceSpeed": 2,
+          "referencePoseCount": 6,
+          "stopSettleDuration": 0.06,
+          "restartDelay": 0.18,
+          "maximumSpeedMultiplier": 1.6
+        },
+        "deathPoseWeights": [
+          0.55,
+          0.8,
+          1,
+          1.1,
+          1.1,
+          1,
+          1.45
+        ],
+        "attackIdleHoldFraction": 0.12
+      },
+      "directions": {
+        "North": {
+          "walkPlantFrames": [
+            2,
+            4,
+            7,
+            9
+          ],
+          "walkPoseWeights": [],
+          "attackPreparationWeights": [
+            0.32,
+            0.68
+          ],
+          "attackRecoveryWeights": [
+            0.4,
+            0.4,
+            0.2
+          ],
+          "deathPoseWeights": [
+            0.5,
+            0.7,
+            1,
+            1.05,
+            1.1,
+            1.05,
+            1,
+            1.6
+          ]
+        },
+        "NorthEast": {
+          "walkPlantFrames": [
+            2,
+            5
+          ],
+          "walkPoseWeights": [],
+          "attackPreparationWeights": [
+            0.32,
+            0.68
+          ],
+          "attackRecoveryWeights": [
+            0.4,
+            0.4,
+            0.2
+          ],
+          "deathPoseWeights": [
+            0.55,
+            0.8,
+            1,
+            1.1,
+            1.1,
+            1,
+            1.45
+          ]
+        },
+        "East": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": [],
+          "attackPreparationWeights": [
+            0.32,
+            0.68
+          ],
+          "attackRecoveryWeights": [
+            0.4,
+            0.4,
+            0.2
+          ],
+          "deathPoseWeights": [
+            0.55,
+            0.8,
+            1,
+            1.1,
+            1.1,
+            1,
+            1.45
+          ]
+        },
+        "SouthEast": {
+          "walkPlantFrames": [
+            2,
+            5
+          ],
+          "walkPoseWeights": [],
+          "attackPreparationWeights": [
+            0.25,
+            0.35,
+            0.4
+          ],
+          "attackRecoveryWeights": [
+            0.3,
+            0.28,
+            0.24,
+            0.18
+          ],
+          "deathPoseWeights": [
+            0.55,
+            0.8,
+            1,
+            1.1,
+            1.1,
+            1,
+            1.45
+          ]
+        },
+        "South": {
+          "walkPlantFrames": [
+            2,
+            4,
+            7,
+            9
+          ],
+          "walkPoseWeights": [],
+          "attackPreparationWeights": [
+            0.32,
+            0.68
+          ],
+          "attackRecoveryWeights": [
+            0.4,
+            0.4,
+            0.2
+          ],
+          "deathPoseWeights": [
+            0.55,
+            0.8,
+            1,
+            1.1,
+            1.1,
+            1,
+            1.45
+          ]
+        },
+        "SouthWest": {
+          "walkPlantFrames": [
+            2,
+            5
+          ],
+          "walkPoseWeights": [],
+          "attackPreparationWeights": [
+            0.25,
+            0.35,
+            0.4
+          ],
+          "attackRecoveryWeights": [
+            0.3,
+            0.28,
+            0.24,
+            0.18
+          ],
+          "deathPoseWeights": [
+            0.55,
+            0.8,
+            1,
+            1.1,
+            1.1,
+            1,
+            1.45
+          ]
+        },
+        "West": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": [],
+          "attackPreparationWeights": [
+            0.32,
+            0.68
+          ],
+          "attackRecoveryWeights": [
+            0.4,
+            0.4,
+            0.2
+          ],
+          "deathPoseWeights": [
+            0.55,
+            0.8,
+            1,
+            1.1,
+            1.1,
+            1,
+            1.45
+          ]
+        },
+        "NorthWest": {
+          "walkPlantFrames": [
+            2,
+            5
+          ],
+          "walkPoseWeights": [],
+          "attackPreparationWeights": [
+            0.32,
+            0.68
+          ],
+          "attackRecoveryWeights": [
+            0.4,
+            0.4,
+            0.2
+          ],
+          "deathPoseWeights": [
+            0.55,
+            0.8,
+            1,
+            1.1,
+            1.1,
+            1,
+            1.45
+          ]
+        }
+      }
+    },
+    "NailGunner": {
+      "prefab": "Assets/1Stage/NailGunner/NailGunner.prefab",
+      "global": {
+        "stride": {
+          "referenceSpeed": 2.2,
+          "referencePoseCount": 4,
+          "stopSettleDuration": 0.06,
+          "restartDelay": 0.18,
+          "maximumSpeedMultiplier": 1.6
+        },
+        "deathPoseWeights": [
+          0.55,
+          0.8,
+          1,
+          1.1,
+          1.1,
+          1,
+          1.45
+        ],
+        "attackIdleHoldFraction": 0.1,
+        "attackPreparationWeights": [
+          0.2,
+          0.22,
+          0.28,
+          0.3
+        ],
+        "attackRecoveryWeights": [
+          0.25,
+          0.24,
+          0.21,
+          0.18,
+          0.12
+        ]
+      },
+      "directions": {
+        "North": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "NorthEast": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "East": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "SouthEast": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "South": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        },
+        "SouthWest": {
+          "walkPlantFrames": [
+            0,
+            2
+          ],
+          "walkPoseWeights": []
+        },
+        "West": {
+          "walkPlantFrames": [
+            0,
+            2
+          ],
+          "walkPoseWeights": []
+        },
+        "NorthWest": {
+          "walkPlantFrames": [
+            1,
+            3
+          ],
+          "walkPoseWeights": []
+        }
+      }
+    }
+  },
+  "playerBookends": {
+    "North": {
+      "poses": [
+        "First",
+        "Second",
+        "First",
+        "Third",
+        "Fourth",
+        "Seventh",
+        "Third"
+      ],
+      "weights": [
+        0.35,
+        0.7,
+        0.7,
+        0.7,
+        1,
+        1.4,
+        1,
+        1.2,
+        0.6
+      ]
+    },
+    "NorthEast": {
+      "poses": [
+        "First",
+        "Second",
+        "Third",
+        "Fourth",
+        "Fifth",
+        "Sixth",
+        "Fifth"
+      ],
+      "weights": [
+        0.35,
+        0.7,
+        0.9,
+        1.05,
+        1.4,
+        0.6,
+        1,
+        1.3,
+        0.6
+      ]
+    },
+    "East": {
+      "poses": [
+        "First",
+        "Second",
+        "Third",
+        "Fourth",
+        "Fifth",
+        "Sixth",
+        "Seventh"
+      ],
+      "weights": [
+        0.35,
+        0.7,
+        0.8,
+        0.9,
+        1.1,
+        1.5,
+        1,
+        1.3,
+        0.6
+      ]
+    },
+    "South": {
+      "poses": [
+        "First",
+        "Second",
+        "Third",
+        "Fourth",
+        "Fifth",
+        "Sixth",
+        "Seventh"
+      ],
+      "weights": [
+        0.35,
+        0.65,
+        0.8,
+        1,
+        1.4,
+        0.7,
+        1,
+        1.3,
+        0.6
+      ]
+    }
+  }
+}

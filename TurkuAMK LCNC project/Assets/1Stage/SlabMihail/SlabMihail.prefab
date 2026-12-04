@@ -359,6 +359,13 @@ MonoBehaviour:
     - {fileID: 21300000, guid: b022875886275e6aa18cd32d1c2ad0c6, type: 3}
     - {fileID: 21300000, guid: 0dbf73ef72315b3dbebdc6fa33c6b887, type: 3}
     - {fileID: 21300000, guid: 861e5e47c69e574dba70dd5bc4921914, type: 3}
+    attackPreparation:
+    - {fileID: 21300000, guid: b32cf8c961dd5ec5b44fdfc69961619d, type: 3}
+    - {fileID: 21300000, guid: 18828927610f5c279080d3df8f6a6d51, type: 3}
+    attackRecovery:
+    - {fileID: 21300000, guid: 18828927610f5c279080d3df8f6a6d51, type: 3}
+    - {fileID: 21300000, guid: b32cf8c961dd5ec5b44fdfc69961619d, type: 3}
+    - {fileID: 21300000, guid: ed03ac2cef0252f1ac243ac15a3ee198, type: 3}
     walkPoseWeights:
     - 0.8
     - 0.65
@@ -366,13 +373,15 @@ MonoBehaviour:
     - 0.8
     - 0.65
     - 0.55
+    attackPreparationWeights:
+    - 0.53
+    - 0.35
+    attackRecoveryWeights:
+    - 0.38
+    - 0.42
+    - 0.2
   - direction: 1
     sprite: {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
-    walk:
-    - {fileID: 21300000, guid: d3f8c29100a65323b62bcdeb4bad9097, type: 3}
-    - {fileID: 21300000, guid: 5a1cb9fee39c5dc49a89e0cfe92c42e4, type: 3}
-    - {fileID: 21300000, guid: 3d7cef962b2f5e0f8b4ef24afc6f3165, type: 3}
-    - {fileID: 21300000, guid: b4897a62d7dc5bad9ca883252a2ed315, type: 3}
     death:
     - {fileID: 21300000, guid: 5ff4eb4929c15722971ed5334f8090e5, type: 3}
     - {fileID: 21300000, guid: 64b5878c957554ecb850682adec8dec3, type: 3}
@@ -387,14 +396,31 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 266e9f52b3665f1689f608510d56fb99, type: 3}
     - {fileID: 21300000, guid: e975c3a10f8a5b82a6012aee7dfbc2eb, type: 3}
     attackHammerPixel: {x: 196.3638, y: 136.1659}
+    walk:
+    - {fileID: 21300000, guid: d3f8c29100a65323b62bcdeb4bad9097, type: 3}
+    - {fileID: 21300000, guid: 5a1cb9fee39c5dc49a89e0cfe92c42e4, type: 3}
+    - {fileID: 21300000, guid: 3d7cef962b2f5e0f8b4ef24afc6f3165, type: 3}
+    - {fileID: 21300000, guid: b4897a62d7dc5bad9ca883252a2ed315, type: 3}
     idleHammerPixel: {x: 45.6992, y: 49.2007}
+    walkSettleFrames:
+    - {fileID: 21300000, guid: d3f8c29100a65323b62bcdeb4bad9097, type: 3}
+    - {fileID: 21300000, guid: b4897a62d7dc5bad9ca883252a2ed315, type: 3}
+    attackPreparation:
+    - {fileID: 21300000, guid: fd7db517dae35a2a91b0980e54d2d38d, type: 3}
+    - {fileID: 21300000, guid: 266e9f52b3665f1689f608510d56fb99, type: 3}
+    attackRecovery:
+    - {fileID: 21300000, guid: 266e9f52b3665f1689f608510d56fb99, type: 3}
+    - {fileID: 21300000, guid: fd7db517dae35a2a91b0980e54d2d38d, type: 3}
+    - {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
+    attackPreparationWeights:
+    - 0.53
+    - 0.35
+    attackRecoveryWeights:
+    - 0.38
+    - 0.42
+    - 0.2
   - direction: 2
     sprite: {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
-    walk:
-    - {fileID: 21300000, guid: 7bc7c08a09555712a59d290809d5bdfd, type: 3}
-    - {fileID: 21300000, guid: 23eb708bd9465b4089408458a9812872, type: 3}
-    - {fileID: 21300000, guid: 9bcbe707842b5043b5e8b7f7a161bec9, type: 3}
-    - {fileID: 21300000, guid: 9c6609bf69605dd5aa6b699f39bea355, type: 3}
     death:
     - {fileID: 21300000, guid: b5345f9d63ad5a2c9c5c9d7d2d13e21b, type: 3}
     - {fileID: 21300000, guid: 97e9c75c6d375904bb7e5e4cc400716c, type: 3}
@@ -409,7 +435,15 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 3f77697b6a4054b6b0ee4196e1170c7f, type: 3}
     - {fileID: 21300000, guid: c6eb5fbf82f15a15a416b894c51df402, type: 3}
     attackHammerPixel: {x: 192.9436, y: 136.2663}
+    walk:
+    - {fileID: 21300000, guid: 7bc7c08a09555712a59d290809d5bdfd, type: 3}
+    - {fileID: 21300000, guid: 23eb708bd9465b4089408458a9812872, type: 3}
+    - {fileID: 21300000, guid: 9bcbe707842b5043b5e8b7f7a161bec9, type: 3}
+    - {fileID: 21300000, guid: 9c6609bf69605dd5aa6b699f39bea355, type: 3}
     idleHammerPixel: {x: 106.7160, y: 61.6190}
+    walkSettleFrames:
+    - {fileID: 21300000, guid: 7bc7c08a09555712a59d290809d5bdfd, type: 3}
+    - {fileID: 21300000, guid: 9c6609bf69605dd5aa6b699f39bea355, type: 3}
     attackPreparation:
     - {fileID: 21300000, guid: 862425f211cf554d8b77e267df2a90ba, type: 3}
     - {fileID: 21300000, guid: 69070ebf77e95a889281b658908d62ec, type: 3}
@@ -421,20 +455,15 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
     attackPreparationWeights:
     - 0.25
-    - 0.24
+    - 0.28
     - 0.35
     attackRecoveryWeights:
-    - 0.3
-    - 0.15
-    - 0.37
+    - 0.28
+    - 0.22
+    - 0.32
     - 0.18
   - direction: 3
     sprite: {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
-    walk:
-    - {fileID: 21300000, guid: 289bc29b0ee75335b6681ee528fc90f8, type: 3}
-    - {fileID: 21300000, guid: 06773db9faf0515697ced8053aac15a3, type: 3}
-    - {fileID: 21300000, guid: 50808e07b175535693e1ff9a0d03487b, type: 3}
-    - {fileID: 21300000, guid: 427d546cd32a54f889a9c7749297e02e, type: 3}
     death:
     - {fileID: 21300000, guid: 2f10b11903ae5c02a68f6a0066867e18, type: 3}
     - {fileID: 21300000, guid: be3518499ee95e56b0574d0a9bc24709, type: 3}
@@ -449,10 +478,27 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 054ad04fbfe95089aef15198d3e7d784, type: 3}
     - {fileID: 21300000, guid: 28e4b91b8d1e5d9e897ec5dd3c38ee85, type: 3}
     attackHammerPixel: {x: 128.9749, y: 149.0181}
+    walk:
+    - {fileID: 21300000, guid: 289bc29b0ee75335b6681ee528fc90f8, type: 3}
+    - {fileID: 21300000, guid: 06773db9faf0515697ced8053aac15a3, type: 3}
+    - {fileID: 21300000, guid: 50808e07b175535693e1ff9a0d03487b, type: 3}
+    - {fileID: 21300000, guid: 427d546cd32a54f889a9c7749297e02e, type: 3}
+    idleHammerPixel: {x: 112.9230, y: 45.7326}
+    walkSettleFrames:
+    - {fileID: 21300000, guid: 06773db9faf0515697ced8053aac15a3, type: 3}
+    - {fileID: 21300000, guid: 427d546cd32a54f889a9c7749297e02e, type: 3}
+    attackPreparation:
+    - {fileID: 21300000, guid: 168db08404705571ae6b11eb3d7710c1, type: 3}
+    - {fileID: 21300000, guid: 054ad04fbfe95089aef15198d3e7d784, type: 3}
     attackRecovery:
     - {fileID: 21300000, guid: 054ad04fbfe95089aef15198d3e7d784, type: 3}
     - {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
-    idleHammerPixel: {x: 112.9230, y: 45.7326}
+    attackPreparationWeights:
+    - 0.53
+    - 0.35
+    attackRecoveryWeights:
+    - 0.62
+    - 0.38
   - direction: 4
     sprite: {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
     death:
@@ -469,9 +515,6 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 3313814cc1675f86a89eece6d1295aec, type: 3}
     - {fileID: 21300000, guid: 91e2d03809325f519099d77f809f8ec6, type: 3}
     attackHammerPixel: {x: 166.6200, y: 146.2382}
-    attackRecovery:
-    - {fileID: 21300000, guid: 3313814cc1675f86a89eece6d1295aec, type: 3}
-    - {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
     idleHammerPixel: {x: 110.3360, y: 37.0902}
     walk:
     - {fileID: 21300000, guid: c2246e9e88fc598c85c0cc39b85d16c4, type: 3}
@@ -485,6 +528,12 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 43ddfa99a29b5a02a05fe3d6e651731b, type: 3}
     - {fileID: 21300000, guid: cd9c6543feb65a43a24c93d0b5dbf859, type: 3}
     - {fileID: 21300000, guid: fc305ae8583a5d38b92d556193662fc7, type: 3}
+    attackPreparation:
+    - {fileID: 21300000, guid: 9492ebece70454bc9fa52d5071d8c16e, type: 3}
+    - {fileID: 21300000, guid: 3313814cc1675f86a89eece6d1295aec, type: 3}
+    attackRecovery:
+    - {fileID: 21300000, guid: 3313814cc1675f86a89eece6d1295aec, type: 3}
+    - {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
     walkPoseWeights:
     - 0.8
     - 0.65
@@ -492,13 +541,14 @@ MonoBehaviour:
     - 0.8
     - 0.65
     - 0.55
+    attackPreparationWeights:
+    - 0.53
+    - 0.35
+    attackRecoveryWeights:
+    - 0.62
+    - 0.38
   - direction: 5
     sprite: {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
-    walk:
-    - {fileID: 21300000, guid: cd44c64d59655e5ba435d0155478ba2c, type: 3}
-    - {fileID: 21300000, guid: 7642348aec1e5402b7b3938ab947b98a, type: 3}
-    - {fileID: 21300000, guid: f37417537e0e59d491f8baf1c842663d, type: 3}
-    - {fileID: 21300000, guid: a3304bc6d7445dec840fcbf57476ea0b, type: 3}
     death:
     - {fileID: 21300000, guid: 4013cadc42025b029a2db5d4e002f888, type: 3}
     - {fileID: 21300000, guid: 5dc22f51c59c5f8bbd85aa1ac6f07647, type: 3}
@@ -513,17 +563,29 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 0bc4dc5f00d95d8cbb618a1cb4f106cd, type: 3}
     - {fileID: 21300000, guid: b47fa523d1105b639ae0607b69e0147d, type: 3}
     attackHammerPixel: {x: 141.9809, y: 151.1351}
+    walk:
+    - {fileID: 21300000, guid: cd44c64d59655e5ba435d0155478ba2c, type: 3}
+    - {fileID: 21300000, guid: 7642348aec1e5402b7b3938ab947b98a, type: 3}
+    - {fileID: 21300000, guid: f37417537e0e59d491f8baf1c842663d, type: 3}
+    - {fileID: 21300000, guid: a3304bc6d7445dec840fcbf57476ea0b, type: 3}
+    idleHammerPixel: {x: 107.6016, y: 35.0841}
+    walkSettleFrames:
+    - {fileID: 21300000, guid: 7642348aec1e5402b7b3938ab947b98a, type: 3}
+    - {fileID: 21300000, guid: a3304bc6d7445dec840fcbf57476ea0b, type: 3}
+    attackPreparation:
+    - {fileID: 21300000, guid: fe93a7a5691652f3bf4ddbc7acda0a46, type: 3}
+    - {fileID: 21300000, guid: 0bc4dc5f00d95d8cbb618a1cb4f106cd, type: 3}
     attackRecovery:
     - {fileID: 21300000, guid: 0bc4dc5f00d95d8cbb618a1cb4f106cd, type: 3}
     - {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
-    idleHammerPixel: {x: 107.6016, y: 35.0841}
+    attackPreparationWeights:
+    - 0.53
+    - 0.35
+    attackRecoveryWeights:
+    - 0.62
+    - 0.38
   - direction: 6
     sprite: {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
-    walk:
-    - {fileID: 21300000, guid: 4133cbc0c38957fdaba81e07de78ce0b, type: 3}
-    - {fileID: 21300000, guid: 724f5301bbde5a059b5c2f69df28a44c, type: 3}
-    - {fileID: 21300000, guid: fa7a44750ba357e585315bdb2b786107, type: 3}
-    - {fileID: 21300000, guid: 2854946e13295b71b8fc1c0e6ff00b64, type: 3}
     death:
     - {fileID: 21300000, guid: 9655c29556bd55fabdb213fad1837edb, type: 3}
     - {fileID: 21300000, guid: cba26592cf205c809767a46ba7b792be, type: 3}
@@ -533,30 +595,36 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 1dc0b5bdbdd154c78b96bd13f79f561f, type: 3}
     - {fileID: 21300000, guid: d1d0b069182b501b9177c960f0e925f2, type: 3}
     - {fileID: 21300000, guid: 82a3d65a517e54ee9312cfcd7bfe1501, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 4133cbc0c38957fdaba81e07de78ce0b, type: 3}
+    - {fileID: 21300000, guid: 724f5301bbde5a059b5c2f69df28a44c, type: 3}
+    - {fileID: 21300000, guid: fa7a44750ba357e585315bdb2b786107, type: 3}
+    - {fileID: 21300000, guid: 2854946e13295b71b8fc1c0e6ff00b64, type: 3}
     attack:
     - {fileID: 21300000, guid: 2ccd899cb6fc5cc0ba5bfc5f39b2a37e, type: 3}
     - {fileID: 21300000, guid: 5b37c18baaf55ce583802a5ee52b276b, type: 3}
     - {fileID: 21300000, guid: 9ce698a58998548ea8ab9a9b13539e21, type: 3}
-    attackHammerPixel: {x: 31.5720, y: 161.2066}
-    attackRecovery:
-    - {fileID: 21300000, guid: 5b37c18baaf55ce583802a5ee52b276b, type: 3}
-    - {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+    attackHammerPixel: {x: 31.2830, y: 159.5010}
     idleHammerPixel: {x: 72.8082, y: 59.0156}
+    walkSettleFrames:
+    - {fileID: 21300000, guid: 724f5301bbde5a059b5c2f69df28a44c, type: 3}
+    - {fileID: 21300000, guid: 2854946e13295b71b8fc1c0e6ff00b64, type: 3}
     attackPreparation:
     - {fileID: 21300000, guid: 2ccd899cb6fc5cc0ba5bfc5f39b2a37e, type: 3}
     - {fileID: 21300000, guid: a9a45ae9925c5384b3ac7958525a93ee, type: 3}
     - {fileID: 21300000, guid: 5b37c18baaf55ce583802a5ee52b276b, type: 3}
+    attackRecovery:
+    - {fileID: 21300000, guid: 5b37c18baaf55ce583802a5ee52b276b, type: 3}
+    - {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
     attackPreparationWeights:
     - 0.25
-    - 0.24
+    - 0.28
     - 0.35
+    attackRecoveryWeights:
+    - 0.62
+    - 0.38
   - direction: 7
     sprite: {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
-    walk:
-    - {fileID: 21300000, guid: f2529546dc2f5cbfa0cc2740b37c205f, type: 3}
-    - {fileID: 21300000, guid: 082993266aa25fd2b2b9ab05a033f99a, type: 3}
-    - {fileID: 21300000, guid: 7c01b90858025e5ba0befcdb26bb2df4, type: 3}
-    - {fileID: 21300000, guid: 996913b81bb45e66bd547ba5350b503e, type: 3}
     death:
     - {fileID: 21300000, guid: 2729b8d28a345df9be17b7299374b0bb, type: 3}
     - {fileID: 21300000, guid: 1ea5b1d68c995f1ca9a62c957c74d9ff, type: 3}
@@ -572,10 +640,29 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 5f7713210e8d5d7d9b94b8fa349ca95c, type: 3}
     - {fileID: 21300000, guid: d23cf3703ccf55d2987bf92928bcab2a, type: 3}
     attackHammerPixel: {x: 29.5694, y: 132.4350}
+    walk:
+    - {fileID: 21300000, guid: f2529546dc2f5cbfa0cc2740b37c205f, type: 3}
+    - {fileID: 21300000, guid: 082993266aa25fd2b2b9ab05a033f99a, type: 3}
+    - {fileID: 21300000, guid: 7c01b90858025e5ba0befcdb26bb2df4, type: 3}
+    - {fileID: 21300000, guid: 996913b81bb45e66bd547ba5350b503e, type: 3}
+    idleHammerPixel: {x: 49.2683, y: 51.8507}
+    walkSettleFrames:
+    - {fileID: 21300000, guid: f2529546dc2f5cbfa0cc2740b37c205f, type: 3}
+    - {fileID: 21300000, guid: 082993266aa25fd2b2b9ab05a033f99a, type: 3}
+    attackPreparation:
+    - {fileID: 21300000, guid: d980916e3a965da09f81c77af7715b3b, type: 3}
+    - {fileID: 21300000, guid: c28a2cc023cc5fa19f679b507c34c680, type: 3}
+    - {fileID: 21300000, guid: 5f7713210e8d5d7d9b94b8fa349ca95c, type: 3}
     attackRecovery:
     - {fileID: 21300000, guid: 5f7713210e8d5d7d9b94b8fa349ca95c, type: 3}
     - {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
-    idleHammerPixel: {x: 49.2683, y: 51.8507}
+    attackPreparationWeights:
+    - 0.23
+    - 0.3
+    - 0.35
+    attackRecoveryWeights:
+    - 0.7
+    - 0.3
   directionCamera: {fileID: 0}
   directionHysteresis: 7
   turnStepDuration: 0.065
@@ -583,11 +670,22 @@ MonoBehaviour:
   referenceWalkSpeed: 1.25
   stopSettleDuration: 0.07
   strideResetDelay: 0.2
+  startWalkGrounded: 1
   sprintFramesPerSecond: 14
+  attackStandingHoldFraction: 0.12
   walkFrames: []
   attackFrames: []
   framesPerSecond: 6
   deathFramesPerSecond: 9
+  deathPoseWeights:
+  - 0.5
+  - 0.7
+  - 1
+  - 1.05
+  - 1.1
+  - 1.05
+  - 1
+  - 1.6
   corpseFadeMaterial: {fileID: 2100000, guid: dbbccf952d9e5a30936493bf4563a586, type: 2}
   corpseBlurPixels: 1.4
   visualOffset: {x: 0, y: -0.925}

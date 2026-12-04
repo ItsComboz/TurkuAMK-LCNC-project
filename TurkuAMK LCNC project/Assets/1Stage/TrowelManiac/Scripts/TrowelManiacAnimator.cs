@@ -34,9 +34,14 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
     [SerializeField] private int sortingOrder = 1000;
     [Header("Animation")]
     [SerializeField, Min(.1f)] private float walkFramesPerSecond = 8;
+    [SerializeField] private ActorStridePlayback.Settings stride = new ActorStridePlayback.Settings { referenceSpeed = 2 };
+    [SerializeField, Range(0, .35f)] private float attackIdleHoldFraction = .12f;
+    [SerializeField] private float[] attackPreparationWeights = { .55f, .45f };
+    [SerializeField] private float[] attackRecoveryWeights = { .36f, .44f, .20f };
     [SerializeField] private DirectionFrames[] directions;
     [Header("Death and corpse fade")]
     [SerializeField, Min(.1f)] private float deathFramesPerSecond = 10;
+    [SerializeField] private float[] deathPoseWeights = { .55f, .8f, 1f, 1.1f, 1.1f, 1f, 1.45f };
     [SerializeField] private Material corpseFadeMaterial;
     [SerializeField, Range(0, 3)] private float corpseBlurPixels = 2.5f;
 
@@ -49,6 +54,8 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
         public Sprite idle;
         [Tooltip("Walking cycle, in the order shown by the character README.")]
         public Sprite[] walk;
+        public int[] walkPlantFrames;
+        public float[] walkPoseWeights;
         [Tooltip("Wind-up, extension, contact (First, Second, Third).")]
         public Sprite[] attack;
         [Tooltip("Death sequence: First through Seventh. Played once, then hold the final pose.")]
@@ -58,11 +65,13 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
     private TrowelManiacMovement movement;
     private Stage1EnemyWorkPost workPost;
     internal void SetWorkPost(Stage1EnemyWorkPost post) => workPost = post;
-    private float walkTime, attackStart, windup, active, recovery;
-    private bool wasMoving, attacking;
+    private float attackStart, windup, active, recovery;
+    private bool attacking;
+    private readonly ActorStridePlayback walkPlayback = new ActorStridePlayback();
+    private Rigidbody2D body;
     private TrowelManiacDirection attackDirection;
     private Sprite[] deathFrames;
-    private float deathStart;
+    private double deathStart;
     private bool fadingCorpse;
     private Sprite corpseQuad;
     private Color corpseColor;
@@ -75,6 +84,7 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<TrowelManiacMovement>();
+        body = GetComponent<Rigidbody2D>();
         ApplyVisualSettings();
         Show(FindFrames(TrowelManiacDirection.South)?.idle);
     }
@@ -102,26 +112,27 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
         {
             if (!fadingCorpse && deathFrames != null && deathFrames.Length > 0)
             {
-                int frame = Mathf.Clamp(Mathf.FloorToInt((Time.time-deathStart)*deathFramesPerSecond), 0, deathFrames.Length-1);
+                int frame = ActorPoseTiming.Index((float)((Time.unscaledTimeAsDouble-deathStart)/DeathDuration), deathFrames.Length, deathPoseWeights);
                 Show(deathFrames[frame]);
             }
             return;
         }
         var frames = FindFrames(attacking ? attackDirection : movement.Facing);
         if (frames == null) return;
-        if (attacking)
+        if (attacking && frames.attack != null && frames.attack.Length >= 3)
         {
             float elapsed = Time.time - attackStart;
             Sprite pose;
             if (elapsed < windup)
             {
-                int step = Mathf.Min(2, Mathf.FloorToInt(elapsed / windup * 3));
-                pose = step == 0 ? frames.idle : frames.attack[step - 1];
+                float t = elapsed / windup;
+                float hold = Mathf.Clamp(attackIdleHoldFraction, 0, .35f);
+                pose = t < hold ? frames.idle : frames.attack[ActorPoseTiming.Index((t-hold)/(1-hold), 2, attackPreparationWeights)];
             }
             else if (elapsed < windup + active) pose = frames.attack[2];
             else
             {
-                int step = Mathf.Clamp(Mathf.FloorToInt((elapsed - windup - active) / recovery * 3), 0, 2);
+                int step = ActorPoseTiming.Index((elapsed - windup - active) / recovery, 3, attackRecoveryWeights);
                 pose = step == 2 ? frames.idle : frames.attack[1-step];
             }
             Show(pose);
@@ -129,14 +140,10 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
         }
         bool onDuty = workPost && workPost.IsOnDuty;
         bool moving = (onDuty ? workPost.IsWalking : movement.IsMoving) && !movement.IsKnockedBack;
-        if (!moving || !wasMoving) walkTime = 0;
-        if (moving && frames.walk != null && frames.walk.Length > 0)
-        {
-            Show(frames.walk[Mathf.FloorToInt(walkTime * walkFramesPerSecond) % frames.walk.Length]);
-            walkTime += Time.deltaTime * (onDuty ? workPost.WalkAnimationSpeed : 1);
-        }
-        else Show(frames.idle);
-        wasMoving = moving;
+        float speed = onDuty ? workPost.WalkAnimationSpeed : body ? Mathf.Clamp(body.linearVelocity.magnitude / Mathf.Max(.01f, stride.referenceSpeed), 0, stride.maximumSpeedMultiplier) : 0;
+        int poseIndex = walkPlayback.Sample(moving && !attacking, speed, walkFramesPerSecond, Time.deltaTime,
+            Time.time, frames.walk?.Length ?? 0, frames.walkPoseWeights, frames.walkPlantFrames, stride);
+        Show(poseIndex >= 0 ? frames.walk[poseIndex] : frames.idle);
     }
 
     public void BeginAttack(TrowelManiacDirection direction, float windupDuration, float activeDuration, float recoveryDuration)
@@ -148,28 +155,34 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
         recovery = Mathf.Max(.01f, recoveryDuration);
         attackStart = Time.time;
         attacking = true;
-        wasMoving = false;
+        walkPlayback.Reset();
+        var frames = FindFrames(direction);
+        Show(attackIdleHoldFraction > 0 ? frames?.idle : frames?.attack is { Length: > 0 } poses ? poses[0] : frames?.idle);
     }
 
     public void EndAttack()
     {
         if (IsDying) return;
         attacking = false;
-        walkTime = 0;
+        walkPlayback.Reset();
         if (movement) Show(FindFrames(movement.Facing)?.idle);
     }
 
     public float BeginDeath()
     {
         if (IsDying) return 0;
+        var deathDirection = attacking ? attackDirection : movement ? movement.Facing : TrowelManiacDirection.South;
         IsDying = true;
-        attacking = wasMoving = false;
-        deathStart = Time.time;
-        deathFrames = FindFrames(movement ? movement.Facing : TrowelManiacDirection.South)?.death;
+        attacking = false;
+        walkPlayback.Reset();
+        deathStart = Time.unscaledTimeAsDouble;
+        deathFrames = FindFrames(deathDirection)?.death;
         if (deathFrames == null || deathFrames.Length == 0) return 0;
         Show(deathFrames[0]);
-        return deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond);
+        return DeathDuration;
     }
+
+    private float DeathDuration => deathFrames != null ? deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond) : 0;
 
     public void BeginCorpseFade()
     {

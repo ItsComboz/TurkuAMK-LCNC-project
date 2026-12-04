@@ -1,0 +1,160 @@
+{
+  "frameSize": 224,
+  "frameSizesByDirection": {
+    "West": 256
+  },
+  "pixelsPerUnit": 160,
+  "recovery": {
+    "West": [
+      "Second",
+      "Default"
+    ],
+    "South": [
+      "Second",
+      "Default"
+    ],
+    "SouthWest": [
+      "Second",
+      "Default"
+    ],
+    "SouthEast": [
+      "Second",
+      "Default"
+    ],
+    "NorthWest": [
+      "Third",
+      "Default"
+    ]
+  },
+  "frames": [
+    {
+      "direction": "West",
+      "frame": "First",
+      "frameSize": 256,
+      "sourceSha256": "1998c97ae3dccf71c654f09612646dd9b39befccd90231597f26b89d676f9aa8",
+      "outputSha256": "382cd3cc6f6103af8578cbec1b0955ec7d2770e5cc85dfa21f60357952ce6997",
+      "bounds": [
+        77,
+        103,
+        206,
+        250
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "helmetAnchorX": 130.65786224821312,
+      "headScale": 0.6124106562703053,
+      "bodyScaleY": 0.6012269938650306,
+      "scale": 0.6124106562703053,
+      "scaleX": 0.7593892137751787,
+      "widthScale": 1.24,
+      "exposureGain": 0.9981698294589717,
+      "sourceBounds": [
+        48,
+        10,
+        207,
+        249
+      ],
+      "sourceBootCenter": 106.5,
+      "mortarPixels": 6741,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 396,
+      "weaponMaxCorrection": 5.000000000000001,
+      "weaponHeadSpan": 31.825,
+      "weaponHeadDepth": 20.01058350469901,
+      "weaponPinLength": 11.610000000000001,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 0.88,
+      "protectedBodyPixels": 9519
+    },
+    {
+      "direction": "West",
+      "frame": "Second",
+      "frameSize": 256,
+      "sourceSha256": "75e46fd4bce0a7247153208bd4ac7bcda04866611008681fd29f20e4c022b44f",
+      "outputSha256": "3cd3b776d92229bbbd16a504fb6a1f3b590b83320cb6d74aa1c350b00f67c58c",
+      "bounds": [
+        65,
+        103,
+        165,
+        250
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "helmetAnchorX": 130.52496913580248,
+      "headScale": 0.5817901234567902,
+      "bodyScaleY": 0.6158536585365854,
+      "scale": 0.5817901234567902,
+      "scaleX": 0.7214197530864198,
+      "widthScale": 1.24,
+      "exposureGain": 0.9981698294589717,
+      "sourceBounds": [
+        58,
+        9,
+        196,
+        249
+      ],
+      "sourceBootCenter": 121.49999999999999,
+      "mortarPixels": 6445,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 171,
+      "weaponMaxCorrection": 5.0,
+      "weaponHeadSpan": 31.825,
+      "weaponHeadDepth": 15.201168462528404,
+      "weaponPinLength": 11.610000000000001,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.0,
+      "protectedBodyPixels": 8516
+    },
+    {
+      "direction": "West",
+      "frame": "Third",
+      "frameSize": 256,
+      "sourceSha256": "9e270faa6be268d043b737512a0b79c059a299a0e5657f1c2547d98257a77446",
+      "outputSha256": "6383f224e2377eaf61e702257726423e48a0d3d1fd9c095e228fb330762631ad",
+      "bounds": [
+        7,
+        103,
+        197,
+        250
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "helmetAnchorX": 130.80552126200274,
+      "headScale": 0.6464334705075445,
+      "bodyScaleY": 0.7404580152671756,
+      "scale": 0.6464334705075445,
+      "scaleX": 0.8015775034293552,
+      "widthScale": 1.24,
+      "exposureGain": 0.9981698294589717,
+      "sourceBounds": [
+        7,
+        24,
+        250,
+        230
+      ],
+      "sourceBootCenter": 149.5,
+      "mortarPixels": 5256,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 257,
+      "weaponMaxCorrection": 5.0,
+      "weaponHeadSpan": 24.64352267895607,
+      "weaponHeadDepth": 16.001728487010602,
+      "weaponPinLength": 11.610000000000001,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 0.8800000000000001,
+      "protectedBodyPixels": 10810
+    }
+  ]
+}

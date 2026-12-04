@@ -96,30 +96,6 @@
     }
   ],
   "bindings": {
-    "South": {
-      "walk": [
-        "Walk/South/LeftFirst.png",
-        "Walk/South/LeftSecond.png",
-        "Walk/South/PassingRight.png",
-        "Walk/South/RightFirst.png",
-        "Walk/South/RightSecond.png",
-        "Walk/South/PassingLeft.png"
-      ],
-      "walkPoseWeights": [
-        0.8,
-        0.65,
-        0.55,
-        0.8,
-        0.65,
-        0.55
-      ],
-      "walkSettleFrames": [
-        "Walk/South/LeftSecond.png",
-        "Walk/South/PassingRight.png",
-        "Walk/South/RightSecond.png",
-        "Walk/South/PassingLeft.png"
-      ]
-    },
     "North": {
       "walk": [
         "Walk/North/LeftFirst.png",
@@ -142,6 +118,48 @@
         "Walk/North/PassingRight.png",
         "Walk/North/RightFirst.png",
         "Walk/North/PassingLeft.png"
+      ],
+      "attackPreparation": [
+        "Attack/North/First.png",
+        "Attack/North/Second.png"
+      ],
+      "attackPreparationWeights": [
+        0.53,
+        0.35
+      ],
+      "attackRecovery": [
+        "Attack/North/Second.png",
+        "Attack/North/First.png",
+        "Default/North.png"
+      ],
+      "attackRecoveryWeights": [
+        0.38,
+        0.42,
+        0.2
+      ]
+    },
+    "NorthEast": {
+      "walkSettleFrames": [
+        "Walk/NorthEast/LeftFirst.png",
+        "Walk/NorthEast/RightSecond.png"
+      ],
+      "attackPreparation": [
+        "Attack/NorthEast/First.png",
+        "Attack/NorthEast/Second.png"
+      ],
+      "attackPreparationWeights": [
+        0.53,
+        0.35
+      ],
+      "attackRecovery": [
+        "Attack/NorthEast/Second.png",
+        "Attack/NorthEast/First.png",
+        "Default/NorthEast.png"
+      ],
+      "attackRecoveryWeights": [
+        0.38,
+        0.42,
+        0.2
       ]
     },
     "East": {
@@ -152,7 +170,7 @@
       ],
       "attackPreparationWeights": [
         0.25,
-        0.24,
+        0.28,
         0.35
       ],
       "attackRecovery": [
@@ -162,10 +180,98 @@
         "Default/East.png"
       ],
       "attackRecoveryWeights": [
-        0.3,
-        0.15,
-        0.37,
+        0.28,
+        0.22,
+        0.32,
         0.18
+      ],
+      "walkSettleFrames": [
+        "Walk/East/LeftFirst.png",
+        "Walk/East/RightSecond.png"
+      ]
+    },
+    "SouthEast": {
+      "walkSettleFrames": [
+        "Walk/SouthEast/LeftSecond.png",
+        "Walk/SouthEast/RightSecond.png"
+      ],
+      "attackPreparation": [
+        "Attack/SouthEast/First.png",
+        "Attack/SouthEast/Second.png"
+      ],
+      "attackPreparationWeights": [
+        0.53,
+        0.35
+      ],
+      "attackRecovery": [
+        "Attack/SouthEast/Second.png",
+        "Default/SouthEast.png"
+      ],
+      "attackRecoveryWeights": [
+        0.62,
+        0.38
+      ]
+    },
+    "South": {
+      "walk": [
+        "Walk/South/LeftFirst.png",
+        "Walk/South/LeftSecond.png",
+        "Walk/South/PassingRight.png",
+        "Walk/South/RightFirst.png",
+        "Walk/South/RightSecond.png",
+        "Walk/South/PassingLeft.png"
+      ],
+      "walkPoseWeights": [
+        0.8,
+        0.65,
+        0.55,
+        0.8,
+        0.65,
+        0.55
+      ],
+      "walkSettleFrames": [
+        "Walk/South/LeftSecond.png",
+        "Walk/South/PassingRight.png",
+        "Walk/South/RightSecond.png",
+        "Walk/South/PassingLeft.png"
+      ],
+      "attackPreparation": [
+        "Attack/South/First.png",
+        "Attack/South/Second.png"
+      ],
+      "attackPreparationWeights": [
+        0.53,
+        0.35
+      ],
+      "attackRecovery": [
+        "Attack/South/Second.png",
+        "Default/South.png"
+      ],
+      "attackRecoveryWeights": [
+        0.62,
+        0.38
+      ]
+    },
+    "SouthWest": {
+      "walkSettleFrames": [
+        "Walk/SouthWest/LeftSecond.png",
+        "Walk/SouthWest/RightSecond.png"
+      ],
+      "attackPreparation": [
+        "Attack/SouthWest/First.png",
+        "Attack/SouthWest/Second.png"
+      ],
+      "attackPreparationWeights": [
+        0.53,
+        0.35
+      ],
+      "attackRecovery": [
+        "Attack/SouthWest/Second.png",
+        "Default/SouthWest.png"
+      ],
+      "attackRecoveryWeights": [
+        0.62,
+        0.38
       ]
     },
     "West": {
@@ -176,8 +282,44 @@
       ],
       "attackPreparationWeights": [
         0.25,
-        0.24,
+        0.28,
         0.35
+      ],
+      "walkSettleFrames": [
+        "Walk/West/LeftSecond.png",
+        "Walk/West/RightSecond.png"
+      ],
+      "attackRecovery": [
+        "Attack/West/Second.png",
+        "Default/West.png"
+      ],
+      "attackRecoveryWeights": [
+        0.62,
+        0.38
+      ]
+    },
+    "NorthWest": {
+      "walkSettleFrames": [
+        "Walk/NorthWest/LeftFirst.png",
+        "Walk/NorthWest/LeftSecond.png"
+      ],
+      "attackPreparation": [
+        "Attack/NorthWest/First.png",
+        "Attack/NorthWest/Second.png",
+        "Attack/NorthWest/Third.png"
+      ],
+      "attackPreparationWeights": [
+        0.23,
+        0.3,
+        0.35
+      ],
+      "attackRecovery": [
+        "Attack/NorthWest/Third.png",
+        "Default/NorthWest.png"
+      ],
+      "attackRecoveryWeights": [
+        0.7,
+        0.3
       ]
     }
   }
