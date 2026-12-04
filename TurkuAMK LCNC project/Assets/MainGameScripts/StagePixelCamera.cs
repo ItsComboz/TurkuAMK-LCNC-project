@@ -13,6 +13,8 @@ public sealed class StagePixelCamera : MonoBehaviour
     private Vector3 renderPosition;
     private bool overridingView;
 
+    public bool IsRenderingStabilized => overridingView;
+
     public Vector2 GetScrollOffset(int width, int height)
     {
         if (!overridingView || !smoothScrolling) return Vector2.zero;
