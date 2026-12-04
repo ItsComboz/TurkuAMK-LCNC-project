@@ -16,7 +16,10 @@ public sealed class PourGuyAnimator : MonoBehaviour
     [SerializeField, Min(0)] private float facingConfirmationTime = .14f;
     [Header("Animation")]
     [SerializeField, Min(.1f)] private float walkFramesPerSecond = 9;
+    [SerializeField] private ActorStridePlayback.Settings stride = new ActorStridePlayback.Settings { referenceSpeed = 2, referencePoseCount = 6 };
+    [SerializeField, Range(0, .35f)] private float attackIdleHoldFraction = .12f;
     [SerializeField, Min(.1f)] private float deathFramesPerSecond = 10;
+    [SerializeField] private float[] deathPoseWeights = { .55f, .8f, 1f, 1.1f, 1.1f, 1f, 1.45f };
     [SerializeField] private DirectionFrames[] directions;
 
     [Serializable] public sealed class Frame
@@ -29,8 +32,13 @@ public sealed class PourGuyAnimator : MonoBehaviour
         public PourGuyDirection direction;
         public Frame idle;
         public Frame[] walk;
+        public int[] walkPlantFrames;
+        public float[] walkPoseWeights;
         public Frame[] attack;
+        public float[] attackPreparationWeights;
+        public float[] attackRecoveryWeights;
         public Frame[] death;
+        public float[] deathPoseWeights;
     }
 
     public PourGuyDirection Facing { get; private set; } = PourGuyDirection.South;
@@ -41,9 +49,12 @@ public sealed class PourGuyAnimator : MonoBehaviour
     internal void SetWorkPost(Stage1EnemyWorkPost post) => workPost = post;
     private EnemyNavigationAgent navigation;
     private readonly EnemyFacingStability facingStability = new EnemyFacingStability();
-    private float walkTime, attackStart, windup, release, recovery, deathStart;
-    private bool wasMoving, attacking;
+    private float attackStart, windup, release, recovery;
+    private double deathStart;
+    private bool attacking;
+    private readonly ActorStridePlayback walkPlayback = new ActorStridePlayback();
     private Frame[] deathFrames;
+    private float[] activeDeathWeights;
     private MaterialPropertyBlock properties;
     private static readonly int MainTex = Shader.PropertyToID("_MainTex");
 
@@ -73,7 +84,7 @@ public sealed class PourGuyAnimator : MonoBehaviour
         if (IsDying)
         {
             if (deathFrames != null && deathFrames.Length > 0)
-                Show(deathFrames[Mathf.Min(deathFrames.Length - 1, Mathf.FloorToInt((Time.time - deathStart) * deathFramesPerSecond))]);
+                Show(deathFrames[ActorPoseTiming.Index((float)((Time.unscaledTimeAsDouble - deathStart) / DeathDuration), deathFrames.Length, activeDeathWeights)]);
             return;
         }
         bool onDuty = workPost && workPost.IsOnDuty;
@@ -91,24 +102,25 @@ public sealed class PourGuyAnimator : MonoBehaviour
             float elapsed = Time.time - attackStart;
             int last = frames.attack.Length - 1;
             if (elapsed < windup)
-                Show(frames.attack[Mathf.Min(Mathf.Max(0, last - 1), Mathf.FloorToInt(elapsed / windup * Mathf.Max(1, last)))]);
+            {
+                float t = elapsed / windup, hold = Mathf.Clamp(attackIdleHoldFraction, 0, .35f);
+                Show(t < hold || last == 0 ? frames.idle : frames.attack[ActorPoseTiming.Index((t-hold)/(1-hold), last, frames.attackPreparationWeights)]);
+            }
             else if (elapsed < windup + release) Show(frames.attack[last]);
             else
             {
-                int index = Mathf.Min(last + 1, Mathf.FloorToInt((elapsed - windup - release) / recovery * (last + 2)));
-                Show(index > last ? frames.idle : frames.attack[last - index]);
+                // Release is held exactly once. Recovery starts with the prior
+                // pose, rather than replaying the throw's release frame.
+                int index = ActorPoseTiming.Index((elapsed - windup - release) / recovery, last + 1, frames.attackRecoveryWeights);
+                Show(index >= last ? frames.idle : frames.attack[last - 1 - index]);
             }
             return;
         }
         bool moving = movement && (onDuty ? workPost.IsWalking : movement.IsMoving) && !movement.IsKnockedBack;
-        if (!moving || !wasMoving) walkTime = 0;
-        if (moving && frames.walk != null && frames.walk.Length > 0)
-        {
-            Show(frames.walk[Mathf.FloorToInt(walkTime * walkFramesPerSecond) % frames.walk.Length]);
-            walkTime += Time.deltaTime * (onDuty ? workPost.WalkAnimationSpeed : 1);
-        }
-        else Show(frames.idle);
-        wasMoving = moving;
+        float speed = onDuty ? workPost.WalkAnimationSpeed : movement ? Mathf.Clamp(movement.Velocity.magnitude / Mathf.Max(.01f, stride.referenceSpeed), 0, stride.maximumSpeedMultiplier) : 0;
+        int pose = walkPlayback.Sample(moving, speed, walkFramesPerSecond, Time.deltaTime, Time.time,
+            frames.walk?.Length ?? 0, frames.walkPoseWeights, frames.walkPlantFrames, stride, !onDuty && movement && movement.IsRetreating);
+        Show(pose >= 0 ? frames.walk[pose] : frames.idle);
     }
 
     public void Face(Vector2 direction, bool force = false)
@@ -128,20 +140,24 @@ public sealed class PourGuyAnimator : MonoBehaviour
     {
         if (IsDying) return;
         Face(direction, true);
-        attacking = true; wasMoving = false; walkTime = 0; attackStart = Time.time;
+        attacking = true; walkPlayback.Reset(); attackStart = Time.time;
         windup = Mathf.Max(.01f, windupDuration); release = Mathf.Max(.01f, releaseDuration); recovery = Mathf.Max(.01f, recoveryDuration);
-        Show(Find(Facing)?.attack is { Length: > 0 } poses ? poses[0] : Find(Facing)?.idle);
+        var frames = Find(Facing);
+        Show(attackIdleHoldFraction > 0 ? frames?.idle : frames?.attack is { Length: > 0 } poses ? poses[0] : frames?.idle);
     }
-    public void EndAttack() { attacking = false; walkTime = 0; }
+    public void EndAttack() { attacking = false; walkPlayback.Reset(); if (!IsDying) Show(Find(Facing)?.idle); }
     public float BeginDeath()
     {
         if (IsDying) return 0;
-        IsDying = true; attacking = wasMoving = false; deathStart = Time.time;
-        deathFrames = Find(Facing)?.death;
+        IsDying = true; attacking = false; walkPlayback.Reset(); deathStart = Time.unscaledTimeAsDouble;
+        var frames = Find(Facing);
+        deathFrames = frames?.death;
+        activeDeathWeights = frames?.deathPoseWeights is { Length: > 0 } ? frames.deathPoseWeights : deathPoseWeights;
         if (deathFrames == null || deathFrames.Length == 0) return 0;
         Show(deathFrames[0]);
-        return deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond);
+        return DeathDuration;
     }
+    private float DeathDuration => deathFrames != null ? deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond) : 0;
     public void HoldCorpse()
     {
         if (deathFrames != null && deathFrames.Length > 0) Show(deathFrames[deathFrames.Length - 1]);

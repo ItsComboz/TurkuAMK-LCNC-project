@@ -19,6 +19,8 @@ public sealed class PlayerAnimator : MonoBehaviour
     [SerializeField, Range(0, 20)] private float directionHysteresis = 5;
     [Tooltip("Ignore brief blocked physics ticks instead of flickering between idle and walk. Releasing movement still stops immediately.")]
     [SerializeField, Range(0, .25f)] private float movementStopGraceTime = .08f;
+    [SerializeField] private ActorStridePlayback.Settings stride = new ActorStridePlayback.Settings { referenceSpeed = 5 };
+    [SerializeField] private float[] deathPoseWeights = { .5f, .7f, 1f, 1.05f, 1.1f, 1.05f, 1f, 1.6f };
     [SerializeField] private DirectionFrames[] directions;
 
     [Serializable] public sealed class DirectionFrames
@@ -27,6 +29,9 @@ public sealed class PlayerAnimator : MonoBehaviour
         public Sprite idle;
         [Tooltip("The four supplied walk poses, in their README order. No mirroring or rotation.")]
         public Sprite[] walk;
+        [Tooltip("Indices of grounded poses in this walk array, used for natural starts and stops.")]
+        public int[] walkPlantFrames;
+        public float[] walkPoseWeights;
         [Tooltip("Optional direction-specific attack poses; empty holds this direction's idle stance.")]
         public Sprite[] attack;
         [Tooltip("Optional relative pose times, one per attack sprite. Wind-up and recovery are normalized separately; the contact pose keeps the gameplay hit duration. Include idle at both ends for a complete return.")]
@@ -45,19 +50,20 @@ public sealed class PlayerAnimator : MonoBehaviour
     public PlayerDirection Facing { get; private set; } = PlayerDirection.South;
     public Vector2 FacingDirection => DirectionVector(Facing);
     public bool IsDying { get; private set; }
+    public bool IsTurning => attackVisual && turning && !IsDying;
     public bool HasAttackAnimation => Find(Facing)?.attack is { Length: > 0 };
     public float MeleeSweepBlend => Find(Facing)?.meleeSweepBlend ?? 0;
     public SpriteRenderer Renderer => spriteRenderer;
 
     private PlayerMovement movement;
     private PlayerAttack attack;
-    private bool wasMoving;
-    private float walkTime, deathStarted;
+    private readonly ActorStridePlayback walkPlayback = new ActorStridePlayback();
+    private double deathStarted;
     private float lastMovementTime = float.NegativeInfinity;
     private Sprite[] deathFrames;
     private bool attackVisual, turning, swinging;
-    private int turnFrom, turnTo, turnSign, turnSteps;
-    private float turnStarted, turnStepTime, swingStarted, swingWindup, swingActive, swingRecovery;
+    private int turnFrom, turnTo, turnSign, turnSteps, turnProgress;
+    private float nextTurnStep, turnStepTime, swingStarted, swingWindup, swingActive, swingRecovery;
     private MaterialPropertyBlock spriteProperties;
     private Texture lastTexture;
     private static readonly int MainTexture = Shader.PropertyToID("_MainTex");
@@ -92,17 +98,20 @@ public sealed class PlayerAnimator : MonoBehaviour
         if (IsDying)
         {
             if (deathFrames != null && deathFrames.Length > 0)
-                Show(deathFrames[Mathf.Min(deathFrames.Length - 1,
-                    Mathf.FloorToInt((Time.unscaledTime - deathStarted) * deathFramesPerSecond * animationSpeed))]);
+                Show(deathFrames[ActorPoseTiming.Index((float)((Time.unscaledTimeAsDouble - deathStarted) / DeathDuration), deathFrames.Length, deathPoseWeights)]);
             return;
         }
         if (attackVisual)
         {
             if (turning)
             {
-                int step = Mathf.Min(turnSteps, Mathf.FloorToInt((Time.time - turnStarted) / turnStepTime));
-                Facing = (PlayerDirection)((turnFrom + turnSign * step + 16) % 8);
-                if (step == turnSteps) { Facing = (PlayerDirection)turnTo; turning = false; }
+                if (Time.time >= nextTurnStep)
+                {
+                    turnProgress++;
+                    Facing = (PlayerDirection)((turnFrom + turnSign * turnProgress + 16) % 8);
+                    nextTurnStep = Time.time + turnStepTime;
+                    if (turnProgress >= turnSteps) { Facing = (PlayerDirection)turnTo; turning = false; }
+                }
                 Show(Find(Facing)?.idle);
             }
             else if (swinging) ShowSwing();
@@ -119,14 +128,10 @@ public sealed class PlayerAnimator : MonoBehaviour
         if (!hasMovementInput) lastMovementTime = float.NegativeInfinity;
         bool moving = hasMovementInput && !striking &&
             (movement.IsMoving || Time.time - lastMovementTime <= movementStopGraceTime);
-        if (!moving || !wasMoving) walkTime = 0;
-        if (moving && frames.walk != null && frames.walk.Length > 0)
-        {
-            Show(frames.walk[Mathf.FloorToInt(walkTime * walkFramesPerSecond) % frames.walk.Length]);
-            walkTime += Time.deltaTime * animationSpeed;
-        }
-        else Show(frames.idle);
-        wasMoving = moving;
+        float speed = movement ? Mathf.Clamp(movement.DesiredVelocity.magnitude / Mathf.Max(.01f, stride.referenceSpeed), 0, stride.maximumSpeedMultiplier) : 0;
+        int pose = walkPlayback.Sample(moving, speed, walkFramesPerSecond * animationSpeed, Time.deltaTime,
+            Time.time, frames.walk?.Length ?? 0, frames.walkPoseWeights, frames.walkPlantFrames, stride);
+        Show(pose >= 0 ? frames.walk[pose] : frames.idle);
     }
 
     public void Face(Vector2 direction, bool force = false)
@@ -143,13 +148,15 @@ public sealed class PlayerAnimator : MonoBehaviour
         if (IsDying) return 0;
         IsDying = true;
         attackVisual = turning = swinging = false;
-        wasMoving = false;
-        deathStarted = Time.unscaledTime;
+        walkPlayback.Reset();
+        deathStarted = Time.unscaledTimeAsDouble;
         deathFrames = Find(Facing)?.death;
         if (deathFrames == null || deathFrames.Length == 0) return 0;
         Show(deathFrames[0]);
-        return deathFrames.Length / Mathf.Max(.01f, deathFramesPerSecond * animationSpeed);
+        return DeathDuration;
     }
+
+    private float DeathDuration => deathFrames != null ? deathFrames.Length / Mathf.Max(.01f, deathFramesPerSecond * animationSpeed) : 0;
 
     public float BeginAttackTurn(Vector2 direction, float secondsPerSector)
     {
@@ -161,7 +168,9 @@ public sealed class PlayerAnimator : MonoBehaviour
         turnSign = difference < 0 ? -1 : 1;
         turnSteps = Mathf.Abs(difference);
         turnStepTime = Mathf.Max(.005f, secondsPerSector);
-        turnStarted = Time.time;
+        turnProgress = 0;
+        nextTurnStep = Time.time + turnStepTime;
+        walkPlayback.Reset();
         attackVisual = true; swinging = false; turning = turnSteps > 0;
         Show(Find(Facing)?.idle);
         return turnSteps * turnStepTime;
@@ -207,15 +216,7 @@ public sealed class PlayerAnimator : MonoBehaviour
     private static Sprite WeightedPose(DirectionFrames frames, int begin, int end, float progress)
     {
         if (begin >= end) return frames.idle;
-        float total = 0;
-        for (int i = begin; i < end; i++) total += Mathf.Max(.01f, frames.attackFrameWeights[i]);
-        float time = Mathf.Clamp01(progress) * total;
-        for (int i = begin; i < end; i++)
-        {
-            time -= Mathf.Max(.01f, frames.attackFrameWeights[i]);
-            if (time < 0 || i == end - 1) return frames.attack[i];
-        }
-        return frames.idle;
+        return frames.attack[ActorPoseTiming.RangeIndex(progress, frames.attackFrameWeights, begin, end)];
     }
 
     public Vector2 ShowImpactAndGetHammerPoint()

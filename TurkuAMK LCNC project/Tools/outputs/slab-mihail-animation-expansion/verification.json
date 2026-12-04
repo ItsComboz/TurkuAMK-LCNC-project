@@ -1,0 +1,22 @@
+{
+  "originalProcessedFramesUnchanged": 129,
+  "approvedFrames": 6,
+  "uniqueGuids": true,
+  "binaryAlpha": true,
+  "singleConnectedSilhouette": true,
+  "binderIdempotent": true,
+  "unityCompile": true,
+  "allEightDirectionsSprint": true,
+  "halfSpeedWalk": true,
+  "orderedAttackSequences": true,
+  "projectileAtPaintedHammer": true,
+  "oneProjectilePerStrike": true,
+  "stunAndDeathCancellation": true,
+  "walkCapturesReviewed": true,
+  "attackCapturesReviewed": true,
+  "unityValidationLog": "Logs/slab-animation-additions/unity-validation-2.log",
+  "walkCaptureLog": "Logs/slab-animation-additions/walk-capture.log",
+  "unifierIntegration": true,
+  "unifierOutputReproducible": true,
+  "readmeSpritePathsValid": true
+}

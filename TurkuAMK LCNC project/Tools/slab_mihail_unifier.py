@@ -1,9 +1,10 @@
-"""Normalize SlabMihail's Default, Walk, Attack and Death views and optionally wire the prefab.
+"""Normalize SlabMihail's Default, Walk, Attack, Death and Ultimate views and optionally wire the prefab.
 
 python Tools/slab_mihail_unifier.py --wire-prefab
 Requires Pillow, NumPy and SciPy, like the other actor unifiers.
-Source PNGs are read only. One fixed, slightly broader build in every pose:
-no per-limb warping, invented poses or hardcoded shirt repairs.
+Source PNGs are read only. One fixed, slightly broader build in every pose;
+no per-limb warping or hardcoded shirt repairs. Reviewed additional artwork
+is normalized separately, then restored after the canonical cycles are wired.
 """
 from __future__ import annotations
 
@@ -48,9 +49,11 @@ ATTACK_RECOVERY = {"West": ("Second", "Default"), "South": ("Second", "Default")
                    "SouthWest": ("Second", "Default"), "SouthEast": ("Second", "Default"),
                    "NorthWest": ("Third", "Default")}
 # Full helmet silhouettes, reviewed rather than using the variable yellow
-# band/cheek detector. The front planted boot anchors this difficult swing.
+# band/cheek detector. A planted boot anchors these wider swings.
 NORTHWEST_HELMETS = {"Default": (92,5,166,64), "First": (91,10,172,76),
                     "Second": (94,10,176,77), "Third": (98,14,180,79), "Fourth": (104,14,184,80)}
+WEST_HELMETS = {"Default": (93,4,171,67), "First": (72,10,148,69),
+                "Second": (85,9,165,68), "Third": (117,24,189,82)}
 OUTLINE_PIXELS = 2
 DEATH_FRAME_SIZE = 200  # Extra transparent headroom, with the same pixel density.
 DEATH_BASELINE = BASELINE + DEATH_FRAME_SIZE - FRAME_SIZE
@@ -82,7 +85,7 @@ def registered_points(points, registration):
                             np.interp(points[:,1], source_y, registration["outputY"])))
 
 
-def northwest_registration(frame, default, canvas, baseline):
+def grounded_attack_registration(frame, default, canvas, baseline, helmets=None, match_body_to_helmet=False):
     """Continuous three-band registration, preserving whole limbs and boot soles.
 
     Match the complete helmet, keep the near boot planted, and blend through
@@ -93,11 +96,12 @@ def northwest_registration(frame, default, canvas, baseline):
         y,x = np.where((a[:,:,3]>=128)&(rows>=item["bounds"][3]-10))
         return (x.min()+x.max()+1)/2
     step = Path(frame["sourceKey"]).stem
-    helmet = NORTHWEST_HELMETS[step]; reference = NORTHWEST_HELMETS["Default"]
+    helmets = NORTHWEST_HELMETS if helmets is None else helmets
+    helmet = helmets[step]; reference = helmets["Default"]
     reference_scale = BODY_HEIGHT/(default["bounds"][3]-default["bounds"][1])
     head_scale = reference_scale*(reference[2]-reference[0])/(helmet[2]-helmet[0])
     head_xscale = head_scale*BODY_WIDTH_SCALE
-    body_xscale = reference_scale*BODY_WIDTH_SCALE
+    body_xscale = (head_scale if match_body_to_helmet else reference_scale)*BODY_WIDTH_SCALE
     head_x = canvas/2+((reference[0]+reference[2])/2-default["anchor"])*body_xscale
     head_anchor = (helmet[0]+helmet[2])/2-(head_x-canvas/2)/head_xscale
     sole_x = canvas/2+(planted_sole(default)-default["anchor"])*body_xscale
@@ -342,8 +346,9 @@ def walk_sequences(source, output, review, reference, exposure, palette, default
     for row, name in enumerate(folders):
         default = defaults[DIRECTIONS.index(name)]
         default_scale = BODY_HEIGHT / (default["bounds"][3] - default["bounds"][1])
-        front_view = name in ("NorthEast", "South", "SouthEast", "SouthWest")
-        hx, hw, _, _ = helmet_anchor(default, front_view)
+        # Use the same saturated-gold helmet landmark in every view. The loose
+        # detector can join the cheek/neck in West poses and change head size.
+        hx, hw, _, _ = helmet_anchor(default, True)
         helmet_x = FRAME_SIZE / 2 + (hx - default["anchor"]) * default_scale * BODY_WIDTH_SCALE
         folder = output / name; folder_metadata(folder); bindings[name] = {}
         idle = Image.open(OUTPUT / (name + ".png")).convert("RGBA")
@@ -352,7 +357,7 @@ def walk_sequences(source, output, review, reference, exposure, palette, default
         for column, step in enumerate(WALK_ORDER, 1):
             path = source / name / (step + ".png"); hashes[path] = digest(path)
             frame = load(path)
-            px, pw, _, py_bottom = helmet_anchor(frame, front_view)
+            px, pw, _, py_bottom = helmet_anchor(frame, True)
             scale = default_scale * hw / pw
             scale_x = scale * BODY_WIDTH_SCALE
             anchor = px - (helmet_x - FRAME_SIZE / 2) / scale_x
@@ -479,8 +484,9 @@ def attack_sequences(wire_prefab=True, selected=None):
             frame["walkMesh"] = [((0,0,canvas,split),(x0,y0,x0,neck,x1,neck,x1,y0)),
                 ((0,split,canvas,canvas),(x0,neck,x0,y2,x1,y2,x1,neck))]
             frame["anchor"] = anchor
-            if name == "NorthWest":
-                scale,anchor,helmet_x,body_scale = northwest_registration(frame,default,canvas,baseline)
+            if name in ("NorthWest", "West"):
+                helmets = WEST_HELMETS if name == "West" else NORTHWEST_HELMETS
+                scale,anchor,helmet_x,body_scale = grounded_attack_registration(frame,default,canvas,baseline,helmets,name=="West")
                 head_scale = scale
                 scale_x = scale*BODY_WIDTH_SCALE
                 frame["anchor"] = anchor
@@ -493,7 +499,7 @@ def attack_sequences(wire_prefab=True, selected=None):
             image=Image.fromarray(data);bounds=image.getbbox()
             assert min(bounds[0],bounds[1],canvas-bounds[2],canvas-bounds[3])>=3,(path,bounds)
             assert np.all(data[ring,:3] == STROKE) and np.all(data[core,3] == 255)
-            target=folder/path.name;image.save(target);poses.append(metadata(path,target))
+            target=folder/path.name;image.save(target);poses.append(metadata(path,target,maximum=512 if canvas>256 else 256))
             sheet.paste(image,(column*cell+(cell-canvas)//2,row*(cell+22)+22+cell-canvas),image)
             draw.text((column*cell+4,row*(cell+22)+4),name+' '+step,fill='white')
             if step==order[-1]:
@@ -548,13 +554,45 @@ def main():
     parser.add_argument("--review", type=Path, default=REVIEW)
     parser.add_argument("--wire-prefab", action="store_true")
     parser.add_argument("--attack-only", action="store_true", help="Unify and install the reviewed attack poses only")
+    parser.add_argument("--walk-only", action="store_true", help="Unify walking without regenerating Default, Death or Attack artwork")
+    parser.add_argument("--ultimate-only", action="store_true", help="Normalize the reviewed Ultimate poses for all eight reviewed directions without changing other cycles")
+    parser.add_argument("--ultimate-directions", nargs="+", choices=("North","East","South","West","SouthWest","SouthEast","NorthWest","NorthEast"), help="Limit an ultimate update to selected reviewed directions")
     parser.add_argument("--attack-directions", nargs="+", choices=DIRECTIONS,
         help="Limit an attack-only update to these directions, preserving other generated artwork")
     parser.add_argument("--walk-directions", nargs="+", choices=DIRECTIONS,
         help="Process a reviewed set of walk directions; otherwise use all complete four-pose sets")
     args = parser.parse_args()
+    if args.ultimate_only:
+        if args.attack_only or args.walk_only:
+            parser.error("Choose one cycle family at a time")
+        from slab_mihail_ultimate import run as install_ultimate
+        install_ultimate(args.wire_prefab,args.ultimate_directions)
+        return
+    if args.attack_only and args.walk_only:
+        parser.error("Choose one cycle family at a time")
+    if args.walk_only:
+        defaults = [load(SOURCE / (name + ".png")) for name in DIRECTIONS]
+        reference, _ = reference_palette()
+        exposure = float(np.median([frame["exposure"] for frame in defaults]))
+        walks = walk_sequences(SOURCE.parent/"Walk", OUTPUT.parent/"Walk",
+            REVIEW.parent/"slab-mihail-walk", reference, exposure, common_palette([]), defaults, args.walk_directions)
+        from slab_mihail_animation_additions import array as sprite_array, run as install_additions
+        if args.wire_prefab:
+            text = PREFAB.read_text()
+            for name, poses in walks.items():
+                start=text.index('  - direction: '+str(DIRECTIONS.index(name))+'\n')
+                end=text.find('  - direction: ', start+1)
+                if end<0:end=text.index('  directionCamera:',start)
+                values=['{fileID: 21300000, guid: '+poses[step]+', type: 3}' for step in WALK_CYCLE]
+                text=text[:start]+sprite_array(text[start:end], 'walk', values)+text[end:]
+            PREFAB.write_text(text)
+        install_additions(install=True, wire_prefab=args.wire_prefab)
+        return
     if args.attack_only:
-        attack_sequences(selected=args.attack_directions); return
+        attack_sequences(selected=args.attack_directions)
+        from slab_mihail_animation_additions import run as install_additions
+        install_additions(install=True)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output or source in output.parents or output in source.parents:
         parser.error("Source and output must be separate")
@@ -613,6 +651,12 @@ def main():
     if source == SOURCE and output == OUTPUT and all((ACTOR/"SourceSpriteFrames/Attack"/name/(step+".png")).exists()
             for name in ATTACK_CONTACT for step in ATTACK_ORDERS.get(name,ATTACK_ORDER)):
         attack_sequences(args.wire_prefab)
+    if source == SOURCE and output == OUTPUT:
+        from slab_mihail_animation_additions import run as install_additions
+        install_additions(install=True, wire_prefab=args.wire_prefab)
+        if (ACTOR / "SourceSpriteFrames/Ultimate/East/Eighth.png").exists():
+            from slab_mihail_ultimate import run as install_ultimate
+            install_ultimate(args.wire_prefab,args.ultimate_directions)
     assert all(digest(path) == old for path, old in hashes.items()), "Source artwork changed"
     (args.review / "manifest.json").write_text(json.dumps(dict(frameSize=FRAME_SIZE,
         bodyHeight=BODY_HEIGHT, baseline=BASELINE, pixelsPerUnit=PIXELS_PER_UNIT, widthScale=BODY_WIDTH_SCALE,

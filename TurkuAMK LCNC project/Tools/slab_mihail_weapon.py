@@ -62,19 +62,38 @@ def normalize_pin_row(data, recipe):
     character=xx<=recipe.get('preserveCharacterLeftOf',-1)
     source=np.asarray([[p['base'],p['tip']]for p in recipe['pins']],float)
     centers=source[:,0]@row;nearest=np.argmin(abs((xy@row)[...,None]-centers),axis=2)
+    component_ids=None
+    if recipe.get('componentMasks',False):
+        # Preserve each complete painted cap, including its highlights. Slanted
+        # cylinders must not be sliced at a neighbouring root's projection.
+        labels,count=ndimage.label(red&roi)
+        candidates=[]
+        for label in range(1,count+1):
+            yy,xx=np.where(labels==label)
+            if 20<=len(xx)<=400: candidates.append((label,np.array([xx.mean(),yy.mean()])))
+        component_ids=[min(candidates,key=lambda item:np.sum((item[1]-(base+tip)*.5)**2))[0]for base,tip in source]
+        assert len(set(component_ids))==len(source),'Pin components need landmark review'
+        selected=np.isin(labels,component_ids)
+        _,indices=ndimage.distance_transform_edt(~selected,return_indices=True)
+        owners=labels[indices[0],indices[1]]
     masks=[]
     for i,(base,tip) in enumerate(source):
         axis=unit(tip-base);normal=np.array([-axis[1],axis[0]])
         delta=xy-base;along=delta@axis;across=delta@normal
         footprint=(along>=-2)&(along<=np.linalg.norm(tip-base)+2)&(abs(across)<=recipe['pins'][i]['diameter']/2+2)
         seeds=red&roi&footprint&(nearest==i)
-        mask=ndimage.binary_dilation(seeds,iterations=2)&roi&footprint&(nearest==i)&~gold&~character
+        if component_ids is not None:
+            core=labels==component_ids[i]
+            mask=ndimage.binary_dilation(core,iterations=3)&roi&(owners==component_ids[i])&~gold&~character
+        else:
+            mask=ndimage.binary_dilation(seeds,iterations=3 if recipe.get('cleanShadows',False) else 2)&roi&footprint&(nearest==i)&~gold&~character
         masks.append(mask)
     removed=np.logical_or.reduce(masks)
     result=data.copy();result[removed&~head]=0
     # The cylinder roots painted over the slab need its own neighbouring
     # texture underneath, rather than a transparent hole or a flat colour.
     valid=head&~removed&~red&~gold&(data[:,:,3]==255)
+    if recipe.get('cleanShadows',False): valid &= (r>70)&(g>45)&(b>30)
     assert valid.any(),'Missing concrete surface for local pin-root repair'
     _,indices=ndimage.distance_transform_edt(~valid,return_indices=True)
     repair=removed&head
@@ -90,10 +109,16 @@ def normalize_pin_row(data, recipe):
             (inverse[0,0],inverse[0,1],shift[0],inverse[1,0],inverse[1,1],shift[1]),Image.Resampling.BICUBIC).convert('RGBA')
         canvas.alpha_composite(moved)
         pins.append(dict(base=base.tolist(),tip=(base+(source[selected,1]-source[selected,0])*length_scale).tolist(),diameter=recipe['pins'][selected]['diameter']))
-    canvas.alpha_composite(Image.fromarray(result));result=np.array(canvas);result[gold|character]=data[gold|character]
+    pin_pixels=np.asarray(canvas)[:,:,3]>0
+    if recipe.get('pinsOnFace',False):
+        composite=Image.fromarray(result);composite.alpha_composite(canvas);result=np.array(composite)
+    else:
+        canvas.alpha_composite(Image.fromarray(result));result=np.array(canvas)
+    result[gold|character]=data[gold|character]
     escaped=np.any(result!=data,axis=2)&~roi
     assert not escaped.any(),('Pin normalization escaped its reviewed tool region',np.argwhere(escaped).tolist()[:12])
     untouched=head&~removed&(data[:,:,3]==255)
+    if recipe.get('pinsOnFace',False): untouched &= ~pin_pixels
     assert np.array_equal(result[untouched],data[untouched]),'Pin repair changed an intact slab surface'
     assert np.all(result[repair,3]==255),'Transparent hole in repaired pin root'
     return result,pins
@@ -108,6 +133,8 @@ def calibrate(image, frame, project):
     """
     key = frame["sourceKey"]
     geo = layout()[key]
+    if geo.get("occluded", False) or geo.get("preserveTool", False):
+        return image, dict(weaponCalibration="occluded" if geo.get("occluded", False) else "reviewed-perspective", protectedBodyPixels=int((image[:,:,3]>=96).sum()))
     name = Path(key).stem if key.startswith("Default/") else Path(key).parent.name
     reference = layout()["Default/" + name + ".png"]
     current_scale = frame["weaponScale"]
@@ -127,7 +154,7 @@ def calibrate(image, frame, project):
     span_projection, depth_projection, pin_projection = PROJECTION[name]
     desired_span = HEAD_SPAN_PIXELS * span_projection
     desired_depth = HEAD_DEPTH_PIXELS * depth_projection
-    if key.startswith("Attack/"):
+    if key.startswith("Attack/") or (key.startswith("Ultimate/") and ("pinRow" in geo or geo.get("overhead",False))):
         # The hammer itself rotates during a swing: an East-facing thrust
         # reveals its broad face, rather than the resting view's narrow edge.
         desired_span, desired_depth = HEAD_SPAN_PIXELS*.95, HEAD_DEPTH_PIXELS*.95

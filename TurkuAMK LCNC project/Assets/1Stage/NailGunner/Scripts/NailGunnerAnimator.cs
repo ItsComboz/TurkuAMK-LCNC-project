@@ -16,7 +16,12 @@ public sealed class NailGunnerAnimator : MonoBehaviour
     [SerializeField, Min(0)] private float facingConfirmationTime = .14f;
     [Header("Animation")]
     [SerializeField, Min(.1f)] private float walkFramesPerSecond = 8;
+    [SerializeField] private ActorStridePlayback.Settings stride = new ActorStridePlayback.Settings { referenceSpeed = 2.2f };
+    [SerializeField, Range(0, .35f)] private float attackIdleHoldFraction = .1f;
+    [SerializeField] private float[] attackPreparationWeights = { .2f, .22f, .28f, .3f };
+    [SerializeField] private float[] attackRecoveryWeights = { .25f, .24f, .21f, .18f, .12f };
     [SerializeField, Min(.1f)] private float deathFramesPerSecond = 10;
+    [SerializeField] private float[] deathPoseWeights = { .55f, .8f, 1f, 1.1f, 1.1f, 1f, 1.45f };
     [SerializeField] private DirectionFrames[] directions;
 
     [Serializable] public sealed class DirectionFrames
@@ -25,6 +30,8 @@ public sealed class NailGunnerAnimator : MonoBehaviour
         public Sprite idle;
         [Tooltip("README walking order. No mirroring or rotation.")]
         public Sprite[] walk;
+        public int[] walkPlantFrames;
+        public float[] walkPoseWeights;
         [Tooltip("First through Fifth; Fifth is the firing pose.")]
         public Sprite[] attack;
         public Sprite[] death;
@@ -41,8 +48,10 @@ public sealed class NailGunnerAnimator : MonoBehaviour
     internal void SetWorkPost(Stage1EnemyWorkPost post) => workPost = post;
     private EnemyNavigationAgent navigation;
     private readonly EnemyFacingStability facingStability = new EnemyFacingStability();
-    private bool attacking, wasMoving;
-    private float walkTime, attackStart, windup, release, recovery, deathStart;
+    private bool attacking;
+    private readonly ActorStridePlayback walkPlayback = new ActorStridePlayback();
+    private float attackStart, windup, release, recovery;
+    private double deathStart;
     private Sprite[] deathFrames;
     private MaterialPropertyBlock properties;
     private static readonly int MainTex = Shader.PropertyToID("_MainTex");
@@ -74,8 +83,7 @@ public sealed class NailGunnerAnimator : MonoBehaviour
         if (IsDying)
         {
             if (deathFrames != null && deathFrames.Length > 0)
-                Show(deathFrames[Mathf.Min(deathFrames.Length - 1,
-                    Mathf.FloorToInt((Time.time - deathStart) * deathFramesPerSecond))]);
+                Show(deathFrames[ActorPoseTiming.Index((float)((Time.unscaledTimeAsDouble - deathStart) / DeathDuration), deathFrames.Length, deathPoseWeights)]);
             return;
         }
         bool onDuty = workPost && workPost.IsOnDuty;
@@ -93,26 +101,23 @@ public sealed class NailGunnerAnimator : MonoBehaviour
             float elapsed = Time.time - attackStart;
             int last = frames.attack.Length - 1;
             if (elapsed < windup)
-                Show(frames.attack[Mathf.Clamp(Mathf.FloorToInt(elapsed / windup * Mathf.Max(1, last)), 0, Mathf.Max(0, last - 1))]);
+            {
+                float t = elapsed / windup, hold = Mathf.Clamp(attackIdleHoldFraction, 0, .35f);
+                Show(t < hold || last == 0 ? frames.idle : frames.attack[ActorPoseTiming.Index((t-hold)/(1-hold), last, attackPreparationWeights)]);
+            }
             else if (elapsed < windup + release) Show(frames.attack[last]);
             else
             {
-                int step = Mathf.FloorToInt((elapsed - windup - release) / recovery * (last + 1));
+                int step = ActorPoseTiming.Index((elapsed - windup - release) / recovery, last + 1, attackRecoveryWeights);
                 Show(step >= last ? frames.idle : frames.attack[last - 1 - Mathf.Max(0, step)]);
             }
             return;
         }
         bool moving = movement && (onDuty ? workPost.IsWalking : movement.IsMoving) && !movement.IsKnockedBack;
-        if (!moving || !wasMoving) walkTime = 0;
-        if (moving && frames.walk != null && frames.walk.Length > 0)
-        {
-            int step = Mathf.FloorToInt(walkTime * walkFramesPerSecond) % frames.walk.Length;
-            if (!onDuty && movement.IsRetreating) step = frames.walk.Length - 1 - step;
-            Show(frames.walk[step]);
-            walkTime += Time.deltaTime * (onDuty ? workPost.WalkAnimationSpeed : 1);
-        }
-        else Show(frames.idle);
-        wasMoving = moving;
+        float speed = onDuty ? workPost.WalkAnimationSpeed : movement ? Mathf.Clamp(movement.Velocity.magnitude / Mathf.Max(.01f, stride.referenceSpeed), 0, stride.maximumSpeedMultiplier) : 0;
+        int pose = walkPlayback.Sample(moving, speed, walkFramesPerSecond, Time.deltaTime, Time.time,
+            frames.walk?.Length ?? 0, frames.walkPoseWeights, frames.walkPlantFrames, stride, !onDuty && movement && movement.IsRetreating);
+        Show(pose >= 0 ? frames.walk[pose] : frames.idle);
     }
 
     public void Face(Vector2 direction, bool force = false)
@@ -132,14 +137,13 @@ public sealed class NailGunnerAnimator : MonoBehaviour
         if (IsDying) return;
         Face(direction, true);
         attacking = true;
-        wasMoving = false;
-        walkTime = 0;
+        walkPlayback.Reset();
         attackStart = Time.time;
         windup = Mathf.Max(.01f, windupDuration);
         release = Mathf.Max(.01f, releaseDuration);
         recovery = Mathf.Max(.01f, recoveryDuration);
         var poses = Find(Facing)?.attack;
-        Show(poses != null && poses.Length > 0 ? poses[0] : Find(Facing)?.idle);
+        Show(attackIdleHoldFraction > 0 ? Find(Facing)?.idle : poses != null && poses.Length > 0 ? poses[0] : Find(Facing)?.idle);
     }
     public Vector2 ShowFiringPose()
     {
@@ -153,20 +157,22 @@ public sealed class NailGunnerAnimator : MonoBehaviour
     public void EndAttack()
     {
         attacking = false;
-        walkTime = 0;
+        walkPlayback.Reset();
         if (!IsDying) Show(Find(Facing)?.idle);
     }
     public float BeginDeath()
     {
         if (IsDying) return 0;
         IsDying = true;
-        attacking = wasMoving = false;
-        deathStart = Time.time;
+        attacking = false;
+        walkPlayback.Reset();
+        deathStart = Time.unscaledTimeAsDouble;
         deathFrames = Find(Facing)?.death;
         if (deathFrames == null || deathFrames.Length == 0) return 0;
         Show(deathFrames[0]);
-        return deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond);
+        return DeathDuration;
     }
+    private float DeathDuration => deathFrames != null ? deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond) : 0;
     public void HoldCorpse()
     {
         if (deathFrames != null && deathFrames.Length > 0) Show(deathFrames[deathFrames.Length - 1]);

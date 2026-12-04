@@ -197,7 +197,10 @@ public class PlayerAttack : MonoBehaviour
     private IEnumerator PerformAttack()
     {
         float turn = spriteAnimator ? spriteAnimator.BeginAttackTurn(AttackDirection, turnSecondsPerSector) : 0;
-        if (turn > 0) yield return new WaitForSeconds(turn);
+        // A rendered turn may need an extra frame at low frame rates. Start the
+        // wind-up only after every intervening compass view has actually shown.
+        if (turn > 0)
+            while (spriteAnimator && spriteAnimator.isActiveAndEnabled && spriteAnimator.IsTurning) yield return null;
         if (spriteAnimator) spriteAnimator.BeginSwing(windupDuration, hitboxLifetime, recoveryDuration);
         PlaySwingSound();
         yield return new WaitForSeconds(windupDuration);

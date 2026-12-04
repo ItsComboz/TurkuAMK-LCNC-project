@@ -62,12 +62,16 @@
   <img src="./SpriteFrames/Default/South.png" width="128" />
   <img src="./SpriteFrames/Walk/South/LeftFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/South/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/PassingRight.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/PassingLeft.png" width="128" />
   <img src="./SpriteFrames/Walk/South/LeftFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/South/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/PassingRight.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/PassingLeft.png" width="128" />
   <img src="./SpriteFrames/Default/South.png" width="128" />
 </p>
 
@@ -122,12 +126,16 @@
   <img src="./SpriteFrames/Default/North.png" width="128" />
   <img src="./SpriteFrames/Walk/North/LeftFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/PassingRight.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/PassingLeft.png" width="128" />
   <img src="./SpriteFrames/Walk/North/LeftFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/PassingRight.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/PassingLeft.png" width="128" />
   <img src="./SpriteFrames/Default/North.png" width="128" />
 </p>
 
@@ -317,6 +325,7 @@
 <p align="center">
   <img src="./SpriteFrames/Default/West.png" width="128" />
   <img src="./SpriteFrames/Attack/West/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/West/Windup.png" width="128" />
   <img src="./SpriteFrames/Attack/West/Second.png" width="128" />
   <img src="./SpriteFrames/Attack/West/Third.png" width="128" />
   <img src="./SpriteFrames/Attack/West/Third.png" width="128" />
@@ -369,10 +378,12 @@
 <p align="center">
   <img src="./SpriteFrames/Default/East.png" width="128" />
   <img src="./SpriteFrames/Attack/East/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/East/Extension.png" width="128" />
   <img src="./SpriteFrames/Attack/East/Second.png" width="128" />
   <img src="./SpriteFrames/Attack/East/Third.png" width="128" />
   <img src="./SpriteFrames/Attack/East/Third.png" width="128" />
   <img src="./SpriteFrames/Attack/East/Second.png" width="128" />
+  <img src="./SpriteFrames/Attack/East/Extension.png" width="128" />
   <img src="./SpriteFrames/Attack/East/First.png" width="128" />
   <img src="./SpriteFrames/Default/East.png" width="128" />
 </p>
@@ -386,5 +397,173 @@
   <img src="./SpriteFrames/Attack/SouthEast/Third.png" width="128" />
   <img src="./SpriteFrames/Attack/SouthEast/Third.png" width="128" />
   <img src="./SpriteFrames/Attack/SouthEast/Second.png" width="128" />
+  <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
+</p>
+
+### Ultimate south
+
+
+
+<p align="center">
+  <img src="./SpriteFrames/Default/South.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/Second.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/Third.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/Launch.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/Downstroke.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/Recover.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/South/Seventh.png" width="128" />
+  <img src="./SpriteFrames/Default/South.png" width="128" />
+</p>
+
+### Ultimate south-west
+
+
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Second.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Third.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Launch.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Downstroke.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Seventh.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Recover.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/Rack.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthWest/First.png" width="128" />
+  <img src="./SpriteFrames/Default/SouthWest.png" width="128" />
+</p>
+
+### Ultimate west
+
+
+
+<p align="center">
+  <img src="./SpriteFrames/Default/West.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Second.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Third.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Launch.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Seventh.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Eighth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Recover.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/Rack.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/West/First.png" width="128" />
+  <img src="./SpriteFrames/Default/West.png" width="128" />
+</p>
+
+### Ultimate north-west
+
+
+
+<p align="center">
+  <img src="./SpriteFrames/Default/NorthWest.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/Second.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/Third.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/Launch.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/Downstroke.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/Recover.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthWest/First.png" width="128" />
+  <img src="./SpriteFrames/Default/NorthWest.png" width="128" />
+</p>
+
+### Ultimate north
+
+
+
+<p align="center">
+  <img src="./SpriteFrames/Default/North.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Second.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Third.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Launch.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Swing.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Downstroke.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Impact.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Recover.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/Rack.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/North/First.png" width="128" />
+  <img src="./SpriteFrames/Default/North.png" width="128" />
+</p>
+
+### Ultimate north-east
+
+
+
+<p align="center">
+  <img src="./SpriteFrames/Default/NorthEast.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Second.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Third.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Launch.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Swing.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Downstroke.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Impact.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Recover.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/Rack.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/NorthEast/First.png" width="128" />
+  <img src="./SpriteFrames/Default/NorthEast.png" width="128" />
+</p>
+
+### Ultimate east
+
+
+
+<p align="center">
+  <img src="./SpriteFrames/Default/East.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/Second.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/Third.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/Launch.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/Seventh.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/Eighth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/Recover.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/East/First.png" width="128" />
+  <img src="./SpriteFrames/Default/East.png" width="128" />
+</p>
+
+### Ultimate south-east
+
+
+
+<p align="center">
+  <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/Second.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/First.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/Third.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/Launch.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/Swing.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/Fourth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/Downstroke.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/Fifth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/Sixth.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/Recover.png" width="128" />
+  <img src="./SpriteFrames/Ultimate/SouthEast/First.png" width="128" />
   <img src="./SpriteFrames/Default/SouthEast.png" width="128" />
 </p>

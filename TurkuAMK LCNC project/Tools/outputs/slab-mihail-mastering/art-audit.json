@@ -1,0 +1,817 @@
+{
+  "processedFrames": 135,
+  "changedFrames": [
+    "SpriteFrames/Walk/East/LeftFirst.png",
+    "SpriteFrames/Walk/East/LeftSecond.png",
+    "SpriteFrames/Walk/East/RightFirst.png",
+    "SpriteFrames/Walk/East/RightSecond.png",
+    "SpriteFrames/Walk/North/LeftFirst.png",
+    "SpriteFrames/Walk/North/LeftSecond.png",
+    "SpriteFrames/Walk/North/PassingLeft.png",
+    "SpriteFrames/Walk/North/PassingRight.png",
+    "SpriteFrames/Walk/North/RightFirst.png",
+    "SpriteFrames/Walk/North/RightSecond.png",
+    "SpriteFrames/Walk/NorthWest/RightFirst.png",
+    "SpriteFrames/Walk/West/LeftFirst.png",
+    "SpriteFrames/Walk/West/LeftSecond.png",
+    "SpriteFrames/Walk/West/RightFirst.png",
+    "SpriteFrames/Walk/West/RightSecond.png",
+    "SpriteFrames/Attack/West/First.png",
+    "SpriteFrames/Attack/West/Second.png",
+    "SpriteFrames/Attack/West/Third.png",
+    "SpriteFrames/Attack/West/Windup.png"
+  ],
+  "originalSourcesUnchanged": true,
+  "sharedPalette": true,
+  "binaryAlpha": true,
+  "paddedCanvases": true,
+  "transparency": [
+    {
+      "path": "SpriteFrames/Default/East.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Default/North.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Default/NorthEast.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Default/NorthWest.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Default/South.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Default/SouthEast.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Default/SouthWest.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Default/West.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/East/LeftFirst.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/East/LeftSecond.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/East/RightFirst.png",
+      "changed": true,
+      "enclosedTransparentAreas": [
+        3
+      ]
+    },
+    {
+      "path": "SpriteFrames/Walk/East/RightSecond.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/North/LeftFirst.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/North/LeftSecond.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/North/PassingLeft.png",
+      "changed": true,
+      "enclosedTransparentAreas": [
+        4
+      ]
+    },
+    {
+      "path": "SpriteFrames/Walk/North/PassingRight.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/North/RightFirst.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/North/RightSecond.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/NorthEast/LeftFirst.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Walk/NorthEast/LeftSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/NorthEast/RightFirst.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Walk/NorthEast/RightSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/NorthWest/LeftFirst.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Walk/NorthWest/LeftSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Walk/NorthWest/RightFirst.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/NorthWest/RightSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/South/LeftFirst.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/South/LeftSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/South/PassingLeft.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/South/PassingRight.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Walk/South/RightFirst.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/South/RightSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/SouthEast/LeftFirst.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/SouthEast/LeftSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/SouthEast/RightFirst.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/SouthEast/RightSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/SouthWest/LeftFirst.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/SouthWest/LeftSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/SouthWest/RightFirst.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Walk/SouthWest/RightSecond.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/West/LeftFirst.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/West/LeftSecond.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/West/RightFirst.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Walk/West/RightSecond.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/East/Eighth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/East/Fifth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/East/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/East/Fourth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/East/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/East/Seventh.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/East/Sixth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/East/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/North/Eighth.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/North/Fifth.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/North/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/North/Fourth.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        10,
+        1,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/North/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        6
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/North/Seventh.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/North/Sixth.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/North/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/NorthEast/Eighth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthEast/Fifth.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        2,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/NorthEast/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthEast/Fourth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthEast/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        5
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/NorthEast/Seventh.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthEast/Sixth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthEast/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        47
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/NorthWest/Eighth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthWest/Fifth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthWest/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        3,
+        3,
+        1,
+        6
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/NorthWest/Fourth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthWest/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthWest/Seventh.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthWest/Sixth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/NorthWest/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        2,
+        3
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/South/Eighth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/South/Fifth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/South/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/South/Fourth.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        4
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/South/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        4
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/South/Seventh.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/South/Sixth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/South/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/SouthEast/Eighth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthEast/Fifth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthEast/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        55
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/SouthEast/Fourth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthEast/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthEast/Seventh.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthEast/Sixth.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        7,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/SouthEast/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        3,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/SouthWest/Eighth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthWest/Fifth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthWest/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthWest/Fourth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthWest/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthWest/Seventh.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthWest/Sixth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/SouthWest/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/West/Eighth.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        29,
+        1,
+        2,
+        5,
+        23,
+        2
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/West/Fifth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/West/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/West/Fourth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/West/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        2,
+        2
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/West/Seventh.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        7
+      ]
+    },
+    {
+      "path": "SpriteFrames/Death/West/Sixth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Death/West/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/East/Extension.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/East/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/East/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/East/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/North/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/North/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        2,
+        1
+      ]
+    },
+    {
+      "path": "SpriteFrames/Attack/North/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/NorthEast/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/NorthEast/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/NorthEast/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/NorthWest/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        1,
+        3,
+        18
+      ]
+    },
+    {
+      "path": "SpriteFrames/Attack/NorthWest/Fourth.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/NorthWest/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/NorthWest/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/South/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        47
+      ]
+    },
+    {
+      "path": "SpriteFrames/Attack/South/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/South/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": [
+        3
+      ]
+    },
+    {
+      "path": "SpriteFrames/Attack/SouthEast/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/SouthEast/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/SouthEast/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/SouthWest/First.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/SouthWest/Second.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/SouthWest/Third.png",
+      "changed": false,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/West/First.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/West/Second.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/West/Third.png",
+      "changed": true,
+      "enclosedTransparentAreas": []
+    },
+    {
+      "path": "SpriteFrames/Attack/West/Windup.png",
+      "changed": true,
+      "enclosedTransparentAreas": [
+        49
+      ]
+    }
+  ],
+  "reviewedIntentionalGaps": {
+    "SpriteFrames/Walk/East/RightFirst.png": "Space between trousers and the held shaft",
+    "SpriteFrames/Walk/North/PassingLeft.png": "Space between passing boots",
+    "SpriteFrames/Attack/West/Windup.png": "Space between bent legs"
+  }
+}

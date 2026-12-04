@@ -1,0 +1,110 @@
+[
+  {
+    "id": "walk_south_passing_left",
+    "approved": true,
+    "bounds": [
+      28,
+      7,
+      136,
+      154
+    ],
+    "helmetCentre": 76.5,
+    "helmetWidth": 51.0,
+    "headScale": 0.136,
+    "bodyScale": 0.13359593427630945,
+    "nativeSize": 160,
+    "outlinePixels": 2,
+    "sourceSha256": "0535a6c1952023cb1d46e1fef1ae9e44ea08f1e2583bf5692f0f0079a0a0dd10",
+    "colors": 99
+  },
+  {
+    "id": "walk_north_passing_right",
+    "approved": true,
+    "bounds": [
+      26,
+      7,
+      124,
+      154
+    ],
+    "helmetCentre": 78.25,
+    "helmetWidth": 47.5,
+    "headScale": 0.12210796915167095,
+    "bodyScale": 0.1473447563494957,
+    "nativeSize": 160,
+    "outlinePixels": 2,
+    "sourceSha256": "4b645148af0c82f1de95a380c1e2afce4d74af060589e41f9d3c42aa3a130129",
+    "colors": 113
+  },
+  {
+    "id": "walk_north_passing_left",
+    "approved": true,
+    "bounds": [
+      23,
+      7,
+      127,
+      154
+    ],
+    "helmetCentre": 78.25,
+    "helmetWidth": 47.5,
+    "headScale": 0.12148337595907928,
+    "bodyScale": 0.13209859730355442,
+    "nativeSize": 160,
+    "outlinePixels": 2,
+    "sourceSha256": "42ae0bf781c40259e1225eec06ebbaf8c4a829487ae67c6493f3b6b5c01532ba",
+    "colors": 110
+  },
+  {
+    "id": "attack_west_windup",
+    "approved": true,
+    "bounds": [
+      83,
+      103,
+      181,
+      250
+    ],
+    "helmetCentre": 132.25,
+    "helmetWidth": 45.5,
+    "headScale": 0.1961206896551724,
+    "bodyScale": 0.20781811758349092,
+    "nativeSize": 256,
+    "outlinePixels": 2,
+    "sourceSha256": "24ef3bb744794e6961319567fa8b6183d5028e09c6a4774b194d8995132c18b2",
+    "colors": 109
+  },
+  {
+    "id": "walk_south_passing_right",
+    "approved": true,
+    "bounds": [
+      30,
+      7,
+      138,
+      154
+    ],
+    "helmetCentre": 76.5,
+    "helmetWidth": 51.0,
+    "headScale": 0.13144329896907217,
+    "bodyScale": 0.13082365505272994,
+    "nativeSize": 160,
+    "outlinePixels": 2,
+    "sourceSha256": "4f8b36e5088d0dcb20591bf893d02036b12131b9f0a6335e3c92afba421742fc",
+    "colors": 107
+  },
+  {
+    "id": "attack_east_extension",
+    "approved": true,
+    "bounds": [
+      48,
+      71,
+      193,
+      218
+    ],
+    "helmetCentre": 108.75,
+    "helmetWidth": 51.5,
+    "headScale": 0.17052980132450332,
+    "bodyScale": 0.18548489752868652,
+    "nativeSize": 224,
+    "outlinePixels": 2,
+    "sourceSha256": "2dce3285218964056ffa83348b7382ab1ce9f4d87594941008c085658f863f1c",
+    "colors": 110
+  }
+]

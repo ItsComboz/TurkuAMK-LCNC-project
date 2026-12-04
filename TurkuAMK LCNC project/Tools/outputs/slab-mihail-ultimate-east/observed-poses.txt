@@ -1,0 +1,3 @@
+windup: East,First,Second,First
+flight: Third,Fourth,Fifth,Sixth,Seventh
+recovery: Eighth,Second,First,East

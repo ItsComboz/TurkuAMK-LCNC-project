@@ -1,0 +1,34 @@
+{
+  "direction": "East",
+  "authoredFramesInstalled": 8,
+  "sourceAndPreexistingOutputPNGsPreserved": 280,
+  "nativePPU": 160,
+  "canvas": 320,
+  "paddedPivotPixels": [
+    160,
+    25
+  ],
+  "canonicalHammerPins": 3,
+  "sourceFramesReadOnly": true,
+  "completeAirbornePoseOrder": true,
+  "landingEventDisplaysContactBeforeDamage": true,
+  "singleLandingDamageHP": 100,
+  "pauseAndThreeCancellationPhases": true,
+  "deathInterruptsUltimate": true,
+  "separateGroundShadowUnderActorsAndProps": true,
+  "otherDirectionsRetainTheirOwnArtwork": true,
+  "repeatInstallIsIdempotent": true,
+  "prefabChangesLimitedToUltimateArrays": true,
+  "unityPasses": [
+    "SLAB_ULTIMATE_PASS",
+    "SLAB_MASTER_TRANSITIONS_PASS",
+    "SLAB_SPRINT_PASS",
+    "SLAB_ATTACK_PASS",
+    "SLAB_DEATH_PASS",
+    "SLAB_WALK_CAPTURE_PASS"
+  ],
+  "buildWasCreatedBeforeUltimateChanges": true,
+  "windowsArchive": "../../../../Install/Windows.zip",
+  "windowsBuildResult": "Succeeded",
+  "windowsBuildErrors": 0
+}

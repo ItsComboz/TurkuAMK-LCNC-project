@@ -66,6 +66,15 @@ ATTACK_WEIGHTS = {
     "SouthWest": (.35, .6, .8, .9, 1.4, .7, .45, 1, .6, 1, 1.25, .65),
     "SouthEast": (.35, .7, .9, 1, 1.5, .55, 1, 1, 1.3, .65),
 }
+# Playback bookends are separate from the four sets with special geometric
+# registration above. Adding timing data must never change foot detection or
+# warp an existing accepted attack image.
+PLAYBACK_ATTACK_WEIGHTS = dict(ATTACK_WEIGHTS, **{
+    "North": (.35, .7, .7, .7, 1, 1.4, 1, 1.2, .6),
+    "East": (.35, .7, .8, .9, 1.1, 1.5, 1, 1.3, .6),
+    "South": (.35, .65, .8, 1, 1.4, .7, 1, 1.3, .6),
+    "NorthEast": (.35, .7, .9, 1.05, 1.4, .6, 1, 1.3, .6),
+})
 # North's hammer passes behind the head on contact. Its release point is just
 # beyond the helmet, on the occluded forward side, rather than at the raised arm.
 NORTH_CONTACT_SOURCE_PIXEL = (61, 14)
@@ -461,7 +470,7 @@ def install_attacks(metrics):
     prefab = ASSET / "Prefabs/Player.prefab"
     text = prefab.read_text(encoding="utf-8-sig")
     enum_order = ("North", "NorthEast", "East", "SouthEast", "South", "SouthWest", "West", "NorthWest")
-    for direction, weights in ATTACK_WEIGHTS.items():
+    for direction, weights in PLAYBACK_ATTACK_WEIGHTS.items():
         order = ATTACK_ORDERS[direction]
         assert len(weights) == len(order) + 2
         keys = [Path("Default") / (direction + ".png")] + [Path("Attack") / direction / (state + ".png") for state in order]
@@ -474,7 +483,10 @@ def install_attacks(metrics):
         # These left-facing and diagonal poses are foreshortened. Cover their
         # modest forward arc as well as the actual drawn head; never shift the
         # projectile origin away from the head itself.
-        poses += "    meleeSweepBlend: " + ("0.5" if direction in ("SouthWest", "NorthWest", "SouthEast") else "0") + "\n"
+        old_block = text.split('  - direction: '+str(enum_order.index(direction))+'\n',1)[1].split('  - direction: ',1)[0]
+        old_sweep = re.search(r'    meleeSweepBlend: ([^\n]+)', old_block)
+        sweep = ("0.5" if direction in ("SouthWest", "NorthWest", "SouthEast") else "0") if direction in ATTACK_WEIGHTS else (old_sweep[1] if old_sweep else "0")
+        poses += "    meleeSweepBlend: " + sweep + "\n"
         pattern = r"(  - direction: " + str(enum_order.index(direction)) + r"\n(?:(?!  - direction:|--- !u!).)*?)    attack:.*?(?=    idleHammerPixel:)"
         text, count = re.subn(pattern, lambda m: m[1] + poses, text, count=1, flags=re.S)
         assert count == 1, (direction, "Missing PlayerAnimator direction")
@@ -605,8 +617,8 @@ def previews(frames, sources, review, walk_orders):
         sheet.save(review / ("attack-" + direction.lower() + "-comparison.png"))
         idle = Image.new("RGBA", ATTACK_SIZE); idle.paste(frames[Path("Default") / (direction + ".png")], (64, ATTACK_SIZE[1] - ATTACK_FOOT_PADDING[direction] - BASELINE))
         images = [idle] + [frames[Path("Attack") / direction / (s + ".png")] for s in order] + [idle]
-        if direction in ATTACK_WEIGHTS:
-            weights = ATTACK_WEIGHTS[direction]
+        if direction in PLAYBACK_ATTACK_WEIGHTS:
+            weights = PLAYBACK_ATTACK_WEIGHTS[direction]
             contact = 1 + order.index(ATTACK_CONTACTS[direction])
             durations = [round(280 * w / sum(weights[:contact])) for w in weights[:contact]] + [200]
             durations += [round(160 * w / sum(weights[contact + 1:])) for w in weights[contact + 1:]]
@@ -632,7 +644,7 @@ def previews(frames, sources, review, walk_orders):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--review", type=Path, default=REVIEW)
-    parser.add_argument("--install-attacks", action="store_true", help="Install the four completed directional cycles on the Player prefab.")
+    parser.add_argument("--install-attacks", action="store_true", help="Install all eight completed directional cycles on the Player prefab.")
     args = parser.parse_args()
     paths = source_frames()
     original_hashes = {path: digest(path) for path in SOURCE.rglob("*") if path.is_file()}
@@ -723,7 +735,7 @@ def main():
     report = dict(frameCount=len(frames), frameSize=[128, 128], attackFrameSize=list(ATTACK_SIZE), pixelsPerUnit=128,
         attackContactFrame="Sixth", outlinePixels=OUTLINE, outlineColor=list(STROKE),
         attackOrders=ATTACK_ORDERS, attackContactFrames=ATTACK_CONTACTS,
-        attackFrameWeights=ATTACK_WEIGHTS,
+        attackFrameWeights=PLAYBACK_ATTACK_WEIGHTS,
         outlineMetric="exact inward 8-neighbour rings; no expansion, limb warping or lost silhouette",
         baselineY=BASELINE, referenceBodyHeight=BODY_HEIGHT, palette=[list(STROKE)] + palette.tolist(),
         importSettings=dict(filter="Point", maxTextureSize=128, pixelsPerUnit=128, compression="None", mipmaps=False),

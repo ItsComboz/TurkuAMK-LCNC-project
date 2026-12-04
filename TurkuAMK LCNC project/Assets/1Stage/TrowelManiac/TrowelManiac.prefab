@@ -230,6 +230,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: dc930f7b29ce56e496371b438584bcb7, type: 3}
     - {fileID: 21300000, guid: de1f884562c55a778949897e7530dcb2, type: 3}
     - {fileID: 21300000, guid: 6a3517d4313e5a32927561b486b2277a, type: 3}
+    walkPlantFrames: 0100000002000000
+    walkPoseWeights: []
   - direction: 1
     idle: {fileID: 21300000, guid: ab5f4b7b86c2539f8cdb55f0ef412eff, type: 3}
     walk:
@@ -249,6 +251,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 702aa296518e5e36b0dfe7d357110dbe, type: 3}
     - {fileID: 21300000, guid: 68aa196ec06a5a468126e9836d803bfe, type: 3}
     - {fileID: 21300000, guid: 9e2bce5f54d95f768052e4d8b76d44c8, type: 3}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 2
     idle: {fileID: 21300000, guid: 71d983ac6d125e76b8c6019e7c067b28, type: 3}
     walk:
@@ -268,6 +272,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: de259f5450b3583188e44954015f1f3e, type: 3}
     - {fileID: 21300000, guid: 6c6eda68a3eb502e9baa8c3bec3913a2, type: 3}
     - {fileID: 21300000, guid: f197cda93fcf55169b9104cb01ac6160, type: 3}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 3
     idle: {fileID: 21300000, guid: e56c25780cb851769b6c1ae766cab138, type: 3}
     walk:
@@ -287,6 +293,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 46f99083439a5766802e1d7c0e21a064, type: 3}
     - {fileID: 21300000, guid: 978ae36a78ba5af2ac8aa4d73677c708, type: 3}
     - {fileID: 21300000, guid: 65d015824e445799892b5946412b48df, type: 3}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 4
     idle: {fileID: 21300000, guid: fe10faa79355509595dae9d63786d074, type: 3}
     walk:
@@ -306,6 +314,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 5ffc7490d306514c9f1b4e2240227920, type: 3}
     - {fileID: 21300000, guid: 12b739a320635d96b6997345225b54d6, type: 3}
     - {fileID: 21300000, guid: d4ffcd052b1a5683a765ee16bcbab1b7, type: 3}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 5
     idle: {fileID: 21300000, guid: aa5d63c08f355c609cc1eb9ecdf84e23, type: 3}
     walk:
@@ -325,6 +335,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 03e702c2007354009bc8ee104224a5bf, type: 3}
     - {fileID: 21300000, guid: 09ca5facad585590be5ee4fd58be22cf, type: 3}
     - {fileID: 21300000, guid: 63fb9805e47159faa572b67396af5822, type: 3}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 6
     idle: {fileID: 21300000, guid: e8de4d86aec258ddaa4bef00b8e19868, type: 3}
     walk:
@@ -344,6 +356,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: ec10b33caafd512b96898d387d810797, type: 3}
     - {fileID: 21300000, guid: f4d0a7671a6653baa2b0cc4b70061616, type: 3}
     - {fileID: 21300000, guid: 2b47d66755c4511a8dfe358349488409, type: 3}
+    walkPlantFrames: 0100000003000000
+    walkPoseWeights: []
   - direction: 7
     idle: {fileID: 21300000, guid: 135b0e3a472a5cf9b349df8c24088278, type: 3}
     walk:
@@ -363,9 +377,33 @@ MonoBehaviour:
     - {fileID: 21300000, guid: e6270d84349a510584c695e49fcae3fa, type: 3}
     - {fileID: 21300000, guid: 0b6eb52a1fad5552aeea636a808fcbaa, type: 3}
     - {fileID: 21300000, guid: e72a40c5d57d5b5abdd7980c616ec577, type: 3}
+    walkPlantFrames: 0000000003000000
+    walkPoseWeights: []
   deathFramesPerSecond: 10
   corpseFadeMaterial: {fileID: 2100000, guid: 32a9fd6ee8845116b956e7ff6ce01ac2, type: 2}
   corpseBlurPixels: 2.5
+  stride:
+    referenceSpeed: 2
+    referencePoseCount: 4
+    stopSettleDuration: 0.06
+    restartDelay: 0.18
+    maximumSpeedMultiplier: 1.6
+  deathPoseWeights:
+  - 0.55
+  - 0.8
+  - 1
+  - 1.1
+  - 1.1
+  - 1
+  - 1.45
+  attackIdleHoldFraction: 0.12
+  attackPreparationWeights:
+  - 0.55
+  - 0.45
+  attackRecoveryWeights:
+  - 0.36
+  - 0.44
+  - 0.2
 --- !u!210 &900300001
 SortingGroup:
   m_ObjectHideFlags: 0

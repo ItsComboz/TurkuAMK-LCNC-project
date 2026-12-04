@@ -1,0 +1,106 @@
+[
+  {
+    "direction": "North",
+    "hammerPixel": [
+      74,
+      121
+    ],
+    "paintedColor": [
+      161,
+      83,
+      32,
+      255
+    ]
+  },
+  {
+    "direction": "NorthEast",
+    "hammerPixel": [
+      196,
+      136
+    ],
+    "paintedColor": [
+      124,
+      55,
+      32,
+      255
+    ]
+  },
+  {
+    "direction": "East",
+    "hammerPixel": [
+      193,
+      136
+    ],
+    "paintedColor": [
+      145,
+      102,
+      78,
+      255
+    ]
+  },
+  {
+    "direction": "SouthEast",
+    "hammerPixel": [
+      129,
+      149
+    ],
+    "paintedColor": [
+      138,
+      88,
+      57,
+      255
+    ]
+  },
+  {
+    "direction": "South",
+    "hammerPixel": [
+      167,
+      146
+    ],
+    "paintedColor": [
+      131,
+      89,
+      62,
+      255
+    ]
+  },
+  {
+    "direction": "SouthWest",
+    "hammerPixel": [
+      142,
+      151
+    ],
+    "paintedColor": [
+      91,
+      33,
+      32,
+      255
+    ]
+  },
+  {
+    "direction": "West",
+    "hammerPixel": [
+      31,
+      160
+    ],
+    "paintedColor": [
+      142,
+      97,
+      70,
+      255
+    ]
+  },
+  {
+    "direction": "NorthWest",
+    "hammerPixel": [
+      30,
+      132
+    ],
+    "paintedColor": [
+      124,
+      55,
+      32,
+      255
+    ]
+  }
+]

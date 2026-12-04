@@ -1,0 +1,976 @@
+{
+  "version": 1,
+  "frames": [
+    {
+      "id": "NorthEast-Impact",
+      "direction": "NorthEast",
+      "name": "Impact",
+      "between": [
+        "Downstroke",
+        "Recover"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\NorthEast-Impact.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/NorthEast/Impact.png",
+      "output": "Ultimate/NorthEast/Impact.png",
+      "approved": true,
+      "prompt": "EDIT this exact sprite locally. Keep all geometry, size, framing, alpha, pose, body, clothes, hands, boots, helmet and red shaft/pins identical. Change ONLY the pale silver-grey CONCRETE HAMMER HEAD at the lower right into DARK WARM EARTHY BROWN-GREY concrete, matching the dark muddy brown-grey helmet mud and boot mud, slightly lighter than the gloves. Preserve its 3D face shading and texture but remove the pale silver material. Do not recolour reflective silver strips on the vest. Exactly same sprite, no other changes, transparent background.",
+      "sourceSha256": "abdbc73eef3abfb62216422b9d3ad6330a6999148f0d38c988beed8cb52dd6ab",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-58fc70ff-d47f-4d5b-9d5e-2415d1d92eab.png",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\NorthEast-Impact.png",
+      "bodyReference": "Sixth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Replace the hidden/resting hammer with a VISIBLE hammer striking the ground to the character's front/right. Both hands drive its red shaft diagonally outward/down; the concrete head is on the SAME ground plane as the front boot, just to its right, outside the body silhouette, THREE red pins visible. Keep the existing deep crouch, torso, helmet, legs and boots absolutely unchanged. Facing remains NorthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "colorEditTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\SlabMihail\\SourceSpriteFrames\\Additions\\Ultimate\\NorthEast\\Impact.png",
+      "colorPrompt": "EDIT this exact sprite locally. Keep all geometry, size, framing, alpha, pose, body, clothes, hands, boots, helmet and red shaft/pins identical. Change ONLY the pale silver-grey CONCRETE HAMMER HEAD at the lower right into DARK WARM EARTHY BROWN-GREY concrete, matching the dark muddy brown-grey helmet mud and boot mud, slightly lighter than the gloves. Preserve its 3D face shading and texture but remove the pale silver material. Do not recolour reflective silver strips on the vest. Exactly same sprite, no other changes, transparent background."
+    },
+    {
+      "id": "North-Launch",
+      "direction": "North",
+      "name": "Launch",
+      "between": [
+        "Third",
+        "Fourth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\North-Launch.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/North/Launch.png",
+      "output": "Ultimate/North/Launch.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains North. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\North-Launch.png",
+      "bodyReference": "Third",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains North. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "cb7de070bb390d3948cc1a63f42cd8bc0d394c3b3239e3faaedd71127dff9e32",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-e8876142-8dfd-4e08-a065-824a760009d5.png"
+    },
+    {
+      "id": "North-Downstroke",
+      "direction": "North",
+      "name": "Downstroke",
+      "between": [
+        "Swing",
+        "Impact"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\North-Downstroke.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/North/Downstroke.png",
+      "output": "Ultimate/North/Downstroke.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains North. Return the same sprite with only the requested local arm/hammer edit. ANATOMICAL DIRECTION: the hammer head MUST be on the image RIGHT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back.\nCRITICAL: Both fists are opaque dark brown leather gloves, not flesh. There is exactly ONE straight red handle, and the two fists are collinear along it. Do not retain the old hammer or old hands. Replace them completely with the requested new pose. For the north or north-east back view, the concrete head is image RIGHT of his torso. The vest back stays completely intact and visible, far arms hidden behind it. No arm or handle may cut across the visible centre of his back.",
+      "sourceSha256": "6ed88de90b57cc6d4d393061a36b6f3d05638a4d742417105353908fcd9082fb",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-a6ff137d-6108-4dac-8337-e4715e295116.png",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\North-Downstroke.png",
+      "bodyReference": "Fifth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains North. Return the same sprite with only the requested local arm/hammer edit."
+    },
+    {
+      "id": "North-Recover",
+      "direction": "North",
+      "name": "Recover",
+      "between": [
+        "Impact",
+        "Rack"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\North-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/North/Recover.png",
+      "output": "Ultimate/North/Recover.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1 exactly: same back-right-view crouched heavy construction boss, same helmet, head, body, vest, orange trousers, both complete planted boots and transparent canvas. Only edit arms and hammer. Refer to INPUT 2 only for the size/material of the hammer. The full concrete HAMMER HEAD must be substantial, about 75% of the HELMET WIDTH and 55% of the HELMET HEIGHT, NEVER a tiny fist-sized mallet. Warm DARK muddy brown-grey rectangular concrete block with three red short pins (some can be hidden naturally). A SINGLE straight red SHAFT connects one end to the centre of the concrete head; both gloved hands grip that SAME shaft collinearly. Arms extend in front of the man, away from viewer/image RIGHT, hidden behind the near vest edge. Centre yellow BACK VEST completely unobstructed. Do not put arms or handle over his back. LOW RECOVERY: head to image RIGHT, just at knee level, lifted about half a head-height from ground. Knees remain crouched, feet planted. No pin recolouring or body change. Same pixel art, linework, no new shadow or debris.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\North-Recover-Contact.png",
+      "bodyReference": "Sixth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains North. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "9f6ef39b404c480168cef5a54511d7461064c5e2d659b734af12081b523f688e",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-2d655654-e3cd-4de0-ab07-4b63e0a3223e.png",
+      "toolReference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\SlabMihail\\SourceSpriteFrames\\Additions\\Ultimate\\North\\Downstroke.png"
+    },
+    {
+      "id": "NorthEast-Launch",
+      "direction": "NorthEast",
+      "name": "Launch",
+      "between": [
+        "Third",
+        "Fourth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\NorthEast-Launch.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/NorthEast/Launch.png",
+      "output": "Ultimate/NorthEast/Launch.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains NorthEast. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\NorthEast-Launch.png",
+      "bodyReference": "Second",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains NorthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "5dc8d3e4839b719163acdc4a39a637b787cce8b01d2963ac7e77cf21f44d5e63",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-69013c74-dff3-4082-989d-9d96c2ee9ced.png"
+    },
+    {
+      "id": "NorthEast-Downstroke",
+      "direction": "NorthEast",
+      "name": "Downstroke",
+      "between": [
+        "Swing",
+        "Impact"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\NorthEast-Downstroke.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/NorthEast/Downstroke.png",
+      "output": "Ultimate/NorthEast/Downstroke.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains NorthEast. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image RIGHT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back.\nCRITICAL: Both fists are opaque dark brown leather gloves, not flesh. There is exactly ONE straight red handle, and the two fists are collinear along it. Do not retain the old hammer or old hands. Replace them completely with the requested new pose. For the north or north-east back view, the concrete head is image RIGHT of his torso. The vest back stays completely intact and visible, far arms hidden behind it. No arm or handle may cut across the visible centre of his back.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\NorthEast-Downstroke.png",
+      "bodyReference": "Fourth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains NorthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "f13ec2c0da01e1afea0e2325a2cf3bb075069599c981556db53daaad22d8a23e",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-48e592ab-e70c-4141-a34f-0e1d0e66e7cf.png"
+    },
+    {
+      "id": "NorthEast-Recover",
+      "direction": "NorthEast",
+      "name": "Recover",
+      "between": [
+        "Impact",
+        "Rack"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\NorthEast-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/NorthEast/Recover.png",
+      "output": "Ultimate/NorthEast/Recover.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains NorthEast. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image RIGHT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\NorthEast-Recover.png",
+      "bodyReference": "First",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains NorthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "2795c929c6b4814c216f2160dd27e07982800e18a29e8b17628ebaf0316ede95",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-7783fca4-5eeb-487a-936d-1dc2f38256ec.png"
+    },
+    {
+      "id": "East-Launch",
+      "direction": "East",
+      "name": "Launch",
+      "between": [
+        "Third",
+        "Fourth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\East-Launch.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/East/Launch.png",
+      "output": "Ultimate/East/Launch.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains East. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "bc85739eaf5afe3986020f395f8283278712798cafefec938d5478efde8dd79a",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-b9f85a6d-b571-4473-9442-293ebc01cfa5.png",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\East-Launch.png",
+      "bodyReference": "Third",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains East. Return the same sprite with only the requested local arm/hammer edit."
+    },
+    {
+      "id": "East-Recover",
+      "direction": "East",
+      "name": "Recover",
+      "between": [
+        "Eighth",
+        "First"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\East-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/East/Recover.png",
+      "output": "Ultimate/East/Recover.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains East. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image RIGHT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\East-Recover.png",
+      "bodyReference": "Second",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains East. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "a059b3d4831bc8b8968c7406df137b5744479dbf9be2b0330c0c223dd189d08f",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-cd5a9d31-488f-4123-8df7-3b1ee77eccf2.png"
+    },
+    {
+      "id": "SouthEast-Launch",
+      "direction": "SouthEast",
+      "name": "Launch",
+      "between": [
+        "Third",
+        "Swing"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\SouthEast-Launch.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/SouthEast/Launch.png",
+      "output": "Ultimate/SouthEast/Launch.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains SouthEast. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\SouthEast-Launch.png",
+      "bodyReference": "Third",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains SouthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "44f92758b4b575816687e046abf92cd928138946f5afc37d4e541ec92a7e7f25",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-ee3aa976-9408-41f2-ba31-80de8dfb4a5e.png"
+    },
+    {
+      "id": "SouthEast-Downstroke",
+      "direction": "SouthEast",
+      "name": "Downstroke",
+      "between": [
+        "Fourth",
+        "Fifth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\SouthEast-Downstroke.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/SouthEast/Downstroke.png",
+      "output": "Ultimate/SouthEast/Downstroke.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains SouthEast. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image RIGHT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\SouthEast-Downstroke.png",
+      "bodyReference": "Fourth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains SouthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "b7b139571e240bec1eaffce2ffb19d5a2de57367a957805c822b14c3f766c2a2",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-60b8333c-6bd2-4749-9bf6-2771c13b3194.png"
+    },
+    {
+      "id": "SouthEast-Recover",
+      "direction": "SouthEast",
+      "name": "Recover",
+      "between": [
+        "Sixth",
+        "First"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\SouthEast-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/SouthEast/Recover.png",
+      "output": "Ultimate/SouthEast/Recover.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains SouthEast. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image RIGHT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\SouthEast-Recover.png",
+      "bodyReference": "First",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains SouthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "057b8957679306680e853ac38a71fe00b3ca77f78fd87179e7a38d56cbf9722c",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-1638e793-7fa8-439f-99cd-bb233099cd52.png"
+    },
+    {
+      "id": "South-Launch",
+      "direction": "South",
+      "name": "Launch",
+      "between": [
+        "Third",
+        "Fourth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\South-Launch.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/South/Launch.png",
+      "output": "Ultimate/South/Launch.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains South. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\South-Launch.png",
+      "bodyReference": "Third",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains South. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "35f47a2c7a136f28dab7575861ee4cba37feaeeddcd7f5479aae8ab4e54bb591",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-57cd51e6-1ed4-44bc-a753-8a003eaea3fb.png",
+      "scaleOverride": 0.24,
+      "scaleReason": "Arms occlude helmet; full shell and boot widths match Third at this isotropic scale."
+    },
+    {
+      "id": "South-Downstroke",
+      "direction": "South",
+      "name": "Downstroke",
+      "between": [
+        "Fifth",
+        "Sixth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\South-Downstroke.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/South/Downstroke.png",
+      "output": "Ultimate/South/Downstroke.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains South. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image FRONT/LOWER side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back.\nCRITICAL: Both fists are opaque dark brown leather gloves, not flesh. There is exactly ONE straight red handle, and the two fists are collinear along it. Do not retain the old hammer or old hands. Replace them completely with the requested new pose. For the north or north-east back view, the concrete head is image RIGHT of his torso. The vest back stays completely intact and visible, far arms hidden behind it. No arm or handle may cut across the visible centre of his back.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\South-Downstroke.png",
+      "bodyReference": "Fifth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains South. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "25e057e57cd724d57d81d782ca03ca0b20ba149676c743b35604e6c833d2da45",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-3d5225b3-473e-4ec8-8694-2fc48d86f708.png"
+    },
+    {
+      "id": "South-Recover",
+      "direction": "South",
+      "name": "Recover",
+      "between": [
+        "Sixth",
+        "Seventh"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\South-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/South/Recover.png",
+      "output": "Ultimate/South/Recover.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains South. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image FRONT/LOWER side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\South-Recover.png",
+      "bodyReference": "Seventh",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains South. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "1790db854d2cc9d9d3ee3adf06d6a6b9aa3c6289e65129fdc55aa6b4045ab2a9",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-cad4a1b9-d87c-45c7-950e-db2d392e5dcd.png"
+    },
+    {
+      "id": "SouthWest-Launch",
+      "direction": "SouthWest",
+      "name": "Launch",
+      "between": [
+        "Third",
+        "Fourth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\SouthWest-Launch.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/SouthWest/Launch.png",
+      "output": "Ultimate/SouthWest/Launch.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains SouthWest. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. Both gloved fists grip ONE SINGLE STRAIGHT RED SHAFT, hands in a single line on that shaft. No fork, no two parallel handles, no bent or duplicated shaft.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\SouthWest-Launch.png",
+      "bodyReference": "Third",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains SouthWest. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "758f7d8527bee63dbcd5b4231273fa27330a4dc86e92b39cb51db31cd2907e01",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-4143639f-493d-4d87-954a-670f58c18428.png",
+      "scaleOverride": 0.24,
+      "scaleReason": "Hands occlude helmet brim; preserve original tucked-body and boot size."
+    },
+    {
+      "id": "SouthWest-Downstroke",
+      "direction": "SouthWest",
+      "name": "Downstroke",
+      "between": [
+        "Fifth",
+        "Sixth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\SouthWest-Downstroke.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/SouthWest/Downstroke.png",
+      "output": "Ultimate/SouthWest/Downstroke.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains SouthWest. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image LEFT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back. Both gloved fists grip ONE SINGLE STRAIGHT RED SHAFT, hands in a single line on that shaft. No fork, no two parallel handles, no bent or duplicated shaft.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\SouthWest-Downstroke.png",
+      "bodyReference": "Fifth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains SouthWest. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "12a2f815822eec91c832bd3db9ff75144192cc007d76b31a88dd1e1349d6bd73",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-1b995daa-5e26-4204-9b6d-3edf238b2f7a.png",
+      "scaleOverride": 0.24,
+      "scaleReason": "Original Fifth brim is obscured by hand; full exposed head and complete boots retain the source physical scale."
+    },
+    {
+      "id": "SouthWest-Recover",
+      "direction": "SouthWest",
+      "name": "Recover",
+      "between": [
+        "Seventh",
+        "Rack"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\SouthWest-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/SouthWest/Recover.png",
+      "output": "Ultimate/SouthWest/Recover.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains SouthWest. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image LEFT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back. Both gloved fists grip ONE SINGLE STRAIGHT RED SHAFT, hands in a single line on that shaft. No fork, no two parallel handles, no bent or duplicated shaft.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\SouthWest-Recover.png",
+      "bodyReference": "Seventh",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains SouthWest. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "98ad88324b9192ee28ec44f92a3742a347d9057598c51e67f7c034487b2ac373",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-c57f51a7-b54e-499f-ab10-b419189eaeba.png"
+    },
+    {
+      "id": "West-Launch",
+      "direction": "West",
+      "name": "Launch",
+      "between": [
+        "Fourth",
+        "Fifth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\West-Launch.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/West/Launch.png",
+      "output": "Ultimate/West/Launch.png",
+      "approved": true,
+      "prompt": "Edit this exact pixel sprite: preserve torso, head, helmet, waist, knees and BOTH TUCKED AIRBORNE BOOTS unchanged. Change only both arms/hands and hammer, raising it halfway between shoulder and fully overhead: concrete head at image RIGHT just ABOVE helmet, gloved fists below it, single straight red shaft, exactly three short red pins, dark warm brown-grey concrete. Both hands along ONE handle, no fork. Still facing LEFT West, same expression, exact leg tuck/body/perspective, same canvas/framing, pixel style, no ground/shadows/effects, transparent. Do not straighten his legs or make him stand.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\West-Launch-Tucked.png",
+      "bodyReference": "Fourth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains West. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "69394751e31ece1bddf38e92874a85f9328b74a5b59598476789410869c2429d",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-245561d4-abbb-4a85-a367-125d03f8baba.png",
+      "scaleOverride": 0.25,
+      "scaleReason": "Original Fourth gold brim is tilted/occluded. Match complete shell, torso and tucked boot dimensions instead of visible yellow band."
+    },
+    {
+      "id": "West-Recover",
+      "direction": "West",
+      "name": "Recover",
+      "between": [
+        "Eighth",
+        "Rack"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\West-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/West/Recover.png",
+      "output": "Ultimate/West/Recover.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains West. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image LEFT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back. Both gloved fists grip ONE SINGLE STRAIGHT RED SHAFT, hands in a single line on that shaft. No fork, no two parallel handles, no bent or duplicated shaft.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\West-Recover.png",
+      "bodyReference": "Second",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains West. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "93671960ca8e3b20038caacf4def7599aed1cea7558f4ca0f3012ccadeb66988",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-3faf6095-259c-4399-a98a-b8276c22b6a6.png"
+    },
+    {
+      "id": "NorthWest-Launch",
+      "direction": "NorthWest",
+      "name": "Launch",
+      "between": [
+        "Third",
+        "Fourth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\NorthWest-Launch.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/NorthWest/Launch.png",
+      "output": "Ultimate/NorthWest/Launch.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains NorthWest. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. Both gloved fists grip ONE SINGLE STRAIGHT RED SHAFT, hands in a single line on that shaft. No fork, no two parallel handles, no bent or duplicated shaft.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\NorthWest-Launch.png",
+      "bodyReference": "Third",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Lift/rotate the hammer and both hands PARTWAY UP from the shoulder toward overhead, a small initial raising motion. The existing torso and tucked/launching legs must not change. This is a new early jump pose, NOT an overhead apex hold. Facing remains NorthWest. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "4767849275bbe14f854dfe0a8bd6d9b33c98e3b1895e3a19d58206da7a3d41d5",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-7c8efc25-c8b9-499a-a8d3-af896e1f0efb.png"
+    },
+    {
+      "id": "NorthWest-Downstroke",
+      "direction": "NorthWest",
+      "name": "Downstroke",
+      "between": [
+        "Fifth",
+        "Sixth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\NorthWest-Downstroke.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/NorthWest/Downstroke.png",
+      "output": "Ultimate/NorthWest/Downstroke.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains NorthWest. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image LEFT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back. Both gloved fists grip ONE SINGLE STRAIGHT RED SHAFT, hands in a single line on that shaft. No fork, no two parallel handles, no bent or duplicated shaft.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\NorthWest-Downstroke.png",
+      "bodyReference": "Fifth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains NorthWest. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "e6c951daaf6a25330dd1c381fe66c1ace0e0230ef414968d289724a5f9ee9fd8",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-99299c5c-c203-4c4e-9a34-8fafcb18891a.png",
+      "scaleOverride": 0.24,
+      "scaleReason": "Native helmet colour islands are fragmented; effective complete shell matches Fifth at .24 isotropic scale."
+    },
+    {
+      "id": "NorthWest-Recover",
+      "direction": "NorthWest",
+      "name": "Recover",
+      "between": [
+        "Sixth",
+        "First"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\NorthWest-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/NorthWest/Recover.png",
+      "output": "Ultimate/NorthWest/Recover.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains NorthWest. Return the same sprite with only the requested local arm/hammer edit. Both hands/fingers must remain covered by DARK BROWN work gloves, never bare skin. The concrete hammer is DARK earthy brown-grey, never pale silver or white. ANATOMICAL DIRECTION: the hammer head MUST be on the image LEFT side, in front of the character in its facing direction. Never draw hands crossing the visible back. Back views keep the vest/back in front of the far-side arms, with only elbows outside the torso silhouette. The hammer and both hands must NOT be behind his back. Both gloved fists grip ONE SINGLE STRAIGHT RED SHAFT, hands in a single line on that shaft. No fork, no two parallel handles, no bent or duplicated shaft.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\NorthWest-Recover.png",
+      "bodyReference": "Second",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains NorthWest. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "43e07fc0fdac64e5ee13a48c28e476c0d396858beb911f41039b4e588e6de611",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-05518005-948e-4db2-a3a0-308b5a6030c8.png",
+      "scaleOverride": 0.235,
+      "scaleReason": "Match complete Second shell and boot widths; exclude vest gold component."
+    },
+    {
+      "id": "North-Rack",
+      "direction": "North",
+      "name": "Rack",
+      "between": [
+        "Recover",
+        "First"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\North-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/North/Rack.png",
+      "output": "Ultimate/North/Rack.png",
+      "approved": true,
+      "prompt": "Edit this exact back-facing crouched pixel game sprite. KEEP the entire body, helmet, head, vest, trousers and planted boots IDENTICAL. Change only both arms and ONE hammer: BOTH arms reach UPWARD on the RIGHT SIDE OUTSIDE the torso, hands together ABOVE the RIGHT SHOULDER at helmet-brim height. Both fists are dark brown gloves gripping the LOWER END of ONE straight RED shaft. That shaft slopes UPWARD to the image RIGHT. The OTHER (upper) END connects to a SINGLE rectangular muddy brown-grey HAMMER HEAD above and right of the helmet, approximately 65% helmet width. EXACTLY THREE short red cylinders stick from the block. The handle NEVER passes THROUGH the concrete block: the head caps ONE END, both gloved hands grip the SAME LOWER END. It must look like an ordinary two-handed sledgehammer, never a T bar, dumbbell, horizontal weight bar or two-handled tool. Centre back vest totally unobstructed. Arms stay outside RIGHT silhouette with far arm mostly hidden. This is lifting from a low slam back toward the left resting shoulder; the new head is still on the high RIGHT side. Keep original pixel style/palette, same canvas/framing, transparent, no floor/shadow.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\North-Rack.png",
+      "bodyReference": "First",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains North. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "52be2f026ef66f0d46d045def36fa2c4c0c4b3804d39218b1940501b8bead630",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-d0ffebaf-3fc9-4332-be42-bf53c1c36fa4.png"
+    },
+    {
+      "id": "NorthEast-Rack",
+      "direction": "NorthEast",
+      "name": "Rack",
+      "between": [
+        "Recover",
+        "First"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\NorthEast-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/NorthEast/Rack.png",
+      "output": "Ultimate/NorthEast/Rack.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: BOTH hands lift ONE STRAIGHT RED SHAFT, swinging the hammer up past the side of the helmet to rack it on the resting shoulder. This is the HIGH RECOVERY in-between after a low slam. The head is ABOVE the helmet, the shaft tilted vertically. Both planted boots, crouch, torso, face, neck and helmet are EXACTLY UNCHANGED from the reference. Both fists have DARK BROWN gloves. Concrete head is earthy brown-grey, EXACTLY THREE short red cylinders. Rear-facing vest stays in FRONT of the far arms; never cross arms/handle across the visible back. One transparent sprite same canvas and pixel style. Facing stays NorthEast.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\NorthEast-Rack.png",
+      "bodyReference": "First",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains NorthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "0f5e41aa41bd5b933a06d430e31fd8a704e6576648a7cd8a20f7dbf9106227af",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-93806b91-a7bc-44c7-8133-1748fe894a5c.png",
+      "scaleOverride": 0.255,
+      "scaleReason": "Match First full shell and planted body."
+    },
+    {
+      "id": "West-Rack",
+      "direction": "West",
+      "name": "Rack",
+      "between": [
+        "Recover",
+        "First"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\West-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/West/Rack.png",
+      "output": "Ultimate/West/Rack.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: BOTH hands lift ONE STRAIGHT RED SHAFT, swinging the hammer up past the side of the helmet to rack it on the resting shoulder. This is the HIGH RECOVERY in-between after a low slam. The head is ABOVE the helmet, the shaft tilted vertically. Both planted boots, crouch, torso, face, neck and helmet are EXACTLY UNCHANGED from the reference. Both fists have DARK BROWN gloves. Concrete head is earthy brown-grey, EXACTLY THREE short red cylinders. Rear-facing vest stays in FRONT of the far arms; never cross arms/handle across the visible back. One transparent sprite same canvas and pixel style. Facing stays West.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\West-Rack.png",
+      "bodyReference": "First",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains West. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "653f0a4ad428ee76bc4b80fc50901b716ba282f617e9cc332d32559b736f7952",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-2ba072a0-3312-466e-8fc1-a00e6cf310af.png"
+    },
+    {
+      "id": "SouthWest-Rack",
+      "direction": "SouthWest",
+      "name": "Rack",
+      "between": [
+        "Recover",
+        "First"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\SouthWest-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/SouthWest/Rack.png",
+      "output": "Ultimate/SouthWest/Rack.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: BOTH hands lift ONE STRAIGHT RED SHAFT, swinging the hammer up past the side of the helmet to rack it on the resting shoulder. This is the HIGH RECOVERY in-between after a low slam. The head is ABOVE the helmet, the shaft tilted vertically. Both planted boots, crouch, torso, face, neck and helmet are EXACTLY UNCHANGED from the reference. Both fists have DARK BROWN gloves. Concrete head is earthy brown-grey, EXACTLY THREE short red cylinders. Rear-facing vest stays in FRONT of the far arms; never cross arms/handle across the visible back. One transparent sprite same canvas and pixel style. Facing stays SouthWest.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\SouthWest-Rack.png",
+      "bodyReference": "First",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains SouthWest. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "026124d25b4a7cc281d77e5e5582ee1da6b3c2911aef1043150b2ac37d7d6280",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-35407f80-782d-4a52-ac6d-2663d3b98e7f.png"
+    },
+    {
+      "id": "North-Impact",
+      "direction": "North",
+      "name": "Impact",
+      "between": [
+        "Downstroke",
+        "Recover"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\North-Recover.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/North/Impact.png",
+      "output": "Ultimate/North/Impact.png",
+      "approved": true,
+      "prompt": "EDIT INPUT 1 exactly: same back-right-view crouched heavy construction boss, same helmet, head, body, vest, orange trousers, both complete planted boots and transparent canvas. Only edit arms and hammer. Refer to INPUT 2 only for the size/material of the hammer. The full concrete HAMMER HEAD must be substantial, about 75% of the HELMET WIDTH and 55% of the HELMET HEIGHT, NEVER a tiny fist-sized mallet. Warm DARK muddy brown-grey rectangular concrete block with three red short pins (some can be hidden naturally). A SINGLE straight red SHAFT connects one end to the centre of the concrete head; both gloved hands grip that SAME shaft collinearly. Arms extend in front of the man, away from viewer/image RIGHT, hidden behind the near vest edge. Centre yellow BACK VEST completely unobstructed. Do not put arms or handle over his back. Ground IMPACT pose: head touching ground to image RIGHT, hands low, shaft pointing diagonally DOWN/RIGHT. Keep existing deep crouch and planted boots. Same pixel art, linework, no new shadow or debris.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\North-Recover-Contact.png",
+      "bodyReference": "Sixth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Repose ONLY arms/hands/hammer into the low recovery after a slam: both hands lifting the head from near the ground toward waist height, diagonally toward the resting shoulder, about halfway up. The head is around knee/hip height, not yet resting on the shoulder. Keep the crouching/rising body, head and planted boots of the input EXACTLY fixed. Facing remains North. Return the same sprite with only the requested local arm/hammer edit.",
+      "toolReference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Assets\\1Stage\\SlabMihail\\SourceSpriteFrames\\Additions\\Ultimate\\North\\Downstroke.png",
+      "sourceSha256": "a8fc1f2c88955ad8afab85769c29f0347e85dc5ce5a0a907c1748ca8db8bbe20",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-7f210a9b-b110-4e4e-b80a-ea29329b45df.png"
+    },
+    {
+      "id": "North-Swing",
+      "direction": "North",
+      "name": "Swing",
+      "between": [
+        "Fifth",
+        "Downstroke"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\North-Downstroke.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/North/Swing.png",
+      "output": "Ultimate/North/Swing.png",
+      "approved": true,
+      "prompt": "Edit exact sprite INPUT1, same proportions, same head/helmet/face/torso/vest, orange trousers and boots and pose. Change ONLY two arms/hands/hammer, into the MIDDLE of a downward swing. The substantial muddy warm brown-grey concrete head, with THREE short red cylinders, is on IMAGE RIGHT at shoulder/chest height, OUTSIDE the body's right silhouette, clearly BELOW helmet top, clearly ABOVE waist, NOT knee/ground level. Both hands in dark brown gloves grip ONE straight red handle, two fists in a single line at the LOWER LEFT end; the other end caps into the concrete head. Hands on image right edge of torso, never cross the visible back. Shaft slopes UP RIGHT about 35 degrees. This is halfway between overhead and low downstroke, still airborne: keep exact legs/boots/body posture from input. Matching original pixel art and linework, no new shadow/debris, no body enlargement, same transparent canvas. Facing remains North.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\North-Swing.png",
+      "bodyReference": "Fifth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains North. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "12a6207a6c4d32537d99fd6aeee38115fac4c2e5efdf46f0ce098d843802f107",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-c5473523-73d9-496d-a759-3379bfc389f5.png"
+    },
+    {
+      "id": "NorthEast-Swing",
+      "direction": "NorthEast",
+      "name": "Swing",
+      "between": [
+        "Fourth",
+        "Downstroke"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\NorthEast-Downstroke.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/NorthEast/Swing.png",
+      "output": "Ultimate/NorthEast/Swing.png",
+      "approved": true,
+      "prompt": "Edit exact sprite INPUT1, same proportions, same head/helmet/face/torso/vest, orange trousers and boots and pose. Change ONLY two arms/hands/hammer, into the MIDDLE of a downward swing. The substantial muddy warm brown-grey concrete head, with THREE short red cylinders, is on IMAGE RIGHT at shoulder/chest height, OUTSIDE the body's right silhouette, clearly BELOW helmet top, clearly ABOVE waist, NOT knee/ground level. Both hands in dark brown gloves grip ONE straight red handle, two fists in a single line at the LOWER LEFT end; the other end caps into the concrete head. Hands on image right edge of torso, never cross the visible back. Shaft slopes UP RIGHT about 35 degrees. This is halfway between overhead and low downstroke, still airborne: keep exact legs/boots/body posture from input. Matching original pixel art and linework, no new shadow/debris, no body enlargement, same transparent canvas. Facing remains NorthEast.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\NorthEast-Swing.png",
+      "bodyReference": "Fourth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains NorthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "56d0bfce36b2170d9084276e1adf4257b415374ef5fabdb55588744384117bbe",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-3005485d-0662-4748-9db5-ec70f856f466.png"
+    },
+    {
+      "id": "SouthEast-Swing",
+      "direction": "SouthEast",
+      "name": "Swing",
+      "between": [
+        "Launch",
+        "Fourth"
+      ],
+      "reference": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\references\\SouthEast-Downstroke.png",
+      "source": "Assets/1Stage/SlabMihail/SourceSpriteFrames/Additions/Ultimate/SouthEast/Swing.png",
+      "output": "Ultimate/SouthEast/Swing.png",
+      "approved": true,
+      "prompt": "Edit exact sprite INPUT1, same proportions, same head/helmet/face/torso/vest, orange trousers and boots and pose. Change ONLY two arms/hands/hammer, into the MIDDLE of a downward swing. The substantial muddy warm brown-grey concrete head, with THREE short red cylinders, is on IMAGE RIGHT at shoulder/chest height, OUTSIDE the body's right silhouette, clearly BELOW helmet top, clearly ABOVE waist, NOT knee/ground level. Both hands in dark brown gloves grip ONE straight red handle, two fists in a single line at the LOWER LEFT end; the other end caps into the concrete head. Hands on image right edge of torso, never cross the visible back. Shaft slopes UP RIGHT about 35 degrees. This is halfway between overhead and low downstroke, still airborne: keep exact legs/boots/body posture from input. Matching original pixel art and linework, no new shadow/debris, no body enlargement, same transparent canvas. Facing remains SouthEast.",
+      "editTarget": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\TurkuAMK LCNC project\\Logs\\slab-ultimate-mastering\\edit-targets\\SouthEast-Swing.png",
+      "bodyReference": "Fourth",
+      "editPrompt": "EDIT INPUT 1, an existing game animation sprite. Preserve the existing sprite's physical body proportions, helmet size, head, face, neck, torso, vest, orange trousers, complete thick legs and both chunky boots EXACTLY as in the input, in their current pose, camera angle, size and location. Do not redraw a taller or slimmer character. Change ONLY the two arms/gloved hands and the rigid hammer. Keep the same pixel-art linework, warm palette, thin dark outlines and texture; no extra detail, no shading upgrade, no enlarged helmet or boots. One character in the SAME square transparent canvas, same framing and padding. No shadows, floor, particles, writing, glow, blur, ghosts or background. Exactly TWO arms, TWO hands, TWO legs, TWO boots. The concrete hammer has a red shaft and EXACTLY THREE short red cylinders, held by both hands on one rigid shaft. Requested edit: Rotate/repose ONLY the arms and hammer into a forceful DOWNWARD swing, toward the ground in front of this character, in the same facing direction. The hammer head is around knee height, clearly below the hands, shaft angled down/out, not on the ground yet. Keep the body, helmet, existing knee bend, legs and boots exactly fixed; only the arms move. Facing remains SouthEast. Return the same sprite with only the requested local arm/hammer edit.",
+      "sourceSha256": "e2c3749cd0b78dfde1e08380360aa439dc08b0c81fc5b3038e8b63390bddf879",
+      "generationFile": "C:\\Users\\lehti\\.codex\\generated_images\\01a18c11-4d4c-71e2-8ac9-6e9d7cfa9b69\\exec-c8637b88-9a8e-44b4-b3e9-ff1990ab5262.png"
+    }
+  ],
+  "bindings": {
+    "North": {
+      "ultimateWindup": [
+        "Default",
+        "First",
+        "Second",
+        "First"
+      ],
+      "ultimateWindupWeights": [
+        0.16,
+        0.27,
+        0.31,
+        0.26
+      ],
+      "ultimateFlight": [
+        "First",
+        "Third",
+        "Launch",
+        "Fourth",
+        "Fifth",
+        "Swing",
+        "Downstroke"
+      ],
+      "ultimateFlightWeights": [
+        0.08,
+        0.12,
+        0.14,
+        0.2,
+        0.12,
+        0.14,
+        0.2
+      ],
+      "ultimateRecovery": [
+        "Impact",
+        "Recover",
+        "Rack",
+        "First",
+        "Default"
+      ],
+      "ultimateRecoveryWeights": [
+        0.3,
+        0.22,
+        0.2,
+        0.17,
+        0.11
+      ]
+    },
+    "NorthEast": {
+      "ultimateWindup": [
+        "Default",
+        "First",
+        "Sixth",
+        "Fifth"
+      ],
+      "ultimateWindupWeights": [
+        0.16,
+        0.24,
+        0.38,
+        0.22
+      ],
+      "ultimateFlight": [
+        "Fifth",
+        "Second",
+        "Third",
+        "Launch",
+        "Fourth",
+        "Swing",
+        "Downstroke"
+      ],
+      "ultimateFlightWeights": [
+        0.08,
+        0.1,
+        0.12,
+        0.16,
+        0.16,
+        0.16,
+        0.22
+      ],
+      "ultimateRecovery": [
+        "Impact",
+        "Recover",
+        "Rack",
+        "First",
+        "Default"
+      ],
+      "ultimateRecoveryWeights": [
+        0.3,
+        0.22,
+        0.2,
+        0.17,
+        0.11
+      ]
+    },
+    "East": {
+      "ultimateWindup": [
+        "Default",
+        "First",
+        "Second",
+        "First"
+      ],
+      "ultimateWindupWeights": [
+        0.16,
+        0.27,
+        0.31,
+        0.26
+      ],
+      "ultimateFlight": [
+        "First",
+        "Third",
+        "Launch",
+        "Fourth",
+        "Fifth",
+        "Sixth",
+        "Seventh"
+      ],
+      "ultimateFlightWeights": [
+        0.08,
+        0.1,
+        0.12,
+        0.16,
+        0.16,
+        0.2,
+        0.18
+      ],
+      "ultimateRecovery": [
+        "Eighth",
+        "Recover",
+        "First",
+        "Default"
+      ],
+      "ultimateRecoveryWeights": [
+        0.34,
+        0.3,
+        0.23,
+        0.13
+      ]
+    },
+    "SouthEast": {
+      "ultimateWindup": [
+        "Default",
+        "First",
+        "Second",
+        "First"
+      ],
+      "ultimateWindupWeights": [
+        0.16,
+        0.27,
+        0.31,
+        0.26
+      ],
+      "ultimateFlight": [
+        "First",
+        "Third",
+        "Launch",
+        "Swing",
+        "Fourth",
+        "Downstroke"
+      ],
+      "ultimateFlightWeights": [
+        0.08,
+        0.16,
+        0.16,
+        0.2,
+        0.16,
+        0.24
+      ],
+      "ultimateRecovery": [
+        "Fifth",
+        "Sixth",
+        "Recover",
+        "First",
+        "Default"
+      ],
+      "ultimateRecoveryWeights": [
+        0.32,
+        0.16,
+        0.2,
+        0.2,
+        0.12
+      ]
+    },
+    "South": {
+      "ultimateWindup": [
+        "Default",
+        "First",
+        "Second"
+      ],
+      "ultimateWindupWeights": [
+        0.16,
+        0.48,
+        0.36
+      ],
+      "ultimateFlight": [
+        "Second",
+        "Third",
+        "Launch",
+        "Fourth",
+        "Fifth",
+        "Downstroke"
+      ],
+      "ultimateFlightWeights": [
+        0.08,
+        0.16,
+        0.16,
+        0.2,
+        0.16,
+        0.24
+      ],
+      "ultimateRecovery": [
+        "Sixth",
+        "Recover",
+        "Seventh",
+        "Default"
+      ],
+      "ultimateRecoveryWeights": [
+        0.34,
+        0.24,
+        0.28,
+        0.14
+      ]
+    },
+    "SouthWest": {
+      "ultimateWindup": [
+        "Default",
+        "First",
+        "Second"
+      ],
+      "ultimateWindupWeights": [
+        0.16,
+        0.48,
+        0.36
+      ],
+      "ultimateFlight": [
+        "Second",
+        "Third",
+        "Launch",
+        "Fourth",
+        "Fifth",
+        "Downstroke"
+      ],
+      "ultimateFlightWeights": [
+        0.08,
+        0.16,
+        0.16,
+        0.2,
+        0.16,
+        0.24
+      ],
+      "ultimateRecovery": [
+        "Sixth",
+        "Seventh",
+        "Recover",
+        "Rack",
+        "First",
+        "Default"
+      ],
+      "ultimateRecoveryWeights": [
+        0.3,
+        0.16,
+        0.15,
+        0.15,
+        0.14,
+        0.1
+      ]
+    },
+    "West": {
+      "ultimateWindup": [
+        "Default",
+        "First",
+        "Second",
+        "First"
+      ],
+      "ultimateWindupWeights": [
+        0.16,
+        0.27,
+        0.31,
+        0.26
+      ],
+      "ultimateFlight": [
+        "First",
+        "Third",
+        "Fourth",
+        "Launch",
+        "Fifth",
+        "Sixth",
+        "Seventh"
+      ],
+      "ultimateFlightWeights": [
+        0.08,
+        0.1,
+        0.12,
+        0.16,
+        0.16,
+        0.2,
+        0.18
+      ],
+      "ultimateRecovery": [
+        "Eighth",
+        "Recover",
+        "Rack",
+        "First",
+        "Default"
+      ],
+      "ultimateRecoveryWeights": [
+        0.3,
+        0.22,
+        0.2,
+        0.17,
+        0.11
+      ]
+    },
+    "NorthWest": {
+      "ultimateWindup": [
+        "Default",
+        "First",
+        "Second",
+        "First"
+      ],
+      "ultimateWindupWeights": [
+        0.16,
+        0.27,
+        0.31,
+        0.26
+      ],
+      "ultimateFlight": [
+        "First",
+        "Third",
+        "Launch",
+        "Fourth",
+        "Fifth",
+        "Downstroke"
+      ],
+      "ultimateFlightWeights": [
+        0.08,
+        0.14,
+        0.13,
+        0.21,
+        0.14,
+        0.3
+      ],
+      "ultimateRecovery": [
+        "Sixth",
+        "Recover",
+        "First",
+        "Default"
+      ],
+      "ultimateRecoveryWeights": [
+        0.34,
+        0.3,
+        0.23,
+        0.13
+      ]
+    }
+  },
+  "impactOverrides": {
+    "North": [
+      268,
+      286
+    ],
+    "NorthEast": [
+      259,
+      285
+    ]
+  }
+}
