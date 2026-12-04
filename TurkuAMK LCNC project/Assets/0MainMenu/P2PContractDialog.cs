@@ -176,7 +176,7 @@ public sealed class P2PContractDialog : MonoBehaviour
             : "Player 1 signs first. Paste their offer below and add your countersignature. Send the answer back so they can seal the agreement.",
             90, 319, 600, 96, 24);
         Text("Requirements heading", "Before you sign", 90, 420, 600, 35, 25, true);
-        Text("Requirements", "Make sure both devices are connected to the same Wi-Fi network.", 90, 457, 600, 66, 24);
+        Text("Requirements", "Make sure both devices are connected to the same Wi-Fi / local area network.", 90, 457, 600, 66, 24);
         Line(90, 539, 600);
 
         Text("First signature heading", host ? "01  YOUR SIGNATURE  /  PLAYER 1" : "01  THEIR OFFER  /  PLAYER 1", 90, 564, 600, 27, 15, true, Muted, codeFont);

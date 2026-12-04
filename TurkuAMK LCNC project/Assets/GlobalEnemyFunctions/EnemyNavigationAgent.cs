@@ -46,9 +46,11 @@ public sealed class EnemyNavigationAgent : MonoBehaviour
     private double lastSteeringTime = double.NegativeInfinity;
     private bool waitingForDirection;
     private bool confirmingDirection = true;
+    private bool pathPending;
     private Vector2 snapshotCenter, snapshotVelocity, snapshotHalfSize;
     private bool snapshotActive;
     private static double snapshotTime = double.NaN;
+    private static readonly Unity.Profiling.ProfilerMarker SteeringMarker = new Unity.Profiling.ProfilerMarker("Stage1.Navigation.Steering");
     private static readonly List<EnemyNavigationAgent> Agents = new List<EnemyNavigationAgent>();
     private static readonly float[] Angles = { 0,-25,25,-50,50,-80,80,-110,110,-145,145,180 };
     private static readonly float[] Speeds = { 1,.5f };
@@ -59,6 +61,8 @@ public sealed class EnemyNavigationAgent : MonoBehaviour
     public void Initialize(Rigidbody2D owner, Collider2D collider) { body=owner; footprint=collider; ResetRoute(); }
     public void ResetRoute()
     {
+        if (world) world.CancelPath(this);
+        pathPending = false;
         route.Clear(); waypoint=0; nextPath=0;
         lastDirection=pendingDirection=Vector2.zero; waitingForDirection=false;
         confirmingDirection=true;
@@ -70,7 +74,41 @@ public sealed class EnemyNavigationAgent : MonoBehaviour
         bodyPosition+Center-body.position,(Vector2)footprint.bounds.extents+Vector2.one*collisionSkin,obstacleLayers);
     private void Awake() => body=GetComponent<Rigidbody2D>();
     private void OnEnable() { if (!Agents.Contains(this)) Agents.Add(this); snapshotTime=double.NaN; }
-    private void OnDisable() { Agents.Remove(this); snapshotTime=double.NaN; }
+    private void OnDisable()
+    {
+        if (world) world.CancelPath(this);
+        pathPending = false;
+        Agents.Remove(this); snapshotTime=double.NaN;
+    }
+
+    internal void CancelPendingPath(Stage1NavigationWorld source)
+    {
+        if (world != source) return;
+        pathPending = false;
+        nextPath = 0;
+    }
+
+    internal void AcceptPath(Stage1NavigationWorld source, Vector2 destination, List<Vector2> result)
+    {
+        if (world != source || !isActiveAndEnabled) return;
+        pathPending = false;
+        nextPath = Time.time + repathInterval;
+        pathDestination = destination;
+        route.Clear(); route.AddRange(result); waypoint = 0;
+        // The actor may have continued along its old route while this search ran.
+        // Start at the nearest reachable point, rather than turning back to the old origin.
+        if (!Ready()) { route.Clear(); return; }
+        float nearest = float.PositiveInfinity;
+        Vector2 center = Center, half = (Vector2)footprint.bounds.extents + Vector2.one * collisionSkin;
+        bool found = false;
+        for (int i = 0; i < route.Count; i++)
+        {
+            float distance = (route[i] - center).sqrMagnitude;
+            if (distance >= nearest || !source.SegmentClear(center, route[i], half, obstacleLayers)) continue;
+            nearest = distance; waypoint = i; found = true;
+        }
+        if (!found) route.Clear();
+    }
     private bool Ready()
     {
         if (!body) body=GetComponent<Rigidbody2D>();
@@ -109,6 +147,7 @@ public sealed class EnemyNavigationAgent : MonoBehaviour
     }
     public Vector2 VelocityTo(Vector2 destination, float speed)
     {
+        using var sample = SteeringMarker.Auto();
         // A gap (attack, knockback, idle) starts a fresh movement decision.
         if(Time.fixedTimeAsDouble-lastSteeringTime>Time.fixedDeltaTime*2.5)
         { pendingDirection=lastDirection=Vector2.zero; confirmingDirection=true; }
@@ -122,13 +161,18 @@ public sealed class EnemyNavigationAgent : MonoBehaviour
         if (offset.sqrMagnitude<.0025f)
         { pendingDirection=lastDirection=Vector2.zero; confirmingDirection=true; return Vector2.zero; }
         Vector2 direction;
-        if (navigation.SegmentClear(center,destination,half,obstacleLayers)) direction=offset.normalized;
+        if (navigation.SegmentClear(center,destination,half,obstacleLayers))
+        {
+            if (pathPending) { navigation.CancelPath(this); pathPending = false; }
+            direction=offset.normalized;
+        }
         else
         {
-            if (Time.time>=nextPath || (destination-pathDestination).sqrMagnitude>targetRepathDistance*targetRepathDistance)
+            if (!pathPending && (Time.time>=nextPath || (destination-pathDestination).sqrMagnitude>targetRepathDistance*targetRepathDistance))
             {
-                navigation.FindPath(center,destination,half,obstacleLayers,route);
-                waypoint=0; pathDestination=destination; nextPath=Time.time+repathInterval;
+                pathPending = true;
+                pathDestination = destination;
+                navigation.RequestPath(this,center,destination,half,obstacleLayers);
             }
             while (waypoint<route.Count && Vector2.Distance(center,route[waypoint])<waypointDistance) waypoint++;
             for (int i=1;i<=5 && waypoint+i<route.Count;i++)

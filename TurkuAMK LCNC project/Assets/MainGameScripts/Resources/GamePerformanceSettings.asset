@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: deac5dec886d4fa1afc137d8c2ee2940, type: 3}
   m_Name: GamePerformanceSettings
   m_EditorClassIdentifier: Assembly-CSharp::GamePerformanceSettings
+  synchronizeWithDisplay: 1
   targetFrameRate: 60
   maximumQueuedFrames: 1
