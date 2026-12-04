@@ -18,3 +18,5 @@
 # 04-12-2026
 
 - Generated slab mihail ultimate attack frames using ChatGPT. Here it generating frames for some directions was easier tan others, but over the image generation model has diffculties understanding how to place the weapon in different scenarios which is overall the biggest pain point in all of the generations I guess.
+
+- Overall Codex (possibly other agentic models as well) seem to undestand the requirements pretty well and can fix even quite bad and different looking frames into something decent looking. The agent also is able to generate frames to "missing" spots of a sprite sheet.
