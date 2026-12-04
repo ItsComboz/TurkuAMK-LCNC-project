@@ -37,6 +37,8 @@ public sealed class GamePixelGridRendererFeature : ScriptableRendererFeature
     private sealed class PixelGridPass : ScriptableRenderPass
     {
         private static readonly int PixelSizeId = Shader.PropertyToID("_PixelSize");
+        private static readonly int GridOriginId = Shader.PropertyToID("_GridOrigin");
+        private static readonly int ScrollOffsetId = Shader.PropertyToID("_ScrollOffset");
         private Material material;
 
         public PixelGridPass()
@@ -59,6 +61,15 @@ public sealed class GamePixelGridRendererFeature : ScriptableRendererFeature
             var destination = renderGraph.CreateTexture(descriptor);
             material.SetFloat(PixelSizeId, GamePixelGridSettings.GetScreenPixelSize(
                 cameraData.camera.pixelWidth, cameraData.camera.pixelHeight));
+            // Anchor texels to the world rather than resampling a different part of
+            // every prop as the smooth-follow camera moves across screen-space cells.
+            var origin = cameraData.camera.WorldToViewportPoint(Vector3.zero);
+            material.SetVector(GridOriginId, cameraData.camera.orthographic
+                ? new Vector4(origin.x * descriptor.width, origin.y * descriptor.height, descriptor.height, 0)
+                : new Vector4(0, 0, descriptor.height, 0));
+            var stableCamera = cameraData.camera.GetComponent<StagePixelCamera>();
+            Vector2 scroll = stableCamera ? stableCamera.GetScrollOffset(descriptor.width, descriptor.height) : Vector2.zero;
+            material.SetVector(ScrollOffsetId, new Vector4(scroll.x, scroll.y, 0, 0));
             var parameters = new RenderGraphUtils.BlitMaterialParameters(source, destination, material, 0);
             renderGraph.AddBlitPass(parameters, passName: "Shared game pixel grid");
             // The final blit uses this result; no read/write feedback or second copy is needed.

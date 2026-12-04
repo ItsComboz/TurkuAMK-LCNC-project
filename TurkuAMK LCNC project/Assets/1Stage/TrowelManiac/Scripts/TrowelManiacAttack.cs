@@ -86,12 +86,14 @@ public sealed class TrowelManiacAttack : MonoBehaviour
         // Keep a melee stance through the cooldown and small contact pushes.
         // Another enemy briefly crossing the sight line must not restart walking.
         bool clearStrike = HasLineOfSight(target);
+        var navigation = GetComponent<EnemyNavigationAgent>();
+        if (!clearStrike && navigation && !navigation.CanSee(movement.TargetCenter)) { holdingPosition = false; return; }
         if (!holdingPosition && !clearStrike) return;
         holdingPosition = true;
         combatTarget = target;
         if (movement.IsKnockedBack || Time.time < nextAttackTime || !attackHitboxPrefab || !clearStrike) return;
         nextAttackTime = Time.time + attackCooldown;
-        movement.Face(offset);
+        movement.Face(offset, true);
         Vector2 direction = offset.normalized;
         IsAttacking = true;
         attackRoutine = StartCoroutine(PerformAttack(direction));

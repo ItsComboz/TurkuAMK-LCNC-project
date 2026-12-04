@@ -13,6 +13,7 @@ public sealed class NailGunnerAnimator : MonoBehaviour
     [SerializeField] private Vector2 visualOffset = new Vector2(0, -.75f);
     [SerializeField] private Camera directionCamera;
     [SerializeField, Range(0, 20)] private float directionHysteresis = 7;
+    [SerializeField, Min(0)] private float facingConfirmationTime = .14f;
     [Header("Animation")]
     [SerializeField, Min(.1f)] private float walkFramesPerSecond = 8;
     [SerializeField, Min(.1f)] private float deathFramesPerSecond = 10;
@@ -36,6 +37,10 @@ public sealed class NailGunnerAnimator : MonoBehaviour
     public SpriteRenderer Renderer => spriteRenderer;
     public Vector2 GroundPoint => transform.TransformPoint(visualOffset);
     private NailGunnerMovement movement;
+    private Stage1EnemyWorkPost workPost;
+    internal void SetWorkPost(Stage1EnemyWorkPost post) => workPost = post;
+    private EnemyNavigationAgent navigation;
+    private readonly EnemyFacingStability facingStability = new EnemyFacingStability();
     private bool attacking, wasMoving;
     private float walkTime, attackStart, windup, release, recovery, deathStart;
     private Sprite[] deathFrames;
@@ -45,6 +50,7 @@ public sealed class NailGunnerAnimator : MonoBehaviour
     private void Awake()
     {
         movement = GetComponent<NailGunnerMovement>();
+        navigation = GetComponent<EnemyNavigationAgent>();
         if (!spriteRenderer) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         ApplyVisualSettings();
         Show(Find(Facing)?.idle);
@@ -72,7 +78,14 @@ public sealed class NailGunnerAnimator : MonoBehaviour
                     Mathf.FloorToInt((Time.time - deathStart) * deathFramesPerSecond))]);
             return;
         }
-        if (!attacking && movement && movement.Target) Face(movement.TargetCenter - movement.BodyCenter);
+        bool onDuty = workPost && workPost.IsOnDuty;
+        if (!attacking && movement)
+        {
+            if (onDuty) Face(workPost.LookDirection);
+            else if (navigation && navigation.IsWaitingForDirection) facingStability.Reset();
+            else if (movement.IsMoving && !movement.IsRetreating) Face(movement.Velocity);
+            else if (movement.Target) Face(movement.TargetCenter - movement.BodyCenter);
+        }
         var frames = Find(Facing);
         if (frames == null) return;
         if (attacking && frames.attack != null && frames.attack.Length > 0)
@@ -89,14 +102,14 @@ public sealed class NailGunnerAnimator : MonoBehaviour
             }
             return;
         }
-        bool moving = movement && movement.IsMoving && !movement.IsKnockedBack;
+        bool moving = movement && (onDuty ? workPost.IsWalking : movement.IsMoving) && !movement.IsKnockedBack;
         if (!moving || !wasMoving) walkTime = 0;
         if (moving && frames.walk != null && frames.walk.Length > 0)
         {
             int step = Mathf.FloorToInt(walkTime * walkFramesPerSecond) % frames.walk.Length;
-            if (movement.IsRetreating) step = frames.walk.Length - 1 - step;
+            if (!onDuty && movement.IsRetreating) step = frames.walk.Length - 1 - step;
             Show(frames.walk[step]);
-            walkTime += Time.deltaTime;
+            walkTime += Time.deltaTime * (onDuty ? workPost.WalkAnimationSpeed : 1);
         }
         else Show(frames.idle);
         wasMoving = moving;
@@ -109,8 +122,10 @@ public sealed class NailGunnerAnimator : MonoBehaviour
         Vector2 right = directionCamera ? ((Vector2)directionCamera.transform.right).normalized : Vector2.right;
         Vector2 up = directionCamera ? ((Vector2)directionCamera.transform.up).normalized : Vector2.up;
         float angle = Mathf.Atan2(Vector2.Dot(direction, right), Vector2.Dot(direction, up)) * Mathf.Rad2Deg;
-        if (!force && Mathf.Abs(Mathf.DeltaAngle((int)Facing * 45, angle)) < 22.5f + directionHysteresis) return;
-        Facing = (NailGunnerDirection)Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        if (!force && Mathf.Abs(Mathf.DeltaAngle((int)Facing * 45, angle)) < 22.5f + directionHysteresis)
+        { facingStability.Reset(); return; }
+        int requested = Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        if (facingStability.Confirm((int)Facing,requested,facingConfirmationTime,force)) Facing = (NailGunnerDirection)requested;
     }
     public void BeginAttack(Vector2 direction, float windupDuration, float releaseDuration, float recoveryDuration)
     {

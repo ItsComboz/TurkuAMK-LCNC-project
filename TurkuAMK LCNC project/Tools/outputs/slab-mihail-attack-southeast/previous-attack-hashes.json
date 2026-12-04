@@ -1,0 +1,20 @@
+{
+  "SpriteFrames/Attack/East/First.png": "0e26d0c5aae3f570b133f02b93a133b720d97a354616cc08cee676f9e0932fd4",
+  "SpriteFrames/Attack/East/Second.png": "1b05ef2e8c8ed0a853dfafb667eff5424e17f0de7221f1ab4c6c9d9305772d2f",
+  "SpriteFrames/Attack/East/Third.png": "06f2dc713f26cc7442ecb431b9c3e7c9d7115ba0cd3566dbba5a48d15b068669",
+  "SpriteFrames/Attack/North/First.png": "c83ff3500280086a94669dd2d7e5b715d512d0fcfae6ded99ca4879e57bfa0fb",
+  "SpriteFrames/Attack/North/Second.png": "d882e4e801acadc96738d27016e2dd57524261538ee3ec550416cd3e209544b5",
+  "SpriteFrames/Attack/North/Third.png": "6f0dca8ac7c19113817fb2842909741a03a2826f13f9fb704bb58197061141b5",
+  "SpriteFrames/Attack/NorthEast/First.png": "478644fbc3f2236f83e46161a1b85ddf9d225aa243f8c397255ae2b4cbf1049b",
+  "SpriteFrames/Attack/NorthEast/Second.png": "6564e3043bfdf7502e66184724c9308cc0f6d82377019b418b6a72180f3c5035",
+  "SpriteFrames/Attack/NorthEast/Third.png": "0d2b9023ac684ba2b5fa3f688991c2035a402b0e0b0f6124808eccf24ef372d8",
+  "SpriteFrames/Attack/South/First.png": "05a034c0811bf0c3bfef89cabe33af6696cfe0be5369d393cc1a4ef77b5e02a8",
+  "SpriteFrames/Attack/South/Second.png": "9f698c6e83b54b435823b57f9b6955c8012f3633d36456c4658681db5d53a8fd",
+  "SpriteFrames/Attack/South/Third.png": "07d11ad85f1607df5328726bdfaef34e9d4dc9ce9d53f848233060e4b07b82c6",
+  "SpriteFrames/Attack/SouthWest/First.png": "f242f354b6ae858c73c09eb906919e6f571e091f4c8ef1602fee73bd1a3053ce",
+  "SpriteFrames/Attack/SouthWest/Second.png": "c1dd7725411be01e5d73a2dc2e05c285fb2714c31f2736e14647ea8a3785395a",
+  "SpriteFrames/Attack/SouthWest/Third.png": "6a1c89e1bc803c41facf88063cab88572860428da9e437139560aa5669aeef0d",
+  "SpriteFrames/Attack/West/First.png": "947303599204fb8a4a619e5681842c12e100899b2e9dceee50c53f5429b03900",
+  "SpriteFrames/Attack/West/Second.png": "0e577c03e8aff106f1a8b438771b1ddc4af44b988c99954dfaa4c841d4024704",
+  "SpriteFrames/Attack/West/Third.png": "e4c7e1f464ad737cdab44d94cc1db6106bf92fbdf3e4f997673090b9399ec351"
+}

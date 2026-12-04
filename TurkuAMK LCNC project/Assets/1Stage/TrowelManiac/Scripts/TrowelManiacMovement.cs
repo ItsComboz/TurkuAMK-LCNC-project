@@ -21,6 +21,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     [SerializeField, Min(0)] private float movingThreshold = .03f;
     [SerializeField, Min(0)] private float movementStopDelay = .1f;
     [SerializeField, Range(0, 20)] private float directionHysteresis = 7f;
+    [SerializeField, Min(0)] private float facingConfirmationTime = .14f;
     [Header("Knockback")]
     [SerializeField, Min(0)] private float knockbackDuration = .2f;
     [SerializeField, Min(0)] private float knockbackSpeed = 8f;
@@ -39,10 +40,12 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     private CapsuleCollider2D bodyCollider;
     private TrowelManiacAttack attack;
     private MovementSlowdown slowdown;
+    private EnemyNavigationAgent navigation;
     private Vector2 lastPosition, knockbackDirection;
     private float knockbackTimer, nextTargetRefresh;
     private float lastMovingTime = float.NegativeInfinity;
     private float activeKnockbackSpeed;
+    private readonly EnemyFacingStability facingStability = new EnemyFacingStability();
 
     private void Awake()
     {
@@ -53,6 +56,8 @@ public sealed class TrowelManiacMovement : MonoBehaviour
         if (!slowdown) slowdown = gameObject.AddComponent<MovementSlowdown>();
         if (!directionCamera) directionCamera = Camera.main;
         ConfigureBody();
+        navigation = GetComponent<EnemyNavigationAgent>() ?? gameObject.AddComponent<EnemyNavigationAgent>();
+        navigation.Initialize(body,bodyCollider);
         lastPosition = body.position;
     }
 
@@ -107,8 +112,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
             IsMoving = false;
             float strength = IsDead ? Mathf.SmoothStep(0, 1, knockbackTimer / Mathf.Max(.01f, knockbackDuration)) : 1;
             Vector2 knockbackStep = knockbackDirection * activeKnockbackSpeed * strength * Time.fixedDeltaTime;
-            body.linearVelocity = ConcreteDefenderWallAvoidance.GetSafeDisplacement(body, knockbackStep)
-                / Time.fixedDeltaTime;
+            body.linearVelocity = navigation.ClipVelocity(knockbackStep / Time.fixedDeltaTime);
             knockbackTimer = Mathf.Max(0, knockbackTimer - Time.fixedDeltaTime);
             return;
         }
@@ -129,33 +133,35 @@ public sealed class TrowelManiacMovement : MonoBehaviour
             return;
         }
         Vector2 offset = TargetCenter - BodyCenter;
-        bool shouldMove = offset.sqrMagnitude > stoppingDistance * stoppingDistance;
-        if (offset.sqrMagnitude > .0001f && (shouldMove || faceTargetWhenStopped)) Face(offset);
-        Vector2 direction = eightDirectionMovement
-            ? TrowelManiacDirections.ToWorld(Facing, directionCamera) : offset.normalized;
-        // The physics solver supplies wall sliding and body contact. Diagonal
-        // speed stays normalized; the actor never teleports through obstacles.
-        float distanceToStop = Mathf.Max(0, offset.magnitude - stoppingDistance);
-        Vector2 desiredMovement = shouldMove
-            ? direction * Mathf.Min(moveSpeed * slowdown.SpeedMultiplier, distanceToStop / Time.fixedDeltaTime) * Time.fixedDeltaTime
+        bool visible = navigation.CanSee(TargetCenter);
+        bool shouldMove = offset.sqrMagnitude > stoppingDistance * stoppingDistance || !visible;
+        float distanceToStop = visible ? Mathf.Max(0, offset.magnitude - stoppingDistance) : offset.magnitude;
+        Vector2 velocity = shouldMove
+            ? navigation.VelocityTo(TargetCenter, Mathf.Min(moveSpeed * slowdown.SpeedMultiplier, distanceToStop / Time.fixedDeltaTime))
             : Vector2.zero;
-        body.linearVelocity = ConcreteDefenderWallAvoidance.GetSafeDisplacement(body, desiredMovement)
-            / Time.fixedDeltaTime;
+        // Routes may curve continuously; artwork still selects the eight compass views.
+        if (velocity.sqrMagnitude > .0001f) Face(eightDirectionMovement ? velocity : offset);
+        else if (navigation.IsWaitingForDirection) facingStability.Reset();
+        else if (faceTargetWhenStopped) Face(offset);
+        Vector2 direction = velocity.normalized;
+        body.linearVelocity = velocity;
         // Only intentional locomotion drives the walk cycle. Contact pushes
         // while standing/attacking do not, and a single stalled tick is ignored.
         if (shouldMove && Vector2.Dot(delta, direction) > movingThreshold * Time.fixedDeltaTime)
             lastMovingTime = Time.fixedTime;
-        IsMoving = shouldMove && Time.fixedTime - lastMovingTime <= movementStopDelay;
+        IsMoving = shouldMove && velocity.sqrMagnitude > .0001f && Time.fixedTime - lastMovingTime <= movementStopDelay;
     }
 
-    public void Face(Vector2 worldDirection)
+    public void Face(Vector2 worldDirection, bool force = false)
     {
         if (IsDead) return;
         if (worldDirection.sqrMagnitude > .0001f)
         {
             Vector2 current = TrowelManiacDirections.ToWorld(Facing, directionCamera);
-            if (Vector2.Angle(current, worldDirection) > 22.5f + directionHysteresis)
-                Facing = TrowelManiacDirections.FromWorld(worldDirection, directionCamera);
+            var requested = TrowelManiacDirections.FromWorld(worldDirection, directionCamera);
+            if (!force && Vector2.Angle(current, worldDirection) <= 22.5f + directionHysteresis)
+            { facingStability.Reset(); return; }
+            if (facingStability.Confirm((int)Facing,(int)requested,facingConfirmationTime,force)) Facing = requested;
         }
     }
 

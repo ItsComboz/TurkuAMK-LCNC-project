@@ -12,6 +12,15 @@ public class CameraFollow : MonoBehaviour
 
     private Vector3 velocity = Vector3.zero;
 
+    private void OnEnable()
+    {
+        // Also cover an already-open Stage1 scene during editor script reload.
+        if (Application.isPlaying && gameObject.scene.path == GameFlow.FirstStageScenePath
+            && TryGetComponent<Camera>(out var camera) && camera.orthographic
+            && !TryGetComponent<StagePixelCamera>(out _))
+            gameObject.AddComponent<StagePixelCamera>();
+    }
+
     private void Start()
     {
         TryAssignLocalPlayer();

@@ -25,11 +25,14 @@ public sealed class PourGuyMovement : MonoBehaviour
     public bool IsDead { get; private set; }
     public bool IsKnockedBack => knockbackTimer > 0;
     public bool IsMoving { get; private set; }
+    public bool IsRetreating { get; private set; }
+    public Vector2 Velocity => body ? body.linearVelocity : Vector2.zero;
     public Vector2 BodyCenter => bodyCollider ? (Vector2)bodyCollider.bounds.center : body.position;
     private Rigidbody2D body;
     private CapsuleCollider2D bodyCollider;
     private MovementSlowdown slowdown;
     private PourGuyAttack attack;
+    private EnemyNavigationAgent navigation;
     private Vector2 knockbackDirection;
     private float knockbackTimer, nextTargetRefresh;
     private Vector2 lastPosition;
@@ -42,6 +45,8 @@ public sealed class PourGuyMovement : MonoBehaviour
         slowdown = GetComponent<MovementSlowdown>();
         attack = GetComponent<PourGuyAttack>();
         ConfigureBody();
+        navigation = GetComponent<EnemyNavigationAgent>() ?? gameObject.AddComponent<EnemyNavigationAgent>();
+        navigation.Initialize(body,bodyCollider);
         lastPosition = body.position;
     }
 
@@ -86,10 +91,11 @@ public sealed class PourGuyMovement : MonoBehaviour
         Vector2 delta = body.position - lastPosition;
         lastPosition = body.position;
         IsMoving = false;
+        IsRetreating = false;
         if (IsKnockedBack)
         {
             float strength = IsDead ? Mathf.SmoothStep(0, 1, knockbackTimer / Mathf.Max(.01f, knockbackDuration)) : 1;
-            body.linearVelocity = knockbackDirection * knockbackSpeed * strength;
+            body.linearVelocity = navigation.ClipVelocity(knockbackDirection * knockbackSpeed * strength);
             knockbackTimer = Mathf.Max(0, knockbackTimer - Time.fixedDeltaTime);
             return;
         }
@@ -98,8 +104,10 @@ public sealed class PourGuyMovement : MonoBehaviour
         { body.linearVelocity = Vector2.zero; return; }
         Vector2 offset = (Vector2)Target.position - BodyCenter;
         float distance = offset.magnitude;
-        float speed = distance < retreatDistance ? -retreatSpeed : distance > stoppingDistance ? moveSpeed : 0;
-        body.linearVelocity = offset.normalized * speed * slowdown.SpeedMultiplier;
+        float speed = distance < retreatDistance ? -retreatSpeed : distance > stoppingDistance || !navigation.CanSee(Target.position) ? moveSpeed : 0;
+        IsRetreating = speed < 0;
+        Vector2 destination = speed < 0 ? BodyCenter-offset.normalized*retreatDistance : (Vector2)Target.position;
+        body.linearVelocity = navigation.VelocityTo(destination,Mathf.Abs(speed)*slowdown.SpeedMultiplier);
         bool intentional = body.linearVelocity.sqrMagnitude > .0001f;
         if (intentional && Vector2.Dot(delta, body.linearVelocity.normalized) > movingThreshold * Time.fixedDeltaTime)
             lastMovingTime = Time.fixedTime;

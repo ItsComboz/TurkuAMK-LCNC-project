@@ -99,8 +99,10 @@ public sealed class MapGenerationLogic : MonoBehaviour
     public int PlayableInsetTiles => Mathf.Clamp(boundaryInsetTiles, 0, (mapSize - 1) / 2);
     public float PlayableHalfExtent => (mapSize - 2 * PlayableInsetTiles) * tileSpacing * .5f;
     public IReadOnlyList<Vector3> SpecialRoomPositions => specialRoomPositions;
+    public IReadOnlyList<Transform> SpecialRoomRoots => specialRoomRoots;
 
     private readonly List<Vector3> specialRoomPositions = new List<Vector3>();
+    private readonly List<Transform> specialRoomRoots = new List<Transform>();
     private readonly List<ItemPedestal[]> specialRoomPedestals = new List<ItemPedestal[]>();
 
     public bool IsSpecialRoomCollected(int index)
@@ -128,6 +130,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
     private Transform generatedObjectsRoot;
     private Transform playerAreaRoot;
     private readonly List<Collider2D> spawnOverlaps = new List<Collider2D>();
+    private Stage1EnemyPlacement enemyPlacement;
 
     private void Start()
     {
@@ -156,8 +159,12 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
         missingCategoryWarnings.Clear();
         specialRoomPositions.Clear();
+        specialRoomRoots.Clear();
         specialRoomPedestals.Clear();
         ClearGeneratedObjects();
+        enemyPlacement = GetComponent<Stage1EnemyPlacement>();
+        if (enemyPlacement) enemyPlacement.ResetPopulation();
+        if (enemyPlacement && !enemyPlacement.isActiveAndEnabled) enemyPlacement = null;
 
         GameObject generatedRootObject = new GameObject("Generated Map");
         generatedObjectsRoot = generatedRootObject.transform;
@@ -174,6 +181,13 @@ public sealed class MapGenerationLogic : MonoBehaviour
             boss.SetArenaBounds(new Bounds(transform.position,new Vector3(PlayableHalfExtent*2*Mathf.Abs(scale.x),PlayableHalfExtent*2*Mathf.Abs(scale.y),1)));
         }
         if (artStyle) artStyle.PrepareGeometry(generatedObjectsRoot,playerAreaRoot);
+        if (enemyPlacement)
+        {
+            var navigation = GetComponent<Stage1NavigationWorld>();
+            if (!navigation) navigation = gameObject.AddComponent<Stage1NavigationWorld>();
+            Vector3 scale = transform.lossyScale;
+            navigation.SetBounds(new Bounds(transform.position,new Vector3(PlayableHalfExtent*2*Mathf.Abs(scale.x),PlayableHalfExtent*2*Mathf.Abs(scale.y),10)));
+        }
         PlacePlayersAtSpawn();
         PlaceBackgroundForest();
         PlaceBackgroundGrass();
@@ -311,6 +325,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
             Vector3 position = GetTilePosition(anchor.x + .5f, anchor.y + .5f);
             var room = Instantiate(prefab, position, GetPrefabRotation(prefab), generatedObjectsRoot);
+            specialRoomRoots.Add(room.transform);
             specialRoomPedestals.Add(room.GetComponentsInChildren<ItemPedestal>(true));
             specialRoomPositions.Add(position);
             placedCount++;
@@ -548,6 +563,12 @@ public sealed class MapGenerationLogic : MonoBehaviour
             return;
         }
 
+        var filter = new ContactFilter2D { useTriggers = false };
+        filter.SetLayerMask(Physics2D.AllLayers);
+        Physics2D.SyncTransforms();
+        int spawned = enemyPlacement ? enemyPlacement.SpawnAnchored(this, generatedObjectsRoot, enemyPrefabs, enemyCount, filter) : 0;
+        if (enemyPlacement) enemyCount = enemyPlacement.TargetPopulation;
+
         List<Vector2Int> eligibleCells = new List<Vector2Int>();
         int inset = Mathf.Max(PlayableInsetTiles, enemyBorderInsetTiles);
         for (int x = inset; x < mapSize - inset; x++)
@@ -567,11 +588,8 @@ public sealed class MapGenerationLogic : MonoBehaviour
             return;
         }
 
-        int spawned = 0;
-        var filter = new ContactFilter2D { useTriggers = false };
-        filter.SetLayerMask(Physics2D.AllLayers);
-        Physics2D.SyncTransforms();
-        for (int i = 0; i < enemyCount; i++)
+        int remaining = Mathf.Max(0, enemyCount - spawned);
+        for (int i = 0; i < remaining; i++)
         {
             GameObject prefab = GetRandomPrefab(enemyPrefabs, "enemy prefabs");
             if (prefab == null)
@@ -593,6 +611,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
                 if (!IsEnemySpawnClear(enemy.transform, filter)) continue;
                 placed = true;
                 spawned++;
+                if (enemyPlacement) enemyPlacement.RecordRoamer(enemy.transform);
                 break;
             }
             if (!placed && enemy)
@@ -605,8 +624,9 @@ public sealed class MapGenerationLogic : MonoBehaviour
             Debug.LogWarning($"Placed {spawned}/{enemyCount} enemies; no more clear positions inside the map were found.", this);
     }
 
-    private bool IsEnemySpawnClear(Transform enemy, ContactFilter2D filter)
+    internal bool IsEnemySpawnClear(Transform enemy, ContactFilter2D filter)
     {
+        if (enemyPlacement && !enemyPlacement.IsSeparated(enemy.position)) return false;
         float halfWidth = PlayableHalfExtent;
         foreach (var collider in enemy.GetComponentsInChildren<Collider2D>())
         {

@@ -548,11 +548,11 @@ MonoBehaviour:
   deathVolume: 0.85
   winVolume: 0.2
   titleWidth: 1200
-  dropDuration: 1
+  dropDuration: 0.65
   titleDelay: 1.5
   backgroundDimAmount: 0.2
   musicFadeDuration: 0.35
-  returnDelay: 5
+  returnDelay: 4.5
   deathSoundFadeDuration: 0.35
   blurDuration: 0.16
   dissolveDuration: 0.22

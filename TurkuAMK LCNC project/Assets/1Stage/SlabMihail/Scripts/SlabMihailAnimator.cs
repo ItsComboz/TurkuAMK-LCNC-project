@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum SlabMihailDirection { North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest }
 
-/// <summary>Eight static views, facing the target in screen space.</summary>
+/// <summary>Eight directional views and a single, grounded death cycle.</summary>
 [DefaultExecutionOrder(-100), DisallowMultipleComponent]
 public sealed class SlabMihailAnimator : MonoBehaviour
 {
@@ -14,12 +14,28 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     [Header("Facing")]
     [SerializeField] private Camera directionCamera;
     [SerializeField, Range(0, 20)] private float directionHysteresis = 7;
+    [SerializeField, Min(0)] private float facingConfirmationTime = .14f;
+    [SerializeField, Min(.01f)] private float turnStepDuration = .065f;
+    [Header("Directional walking")]
+    [SerializeField, Min(.1f)] private float walkFramesPerSecond = 5;
+    [Tooltip("World speed at which the four-pose walk plays at its configured frame rate. Slowing down also slows the feet.")]
+    [SerializeField, Min(.1f)] private float referenceWalkSpeed = 1.25f;
+    [Tooltip("Briefly finish the current foot plant when coming to a natural stop.")]
+    [SerializeField, Range(0, .2f)] private float stopSettleDuration = .07f;
+    [SerializeField, Min(.05f)] private float strideResetDelay = .2f;
+    [Header("Ground sprint / lunge")]
+    [Tooltip("Faster stride using the moving walk poses, without the idle holds. Never used for the jump ultimate.")]
+    [SerializeField, Min(.1f)] private float sprintFramesPerSecond = 14;
     [Header("Optional legacy cycles")]
     [SerializeField] private Sprite[] walkFrames;
     [SerializeField] private Sprite[] attackFrames;
     [SerializeField, Min(.1f)] private float framesPerSecond = 6;
+    [Header("Death and corpse fade (unscaled seconds)")]
+    [SerializeField, Min(.1f)] private float deathFramesPerSecond = 9;
+    [SerializeField] private Material corpseFadeMaterial;
+    [SerializeField, Range(0, 3)] private float corpseBlurPixels = 1.4f;
     [Header("Placement")]
-    [SerializeField] private Vector2 visualOffset = new Vector2(0, -.825f);
+    [SerializeField] private Vector2 visualOffset = new Vector2(0, -.925f);
     [SerializeField, Min(.01f)] private float visualScale = 2.5f;
     [SerializeField, Min(0)] private float jumpHeight = 1.8f;
 
@@ -28,16 +44,50 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     {
         public SlabMihailDirection direction;
         public Sprite sprite;
+        [Tooltip("A continuous stride: left lift, left plant, right lift, right plant. Standing poses are filtered out for older prefabs.")]
+        public Sprite[] walk;
+        [Tooltip("Preparation poses followed by contact. NorthWest uses four poses; other directions use three.")]
+        public Sprite[] attack;
+        [Tooltip("Optional recovery poses in order. NorthWest uses Third then Default; the southern and western views use Second then Default.")]
+        public Sprite[] attackRecovery;
+        [Tooltip("Hammer contact point, in pixels from the attack texture's top-left corner.")]
+        public Vector2 attackHammerPixel;
+        [Tooltip("Held hammer on this direction's standing pose, in pixels from the texture's top-left corner.")]
+        public Vector2 idleHammerPixel;
+        [Tooltip("First through Eighth, played once in the direction at death.")]
+        public Sprite[] death;
     }
 
     public SlabMihailDirection Facing { get; private set; } = SlabMihailDirection.South;
+    public bool IsDying { get; private set; }
+    public bool IsAttacking => basicAttack && !IsDying;
+    public bool IsTurning => Facing != requestedFacing && !IsDying;
+    public float MaximumTurnDuration => 4 * Mathf.Max(.01f, turnStepDuration);
     private SlabMihailMovement movement;
+    private EnemyNavigationAgent navigation;
+    private readonly EnemyFacingStability facingStability = new EnemyFacingStability();
     private Sprite fallbackSprite;
     private MaterialPropertyBlock properties;
     private static readonly int MainTex = Shader.PropertyToID("_MainTex");
+    private static readonly int MainTexelSize = Shader.PropertyToID("_MainTex_TexelSize");
+    private static readonly int DeathBlur = Shader.PropertyToID("_DeathBlur");
+    private static readonly int DeathFade = Shader.PropertyToID("_DeathFade");
+    private Sprite[] deathFrames;
+    private double deathStart;
+    private bool fadingCorpse;
+    private Color corpseColor;
+    private SlabMihailDirection requestedFacing = SlabMihailDirection.South;
+    private float nextTurnStep, walkTime;
+    private bool wasWalking;
+    private float stoppedAt = float.NegativeInfinity;
+    private int settlingPose;
+    private bool basicAttack;
+    private float attackStarted, attackWindup, attackActive, attackRecovery;
+    private SlabMihailDirection attackFacing;
     private void Awake()
     {
         movement = GetComponent<SlabMihailMovement>();
+        navigation = GetComponent<EnemyNavigationAgent>();
         if (!spriteRenderer) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (!spriteRenderer)
         {
@@ -65,11 +115,56 @@ public sealed class SlabMihailAnimator : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (IsDying)
+        {
+            if (!fadingCorpse && deathFrames != null && deathFrames.Length > 0)
+            {
+                int frame = Mathf.Clamp((int)((Time.unscaledTimeAsDouble - deathStart) * deathFramesPerSecond), 0, deathFrames.Length - 1);
+                Show(deathFrames[frame]);
+            }
+            PositionVisual();
+            return;
+        }
         if (!movement || movement.IsDead || !spriteRenderer) return;
-        if (movement.Target && !movement.IsBusy) Face(movement.TargetCenter - movement.BodyCenter);
-        else if(movement.IsMoving && (!movement.IsBusy || movement.IsReturningHome))Face(movement.Velocity);
-        Sprite directional = FindSprite(Facing);
-        if (directional) Show(directional);
+        if (basicAttack)
+        {
+            ShowBasicAttack();
+            PositionVisual();
+            return;
+        }
+        if(navigation && navigation.IsWaitingForDirection && !movement.IsBusy) facingStability.Reset();
+        else if(movement.IsMoving && (!movement.IsBusy || movement.IsReturningHome))Face(movement.Velocity, false);
+        else if (movement.Target && !movement.IsBusy) Face(movement.TargetCenter - movement.BodyCenter, false);
+        AdvanceFacing();
+        var view = FindView(Facing);
+        bool sprinting = movement.State == SlabMihailMovement.MovementState.Lunge;
+        bool walking = !movement.IsAirborne && movement.IsMoving && movement.Velocity.sqrMagnitude > .0016f &&
+            (!movement.IsBusy || movement.IsReturningHome || sprinting);
+        bool hasCycle = view?.walk != null && MovingPoseCount(view) > 0;
+        if (walking && hasCycle)
+        {
+            if (!wasWalking && Time.time - stoppedAt >= strideResetDelay) walkTime = 0;
+            // Phase is shared across direction and speed changes. Neither a
+            // turn nor a sprint restart the same foot halfway through a stride.
+            if (!IsTurning) Show(MovingPose(view, Mathf.FloorToInt(walkTime)));
+            else if (view.sprite) Show(view.sprite);
+            float cadence = sprinting ? sprintFramesPerSecond :
+                walkFramesPerSecond * Mathf.Clamp(movement.Velocity.magnitude / referenceWalkSpeed, 0, 1.6f);
+            walkTime = Mathf.Repeat(walkTime + Time.deltaTime * Mathf.Max(0, cadence), MovingPoseCount(view));
+        }
+        else if (view?.sprite)
+        {
+            if (wasWalking)
+            {
+                stoppedAt = Time.time;
+                int current = Mathf.FloorToInt(walkTime);
+                settlingPose = (current & 1) == 0 ? current + 1 : current;
+            }
+            bool settle = hasCycle && !IsTurning && !movement.IsAirborne && !movement.IsBusy &&
+                Time.time - stoppedAt < stopSettleDuration;
+            Show(settle ? MovingPose(view, settlingPose) : view.sprite);
+            if (movement.IsBusy || movement.IsAirborne || Time.time - stoppedAt >= strideResetDelay) walkTime = 0;
+        }
         else
         {
             Sprite[] cycle = movement.IsBusy && !movement.IsReturningHome ? attackFrames : movement.IsMoving ? walkFrames : null;
@@ -77,26 +172,159 @@ public sealed class SlabMihailAnimator : MonoBehaviour
                 Show(cycle[Mathf.FloorToInt(Time.time * framesPerSecond) % cycle.Length]);
             else if (idleSprite) Show(idleSprite);
         }
+        wasWalking = walking;
         PositionVisual();
     }
 
-    public void Face(Vector2 direction)
+    private static int MovingPoseCount(DirectionSprite view)
     {
-        if (direction.sqrMagnitude < .0001f) return;
+        int movingPoses = 0;
+        foreach (var frame in view.walk) if (frame && frame != view.sprite) movingPoses++;
+        return movingPoses;
+    }
+
+    private static Sprite MovingPose(DirectionSprite view, int selected)
+    {
+        int movingPoses = MovingPoseCount(view);
+        if (movingPoses == 0) return view.sprite;
+        selected %= movingPoses;
+        foreach (var frame in view.walk)
+            if (frame && frame != view.sprite && selected-- == 0) return frame;
+        return view.sprite;
+    }
+
+    // Explicit attack requests commit immediately; ordinary locomotion confirms first.
+    public void Face(Vector2 direction, bool force = true)
+    {
+        if (IsDying || basicAttack || direction.sqrMagnitude < .0001f) return;
         if (!directionCamera) directionCamera = Camera.main;
         Vector2 right = directionCamera ? (Vector2)directionCamera.transform.right : Vector2.right;
         Vector2 up = directionCamera ? (Vector2)directionCamera.transform.up : Vector2.up;
         float angle = Mathf.Atan2(Vector2.Dot(direction, right), Vector2.Dot(direction, up)) * Mathf.Rad2Deg;
-        if (Mathf.Abs(Mathf.DeltaAngle((int)Facing * 45, angle)) < 22.5f + directionHysteresis) return;
-        Facing = (SlabMihailDirection)Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        if (Mathf.Abs(Mathf.DeltaAngle((int)requestedFacing * 45, angle)) < 22.5f + directionHysteresis)
+        { facingStability.Reset(); return; }
+        int requested = Mathf.FloorToInt(Mathf.Repeat(angle + 22.5f, 360) / 45);
+        if (facingStability.Confirm((int)requestedFacing,requested,facingConfirmationTime,force))
+            requestedFacing = (SlabMihailDirection)requested;
     }
 
-    private Sprite FindSprite(SlabMihailDirection direction)
+    private void AdvanceFacing()
+    {
+        if (!IsTurning || Time.time < nextTurnStep) return;
+        int clockwise = ((int)requestedFacing - (int)Facing + 8) % 8;
+        int step = clockwise <= 4 ? 1 : -1;
+        Facing = (SlabMihailDirection)(((int)Facing + step + 8) % 8);
+        // Never catch up by skipping sectors after a slow frame. Every view is
+        // presented for a full interval, including when a turn is redirected.
+        nextTurnStep = Time.time + Mathf.Max(.01f, turnStepDuration);
+    }
+
+    private DirectionSprite FindView(SlabMihailDirection direction)
     {
         if (directions != null)
             foreach (var view in directions)
-                if (view != null && view.direction == direction) return view.sprite;
+                if (view != null && view.direction == direction) return view;
         return null;
+    }
+
+    private Sprite FindSprite(SlabMihailDirection direction) => FindView(direction)?.sprite;
+
+    public void BeginBasicAttack(float windup, float active, float recovery)
+    {
+        if (IsDying) return;
+        basicAttack = true; attackFacing = Facing; requestedFacing = Facing;
+        attackStarted = Time.time; attackWindup = Mathf.Max(.02f, windup);
+        attackActive = Mathf.Max(.02f, active); attackRecovery = Mathf.Max(.02f, recovery);
+        wasWalking = false;
+        ShowBasicAttack();
+    }
+
+    private void ShowBasicAttack()
+    {
+        var view = FindView(attackFacing);
+        if (view?.attack == null || view.attack.Length < 3) { Show(view?.sprite); return; }
+        float elapsed = Time.time - attackStarted;
+        if (elapsed < attackWindup)
+        {
+            float t = elapsed / attackWindup;
+            if (view.attack.Length == 3) Show(t < .16f ? view.sprite : view.attack[t < .65f ? 0 : 1]);
+            else Show(t < .16f ? view.sprite : view.attack[Mathf.Clamp(
+                Mathf.FloorToInt((t-.16f)/.84f*(view.attack.Length-1)), 0, view.attack.Length-2)]);
+        }
+        else if (elapsed < attackWindup + attackActive) Show(view.attack[view.attack.Length-1]);
+        else
+        {
+            float t = (elapsed - attackWindup - attackActive) / attackRecovery;
+            if (view.attackRecovery != null && view.attackRecovery.Length > 0)
+                Show(view.attackRecovery[Mathf.Clamp(Mathf.FloorToInt(t * view.attackRecovery.Length), 0, view.attackRecovery.Length - 1)]);
+            else Show(t < .45f ? view.attack[1] : t < .82f ? view.attack[0] : view.sprite);
+        }
+    }
+
+    public Vector2 ShowImpactAndGetHammerPoint(Vector2 committedDirection, float fallbackReach)
+    {
+        var view = FindView(attackFacing);
+        bool hasPose = view?.attack != null && view.attack.Length >= 3;
+        Vector2 pixel = hasPose ? view.attackHammerPixel : view != null ? view.idleHammerPixel : Vector2.zero;
+        if (view == null || pixel == Vector2.zero)
+            return movement.BodyCenter + committedDirection.normalized * fallbackReach;
+        Show(hasPose ? view.attack[view.attack.Length-1] : view.sprite);
+        var sprite = spriteRenderer.sprite;
+        Vector2 local = new Vector2((pixel.x-sprite.pivot.x)/sprite.pixelsPerUnit,
+            (sprite.rect.height-pixel.y-sprite.pivot.y)/sprite.pixelsPerUnit);
+        return spriteRenderer.transform.TransformPoint(local);
+    }
+
+    public void EndBasicAttack()
+    {
+        basicAttack = false;
+        if (!IsDying) Show(FindSprite(Facing));
+    }
+
+    public float BeginDeath()
+    {
+        if (IsDying) return 0;
+        IsDying = true;
+        basicAttack = false;
+        requestedFacing = Facing;
+        wasWalking = false;
+        deathStart = Time.unscaledTimeAsDouble;
+        if (directions != null)
+            foreach (var view in directions)
+                if (view != null && view.direction == Facing) { deathFrames = view.death; break; }
+        PositionVisual();
+        if (deathFrames == null || deathFrames.Length == 0) return 0;
+        Show(deathFrames[0]);
+        return deathFrames.Length / Mathf.Max(.1f, deathFramesPerSecond);
+    }
+
+    public void BeginCorpseFade()
+    {
+        if (fadingCorpse || !spriteRenderer) return;
+        if (deathFrames != null && deathFrames.Length > 0) Show(deathFrames[deathFrames.Length - 1]);
+        fadingCorpse = true;
+        corpseColor = spriteRenderer.color;
+        // Generated death imports use Full Rect, including transparent blur padding.
+        if (corpseFadeMaterial) spriteRenderer.sharedMaterial = corpseFadeMaterial;
+        SetCorpseFade(0);
+    }
+
+    public void SetCorpseFade(float progress)
+    {
+        if (!fadingCorpse || !spriteRenderer) return;
+        float eased = Mathf.SmoothStep(0, 1, Mathf.Clamp01(progress));
+        if (!corpseFadeMaterial)
+        {
+            Color color = corpseColor; color.a *= 1 - eased; spriteRenderer.color = color;
+            return;
+        }
+        if (properties == null) properties = new MaterialPropertyBlock();
+        spriteRenderer.GetPropertyBlock(properties);
+        properties.SetFloat(DeathBlur, corpseBlurPixels * eased);
+        properties.SetFloat(DeathFade, 1 - eased);
+        var texture = spriteRenderer.sprite.texture;
+        properties.SetVector(MainTexelSize, new Vector4(1f / texture.width, 1f / texture.height, texture.width, texture.height));
+        spriteRenderer.SetPropertyBlock(properties);
     }
 
     private void Show(Sprite sprite)

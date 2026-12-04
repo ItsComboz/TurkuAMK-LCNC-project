@@ -56,6 +56,8 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
     }
 
     private TrowelManiacMovement movement;
+    private Stage1EnemyWorkPost workPost;
+    internal void SetWorkPost(Stage1EnemyWorkPost post) => workPost = post;
     private float walkTime, attackStart, windup, active, recovery;
     private bool wasMoving, attacking;
     private TrowelManiacDirection attackDirection;
@@ -125,12 +127,13 @@ public sealed class TrowelManiacAnimator : MonoBehaviour
             Show(pose);
             return;
         }
-        bool moving = movement.IsMoving && !movement.IsKnockedBack;
+        bool onDuty = workPost && workPost.IsOnDuty;
+        bool moving = (onDuty ? workPost.IsWalking : movement.IsMoving) && !movement.IsKnockedBack;
         if (!moving || !wasMoving) walkTime = 0;
         if (moving && frames.walk != null && frames.walk.Length > 0)
         {
             Show(frames.walk[Mathf.FloorToInt(walkTime * walkFramesPerSecond) % frames.walk.Length]);
-            walkTime += Time.deltaTime;
+            walkTime += Time.deltaTime * (onDuty ? workPost.WalkAnimationSpeed : 1);
         }
         else Show(frames.idle);
         wasMoving = moving;

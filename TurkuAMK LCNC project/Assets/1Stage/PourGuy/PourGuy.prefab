@@ -114,6 +114,7 @@ GameObject:
   - component: {fileID: 910700001}
   - component: {fileID: 910800001}
   - component: {fileID: 930810040001}
+  - component: {fileID: 11408677191800}
   m_Layer: 0
   m_Name: PourGuy
   m_TagString: Enemy
@@ -769,3 +770,27 @@ MonoBehaviour:
   tickSpriteFadeIn: 0.09
   tickSpriteFadeOut: 0.32
   tickSpriteStagger: 0.05
+--- !u!114 &11408677191800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7060849532004507243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbef1eca2be05ec7bd42d282aba71571, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyNavigationAgent
+  repathInterval: 0.9
+  targetRepathDistance: 1.25
+  waypointDistance: 0.3
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  neighbourDistance: 4
+  personalSpace: 0.16
+  predictionTime: 0.8
+  obstacleLookAhead: 1.15
+  turnPersistence: 0.22
+  collisionSkin: 0.035

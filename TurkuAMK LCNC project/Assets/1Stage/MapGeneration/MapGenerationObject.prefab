@@ -11,6 +11,8 @@ GameObject:
   - component: {fileID: 319370258011229237}
   - component: {fileID: 1562963113545837087}
   - component: {fileID: 1562963113545837088}
+  - component: {fileID: 1140859134768512}
+  - component: {fileID: 11408677191800}
   m_Layer: 0
   m_Name: MapGenerationObject
   m_TagString: Untagged
@@ -167,3 +169,55 @@ Transform:
   m_Children: []
   m_Father: {fileID: 319370258011229237}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1140859134768512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6150925509833667813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6071c025692855f5ac288e86bf675793, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Stage1EnemyPlacement
+  enemiesPerItemRoom: 2
+  roomInteriorFraction: 0.86
+  roomSearchStep: 0.75
+  pedestalClearance: 2
+  workStationShare: 0.6
+  minimumRoamingShare: 0.2
+  workSurfaceGap: {x: 0.8, y: 1.6}
+  workStationSamples: 24
+  minimumEnemySeparation: 2.2
+  awarenessRadius: 10
+  requireLineOfSight: 1
+  workerIdle:
+    enabled: 1
+    wanderRadius: 1.35
+    walkSpeed: 0.55
+    stepDistance: {x: 0.45, y: 1.05}
+    pauseDuration: {x: 1.8, y: 4}
+    lookInterval: {x: 2, y: 4.5}
+    glanceDuration: {x: 0.9, y: 1.7}
+    maximumLookAngle: 90
+    turnDegreesPerSecond: 90
+    arrivalDistance: 0.12
+    maximumWalkDuration: 5
+    destinationAttempts: 10
+--- !u!114 &11408677191800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6150925509833667813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d1ec0e229ea5bff948391c251df68a6, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Stage1NavigationWorld
+  cellSize: 0.65
+  maximumSearchNodes: 7000
+  obstacleCacheLifetime: 2
+  routePadding: 0.08

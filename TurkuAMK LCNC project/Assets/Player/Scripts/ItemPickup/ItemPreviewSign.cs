@@ -1,128 +1,178 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.Rendering;
+using UnityEngine.UI;
 
-[DisallowMultipleComponent]
+/// <summary>Readable overlay text following its world-space item, after world pixelation.</summary>
+[DisallowMultipleComponent, DefaultExecutionOrder(10000)]
 public sealed class ItemPreviewSign : MonoBehaviour
 {
-    [SerializeField] private SpriteRenderer background;
-    [SerializeField] private TextMeshPro titleText;
-    [SerializeField] private TextMeshPro effectText;
-    [SerializeField] private Color backgroundColor = new Color(0.08f, 0.08f, 0.1f, 0.99f);
-    [SerializeField] private Color titleColor = Color.white;
-    [SerializeField] private Color effectColor = new Color(0.9f, 0.9f, 0.9f, 1f);
-    [Header("Whole tooltip above world artwork, below screen-space HUD")]
+    [Header("Appearance")]
+    [SerializeField] private Color backgroundColor = new Color(.055f, .05f, .045f, .84f);
+    [SerializeField] private Color borderColor = new Color(.4f, .31f, .18f, .8f);
+    [SerializeField] private Color titleColor = new Color(1, .93f, .78f, 1);
+    [SerializeField] private Color effectColor = new Color(.94f, .93f, .89f, 1);
+    [SerializeField] private Shader pixelTextShader;
+    [SerializeField, Range(.25f, 1)] private float textPixelFraction = .5f;
+    [Header("Readable size at 1920 x 1080")]
+    [SerializeField, Min(120)] private float panelWidth = 310;
+    [SerializeField, Min(14)] private float titleSize = 26;
+    [SerializeField, Min(14)] private float effectSize = 20;
+    [SerializeField, Min(0)] private float contentPadding = 14;
+    [SerializeField, Min(0)] private float titleSpacing = 7;
+    [SerializeField, Min(0)] private float screenPadding = 12;
+    [Tooltip("Never shrink text below this many physical pixels, even in a small window.")]
+    [SerializeField, Min(12)] private float minimumTextPixels = 14;
+    [Header("Above world artwork, below health/volume and transitions")]
     [SerializeField, Range(32002, 32760)] private int sortingOrder = 32500;
 
-    private static Sprite defaultSprite;
-    private bool visualsCreated;
-    private Vector2 currentFootprint;
+    private Canvas overlay;
+    private RectTransform panel;
+    private TextMeshProUGUI titleText, effectText;
+    private Vector2 panelPixels;
+    private Vector2 contentFootprint = new Vector2(2.6f, 1.3f);
+    private float configuredTitleSize, configuredEffectSize;
+    private int layoutWidth, layoutHeight;
+    private bool layoutDirty = true;
+    private Material titleMaterial, effectMaterial;
 
-    private void Awake()
+    public Vector2 PanelScreenSize => panelPixels;
+
+    private void Awake() => EnsureVisuals();
+    private void OnEnable() { EnsureVisuals(); overlay.enabled = true; }
+    private void OnDisable() { if (overlay) overlay.enabled = false; }
+    private void OnDestroy()
     {
-        EnsureVisuals();
+        if (overlay) Destroy(overlay.gameObject);
+        if (titleMaterial) Destroy(titleMaterial);
+        if (effectMaterial) Destroy(effectMaterial);
     }
 
-    private void OnEnable() => EnsureVisuals();
-
-    public void SetContent(
-        string itemName,
-        string effects,
-        Vector2 footprint,
-        float titleFontSize,
-        float titleMinFontSize,
-        float effectFontSize,
-        float effectMinFontSize)
+    public void SetContent(string itemName, string effects, Vector2 footprint,
+        float titleFontSize, float titleMinFontSize, float effectFontSize, float effectMinFontSize)
     {
         EnsureVisuals();
-        currentFootprint = new Vector2(Mathf.Max(0.1f, footprint.x), Mathf.Max(0.1f, footprint.y));
-        background.size = currentFootprint;
-        titleText.text = itemName;
-        effectText.text = effects;
-        titleText.fontSizeMax = Mathf.Max(0.1f, titleFontSize);
-        titleText.fontSizeMin = Mathf.Clamp(titleMinFontSize, 0.1f, titleText.fontSizeMax);
-        titleText.fontSize = titleText.fontSizeMax;
-        effectText.fontSizeMax = Mathf.Max(0.1f, effectFontSize);
-        effectText.fontSizeMin = Mathf.Clamp(effectMinFontSize, 0.1f, effectText.fontSizeMax);
-        effectText.fontSize = effectText.fontSizeMax;
-        titleText.color = titleColor;
-        effectText.color = effectColor;
-        titleText.rectTransform.sizeDelta = new Vector2(
-            Mathf.Max(0.1f, currentFootprint.x - 0.2f),
-            currentFootprint.y * 0.35f);
-        titleText.rectTransform.localPosition = new Vector3(0f, currentFootprint.y * 0.28f, -0.02f);
-        effectText.rectTransform.sizeDelta = new Vector2(
-            Mathf.Max(0.1f, currentFootprint.x - 0.2f),
-            currentFootprint.y * 0.62f);
-        effectText.rectTransform.localPosition = new Vector3(0f, -currentFootprint.y * 0.14f, -0.02f);
+        titleText.SetText(itemName);
+        effectText.SetText(effects);
+        contentFootprint = footprint;
+        // Keep existing pickup size controls, with a readable floor instead of
+        // shrinking descriptions into the world's coarse pixel grid.
+        configuredTitleSize = Mathf.Max(titleSize, titleFontSize * 8);
+        configuredEffectSize = Mathf.Max(effectSize, effectFontSize * 8);
+        layoutDirty = true;
+        RefreshLayout(Camera.main);
+    }
+
+    public Vector2 GetWorldFootprint(Camera camera)
+    {
+        if (!camera) return contentFootprint;
+        RefreshLayout(camera);
+        Vector3 viewport = camera.WorldToViewportPoint(transform.position);
+        Vector3 start = camera.ViewportToWorldPoint(viewport);
+        Vector3 x = camera.ViewportToWorldPoint(viewport + new Vector3(panelPixels.x / Mathf.Max(1, camera.pixelWidth), 0, 0));
+        Vector3 y = camera.ViewportToWorldPoint(viewport + new Vector3(0, panelPixels.y / Mathf.Max(1, camera.pixelHeight), 0));
+        return new Vector2(Vector3.Distance(start, x), Vector3.Distance(start, y));
+    }
+
+    private void LateUpdate()
+    {
+        var camera = Camera.main;
+        if (!camera || !overlay || !panel) return;
+        RefreshLayout(camera);
+        Vector3 screen = camera.WorldToScreenPoint(transform.position);
+        overlay.enabled = screen.z > 0;
+        if (!overlay.enabled) return;
+        float margin = screenPadding;
+        float halfWidth = panelPixels.x * .5f, halfHeight = panelPixels.y * .5f;
+        screen.x = Mathf.Clamp(screen.x, halfWidth + margin, Mathf.Max(halfWidth + margin, camera.pixelWidth - halfWidth - margin));
+        screen.y = Mathf.Clamp(screen.y, halfHeight + margin, Mathf.Max(halfHeight + margin, camera.pixelHeight - halfHeight - margin));
+        // Round once after camera follow, rather than snapping text and frame separately.
+        panel.anchoredPosition = new Vector2(Mathf.Round(screen.x), Mathf.Round(screen.y));
+    }
+
+    private void RefreshLayout(Camera camera)
+    {
+        int width = camera ? camera.pixelWidth : Screen.width;
+        int height = camera ? camera.pixelHeight : Screen.height;
+        float pixelSize = Mathf.Max(1, GamePixelGridSettings.GetHudScreenPixelSize(width, height) * textPixelFraction);
+        if (titleMaterial) titleMaterial.SetFloat("_PixelSize", pixelSize);
+        if (effectMaterial) effectMaterial.SetFloat("_PixelSize", pixelSize);
+        if (!layoutDirty && width == layoutWidth && height == layoutHeight) return;
+        layoutDirty = false; layoutWidth = width; layoutHeight = height;
+        float scale = Mathf.Max(minimumTextPixels / Mathf.Max(1, effectSize), Mathf.Min(width / 1920f, height / 1080f));
+        float padding = Mathf.Round(contentPadding * scale);
+        float widthScale = Mathf.Clamp(contentFootprint.x / 2.6f, .8f, 1.5f);
+        float availableWidth = Mathf.Max(40, width - screenPadding * 2);
+        float panelWidthPixels = Mathf.Min(Mathf.Round(panelWidth * widthScale * scale), availableWidth);
+        float textWidth = Mathf.Max(20, panelWidthPixels - padding * 2);
+        titleText.fontSize = Mathf.Max(minimumTextPixels, (configuredTitleSize > 0 ? configuredTitleSize : titleSize) * scale);
+        effectText.fontSize = Mathf.Max(minimumTextPixels, (configuredEffectSize > 0 ? configuredEffectSize : effectSize) * scale);
+        float titleHeight = Mathf.Ceil(titleText.GetPreferredValues(titleText.text, textWidth, 0).y);
+        float effectHeight = Mathf.Ceil(effectText.GetPreferredValues(effectText.text, textWidth, 0).y);
+        float gap = Mathf.Round(titleSpacing * scale);
+        panelPixels = new Vector2(panelWidthPixels, padding * 2 + titleHeight + gap + effectHeight);
+        panel.sizeDelta = panelPixels;
+        PlaceText(titleText.rectTransform, padding, padding, textWidth, titleHeight);
+        PlaceText(effectText.rectTransform, padding, padding + titleHeight + gap, textWidth, effectHeight);
+    }
+
+    private static void PlaceText(RectTransform rect, float left, float top, float width, float height)
+    {
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0, 1);
+        rect.anchoredPosition = new Vector2(left, -top);
+        rect.sizeDelta = new Vector2(width, height);
     }
 
     private void EnsureVisuals()
     {
-        if (visualsCreated)
-        {
-            return;
-        }
-
-        if (background == null || background.transform == transform)
-        {
-            var oldRootPanel = background ? background : GetComponent<SpriteRenderer>();
-            if (oldRootPanel) oldRootPanel.enabled = false;
-            var panel = new GameObject("Panel", typeof(SpriteRenderer));
-            panel.transform.SetParent(transform, false);
-            background = panel.GetComponent<SpriteRenderer>();
-        }
-
-        if (defaultSprite == null)
-        {
-            defaultSprite = Sprite.Create(
-                Texture2D.whiteTexture,
-                new Rect(0f, 0f, 1f, 1f),
-                new Vector2(0.5f, 0.5f),
-                1f, 0, SpriteMeshType.FullRect);
-        }
-
-        // Keep the panel, text and TMP submeshes in one high-priority group.
-        // ActorDepthSorting owns world actors only; it must never reorder UI.
-        var group = GetComponent<SortingGroup>();
-        if (!group) group = gameObject.AddComponent<SortingGroup>();
-        group.sortingOrder = sortingOrder;
-        background.sprite = defaultSprite;
-        background.drawMode = SpriteDrawMode.Sliced;
-        background.color = backgroundColor;
-        background.sortingOrder = 0;
-
-        titleText = CreateText("Item Name", titleText, 1);
-        effectText = CreateText("Item Effects", effectText, 1);
+        if (overlay) return;
+        var root = new GameObject("Item info (overlay)", typeof(RectTransform), typeof(Canvas));
+        overlay = root.GetComponent<Canvas>();
+        overlay.renderMode = RenderMode.ScreenSpaceOverlay;
+        overlay.sortingOrder = sortingOrder;
+        overlay.pixelPerfect = true;
+        // No GraphicRaycaster: item information must never intercept player/menu input.
+        var frame = MakeImage("Item info border", root.transform, borderColor);
+        panel = frame.rectTransform;
+        panel.anchorMin = panel.anchorMax = Vector2.zero;
+        panel.pivot = new Vector2(.5f, .5f);
+        var background = MakeImage("Item info background", panel, backgroundColor);
+        background.rectTransform.anchorMin = Vector2.zero;
+        background.rectTransform.anchorMax = Vector2.one;
+        background.rectTransform.offsetMin = Vector2.one;
+        background.rectTransform.offsetMax = -Vector2.one;
+        titleText = MakeText("Item name", panel, titleColor);
         titleText.fontStyle = FontStyles.Bold;
-        titleText.alignment = TextAlignmentOptions.Center;
-        titleText.enableAutoSizing = true;
-        effectText.alignment = TextAlignmentOptions.Center;
-        effectText.enableAutoSizing = true;
-        effectText.textWrappingMode = TextWrappingModes.Normal;
-        visualsCreated = true;
+        effectText = MakeText("Item effects", panel, effectColor);
+        if (pixelTextShader)
+        {
+            titleMaterial = new Material(titleText.fontSharedMaterial) { shader = pixelTextShader };
+            effectMaterial = new Material(effectText.fontSharedMaterial) { shader = pixelTextShader };
+            titleText.fontSharedMaterial = titleMaterial;
+            effectText.fontSharedMaterial = effectMaterial;
+        }
     }
 
-    private TextMeshPro CreateText(string objectName, TextMeshPro existing, int sortingOrder)
+    private static Image MakeImage(string name, Transform parent, Color color)
     {
-        if (existing == null)
-        {
-            var textObject = new GameObject(
-                objectName,
-                typeof(RectTransform),
-                typeof(MeshRenderer),
-                typeof(TextMeshPro));
-            textObject.transform.SetParent(transform, false);
-            existing = textObject.GetComponent<TextMeshPro>();
-        }
+        var image = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        image.transform.SetParent(parent, false);
+        image.color = color;
+        image.raycastTarget = false;
+        return image;
+    }
 
-        existing.font = TMP_Settings.defaultFontAsset;
-        if (existing.font == null)
-        {
-            Debug.LogError("TextMeshPro has no default font asset. Import TMP Essential Resources.", this);
-        }
-
-        existing.GetComponent<MeshRenderer>().sortingOrder = sortingOrder;
-        return existing;
+    private static TextMeshProUGUI MakeText(string name, Transform parent, Color color)
+    {
+        var text = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        text.transform.SetParent(parent, false);
+        text.font = TMP_Settings.defaultFontAsset;
+        text.color = color;
+        text.fontSize = 20;
+        text.alignment = TextAlignmentOptions.TopLeft;
+        text.enableAutoSizing = false;
+        text.textWrappingMode = TextWrappingModes.Normal;
+        text.overflowMode = TextOverflowModes.Overflow;
+        text.raycastTarget = false;
+        return text;
     }
 }

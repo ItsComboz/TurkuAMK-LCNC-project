@@ -24,11 +24,18 @@ public sealed class GamePixelGridSettings : ScriptableObject
     private static void ResetState() => instance = null;
 
     public static float GetScreenPixelSize(int width, int height)
+        => GetPixelSize(width, height, SceneManager.GetActiveScene().path == GameFlow.FirstStageScenePath);
+
+    // Persistent HUD artwork must not change detail when the active scene changes.
+    public static float GetHudScreenPixelSize(int width, int height)
+        => GetPixelSize(width, height, true);
+
+    private static float GetPixelSize(int width, int height, bool stageDetail)
     {
         if (!instance) instance = Resources.Load<GamePixelGridSettings>(ResourceName);
         Vector2 reference = instance ? instance.referenceResolution : new Vector2(1920, 1080);
         float size = instance ? instance.referencePixelSize : 4;
-        if (SceneManager.GetActiveScene().path == GameFlow.FirstStageScenePath)
+        if (stageDetail)
             size *= 128f / (instance ? instance.stage1ArtResolution : 192);
         float match = instance ? Mathf.Clamp01(instance.matchWidthOrHeight) : .5f;
         // Same logarithmic interpolation as CanvasScaler.ScaleWithScreenSize.

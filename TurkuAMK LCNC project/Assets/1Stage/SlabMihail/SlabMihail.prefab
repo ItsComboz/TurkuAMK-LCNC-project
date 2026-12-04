@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 1913658242781299565}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.825, z: 0}
+  m_LocalPosition: {x: 0, y: -0.925, z: 0}
   m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -113,6 +113,8 @@ GameObject:
   - component: {fileID: 8750385422228593450}
   - component: {fileID: 700000010001}
   - component: {fileID: 930810040001}
+  - component: {fileID: 11408677191800}
+  - component: {fileID: 11408329271477}
   m_Layer: 0
   m_Name: SlabMihail
   m_TagString: Enemy
@@ -130,7 +132,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 100}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2478258673516694977}
@@ -235,12 +237,19 @@ MonoBehaviour:
   defaultLungeDuration: 0.3
   defaultSlamJumpDuration: 1
   defaultSlamRecoveryDuration: 0.4
-  bodySize: {x: 1.9, y: 2.2}
-  homeLeashRange: 12
+  bodySize: {x: 1.612, y: 2.25}
+  homeAreaRadius: 12
+  idleWander: 1
+  idleRadius: 2.3
+  idleSpeed: 0.55
+  idlePauseDuration: {x: 1.1, y: 2.5}
+  idleStepDistance: {x: 0.9, y: 2}
   detectionRange: 12
-  loseTargetRange: 17
-  groundBodySize: {x: 1.9, y: 0.65}
-  groundBodyOffset: {x: 0, y: -0.7}
+  loseTargetRange: 26
+  loseTargetGraceDuration: 3
+  damageAggroDuration: 5
+  groundBodySize: {x: 1.612, y: 0.5}
+  groundBodyOffset: {x: 0, y: -0.6}
   bodyOffset: {x: 0, y: 0.32}
   bodyMaterial: {fileID: 6200000, guid: 6bbf6b1277d6573b87c883e63b7e6328, type: 2}
   knockbackDuration: 0.12
@@ -261,11 +270,25 @@ MonoBehaviour:
   attackCooldown: 2.2
   chooseRandomPattern: 1
   attackRange: 12
+  meleeWindup: 0.42
+  meleeContactDuration: 0.1
+  meleeRecovery: 0.32
+  meleeDamage: 22
+  meleeRange: 2.75
+  meleeArcDegrees: 110
+  meleeCooldown: 1.4
+  closeAttackRange: 3.1
+  closePlayerGrace: 0.85
+  obstructionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
   lungeWindup: 0.65
-  lungeDistance: 2.8
-  lungeDuration: 0.45
-  lungeDamage: 18
-  lungeHitRadius: 0.8
+  lungeSpeed: 4.5
+  lungeDuration: 1.1
+  lungeSteeringDegrees: 110
+  lungeStoppingDistance: 2.1
+  lungeStrikeWindup: 0.28
+  lungeStrikeDamage: 26
   slamWindup: 0.9
   slamRadius: 2.1
   slamJumpDuration: 0.7
@@ -288,9 +311,10 @@ MonoBehaviour:
   targetingSortingOrder: 3
   targetLockFraction: 0.75
   sludgeWindup: 0.65
-  sludgeSpeed: 5
+  sludgeSpeed: 12
   sludgeDamage: 12
   sludgeSpawnDistance: 1.1
+  sludgeHammerClearance: 0.08
 --- !u!114 &2479795576565369683
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -308,26 +332,211 @@ MonoBehaviour:
   directions:
   - direction: 0
     sprite: {fileID: 21300000, guid: ed03ac2cef0252f1ac243ac15a3ee198, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 04b37897556657648b4cd751f80a4be7, type: 3}
+    - {fileID: 21300000, guid: 7a27533703555708944e5aa2ac3d75ad, type: 3}
+    - {fileID: 21300000, guid: 0dbf73ef72315b3dbebdc6fa33c6b887, type: 3}
+    - {fileID: 21300000, guid: de95bcb9f4e25d90b4430a35e61188d6, type: 3}
+    death:
+    - {fileID: 21300000, guid: fde0eb2d16ba5d219d123c867add2eea, type: 3}
+    - {fileID: 21300000, guid: 27cc622bf77b5f20a782d0107c44f75f, type: 3}
+    - {fileID: 21300000, guid: e8ebc120b87b5a2184869c79bbdaa665, type: 3}
+    - {fileID: 21300000, guid: 4c8320d9a8b85c4fa7e328b89add5ad9, type: 3}
+    - {fileID: 21300000, guid: fc5af04a6a4e5365bf66233f41c41253, type: 3}
+    - {fileID: 21300000, guid: 31c6d9ee79b452dd9382d1b1a74ca799, type: 3}
+    - {fileID: 21300000, guid: 0937bc2b9aa5536fb240796c0e2a6909, type: 3}
+    - {fileID: 21300000, guid: 6b00647b165c5d20ad111b4f0bebd58c, type: 3}
+    attack:
+    - {fileID: 21300000, guid: b32cf8c961dd5ec5b44fdfc69961619d, type: 3}
+    - {fileID: 21300000, guid: 18828927610f5c279080d3df8f6a6d51, type: 3}
+    - {fileID: 21300000, guid: 1768116fbc2b5fb998ce85053106b62e, type: 3}
+    attackHammerPixel: {x: 74.4013, y: 120.7331}
+    idleHammerPixel: {x: 46.3921, y: 48.3295}
   - direction: 1
     sprite: {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
+    walk:
+    - {fileID: 21300000, guid: d3f8c29100a65323b62bcdeb4bad9097, type: 3}
+    - {fileID: 21300000, guid: 5a1cb9fee39c5dc49a89e0cfe92c42e4, type: 3}
+    - {fileID: 21300000, guid: 3d7cef962b2f5e0f8b4ef24afc6f3165, type: 3}
+    - {fileID: 21300000, guid: b4897a62d7dc5bad9ca883252a2ed315, type: 3}
+    death:
+    - {fileID: 21300000, guid: 5ff4eb4929c15722971ed5334f8090e5, type: 3}
+    - {fileID: 21300000, guid: 64b5878c957554ecb850682adec8dec3, type: 3}
+    - {fileID: 21300000, guid: b34a451b1cd8535a82ce366f870f7da6, type: 3}
+    - {fileID: 21300000, guid: e1fa1e0622c95780b48d0ee098b4cd5d, type: 3}
+    - {fileID: 21300000, guid: 3f1f94deb83f5605bd1ef17992fd43fb, type: 3}
+    - {fileID: 21300000, guid: 11ed7f3c87c75de6825a2449e2bf5457, type: 3}
+    - {fileID: 21300000, guid: e797728133905ff88c845deb27d4d262, type: 3}
+    - {fileID: 21300000, guid: fd5455715f2051208db4fad6565a401b, type: 3}
+    attack:
+    - {fileID: 21300000, guid: fd7db517dae35a2a91b0980e54d2d38d, type: 3}
+    - {fileID: 21300000, guid: 266e9f52b3665f1689f608510d56fb99, type: 3}
+    - {fileID: 21300000, guid: e975c3a10f8a5b82a6012aee7dfbc2eb, type: 3}
+    attackHammerPixel: {x: 196.3638, y: 136.1659}
+    idleHammerPixel: {x: 45.6992, y: 49.2007}
   - direction: 2
     sprite: {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 7bc7c08a09555712a59d290809d5bdfd, type: 3}
+    - {fileID: 21300000, guid: 23eb708bd9465b4089408458a9812872, type: 3}
+    - {fileID: 21300000, guid: 9bcbe707842b5043b5e8b7f7a161bec9, type: 3}
+    - {fileID: 21300000, guid: 9c6609bf69605dd5aa6b699f39bea355, type: 3}
+    death:
+    - {fileID: 21300000, guid: b5345f9d63ad5a2c9c5c9d7d2d13e21b, type: 3}
+    - {fileID: 21300000, guid: 97e9c75c6d375904bb7e5e4cc400716c, type: 3}
+    - {fileID: 21300000, guid: 87cfc2932118557d9bfbef1fdbdae03d, type: 3}
+    - {fileID: 21300000, guid: 0d1d8f9721f356a1a0132c65b908fe5d, type: 3}
+    - {fileID: 21300000, guid: 4b0841019289549ca3d3e98d7fb17022, type: 3}
+    - {fileID: 21300000, guid: 4fa7330230c55e64ba4c730d0d968cc0, type: 3}
+    - {fileID: 21300000, guid: c3d5dd1eacd756bdb8d6442d03aa2c27, type: 3}
+    - {fileID: 21300000, guid: dd59b7f88bb45087a00121ab930d9dd7, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 862425f211cf554d8b77e267df2a90ba, type: 3}
+    - {fileID: 21300000, guid: 3f77697b6a4054b6b0ee4196e1170c7f, type: 3}
+    - {fileID: 21300000, guid: c6eb5fbf82f15a15a416b894c51df402, type: 3}
+    attackHammerPixel: {x: 192.9436, y: 136.2663}
+    idleHammerPixel: {x: 106.7160, y: 61.6190}
   - direction: 3
     sprite: {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 289bc29b0ee75335b6681ee528fc90f8, type: 3}
+    - {fileID: 21300000, guid: 06773db9faf0515697ced8053aac15a3, type: 3}
+    - {fileID: 21300000, guid: 50808e07b175535693e1ff9a0d03487b, type: 3}
+    - {fileID: 21300000, guid: 427d546cd32a54f889a9c7749297e02e, type: 3}
+    death:
+    - {fileID: 21300000, guid: 2f10b11903ae5c02a68f6a0066867e18, type: 3}
+    - {fileID: 21300000, guid: be3518499ee95e56b0574d0a9bc24709, type: 3}
+    - {fileID: 21300000, guid: d350a1da6b5d50caadb6918390596362, type: 3}
+    - {fileID: 21300000, guid: 9aee323dd1d55a77beaa7879a1dbc76a, type: 3}
+    - {fileID: 21300000, guid: cce59d3d1ab75847b947ec06dfd7204a, type: 3}
+    - {fileID: 21300000, guid: 2e0a11a406e25fae85e172e82f8f494d, type: 3}
+    - {fileID: 21300000, guid: 231b257a7b3f55249ec6ab767da00ac6, type: 3}
+    - {fileID: 21300000, guid: 6d31235ec33c5dae86f6e0b2dc7cf31f, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 168db08404705571ae6b11eb3d7710c1, type: 3}
+    - {fileID: 21300000, guid: 054ad04fbfe95089aef15198d3e7d784, type: 3}
+    - {fileID: 21300000, guid: 28e4b91b8d1e5d9e897ec5dd3c38ee85, type: 3}
+    attackHammerPixel: {x: 128.9749, y: 149.0181}
+    attackRecovery:
+    - {fileID: 21300000, guid: 054ad04fbfe95089aef15198d3e7d784, type: 3}
+    - {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
+    idleHammerPixel: {x: 112.9230, y: 45.7326}
   - direction: 4
     sprite: {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+    walk:
+    - {fileID: 21300000, guid: c2246e9e88fc598c85c0cc39b85d16c4, type: 3}
+    - {fileID: 21300000, guid: 2359c199f895565499d9c3609a37dd36, type: 3}
+    - {fileID: 21300000, guid: 4748cccf0fb359c8b408ee164e615bc2, type: 3}
+    - {fileID: 21300000, guid: cd9c6543feb65a43a24c93d0b5dbf859, type: 3}
+    death:
+    - {fileID: 21300000, guid: 2cbb472f211d5b6daa931cfc69f18098, type: 3}
+    - {fileID: 21300000, guid: 220589cd746a5c0aa102e0b18e2a00b3, type: 3}
+    - {fileID: 21300000, guid: fe9849aaed005ae69b50a25523271fbf, type: 3}
+    - {fileID: 21300000, guid: b9244b80cd115dbb88e173b8bf8a1281, type: 3}
+    - {fileID: 21300000, guid: c80f3045babe5311bfe9b7117d117e37, type: 3}
+    - {fileID: 21300000, guid: b8aa4cead4e15abbab31d68e753ba66f, type: 3}
+    - {fileID: 21300000, guid: 394ef632986952db9491a7f503c0ca4f, type: 3}
+    - {fileID: 21300000, guid: 4df1d4aa19af576fae5c62bd1acf9745, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 9492ebece70454bc9fa52d5071d8c16e, type: 3}
+    - {fileID: 21300000, guid: 3313814cc1675f86a89eece6d1295aec, type: 3}
+    - {fileID: 21300000, guid: 91e2d03809325f519099d77f809f8ec6, type: 3}
+    attackHammerPixel: {x: 166.6200, y: 146.2382}
+    attackRecovery:
+    - {fileID: 21300000, guid: 3313814cc1675f86a89eece6d1295aec, type: 3}
+    - {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+    idleHammerPixel: {x: 110.3360, y: 37.0902}
   - direction: 5
     sprite: {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
+    walk:
+    - {fileID: 21300000, guid: cd44c64d59655e5ba435d0155478ba2c, type: 3}
+    - {fileID: 21300000, guid: 7642348aec1e5402b7b3938ab947b98a, type: 3}
+    - {fileID: 21300000, guid: f37417537e0e59d491f8baf1c842663d, type: 3}
+    - {fileID: 21300000, guid: a3304bc6d7445dec840fcbf57476ea0b, type: 3}
+    death:
+    - {fileID: 21300000, guid: 4013cadc42025b029a2db5d4e002f888, type: 3}
+    - {fileID: 21300000, guid: 5dc22f51c59c5f8bbd85aa1ac6f07647, type: 3}
+    - {fileID: 21300000, guid: f6188a10a9fa573ca7937ce6b3892048, type: 3}
+    - {fileID: 21300000, guid: ab05d96abe925d3c83303a5868bececf, type: 3}
+    - {fileID: 21300000, guid: b8618c19fc6c533787612de372fade5f, type: 3}
+    - {fileID: 21300000, guid: e5d2b67d963354369299967841369467, type: 3}
+    - {fileID: 21300000, guid: 583831e1608958a4aeb3025f25c587fa, type: 3}
+    - {fileID: 21300000, guid: a3248b496381596da8802b85efa6320e, type: 3}
+    attack:
+    - {fileID: 21300000, guid: fe93a7a5691652f3bf4ddbc7acda0a46, type: 3}
+    - {fileID: 21300000, guid: 0bc4dc5f00d95d8cbb618a1cb4f106cd, type: 3}
+    - {fileID: 21300000, guid: b47fa523d1105b639ae0607b69e0147d, type: 3}
+    attackHammerPixel: {x: 141.9809, y: 151.1351}
+    attackRecovery:
+    - {fileID: 21300000, guid: 0bc4dc5f00d95d8cbb618a1cb4f106cd, type: 3}
+    - {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
+    idleHammerPixel: {x: 107.6016, y: 35.0841}
   - direction: 6
     sprite: {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+    walk:
+    - {fileID: 21300000, guid: 4133cbc0c38957fdaba81e07de78ce0b, type: 3}
+    - {fileID: 21300000, guid: 724f5301bbde5a059b5c2f69df28a44c, type: 3}
+    - {fileID: 21300000, guid: fa7a44750ba357e585315bdb2b786107, type: 3}
+    - {fileID: 21300000, guid: 2854946e13295b71b8fc1c0e6ff00b64, type: 3}
+    death:
+    - {fileID: 21300000, guid: 9655c29556bd55fabdb213fad1837edb, type: 3}
+    - {fileID: 21300000, guid: cba26592cf205c809767a46ba7b792be, type: 3}
+    - {fileID: 21300000, guid: a13f49f322f05698a2ab0429b9de1ac9, type: 3}
+    - {fileID: 21300000, guid: ad10c406202956bdb1378bde2572f758, type: 3}
+    - {fileID: 21300000, guid: efb29d6d9e295da59a717b38d98ae631, type: 3}
+    - {fileID: 21300000, guid: 1dc0b5bdbdd154c78b96bd13f79f561f, type: 3}
+    - {fileID: 21300000, guid: d1d0b069182b501b9177c960f0e925f2, type: 3}
+    - {fileID: 21300000, guid: 82a3d65a517e54ee9312cfcd7bfe1501, type: 3}
+    attack:
+    - {fileID: 21300000, guid: 2ccd899cb6fc5cc0ba5bfc5f39b2a37e, type: 3}
+    - {fileID: 21300000, guid: 5b37c18baaf55ce583802a5ee52b276b, type: 3}
+    - {fileID: 21300000, guid: 9ce698a58998548ea8ab9a9b13539e21, type: 3}
+    attackHammerPixel: {x: 31.5720, y: 161.2066}
+    attackRecovery:
+    - {fileID: 21300000, guid: 5b37c18baaf55ce583802a5ee52b276b, type: 3}
+    - {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+    idleHammerPixel: {x: 72.8082, y: 59.0156}
   - direction: 7
     sprite: {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
+    walk:
+    - {fileID: 21300000, guid: f2529546dc2f5cbfa0cc2740b37c205f, type: 3}
+    - {fileID: 21300000, guid: 082993266aa25fd2b2b9ab05a033f99a, type: 3}
+    - {fileID: 21300000, guid: 7c01b90858025e5ba0befcdb26bb2df4, type: 3}
+    - {fileID: 21300000, guid: 996913b81bb45e66bd547ba5350b503e, type: 3}
+    death:
+    - {fileID: 21300000, guid: 2729b8d28a345df9be17b7299374b0bb, type: 3}
+    - {fileID: 21300000, guid: 1ea5b1d68c995f1ca9a62c957c74d9ff, type: 3}
+    - {fileID: 21300000, guid: 98ae6c9ab25e564ca204dd7b6b97da4a, type: 3}
+    - {fileID: 21300000, guid: f6ce95a340f65a65adc680afb2bf5003, type: 3}
+    - {fileID: 21300000, guid: c3e2b9e7dfb35644a8d5ffc7d21c01da, type: 3}
+    - {fileID: 21300000, guid: 0340c90c936e59f98bace1e81bd1e49d, type: 3}
+    - {fileID: 21300000, guid: 99dc83ae9ab753348088bd2e89564aaf, type: 3}
+    - {fileID: 21300000, guid: fe98408e959e52bb9c158b4503ca4be2, type: 3}
+    attack:
+    - {fileID: 21300000, guid: d980916e3a965da09f81c77af7715b3b, type: 3}
+    - {fileID: 21300000, guid: c28a2cc023cc5fa19f679b507c34c680, type: 3}
+    - {fileID: 21300000, guid: 5f7713210e8d5d7d9b94b8fa349ca95c, type: 3}
+    - {fileID: 21300000, guid: d23cf3703ccf55d2987bf92928bcab2a, type: 3}
+    attackHammerPixel: {x: 29.5694, y: 132.4350}
+    attackRecovery:
+    - {fileID: 21300000, guid: 5f7713210e8d5d7d9b94b8fa349ca95c, type: 3}
+    - {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
+    idleHammerPixel: {x: 49.2683, y: 51.8507}
   directionCamera: {fileID: 0}
   directionHysteresis: 7
+  turnStepDuration: 0.065
+  walkFramesPerSecond: 5
+  referenceWalkSpeed: 1.25
+  stopSettleDuration: 0.07
+  strideResetDelay: 0.2
+  sprintFramesPerSecond: 14
   walkFrames: []
   attackFrames: []
   framesPerSecond: 6
-  visualOffset: {x: 0, y: -0.825}
+  deathFramesPerSecond: 9
+  corpseFadeMaterial: {fileID: 2100000, guid: dbbccf952d9e5a30936493bf4563a586, type: 2}
+  corpseBlurPixels: 1.4
+  visualOffset: {x: 0, y: -0.925}
   visualScale: 2.5
   jumpHeight: 1.8
 --- !u!114 &1621666651950583729
@@ -343,12 +552,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlabMihailHealth
   maxHealth: 1500
+  regenerationEnabled: 1
+  regenerationDelay: 6
+  regenerationHealthPerSecond: 3
   criticalHealthThreshold: 0.2
   criticalAttackSpeedMultiplier: 1.8
   damageFlashDuration: 0.12
   damageFlashColor: {r: 1, g: 0.35, b: 0.25, a: 1}
-  corpseHoldDuration: 0.15
-  corpseFadeDuration: 0.5
+  corpseHoldDuration: 0.2
+  corpseFadeDuration: 0.55
+  victory:
+    nearbyEnemyRadius: 12
+    viewportPadding: 0.03
+    checkInterval: 0.15
+    clearDelay: 0.5
 --- !u!210 &3423696080267568834
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -374,7 +591,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 826e466bf17152bab29d42083da7ae5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActorDepthSorting
-  groundOffset: {x: 0, y: -0.825}
+  groundOffset: {x: 0, y: -0.6}
   sortingCamera: {fileID: 0}
   baseSortingOrder: 1000
   depthPrecision: 0.01
@@ -436,3 +653,64 @@ MonoBehaviour:
   tickSpriteFadeIn: 0.09
   tickSpriteFadeOut: 0.32
   tickSpriteStagger: 0.05
+--- !u!114 &11408677191800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3864808619425443590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbef1eca2be05ec7bd42d282aba71571, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyNavigationAgent
+  repathInterval: 0.9
+  targetRepathDistance: 1.25
+  waypointDistance: 0.3
+  obstacleLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  neighbourDistance: 4
+  personalSpace: 0.16
+  predictionTime: 0.8
+  obstacleLookAhead: 1.15
+  turnPersistence: 0.22
+  collisionSkin: 0.035
+--- !u!114 &11408329271477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3864808619425443590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d3d24a2607f501eb6f6d93627d8733b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::SlabMihailHealthBar
+  healthFrame: {fileID: 21300000, guid: 1de735ea945abbe469b99d77f03843eb, type: 3}
+  pixelArtMaterial: {fileID: 2100000, guid: e70fb0ce692b51ffae384768dc4845df, type: 2}
+  artworkPixels:
+    serializedVersion: 2
+    x: 81
+    y: 167
+    width: 2010
+    height: 413
+  fillPixels:
+    serializedVersion: 2
+    x: 470
+    y: 246
+    width: 1552
+    height: 166
+  barWidth: 760
+  maximumWidthFraction: 0.8
+  minimumReadableWidth: 320
+  bottomPadding: 32
+  controlGap: 16
+  sortingOrder: 32764
+  entranceDuration: 0.4
+  exitDuration: 0.3
+  fillSmoothTime: 0.12
+  fillColor: {r: 0.8, g: 0.08, b: 0.055, a: 1}
+  emptyColor: {r: 0.075, g: 0.035, b: 0.025, a: 1}
