@@ -47,12 +47,18 @@ public sealed class MainMenuBackground : MonoBehaviour
     [SerializeField] private Vector2 secondHorseOffset = new Vector2(-105, -42);
     [SerializeField, Range(.5f, 1)] private float secondHorseScale = .88f;
     [SerializeField, Min(8)] private float lobbyIndicatorWidth = 45;
+    [SerializeField, Min(0)] private float lobbyUiDownOffset = 42;
     private RectTransform lobbyHorse;
     private RectTransform foregroundHorse;
     private Image playerOneIndicator, playerTwoIndicator;
     private Material unreadyMaterial;
     private Material readyIndicatorMaterial;
     private Material disabledReadyMaterial;
+    private bool fitted;
+    private Vector2 fittedSize;
+    private int fittedScreenWidth, fittedScreenHeight;
+    private float fittedPixelSize;
+    private Sprite fittedLogo;
 
     public void SetMenuInputEnabled(bool enabled)
     {
@@ -238,6 +244,7 @@ public sealed class MainMenuBackground : MonoBehaviour
 
     private void BuildMenuContent(bool settled)
     {
+        fitted = false;
         contentRoot = Rect(IsP2PVisible ? "P2PSetupMenu" : "Main menu content", generatedRoot);
         contentRoot.anchorMin = Vector2.zero;
         contentRoot.anchorMax = Vector2.one;
@@ -441,7 +448,8 @@ public sealed class MainMenuBackground : MonoBehaviour
             foregroundHorse = Rect("Lobby P1 foreground silhouette", artwork);
             foregroundHorse.sizeDelta = new Vector2(definition.width, definition.height);
             var front = foregroundHorse.gameObject.AddComponent<MainMenuHorseOcclusionImage>();
-            front.sprite = background; front.material = runtimePixelMaterial; front.raycastTarget = false;
+            front.Configure(background, runtimePixelMaterial); front.raycastTarget = false;
+            original.image.material = front.CreatePatchMaterial(original.image.sprite, runtimePixelMaterial);
             foregroundHorse.SetSiblingIndex(original.rect.GetSiblingIndex());
         }
         unreadyMaterial = new Material(runtimePixelMaterial) { hideFlags = HideFlags.HideAndDontSave };
@@ -463,6 +471,10 @@ public sealed class MainMenuBackground : MonoBehaviour
     }
     private void ClearLobbyHorses()
     {
+        // The animated patch outlives the lobby. Restore its normal material
+        // before the foreground component disposes the shared lobby mask.
+        foreach (var layer in moving)
+            if (layer.kind == 2 && layer.image) layer.image.material = runtimePixelMaterial;
         foreach (var target in new UnityEngine.Object[] { lobbyHorse ? lobbyHorse.gameObject : null,
             foregroundHorse ? foregroundHorse.gameObject : null,
             playerOneIndicator ? playerOneIndicator.gameObject : null, playerTwoIndicator ? playerTwoIndicator.gameObject : null,
@@ -495,6 +507,12 @@ public sealed class MainMenuBackground : MonoBehaviour
     {
         if (!artwork || definition == null) return;
         Vector2 available = ((RectTransform)transform).rect.size;
+        float pixelSize = GamePixelGridSettings.ScreenPixelSize;
+        if (Application.isPlaying && fitted && fittedSize == available && fittedScreenWidth == Screen.width
+            && fittedScreenHeight == Screen.height && fittedPixelSize == pixelSize
+            && fittedLogo == (logoImage ? logoImage.sprite : null)) return;
+        fitted = true; fittedSize = available; fittedScreenWidth = Screen.width; fittedScreenHeight = Screen.height; fittedPixelSize = pixelSize;
+        fittedLogo = logoImage ? logoImage.sprite : null;
         float scale = Mathf.Max(available.x / definition.width, available.y / definition.height);
         artwork.localScale = Vector3.one * Mathf.Max(0, scale);
         // Audio lives on a saved scene object, so rebuilding visuals never deletes
@@ -502,7 +520,8 @@ public sealed class MainMenuBackground : MonoBehaviour
         if (generatorAudio && generatorVisual)
             generatorAudio.transform.position = generatorVisual.position;
         if (runtimePixelMaterial)
-            runtimePixelMaterial.SetFloat(PixelSizeId, GamePixelGridSettings.ScreenPixelSize);
+            runtimePixelMaterial.SetFloat(PixelSizeId, pixelSize);
+        if (foregroundHorse) foregroundHorse.GetComponent<MainMenuHorseOcclusionImage>().SetPixelSize(pixelSize);
         // Tiny player labels need a finer sample than large background artwork.
         float labelPixel = Mathf.Max(1, Screen.height / 720f);
         if (unreadyMaterial) unreadyMaterial.SetFloat(PixelSizeId, labelPixel);
@@ -513,6 +532,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         {
             // On narrow windows put the title below the volume control.
             float top = available.x < available.y * 1.3f ? Mathf.Max(logoTopMargin, 130) : logoTopMargin;
+            if (IsLobbyVisible) top += Mathf.Min(lobbyUiDownOffset, available.y * .05f);
             float ratio = logoImage.sprite.rect.height / logoImage.sprite.rect.width;
             float titleSpace = available.y * .5f - buttonsTop - top - Mathf.Min(24, available.y * .025f);
             float width = Mathf.Max(1, Mathf.Min(logoWidth, available.x * .8f, titleSpace / ratio));
@@ -524,7 +544,7 @@ public sealed class MainMenuBackground : MonoBehaviour
     private float FitButtons(Vector2 available)
     {
         if (!singlePlayerButton || !coOpButton) return 0;
-        Vector2 center = Vector2.zero;
+        Vector2 center = IsLobbyVisible ? Vector2.down * Mathf.Min(lobbyUiDownOffset, available.y * .05f) : Vector2.zero;
         float width = Mathf.Min(buttonWidth, available.x * .72f);
         // Both menus share identical row slots. Exit occupies Return's slot.
         float firstRatio = Mathf.Max(singlePlayerButtonSprite.rect.height / singlePlayerButtonSprite.rect.width,
@@ -557,7 +577,7 @@ public sealed class MainMenuBackground : MonoBehaviour
             ((RectTransform)thirdButton.transform).sizeDelta = new Vector2(width, returnHeight);
             thirdIntro.SetTargetPosition(center - Vector2.up * (top - returnHeight / 2));
         }
-        return top;
+        return top + center.y;
     }
 
     /// <summary>Absolute time makes wrapping and particle lifetimes independent of frame rate.</summary>

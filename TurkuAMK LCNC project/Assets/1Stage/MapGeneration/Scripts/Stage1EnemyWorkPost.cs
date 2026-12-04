@@ -231,6 +231,10 @@ public sealed class Stage1EnemyWorkPost : MonoBehaviour
         // Fatal-hit movement must still process its knockback/death state.
         // The health component switches that state synchronously after this event.
         if (!healthComponent) return;
+        // NetworkEntity disables this workstation when it becomes a replica.
+        // OnDisable must not wake its held AI again on the non-owning peer.
+        var entity = GetComponent<HorsingAround.Networking.NetworkEntity>();
+        if (entity && !entity.IsOwner) return;
         foreach (var behaviour in heldBehaviours)
             if (behaviour && ((alive && (damageable == null || damageable.IsAlive)) ||
                 behaviour is TrowelManiacMovement || behaviour is PourGuyMovement || behaviour is NailGunnerMovement)) behaviour.enabled = true;

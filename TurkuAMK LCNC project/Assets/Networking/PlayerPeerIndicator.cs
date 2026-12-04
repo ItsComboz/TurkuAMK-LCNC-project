@@ -9,15 +9,22 @@ namespace HorsingAround.Networking
     {
         [SerializeField, Min(8)] private float screenWidth = 44;
         [SerializeField, Min(0)] private float gap = 7;
+        [Tooltip("Helmet height in the unified 128 px body, independent of raised weapons and attack canvas bounds.")]
+        [SerializeField, Min(0)] private float helmetHeight = .86f;
         private NetworkEntity entity;
         private SpriteRenderer character;
         private RectTransform root, marker;
         private Canvas canvas;
         private Material material;
+        private Vector3 headAnchor;
         public void Initialize(NetworkEntity value, NetworkCatalog assets)
         {
-            entity = value; character = GetComponent<PlayerAnimator>()?.Renderer;
+            entity = value; var animator = GetComponent<PlayerAnimator>(); character = animator?.Renderer;
             if (!character) character = GetComponentInChildren<SpriteRenderer>();
+            // A replica's first pose may not yet contain its visual scale. Use
+            // the configured body, not that temporary first network pose.
+            if (animator) headAnchor = transform.InverseTransformPoint(animator.BodyPointToWorld(new Vector2(0, helmetHeight)));
+            else if (character) headAnchor = transform.InverseTransformPoint(character.transform.TransformPoint(new Vector3(0, helmetHeight, 0)));
             var sprite = value.NetworkId == 1 ? assets.PlayerOneIndicator : assets.PlayerTwoIndicator;
             root = new GameObject("Peer indicator " + value.NetworkId, typeof(RectTransform), typeof(Canvas)).GetComponent<RectTransform>();
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root.gameObject, gameObject.scene);
@@ -38,7 +45,7 @@ namespace HorsingAround.Networking
                 && entity.State.Alive && camera && character && gameObject.activeInHierarchy;
             canvas.enabled = visible;
             if (!visible) return;
-            Vector3 head = new Vector3(character.bounds.center.x, character.bounds.max.y, character.bounds.center.z);
+            Vector3 head = transform.TransformPoint(headAnchor);
             Vector3 point = camera.WorldToViewportPoint(head);
             canvas.enabled = point.z > 0 && point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1;
             float scale = Mathf.Clamp(root.rect.height / 1080f, .65f, 1.6f);

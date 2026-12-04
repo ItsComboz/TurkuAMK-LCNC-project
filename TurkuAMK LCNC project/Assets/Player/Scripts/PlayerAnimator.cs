@@ -54,6 +54,7 @@ public sealed class PlayerAnimator : MonoBehaviour
     public bool HasAttackAnimation => Find(Facing)?.attack is { Length: > 0 };
     public float MeleeSweepBlend => Find(Facing)?.meleeSweepBlend ?? 0;
     public SpriteRenderer Renderer => spriteRenderer;
+    public Vector3 BodyPointToWorld(Vector2 point) => transform.TransformPoint(visualOffset + point * visualScale);
 
     private PlayerMovement movement;
     private PlayerAttack attack;

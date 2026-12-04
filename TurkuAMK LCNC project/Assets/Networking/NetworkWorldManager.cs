@@ -139,6 +139,8 @@ namespace HorsingAround.Networking
             if (state.Prefab == "__sprite")
             {
                 var root = new GameObject("Peer effect " + state.Target.Id); root.transform.position = new Vector3(state.Pose.X, state.Pose.Y, state.Pose.Z);
+                var stageScene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath);
+                if (stageScene.isLoaded) UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, stageScene);
                 var visual = new GameObject("Visual"); visual.transform.SetParent(root.transform, false);
                 visual.AddComponent<SpriteRenderer>().sprite = manager.Catalog.Sprite(state.Pose.Sprite);
                 if (!state.GroundSprite) root.AddComponent<ActorDepthSorting>();

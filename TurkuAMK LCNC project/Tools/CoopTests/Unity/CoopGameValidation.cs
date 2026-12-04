@@ -24,6 +24,7 @@ public static class CoopGameValidation
 }
 public sealed class CoopGameRunner:MonoBehaviour
 {
+    private int runtimeExceptions;
     string directory;bool host;NetworkManager manager;NetworkEntity victim;
     static void Check(bool success,string detail){if(!success){Debug.LogError("COOP_GAME_FAIL: "+detail);EditorApplication.Exit(1);throw new Exception(detail);}Debug.Log("COOP_GAME_CHECK: "+detail);}
     static void Write(string path,string value){File.WriteAllText(path+".tmp",value);if(File.Exists(path))File.Delete(path);File.Move(path+".tmp",path);}
@@ -32,6 +33,7 @@ public sealed class CoopGameRunner:MonoBehaviour
         DontDestroyOnLoad(gameObject);AudioListener.volume=0;host=SessionState.GetBool("CoopTestHost",false);
         var args=Environment.GetCommandLineArgs();directory=args[Array.IndexOf(args,"-coopTestDirectory")+1];Directory.CreateDirectory(directory);
         var work=Test();while(true){object step;try{if(!work.MoveNext())break;step=work.Current;}catch(Exception e){Debug.LogError("COOP_GAME_FAIL: "+e);Write(Path.Combine(directory,(host?"host":"guest")+"-failed.txt"),e.ToString());EditorApplication.Exit(1);yield break;}yield return step;}
+        Check(runtimeExceptions==0,"Gameplay finishes without unhandled Unity exceptions");
         Debug.Log("COOP_GAME_PASS: "+(host?"host":"guest")+" identical seeded world, owner-local movement, replicated avatars, remote damage, status ticks and item ownership.");EditorApplication.Exit(0);
     }
     IEnumerator WaitFile(string name,float seconds=120)
@@ -56,13 +58,29 @@ public sealed class CoopGameRunner:MonoBehaviour
         manager=NetworkManager.StartCoop(facade);
         end=Time.realtimeSinceStartup+70;while(manager&&!manager.IsRunning&&Time.realtimeSinceStartup<end)yield return null;
         Check(manager&&manager.IsRunning,"Stage barrier reaches Running");Check(manager.LocalPlayer.IsOwner,"Original avatar stays locally owned");
+        Application.logMessageReceived+=(message,stack,type)=>{if(type==LogType.Exception)runtimeExceptions++;};
         Check(manager.Entities.Values.Count(e=>e&&e.State.Target.Kind==NetworkTargetKind.Player)==2,"Two players in each world");
         Check(manager.Entities.Values.Where(e=>e&&e.State.Target.Kind==NetworkTargetKind.Enemy).All(e=>e.State.Owner==NetworkPeer.Player1),"All enemies and boss initially on Player1");
+        if(!host) foreach(var enemy in manager.Entities.Values.Where(e=>e&&e.Target.Kind==NetworkTargetKind.Enemy))
+            foreach(var behaviour in enemy.GetComponents<MonoBehaviour>())
+                if(behaviour is TrowelManiacMovement || behaviour is TrowelManiacAttack || behaviour is PourGuyMovement || behaviour is PourGuyAttack
+                    || behaviour is NailGunnerMovement || behaviour is NailGunnerAttack || behaviour is SlabMihailMovement || behaviour is SlabMihailAttack
+                    || behaviour is EnemyNavigationAgent || behaviour is Stage1EnemyWorkPost || behaviour is EnemyPushResistance)
+                    Check(!behaviour.enabled,"Replica AI stays disabled before the test freezes any combat: "+behaviour.GetType().Name);
         Write(Path.Combine(directory,(host?"host":"guest")+"-world.txt"),manager.World.MapHash);
         yield return WaitFile((host?"guest":"host")+"-world.txt");Check(File.ReadAllText(Path.Combine(directory,(host?"guest":"host")+"-world.txt"))==manager.World.MapHash,"Identical complete map hierarchy and item rolls");
         // Freeze combat brains for a repeatable, isolated damage assertion.
         foreach(var e in manager.Entities.Values.Where(e=>e&&e.State.Target.Kind==NetworkTargetKind.Enemy))foreach(var mb in e.GetComponents<MonoBehaviour>())if(mb is TrowelManiacMovement||mb is TrowelManiacAttack||mb is PourGuyMovement||mb is PourGuyAttack||mb is NailGunnerMovement||mb is NailGunnerAttack||mb is SlabMihailMovement||mb is SlabMihailAttack)mb.enabled=false;
         victim=manager.Entities.Values.Where(e=>e&&e.GetComponent<TrowelManiacHealth>()).OrderBy(e=>e.State.Target.Id).First();
+        if(!host)
+        {
+            var resistance=victim.GetComponent<EnemyPushResistance>();
+            Check(resistance && !resistance.enabled,"Remote enemy push resistance cannot fight interpolation");
+            // Disabled MonoBehaviours can still receive Unity collision callbacks.
+            // An empty callback must return before accessing its collision data.
+            typeof(EnemyPushResistance).GetMethod("OnCollisionStay2D",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)
+                .Invoke(resistance,new object[]{null});
+        }
         Write(Path.Combine(directory,(host?"host":"guest")+"-victim.txt"),victim.State.Target.Id+","+victim.GetComponent<TrowelManiacHealth>().CurrentHealth);
         yield return WaitFile((host?"guest":"host")+"-victim.txt");
         // Keyboard input is applied only in this process, through the real controller.
@@ -87,6 +105,22 @@ public sealed class CoopGameRunner:MonoBehaviour
         Check(victim.GetComponent<TrowelManiacHealth>().CurrentHealth==before-25,"Remote hit and four owner-side fire ticks commit exactly once and converge");
         Write(Path.Combine(directory,(host?"host":"guest")+"-combat.txt"),victim.GetComponent<TrowelManiacHealth>().CurrentHealth.ToString());
         yield return WaitFile((host?"guest":"host")+"-combat.txt");
+        if(!host)
+        {
+            var melee=manager.LocalPlayer.GetComponent<PlayerAttack>();
+            var flags=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance;
+            var overlaps=(System.Collections.Generic.List<Collider2D>)typeof(PlayerAttack).GetField("overlappingColliders",flags).GetValue(melee);
+            overlaps.Clear(); overlaps.Add(victim.GetComponent<Collider2D>());
+            ((System.Collections.Generic.HashSet<Component>)typeof(PlayerAttack).GetField("damagedEnemies",flags).GetValue(melee)).Clear();
+            int hp=victim.GetComponent<TrowelManiacHealth>().CurrentHealth;
+            bool contact=(bool)typeof(PlayerAttack).GetMethod("DamageOverlaps",flags).Invoke(melee,new object[]{(Vector2)victim.GetComponent<Collider2D>().bounds.center});
+            Check(contact,"P2 melee reports immediate contact for its impact sound without waiting for HP confirmation");
+            Check(victim.GetComponent<TrowelManiacHealth>().CurrentHealth==hp,"P2 contact does not predict authoritative health or award damage credit");
+            Write(Path.Combine(directory,"melee-contact.txt"),melee.AttackDamage.ToString());
+        }
+        yield return WaitFile("melee-contact.txt");yield return new WaitForSecondsRealtime(.8f);
+        Check(victim.GetComponent<TrowelManiacHealth>().CurrentHealth==before-25-int.Parse(File.ReadAllText(Path.Combine(directory,"melee-contact.txt"))),
+            "Actual P2 melee overlap commits on the owner exactly once");
         // A reliable attack event has an explicit entity target; no remote
         // controller or hitbox is run a second time.
         int remoteAttacks=0;

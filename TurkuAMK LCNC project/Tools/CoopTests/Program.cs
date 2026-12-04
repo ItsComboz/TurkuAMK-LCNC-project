@@ -14,8 +14,24 @@ static class Program
     static NetworkReplicaStore Store() { var result = new NetworkReplicaStore(); result.Begin("test-session", 1, NetworkPeer.Player1); return result; }
     static void Main()
     {
-        Routing(); EpochsAndReplay(); AuthorityAndMigration(); Convergence(); Lobby();
+        Routing(); EpochsAndReplay(); AuthorityAndMigration(); Convergence(); Lobby(); MotionContent();
         Console.WriteLine("COOP_CORE_PASS: " + assertions + " assertions; 200 seeded loss/reordering/duplication scenarios; targeted routing, epochs, replay fencing, owner versions, reliable convergence, terminal death, tombstones and lobby readiness.");
+    }
+    static void MotionContent()
+    {
+        var original = new NetworkPose();
+        Check(original.SameContent(original.Copy()), "A stationary pose can sleep");
+        Check(!original.SameContent(null), "Missing pose always sends");
+        foreach (var field in typeof(NetworkPose).GetFields())
+        {
+            var changed = original.Copy();
+            if (field.FieldType == typeof(float)) field.SetValue(changed, (float)field.GetValue(changed) + .25f);
+            else if (field.FieldType == typeof(int)) field.SetValue(changed, (int)field.GetValue(changed) + 1);
+            else if (field.FieldType == typeof(bool)) field.SetValue(changed, !(bool)field.GetValue(changed));
+            else if (field.FieldType == typeof(ulong)) field.SetValue(changed, (ulong)1);
+            else throw new Exception("Add replication coverage for " + field.Name);
+            Check(original.SameContent(changed) == (field.Name == nameof(NetworkPose.Sequence)), "Delta replication covers " + field.Name);
+        }
     }
     static void Lobby()
     {

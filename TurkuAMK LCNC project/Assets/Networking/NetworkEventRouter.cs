@@ -7,6 +7,7 @@ namespace HorsingAround.Networking
     public sealed class NetworkEventRouter
     {
         private readonly Dictionary<NetworkTarget, List<Action<NetworkMessage>>> listeners = new Dictionary<NetworkTarget, List<Action<NetworkMessage>>>();
+        public bool HasListeners(NetworkTarget target) => listeners.TryGetValue(target, out var values) && values.Count != 0;
         public IDisposable Subscribe(NetworkTarget target, Action<NetworkMessage> listener)
         {
             if (listener == null) throw new ArgumentNullException(nameof(listener));

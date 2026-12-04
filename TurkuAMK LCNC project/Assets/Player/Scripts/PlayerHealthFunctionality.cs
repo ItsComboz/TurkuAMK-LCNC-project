@@ -110,7 +110,6 @@ public class PlayerHealthFunctionality : MonoBehaviour
 
         nextDamageTime = Time.time + damageCooldown;
         currentHealth = Mathf.Max(0, currentHealth - damage);
-        Debug.Log("Player health: " + currentHealth, this);
         FlashRed();
 
         if (currentHealth == 0)

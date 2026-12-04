@@ -18,10 +18,27 @@ namespace HorsingAround.Networking
         private NetworkCatalog catalog;
         private ulong poseSequence;
         private MaterialPropertyBlock block;
+        private Rigidbody2D body;
+        private PlayerHealthFunctionality playerHealth;
+        private TrowelManiacHealth trowelHealth;
+        private PourGuyHealth pourHealth;
+        private NailGunnerHealth nailHealth;
+        private SlabMihailHealth bossHealth;
+        private SlabMihailMovement bossMovement;
+        private ulong renderedSequence;
+        private bool hasRendered;
+        private float renderedFade, renderedBlur;
+        internal IItemDamageable Damageable { get; private set; }
         private void Awake() => block = new MaterialPropertyBlock();
         public void Initialize(NetworkEntityState state, NetworkCatalog assets, bool locallyOwned)
         {
             State = state.Copy(); catalog = assets;
+            body = GetComponent<Rigidbody2D>();
+            playerHealth = GetComponent<PlayerHealthFunctionality>(); trowelHealth = GetComponent<TrowelManiacHealth>();
+            pourHealth = GetComponent<PourGuyHealth>(); nailHealth = GetComponent<NailGunnerHealth>();
+            bossHealth = GetComponent<SlabMihailHealth>(); bossMovement = GetComponent<SlabMihailMovement>();
+            foreach (var behaviour in GetComponents<MonoBehaviour>())
+                if (behaviour is IItemDamageable damageable) { Damageable = damageable; break; }
             image = GetComponent<PlayerAnimator>()?.Renderer;
             if (!image) image = GetComponentInChildren<SpriteRenderer>();
             if (!locallyOwned)
@@ -34,8 +51,12 @@ namespace HorsingAround.Networking
                         || behaviour is SlabMihailMovement || behaviour is SlabMihailAttack || behaviour is SlabMihailAnimator
                         || behaviour is ItemProjectile || behaviour is PourGuyProjectile || behaviour is NailGunnerProjectile
                         || behaviour is SlabMihailConcreteSludge || behaviour is PourGuyPuddle
-                        || behaviour is EnemyNavigationAgent || behaviour is Stage1EnemyWorkPost) behaviour.enabled = false;
-                var body = GetComponent<Rigidbody2D>();
+                        || behaviour is EnemyNavigationAgent || behaviour is Stage1EnemyWorkPost
+                        || behaviour is EnemyPushResistance)
+                    {
+                        behaviour.StopAllCoroutines();
+                        behaviour.enabled = false;
+                    }
                 if (body) { body.bodyType = RigidbodyType2D.Kinematic; body.linearVelocity = Vector2.zero; }
                 interpolation = gameObject.AddComponent<NetworkTransform>();
                 Apply(state, true);
@@ -43,7 +64,7 @@ namespace HorsingAround.Networking
         }
         public NetworkEntityState Capture()
         {
-            var next = State.Copy(); var p = transform.position; var body = GetComponent<Rigidbody2D>();
+            var next = State.Copy(); var p = transform.position;
             next.Pose.X = p.x; next.Pose.Y = p.y; next.Pose.Z = p.z;
             next.Pose.Sequence = ++poseSequence;
             next.Pose.Rotation = transform.eulerAngles.z;
@@ -66,38 +87,47 @@ namespace HorsingAround.Networking
                 image.GetPropertyBlock(block); next.Pose.Fade = block.GetFloat("_DeathFade"); next.Pose.Blur = block.GetFloat("_DeathBlur");
             }
             ReadHealth(out next.Health, out next.MaxHealth); next.Alive = next.Health > 0 || State.Target.Kind == NetworkTargetKind.Item || State.Target.Kind == NetworkTargetKind.Projectile;
-            if (TryGetComponent<SlabMihailMovement>(out var boss)) next.Engaged = boss.IsEngaged;
+            if (bossMovement) next.Engaged = bossMovement.IsEngaged;
             if (next.Health != State.Health || next.MaxHealth != State.MaxHealth || next.Alive != State.Alive || next.Collected != State.Collected || next.Engaged != State.Engaged) next.Revision++;
-            State = next; return next.Copy();
+            // Captures are immutable snapshots. A later capture creates a new
+            // object, so the sender does not need a second deep copy here.
+            State = next; return next;
         }
         private void ReadHealth(out float hp, out float max)
         {
             hp = State.Health; max = State.MaxHealth;
-            if (TryGetComponent<PlayerHealthFunctionality>(out var player)) { hp = player.CurrentHealth; max = player.MaxHealth; }
-            else if (TryGetComponent<TrowelManiacHealth>(out var trowel)) { hp = trowel.CurrentHealth; max = trowel.NetworkMaxHealth; }
-            else if (TryGetComponent<PourGuyHealth>(out var pour)) { hp = pour.CurrentHealth; max = pour.NetworkMaxHealth; }
-            else if (TryGetComponent<NailGunnerHealth>(out var nail)) { hp = nail.CurrentHealth; max = nail.NetworkMaxHealth; }
-            else if (TryGetComponent<SlabMihailHealth>(out var boss)) { hp = boss.CurrentHealth; max = boss.NetworkMaxHealth; }
+            if (playerHealth) { hp = playerHealth.CurrentHealth; max = playerHealth.MaxHealth; }
+            else if (trowelHealth) { hp = trowelHealth.CurrentHealth; max = trowelHealth.NetworkMaxHealth; }
+            else if (pourHealth) { hp = pourHealth.CurrentHealth; max = pourHealth.NetworkMaxHealth; }
+            else if (nailHealth) { hp = nailHealth.CurrentHealth; max = nailHealth.NetworkMaxHealth; }
+            else if (bossHealth) { hp = bossHealth.CurrentHealth; max = bossHealth.NetworkMaxHealth; }
         }
         public void Apply(NetworkEntityState state, bool snap = false)
         {
             if (IsOwner) return;
+            bool healthChanged = snap || State == null || State.Health != state.Health || State.MaxHealth != state.MaxHealth;
+            bool died = !state.Alive && (snap || State == null || State.Alive);
             State = state.Copy(); interpolation?.Receive(state.Pose, snap);
-            if (TryGetComponent<PlayerHealthFunctionality>(out var player)) player.ApplyNetworkHealth(state.Health, state.MaxHealth);
-            if (TryGetComponent<TrowelManiacHealth>(out var trowel)) trowel.ApplyNetworkHealth((int)state.Health, (int)state.MaxHealth);
-            if (TryGetComponent<PourGuyHealth>(out var pour)) pour.ApplyNetworkHealth((int)state.Health, (int)state.MaxHealth);
-            if (TryGetComponent<NailGunnerHealth>(out var nail)) nail.ApplyNetworkHealth((int)state.Health, (int)state.MaxHealth);
-            if (TryGetComponent<SlabMihailHealth>(out var boss)) boss.ApplyNetworkHealth((int)state.Health, (int)state.MaxHealth);
-            if (!state.Alive) foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
+            if (healthChanged)
+            {
+                if (playerHealth) playerHealth.ApplyNetworkHealth(state.Health, state.MaxHealth);
+                if (trowelHealth) trowelHealth.ApplyNetworkHealth((int)state.Health, (int)state.MaxHealth);
+                if (pourHealth) pourHealth.ApplyNetworkHealth((int)state.Health, (int)state.MaxHealth);
+                if (nailHealth) nailHealth.ApplyNetworkHealth((int)state.Health, (int)state.MaxHealth);
+                if (bossHealth) bossHealth.ApplyNetworkHealth((int)state.Health, (int)state.MaxHealth);
+            }
+            if (died) foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
         }
         internal void RenderPose(NetworkPose pose)
         {
+            if (hasRendered && pose.Sequence == renderedSequence) return;
+            renderedSequence = pose.Sequence;
             transform.localScale = new Vector3(pose.RootScaleX, pose.RootScaleY, 1);
             transform.rotation = Quaternion.Euler(0, 0, pose.Rotation);
             if (image)
             {
-                var sprite = catalog.Sprite(pose.Sprite); if (sprite) image.sprite = sprite;
-                var material = catalog.Material(pose.Material); if (material) image.sharedMaterial = material;
+                var sprite = catalog.Sprite(pose.Sprite); if (sprite && image.sprite != sprite) image.sprite = sprite;
+                var material = catalog.Material(pose.Material); if (material && image.sharedMaterial != material) image.sharedMaterial = material;
                 image.flipX = pose.FlipX; image.flipY = pose.FlipY;
                 if (image.transform != transform)
                 {
@@ -106,9 +136,14 @@ namespace HorsingAround.Networking
                     image.transform.localRotation = Quaternion.Euler(0, 0, pose.VisualRotation);
                 }
                 image.color = new Color(pose.Red, pose.Green, pose.Blue, pose.Alpha);
-                image.GetPropertyBlock(block); block.SetFloat("_DeathFade", pose.Fade); block.SetFloat("_DeathBlur", pose.Blur); image.SetPropertyBlock(block);
+                if (!hasRendered || renderedFade != pose.Fade || renderedBlur != pose.Blur)
+                {
+                    image.GetPropertyBlock(block); block.SetFloat("_DeathFade", pose.Fade); block.SetFloat("_DeathBlur", pose.Blur); image.SetPropertyBlock(block);
+                    renderedFade = pose.Fade; renderedBlur = pose.Blur;
+                }
                 if (State.GroundSprite) image.sortingOrder = State.SortingOrder;
             }
+            hasRendered = true;
         }
         private void OnDestroy()
         {

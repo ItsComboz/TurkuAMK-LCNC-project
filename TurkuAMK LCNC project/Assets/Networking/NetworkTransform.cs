@@ -38,8 +38,8 @@ namespace HorsingAround.Networking
         }
         private void Apply(Vector3 point, NetworkPose pose)
         {
-            if (body) { body.position = point; body.linearVelocity = Vector2.zero; }
-            transform.position = point;
+            if (body) { if (body.position != (Vector2)point) body.position = point; body.linearVelocity = Vector2.zero; }
+            if (transform.position != point) transform.position = point;
             entity.RenderPose(pose);
         }
     }

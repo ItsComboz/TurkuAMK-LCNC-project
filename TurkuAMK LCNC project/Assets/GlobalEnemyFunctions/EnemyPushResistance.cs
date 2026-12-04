@@ -61,6 +61,9 @@ public class EnemyPushResistance : MonoBehaviour
 
     private void OnCollisionStay2D(Collision2D collision)
     {
+        // Unity delivers collision callbacks even to disabled behaviours. A
+        // replica must never fight its authoritative interpolated position.
+        if (!isActiveAndEnabled) return;
         PlayerMovement player = collision.collider.GetComponentInParent<PlayerMovement>();
         if (!player) return;
 
@@ -94,6 +97,7 @@ public class EnemyPushResistance : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (!isActiveAndEnabled) return;
         PlayerMovement player = collision.collider.GetComponentInParent<PlayerMovement>();
         if (!player) return;
 
@@ -104,12 +108,15 @@ public class EnemyPushResistance : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
+        if (!isActiveAndEnabled) return;
         if (collision.collider.GetComponentInParent<PlayerMovement>())
         {
             touchingPlayer = null;
             hasCollisionPosition = false;
         }
     }
+
+    private void OnDisable() { touchingPlayer = null; hasCollisionPosition = false; }
 
     private static Vector2 GetPlayerPosition(PlayerMovement player)
     {

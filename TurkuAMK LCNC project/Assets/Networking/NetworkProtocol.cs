@@ -53,6 +53,15 @@ namespace HorsingAround.Networking
         public float Red = 1, Green = 1, Blue = 1;
         public float RootScaleX = 1, RootScaleY = 1, VisualRotation, Fade, Blur;
         public NetworkPose Copy() => (NetworkPose)MemberwiseClone();
+        // Sequence is a transport clock, not a visual change. Exact comparison
+        // keeps every real movement/flash/fade; stationary scenery can sleep.
+        public bool SameContent(NetworkPose p) => p != null && X == p.X && Y == p.Y && Z == p.Z
+            && VelocityX == p.VelocityX && VelocityY == p.VelocityY && Rotation == p.Rotation
+            && Sprite == p.Sprite && Material == p.Material && VisualX == p.VisualX && VisualY == p.VisualY
+            && VisualScaleX == p.VisualScaleX && VisualScaleY == p.VisualScaleY && FlipX == p.FlipX && FlipY == p.FlipY
+            && Alpha == p.Alpha && Red == p.Red && Green == p.Green && Blue == p.Blue
+            && RootScaleX == p.RootScaleX && RootScaleY == p.RootScaleY && VisualRotation == p.VisualRotation
+            && Fade == p.Fade && Blur == p.Blur;
         public bool IsFinite => Finite(X) && Finite(Y) && Finite(Z) && Finite(VelocityX) && Finite(VelocityY)
             && Finite(Rotation) && Finite(VisualX) && Finite(VisualY) && Finite(VisualScaleX) && Finite(VisualScaleY)
             && Finite(RootScaleX) && Finite(RootScaleY) && Finite(VisualRotation) && Finite(Fade) && Finite(Blur)

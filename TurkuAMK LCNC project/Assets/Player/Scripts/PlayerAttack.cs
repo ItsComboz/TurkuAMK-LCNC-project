@@ -262,6 +262,12 @@ public class PlayerAttack : MonoBehaviour
                 damagedEnemies.Add(damageableComponent);
                 int damageDealt = damageable.TakeItemDamage(attackDamage, attackOrigin);
                 if (damageDealt > 0) successfulHit = true;
+                // Remote damage is confirmed by its owner, so TakeItemDamage
+                // returns zero locally. Contact audio still belongs to this
+                // swing, immediately; never predict HP, loot or damage credit.
+                var remote = damageableComponent.GetComponent<HorsingAround.Networking.NetworkEntity>();
+                if (remote && !remote.IsOwner && remote.State.Alive
+                    && HorsingAround.Networking.NetworkManager.Instance.IsRunning) successfulHit = true;
                 if (itemSystem != null)
                 {
                     itemSystem.RegisterDamageDealt(damageDealt);

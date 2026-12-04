@@ -10,9 +10,14 @@ namespace HorsingAround.Networking
     [DefaultExecutionOrder(-1000), DisallowMultipleComponent]
     public sealed class NetworkManager : MonoBehaviour
     {
+        private static readonly Unity.Profiling.ProfilerMarker SendStateMarker = new("Coop.SendOwned");
+        private static readonly Unity.Profiling.ProfilerMarker ApplyStateMarker = new("Coop.ApplyBatch");
+        private static readonly Unity.Profiling.ProfilerMarker HitMarker = new("Coop.ApplyHit");
         [Header("Replication (unscaled seconds)")]
         [SerializeField, Range(15, 20)] private int stateRate = 20;
         [SerializeField, Min(.25f)] private float reliableKeyframeInterval = 2;
+        [Tooltip("Repeat the final pose for several unreliable ticks after stopping; reliable keyframes still repair any remaining loss.")]
+        [SerializeField, Range(.15f, 1)] private float motionResendDuration = .35f;
         [SerializeField, Min(5)] private float loadingTimeout = 45;
         [SerializeField, Min(64)] private int maximumPendingEvents = 4096;
         [SerializeField, Min(1)] private int eventBudgetPerFrame = 32;
@@ -51,6 +56,9 @@ namespace HorsingAround.Networking
         private uint runtimeId;
         private readonly Dictionary<(NetworkPeer, NetworkTarget), ulong> hitWatermarks = new Dictionary<(NetworkPeer, NetworkTarget), ulong>();
         private readonly Dictionary<NetworkTarget, ulong> durableSent = new Dictionary<NetworkTarget, ulong>();
+        private readonly List<NetworkEntityState> capturedStates = new(128);
+        private readonly List<NetworkEntityState> motionStates = new(128);
+        private readonly Dictionary<NetworkTarget, (NetworkPose Pose, double ChangedAt)> lastMotion = new();
         public bool ApplyingOutcome => applyingOutcome;
 
         public static NetworkManager Attach(P2PSession session)
@@ -72,6 +80,7 @@ namespace HorsingAround.Networking
             manager.Lobby = manager.gameObject.AddComponent<NetworkLobby>();
             manager.Lobby.Initialize(manager);
             manager.gameObject.AddComponent<NetworkOwnershipManager>();
+            manager.gameObject.AddComponent<NetworkReplicationTick>();
             SceneManager.sceneLoaded += manager.SceneLoaded;
             manager.SetStatus("Checking peer content and protocol...");
             return manager;
@@ -106,17 +115,37 @@ namespace HorsingAround.Networking
                 { Fail("Invalid peer packet."); return; }
                 if (transport == null) return;
             }
-            for (int i = 0; i < eventBudgetPerFrame && outgoing.Count > 0; i++)
-            { if (!transport.TrySend(outgoing.Peek(), true)) break; outgoing.Dequeue(); }
             double now = Time.unscaledTimeAsDouble;
             if (!IsPeerValidated && now >= nextHello)
             { nextHello = now + 1; Send(NetworkEventKind.Hello, new NetworkTarget(NetworkTargetKind.Session), new NetworkHello { ContentHash = Catalog.ContentHash }); }
             if (startRequested && Lobby.CanReady) { startRequested = false; Lobby.ReadyUp(); }
             Lobby.Tick();
             if (loadingSince > 0 && !IsRunning && now - loadingSince > loadingTimeout) { Fail("Co-op stage synchronization timed out."); return; }
-            if (!IsRunning) return;
-            if (now >= nextState) { nextState = now + 1d / stateRate; SendOwned(false); }
-            if (now >= nextKeyframe) { nextKeyframe = now + reliableKeyframeInterval; SendOwned(true); }
+        }
+        // Receive before gameplay; capture after animations and feedback. A
+        // swing/hit can leave on the same frame instead of waiting for Update.
+        internal void PublishFrame()
+        {
+            if (transport == null) return;
+            double now = Time.unscaledTimeAsDouble;
+            if (IsRunning && !Lobby.State.BothPresent)
+            {
+                if (now >= nextKeyframe)
+                {
+                    nextKeyframe = now + reliableKeyframeInterval;
+                    nextState = now + 1d / stateRate; SendOwned(true);
+                }
+                else if (now >= nextState)
+                {
+                    double period = 1d / stateRate;
+                    // Keep the 20 Hz clock through ordinary frame jitter,
+                    // without sending a burst of catch-up packets after a stall.
+                    nextState += (Math.Floor((now - nextState) / period) + 1) * period;
+                    SendOwned(false);
+                }
+            }
+            for (int i = 0; i < eventBudgetPerFrame && outgoing.Count > 0 && transport != null; i++)
+            { if (!transport.TrySend(outgoing.Peek(), true)) break; outgoing.Dequeue(); }
         }
         public void Send<T>(NetworkEventKind kind, NetworkTarget target, T payload, bool reliable = true)
         {
@@ -187,8 +216,14 @@ namespace HorsingAround.Networking
                     if (!IsHost && reliable) ApplyOutcome(JsonUtility.FromJson<NetworkHello>(message.Payload)?.ContentHash == "win");
                     break;
                 case NetworkEventKind.Despawn:
-                    if (Entities.TryGetValue(message.Target, out var removed) && removed.State.Owner == message.Sender)
-                    { Replicas.Remove(message.Target, ulong.MaxValue); Entities.Remove(message.Target); Destroy(removed.gameObject); }
+                    // A confirmed pickup may already have destroyed its local
+                    // visual before the owner's ordered despawn arrives.
+                    if (Replicas.Entities.TryGetValue(message.Target, out var replica) && replica.Owner == message.Sender)
+                    {
+                        Replicas.Remove(message.Target, ulong.MaxValue);
+                        Entities.TryGetValue(message.Target, out var removed); Entities.Remove(message.Target);
+                        if (removed) Destroy(removed.gameObject);
+                    }
                     break;
                 case NetworkEventKind.ResyncRequest: if (IsHost) World.SendBaseline(); break;
                 case NetworkEventKind.Leave: Fail("Your co-op peer left the session."); break;
@@ -197,6 +232,7 @@ namespace HorsingAround.Networking
         }
         private void ApplyBatch(NetworkMessage message, bool reliable)
         {
+            using var profile = ApplyStateMarker.Auto();
             if (message.Event == NetworkEventKind.WorldState && message.Target.Kind == NetworkTargetKind.Session)
             { if (!IsHost && reliable && JsonUtility.FromJson<NetworkHello>(message.Payload)?.ContentHash == "running") Resume(); return; }
             var batch = JsonUtility.FromJson<NetworkStateBatch>(message.Payload);
@@ -210,11 +246,12 @@ namespace HorsingAround.Networking
                     World.SpawnReplica(state);
                 }
                 else if (!Replicas.Apply(message.Sender, state, !reliable)) continue;
-                if (Entities.TryGetValue(state.Target, out var entity) && !entity.IsOwner
+                if (Entities.TryGetValue(state.Target, out var entity) && entity && !entity.IsOwner
                     && Replicas.Entities.TryGetValue(state.Target, out var canonical)) entity.Apply(canonical);
                 // Consumers subscribe to an entity target, irrespective of how
                 // many entity states happened to share a transport packet.
-                if (!state.Target.Equals(message.Target) && Replicas.Entities.TryGetValue(state.Target, out var accepted))
+                if (!state.Target.Equals(message.Target) && Events.HasListeners(state.Target)
+                    && Replicas.Entities.TryGetValue(state.Target, out var accepted))
                     Events.Dispatch(new NetworkMessage { Protocol = message.Protocol, Session = message.Session, Stage = message.Stage,
                         Sender = message.Sender, Sequence = message.Sequence, Event = message.Event, Target = state.Target,
                         Payload = JsonUtility.ToJson(new NetworkStateBatch { Entities = new[] { accepted.Copy() } }) });
@@ -222,8 +259,12 @@ namespace HorsingAround.Networking
         }
         private void SendOwned(bool reliable)
         {
-            var states = Entities.Values.Where(e => e && e.IsOwner).Select(e => e.Capture()).ToArray();
+            using var profile = SendStateMarker.Auto();
+            capturedStates.Clear();
+            foreach (var entity in Entities.Values) if (entity && entity.IsOwner) capturedStates.Add(entity.Capture());
+            var states = capturedStates;
             foreach (var state in states) Replicas.Apply(LocalPeer, state, false);
+            if (reliable) foreach (var state in states) durableSent[state.Target] = state.Revision;
             if (!reliable)
             {
                 foreach (var state in states)
@@ -233,9 +274,26 @@ namespace HorsingAround.Networking
                         Send(NetworkEventKind.WorldState, new NetworkTarget(NetworkTargetKind.World), new NetworkStateBatch { Entities = new[] { state } });
                     }
             }
-            for (int i = 0; i < states.Length; i += 8)
+            motionStates.Clear(); double now = Time.unscaledTimeAsDouble;
+            foreach (var state in states)
+            {
+                if (!lastMotion.TryGetValue(state.Target, out var previous) || !state.Pose.SameContent(previous.Pose))
+                { previous = (state.Pose, now); lastMotion[state.Target] = previous; }
+                if (reliable || now - previous.ChangedAt <= motionResendDuration) motionStates.Add(state);
+            }
+            for (int i = 0; i < motionStates.Count; i += 8)
+            {
+                var batch = new NetworkEntityState[Math.Min(8, motionStates.Count - i)];
+                motionStates.CopyTo(i, batch, 0, batch.Length);
                 Send(reliable ? NetworkEventKind.WorldState : NetworkEventKind.EnemyState, new NetworkTarget(NetworkTargetKind.World),
-                    new NetworkStateBatch { Entities = states.Skip(i).Take(8).ToArray() }, reliable);
+                    new NetworkStateBatch { Entities = batch }, reliable);
+            }
+        }
+        private void SendDurableEntity(NetworkEntity entity)
+        {
+            var state = entity.Capture(); Replicas.Apply(LocalPeer, state, false);
+            durableSent[state.Target] = state.Revision;
+            Send(NetworkEventKind.WorldState, state.Target, new NetworkStateBatch { Entities = new[] { state } });
         }
         internal void Register(NetworkEntity entity, NetworkEntityState state)
         {
@@ -245,6 +303,11 @@ namespace HorsingAround.Networking
         public void RegisterTransient(GameObject value, bool groundSprite = false)
         {
             if (!IsRunning || !value || value.GetComponent<NetworkEntity>()) return;
+            // P1 can be viewing an additive lobby while still simulating P2's
+            // world. New world effects belong to that world, not the active menu.
+            var stageScene = SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath);
+            if (!value.transform.parent && stageScene.isLoaded && value.scene != stageScene)
+                SceneManager.MoveGameObjectToScene(value, stageScene);
             var image = value.GetComponentInChildren<SpriteRenderer>();
             if (!image || Catalog.SpriteId(image.sprite) == 0) return;
             var entity = value.AddComponent<NetworkEntity>();
@@ -268,6 +331,7 @@ namespace HorsingAround.Networking
         {
             Events.Clear();
             Stage++; IsRunning = false; Entities.Clear(); LocalPlayer = null; peerMapHash = null; hitWatermarks.Clear(); durableSent.Clear();
+            lastMotion.Clear(); capturedStates.Clear(); motionStates.Clear();
             Replicas.Begin(transport.SessionId, Stage, RemotePeer); loadingSince = Time.unscaledTimeAsDouble;
             World.Configure(start.Seed); ItemPoolRunState.BeginNewRun();
             if (announce) Send(NetworkEventKind.StartStage, new NetworkTarget(NetworkTargetKind.Session), start);
@@ -298,6 +362,7 @@ namespace HorsingAround.Networking
         }
         private void ApplyHit(NetworkMessage message)
         {
+            using var profile = HitMarker.Auto();
             if (message.Target.Kind != NetworkTargetKind.Enemy || !Entities.TryGetValue(message.Target, out var entity) || !entity.IsOwner || !entity.State.Alive) return;
             var hit = JsonUtility.FromJson<NetworkHitRequest>(message.Payload);
             if (hit == null || hit.Attack == 0 || hit.OwnershipVersion != entity.State.OwnershipVersion || hit.Damage <= 0 || hit.Damage > maximumDamagePerHit || !Entities.TryGetValue(new NetworkTarget(NetworkTargetKind.Player, hit.Player), out var player)
@@ -306,10 +371,12 @@ namespace HorsingAround.Networking
             var key = (message.Sender, message.Target);
             if (hitWatermarks.TryGetValue(key, out ulong previous) && hit.Attack <= previous) return;
             hitWatermarks[key] = hit.Attack;
-            var health = entity.GetComponents<MonoBehaviour>().OfType<IItemDamageable>().FirstOrDefault();
+            var health = entity.Damageable;
             int dealt = health?.TakeItemDamage(hit.Damage, new Vector2(hit.OriginX, hit.OriginY), hit.Knockback) ?? 0;
             player.GetComponent<ItemSystem>().RegisterDamageDealt(dealt);
-            SendOwned(true);
+            // A hit changes one target, not the whole map. Sending all enemies
+            // here floods the ordered channel during P2 melee/DoT bursts.
+            if (dealt > 0) SendDurableEntity(entity);
         }
         public bool ForwardCredit(ItemSystem player, int damage)
         {
@@ -375,6 +442,7 @@ namespace HorsingAround.Networking
             if (disposing || !IsRunning) return;
             Send(NetworkEventKind.Despawn, entity.State.Target, new NetworkHello());
             Replicas.Remove(entity.State.Target, ulong.MaxValue); Entities.Remove(entity.State.Target);
+            lastMotion.Remove(entity.State.Target); durableSent.Remove(entity.State.Target);
         }
         public void CompleteStage(bool win)
         {

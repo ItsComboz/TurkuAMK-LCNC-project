@@ -131,6 +131,15 @@ public sealed class CoopLobbyRunner : MonoBehaviour
         var breathing = Menu.GetComponentsInChildren<MainMenuLayerImage>().Single(i => i.name == "horse");
         Check(foreground && backHorse.transform.GetSiblingIndex() < foreground.transform.GetSiblingIndex()
             && foreground.transform.GetSiblingIndex() < breathing.transform.GetSiblingIndex(), "P2 draws behind P1's complete silhouette and its breathing layer");
+        Canvas.ForceUpdateCanvases();
+        Check(!CoversSourcePixel(foreground, new Vector2(1160,775)), "Foreground cutout excludes the sand wedge beside P2's leg");
+        Check(!CoversSourcePixel(foreground, new Vector2(1152,757)), "Elbow contour does not fall back into the sand");
+        Check(foreground.material.IsKeywordEnabled("MENU_SILHOUETTE_CLIP") && foreground.material.GetTexture("_SilhouetteMask"),
+            "Pixel-grid sampling also clips the sampled texel, not only the mesh boundary");
+        Check(breathing.material.IsKeywordEnabled("MENU_SILHOUETTE_CLIP")
+            && breathing.material.GetTexture("_SilhouetteMask")==foreground.material.GetTexture("_SilhouetteMask"),
+            "Opaque sand in the breathing patch uses the same silhouette mask");
+        Check(!CoversSourcePixel(foreground, new Vector2(1214,820)), "Foreground cutout preserves the empty space between P1 boots");
         if (host) Capture("01-lobby-unready.png");
         Write(Own + "-unready"); yield return FileReady(Other + "-unready");
         if (host) Click("Ready Up Button");
@@ -149,6 +158,7 @@ public sealed class CoopLobbyRunner : MonoBehaviour
         yield return new WaitForSecondsRealtime(1.8f);
         FreezeCombat();
         Check(FindObjectsByType<PlayerPeerIndicator>().Length == 2, "Both player indicators follow their game avatars");
+        CheckStableBadges();
         Check(firstPlayer.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder > secondPlayer.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder,
             "The front player's body draws above the player behind");
         if (host) Capture("03-coop-stage.png");
@@ -185,6 +195,11 @@ public sealed class CoopLobbyRunner : MonoBehaviour
         if (host)
         {
             Check(SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath).isLoaded, "Host keeps the authoritative stage alive behind the menu");
+            var effect=new GameObject("Hidden host world effect",typeof(SpriteRenderer));
+            effect.GetComponent<SpriteRenderer>().sprite=manager.Catalog.PlayerOneIndicator;
+            manager.RegisterTransient(effect);
+            Check(effect.scene.path==GameFlow.FirstStageScenePath,"New authoritative effects stay in Stage1 while the menu is the active scene");
+            Destroy(effect);
             var enemy = manager.Entities.Values.First(e => e && e.Target.Kind == NetworkTargetKind.Enemy);
             enemy.transform.position += Vector3.right;
             Write("hidden-host-state", enemy.NetworkId + "," + enemy.transform.position.x.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
@@ -203,6 +218,8 @@ public sealed class CoopLobbyRunner : MonoBehaviour
         if (host) Click("Leave Lobby Button");
         yield return Until(() => !NetworkManager.Instance && Menu && !Menu.IsLobbyVisible && !SceneTransition.IsTransitioning, "Leave fades back to the original main menu on both peers");
         Check(!Menu.GetComponentsInChildren<Image>().Any(i => i.name.StartsWith("Lobby P")), "Lobby horses and markers removed");
+        Check(!Menu.GetComponentsInChildren<MainMenuLayerImage>().Single(i=>i.name=="horse").material.IsKeywordEnabled("MENU_SILHOUETTE_CLIP"),
+            "Leaving the lobby restores the ordinary breathing material");
         yield return Until(() => !SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath).isLoaded, "Hidden stage unloaded after leaving");
         if (host) Capture("06-main-menu-after-leaving.png");
         Write(Own + "-done"); yield return FileReady(Other + "-done");
@@ -216,8 +233,44 @@ public sealed class CoopLobbyRunner : MonoBehaviour
             if (e.TryGetComponent<Rigidbody2D>(out var body)) body.linearVelocity = Vector2.zero;
         }
     }
+    private void CheckStableBadges()
+    {
+        foreach (var indicator in FindObjectsByType<PlayerPeerIndicator>())
+        {
+            var renderer = indicator.GetComponent<PlayerAnimator>().Renderer;
+            var original = renderer.sprite;
+            var marker = (RectTransform)typeof(PlayerPeerIndicator).GetField("marker", System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance).GetValue(indicator);
+            indicator.SendMessage("LateUpdate"); Vector2 resting = marker.anchoredPosition;
+            var body = indicator.GetComponent<PlayerAnimator>();
+            float helmetY = Camera.main.WorldToViewportPoint(body.BodyPointToWorld(new Vector2(0,.86f))).y
+                * ((RectTransform)marker.parent).rect.height;
+            Check(resting.y > helmetY, "Both local and remote badges sit above the configured helmet, including the first replicated visual scale");
+            foreach (string guid in AssetDatabase.FindAssets("t:Sprite",new[]{"Assets/Player/SpriteFrames/Attack"}))
+            {
+                renderer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(AssetDatabase.GUIDToAssetPath(guid));
+                indicator.SendMessage("LateUpdate");
+                Check(Vector2.Distance(resting,marker.anchoredPosition)<1.1f,"Badge stays on the body across attack canvas changes: "+renderer.sprite.name);
+            }
+            renderer.sprite = original;
+        }
+    }
+    private bool CoversSourcePixel(MainMenuHorseOcclusionImage image, Vector2 point)
+    {
+        var mesh = image.canvasRenderer.GetMesh(); var rect = image.rectTransform.rect;
+        var p = new Vector2(rect.xMin+rect.width*point.x/1672f,rect.yMax-rect.height*point.y/941f);
+        var vertices = mesh.vertices; var triangles = mesh.triangles;
+        float Cross(Vector2 a,Vector2 b,Vector2 c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
+        for(int i=0;i<triangles.Length;i+=3)
+        {
+            Vector2 a=vertices[triangles[i]],b=vertices[triangles[i+1]],c=vertices[triangles[i+2]];
+            float x=Cross(a,b,p),y=Cross(b,c,p),z=Cross(c,a,p);
+            if((x>=0&&y>=0&&z>=0)||(x<=0&&y<=0&&z<=0))return true;
+        }
+        return false;
+    }
     private void Capture(string name)
     {
+        if(Menu && NetworkManager.Instance) Menu.RefreshLobby(NetworkManager.Instance);
         const int width = 1920, height = 1080;
         var camera = Camera.main; var target = new RenderTexture(width, height, 24);
         var oldTarget = camera.targetTexture; camera.targetTexture = target;

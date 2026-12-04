@@ -9,6 +9,8 @@ Shader "UI/MainMenuPixelArt"
         _OutlineWidth ("Outline Width in Screen Pixels", Float) = 0
         _OutlineColor ("Outline Color", Color) = (0,0,0,1)
         _SpriteUVRect ("Sprite UV Bounds", Vector) = (0,0,1,1)
+        _SilhouetteMask ("Foreground Silhouette", 2D) = "white" {}
+        _SilhouetteRect ("Silhouette UV Bounds", Vector) = (0,0,1,1)
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
         _StencilOp ("Stencil Operation", Float) = 0
@@ -44,6 +46,7 @@ Shader "UI/MainMenuPixelArt"
             #pragma target 3.0
             #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #pragma multi_compile_local _ UNITY_UI_ALPHACLIP
+            #pragma multi_compile_local _ MENU_SILHOUETTE_CLIP
             #include "UnityCG.cginc"
             #include "UnityUI.cginc"
 
@@ -72,6 +75,8 @@ Shader "UI/MainMenuPixelArt"
             float _OutlineWidth;
             fixed4 _OutlineColor;
             float4 _SpriteUVRect;
+            sampler2D _SilhouetteMask;
+            float4 _SilhouetteRect;
 
             fixed4 SampleOutlinedSprite(float2 uv)
             {
@@ -128,6 +133,14 @@ Shader "UI/MainMenuPixelArt"
                     texel.a = alpha;
                 }
                 fixed4 color = texel * input.color;
+                #ifdef MENU_SILHOUETTE_CLIP
+                // Validate the same snapped texel we actually sampled. A tight
+                // mesh alone still lets screen-grid sampling reach outside its
+                // silhouette and redraw sand over the companion's leg.
+                float2 maskUV = (uv - _SilhouetteRect.xy) / max(_SilhouetteRect.zw - _SilhouetteRect.xy, .000001);
+                float insideMask = step(0,maskUV.x) * step(0,maskUV.y) * step(maskUV.x,1) * step(maskUV.y,1);
+                color.a *= tex2D(_SilhouetteMask, maskUV).r * insideMask;
+                #endif
                 color.rgb = lerp(dot(color.rgb, float3(.299, .587, .114)).xxx, color.rgb, _Saturation);
                 #ifdef UNITY_UI_CLIP_RECT
                 color.a *= UnityGet2DClipping(input.localPosition.xy, _ClipRect);

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -10,6 +11,7 @@ namespace HorsingAround.Networking
     public sealed class NetworkLobby : MonoBehaviour
     {
         [SerializeField, Min(0)] private float deathReturnDelay = 1.15f;
+        [SerializeField, Min(.1f)] private float presentationDiscoveryInterval = .5f;
         public CoopLobbyState State { get; } = new CoopLobbyState();
         public bool LocalInLobby => State.IsPresent(manager.LocalPeer);
         public bool CanReady => manager.IsPeerValidated && State.BothPresent && LocalInLobby && !returning && !SceneTransition.IsTransitioning;
@@ -17,6 +19,11 @@ namespace HorsingAround.Networking
         private NetworkManager manager;
         private ulong revision;
         private bool announced, returning, deathPending;
+        private readonly List<Behaviour> presentation = new();
+        private readonly List<Behaviour> discovery = new();
+        private readonly List<GameObject> stageRoots = new();
+        private double nextPresentationDiscovery;
+        private static readonly Unity.Profiling.ProfilerMarker HideMarker = new("Coop.HideStage");
 
         internal void Initialize(NetworkManager value) { manager = value; SetLocal(true, false); }
         internal void Tick()
@@ -43,6 +50,7 @@ namespace HorsingAround.Networking
         }
         internal void EnterStage()
         {
+            presentation.Clear(); nextPresentationDiscovery = 0;
             State.EnterStage(); returning = deathPending = false; announced = true;
             ++revision; Announce(); manager.NotifyLobbyChanged();
         }
@@ -84,16 +92,30 @@ namespace HorsingAround.Networking
         }
         private void HideStagePresentation()
         {
+            using var profile = HideMarker.Auto();
             var scene = SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath);
             if (!scene.isLoaded) return;
-            foreach (var root in scene.GetRootGameObjects())
+            // New projectiles/audio/UI may still be created by the authoritative
+            // world. Discover them periodically; never walk thousands of tiles
+            // six times per rendered lobby frame.
+            if (Time.unscaledTimeAsDouble >= nextPresentationDiscovery)
             {
-                foreach (var camera in root.GetComponentsInChildren<Camera>(true)) camera.enabled = false;
-                foreach (var listener in root.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
-                foreach (var canvas in root.GetComponentsInChildren<Canvas>(true)) canvas.enabled = false;
-                foreach (var events in root.GetComponentsInChildren<EventSystem>(true)) events.enabled = false;
-                foreach (var raycaster in root.GetComponentsInChildren<BaseRaycaster>(true)) raycaster.enabled = false;
-                foreach (var sound in root.GetComponentsInChildren<AudioSource>(true)) sound.mute = true;
+                nextPresentationDiscovery = Time.unscaledTimeAsDouble + presentationDiscoveryInterval;
+                presentation.Clear(); stageRoots.Clear(); scene.GetRootGameObjects(stageRoots);
+                foreach (var root in stageRoots)
+                {
+                    discovery.Clear(); root.GetComponentsInChildren(true, discovery);
+                    foreach (var behaviour in discovery)
+                        if (behaviour is Camera || behaviour is AudioListener || behaviour is Canvas
+                            || behaviour is EventSystem || behaviour is BaseRaycaster || behaviour is AudioSource)
+                            presentation.Add(behaviour);
+                }
+            }
+            foreach (var behaviour in presentation)
+            {
+                if (!behaviour) continue;
+                if (behaviour is AudioSource sound) sound.mute = true;
+                else behaviour.enabled = false;
             }
         }
         public void Leave()
