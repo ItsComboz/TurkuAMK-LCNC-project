@@ -18,7 +18,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     [SerializeField, Min(.01f)] private float turnStepDuration = .065f;
     [Header("Directional walking")]
     [SerializeField, Min(.1f)] private float walkFramesPerSecond = 5;
-    [Tooltip("World speed at which the four-pose walk plays at its configured frame rate. Slowing down also slows the feet.")]
+    [Tooltip("World speed at the configured four-pose reference cadence. Extra in-betweens share the same stride duration.")]
     [SerializeField, Min(.1f)] private float referenceWalkSpeed = 1.25f;
     [Tooltip("Briefly finish the current foot plant when coming to a natural stop.")]
     [SerializeField, Range(0, .2f)] private float stopSettleDuration = .07f;
@@ -44,12 +44,22 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     {
         public SlabMihailDirection direction;
         public Sprite sprite;
-        [Tooltip("A continuous stride: left lift, left plant, right lift, right plant. Standing poses are filtered out for older prefabs.")]
+        [Tooltip("One complete stride, including any reviewed passing poses. Standing poses are filtered out for older prefabs.")]
         public Sprite[] walk;
+        [Tooltip("Relative durations of the moving walk poses. Empty uses equal durations; the complete stride keeps the same cadence.")]
+        public float[] walkPoseWeights;
+        [Tooltip("Grounded walk poses to settle into when stopping. Empty retains the original four-pose settling behavior.")]
+        public Sprite[] walkSettleFrames;
         [Tooltip("Preparation poses followed by contact. NorthWest uses four poses; other directions use three.")]
         public Sprite[] attack;
-        [Tooltip("Optional recovery poses in order. NorthWest uses Third then Default; the southern and western views use Second then Default.")]
+        [Tooltip("Optional additional wind-up poses, after the initial standing hold and before contact. Contact remains the last attack pose.")]
+        public Sprite[] attackPreparation;
+        [Tooltip("Relative wind-up pose durations. Empty or invalid weights use equal durations without changing the combat window.")]
+        public float[] attackPreparationWeights;
+        [Tooltip("Optional recovery poses in order, returning from contact to standing. Empty uses the original recovery.")]
         public Sprite[] attackRecovery;
+        [Tooltip("Relative recovery pose durations. Empty or invalid weights use equal durations.")]
+        public float[] attackRecoveryWeights;
         [Tooltip("Hammer contact point, in pixels from the attack texture's top-left corner.")]
         public Vector2 attackHammerPixel;
         [Tooltip("Held hammer on this direction's standing pose, in pixels from the texture's top-left corner.")]
@@ -146,19 +156,18 @@ public sealed class SlabMihailAnimator : MonoBehaviour
             if (!wasWalking && Time.time - stoppedAt >= strideResetDelay) walkTime = 0;
             // Phase is shared across direction and speed changes. Neither a
             // turn nor a sprint restart the same foot halfway through a stride.
-            if (!IsTurning) Show(MovingPose(view, Mathf.FloorToInt(walkTime)));
+            if (!IsTurning) Show(MovingPose(view, WalkPoseIndex(view, walkTime)));
             else if (view.sprite) Show(view.sprite);
             float cadence = sprinting ? sprintFramesPerSecond :
                 walkFramesPerSecond * Mathf.Clamp(movement.Velocity.magnitude / referenceWalkSpeed, 0, 1.6f);
-            walkTime = Mathf.Repeat(walkTime + Time.deltaTime * Mathf.Max(0, cadence), MovingPoseCount(view));
+            walkTime = Mathf.Repeat(walkTime + Time.deltaTime * Mathf.Max(0, cadence), 4);
         }
         else if (view?.sprite)
         {
             if (wasWalking)
             {
                 stoppedAt = Time.time;
-                int current = Mathf.FloorToInt(walkTime);
-                settlingPose = (current & 1) == 0 ? current + 1 : current;
+                settlingPose = SettlingPose(view, WalkPoseIndex(view, walkTime));
             }
             bool settle = hasCycle && !IsTurning && !movement.IsAirborne && !movement.IsBusy &&
                 Time.time - stoppedAt < stopSettleDuration;
@@ -178,9 +187,50 @@ public sealed class SlabMihailAnimator : MonoBehaviour
 
     private static int MovingPoseCount(DirectionSprite view)
     {
+        if (view?.walk == null) return 0;
         int movingPoses = 0;
         foreach (var frame in view.walk) if (frame && frame != view.sprite) movingPoses++;
         return movingPoses;
+    }
+
+    private static int WalkPoseIndex(DirectionSprite view, float phase) =>
+        WeightedIndex(phase / 4, view?.walkPoseWeights, MovingPoseCount(view));
+
+    private static int SettlingPose(DirectionSprite view, int current)
+    {
+        int count = MovingPoseCount(view);
+        if (count == 0) return 0;
+        if (view.walkSettleFrames != null && view.walkSettleFrames.Length > 0)
+            for (int step = 0; step < count; step++)
+            {
+                int candidate = (current + step) % count;
+                if (Array.IndexOf(view.walkSettleFrames, MovingPose(view, candidate)) >= 0) return candidate;
+            }
+        return (current & 1) == 0 ? (current + 1) % count : current;
+    }
+
+    // Durations are relative, so adding a pose never extends the combat window
+    // or stride. Invalid Inspector weights fall back to equal timing.
+    private static int WeightedIndex(float progress, float[] weights, int count)
+    {
+        if (count <= 1) return 0;
+        progress = Mathf.Clamp01(progress);
+        double total = 0;
+        bool valid = weights != null && weights.Length == count;
+        if (valid)
+            foreach (float weight in weights)
+            {
+                if (weight <= 0 || float.IsNaN(weight) || float.IsInfinity(weight)) { valid = false; break; }
+                total += weight;
+            }
+        if (!valid) return Mathf.Min(Mathf.FloorToInt(progress * count), count - 1);
+        double position = progress * total;
+        for (int i = 0; i < count - 1; i++)
+        {
+            if (position < weights[i]) return i;
+            position -= weights[i];
+        }
+        return count - 1;
     }
 
     private static Sprite MovingPose(DirectionSprite view, int selected)
@@ -247,7 +297,10 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         if (elapsed < attackWindup)
         {
             float t = elapsed / attackWindup;
-            if (view.attack.Length == 3) Show(t < .16f ? view.sprite : view.attack[t < .65f ? 0 : 1]);
+            if (view.attackPreparation != null && view.attackPreparation.Length > 0)
+                Show(t < .16f ? view.sprite : view.attackPreparation[WeightedIndex(
+                    (t - .16f) / .84f, view.attackPreparationWeights, view.attackPreparation.Length)]);
+            else if (view.attack.Length == 3) Show(t < .16f ? view.sprite : view.attack[t < .65f ? 0 : 1]);
             else Show(t < .16f ? view.sprite : view.attack[Mathf.Clamp(
                 Mathf.FloorToInt((t-.16f)/.84f*(view.attack.Length-1)), 0, view.attack.Length-2)]);
         }
@@ -256,7 +309,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         {
             float t = (elapsed - attackWindup - attackActive) / attackRecovery;
             if (view.attackRecovery != null && view.attackRecovery.Length > 0)
-                Show(view.attackRecovery[Mathf.Clamp(Mathf.FloorToInt(t * view.attackRecovery.Length), 0, view.attackRecovery.Length - 1)]);
+                Show(view.attackRecovery[WeightedIndex(t, view.attackRecoveryWeights, view.attackRecovery.Length)]);
             else Show(t < .45f ? view.attack[1] : t < .82f ? view.attack[0] : view.sprite);
         }
     }

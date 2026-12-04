@@ -2,8 +2,9 @@
 
 python Tools/slab_mihail_unifier.py --wire-prefab
 Requires Pillow, NumPy and SciPy, like the other actor unifiers.
-Source PNGs are read only. One fixed, slightly broader build in every pose:
-no per-limb warping, invented poses or hardcoded shirt repairs.
+Source PNGs are read only. One fixed, slightly broader build in every pose;
+no per-limb warping or hardcoded shirt repairs. Reviewed additional artwork
+is normalized separately, then restored after the canonical cycles are wired.
 """
 from __future__ import annotations
 
@@ -554,7 +555,10 @@ def main():
         help="Process a reviewed set of walk directions; otherwise use all complete four-pose sets")
     args = parser.parse_args()
     if args.attack_only:
-        attack_sequences(selected=args.attack_directions); return
+        attack_sequences(selected=args.attack_directions)
+        from slab_mihail_animation_additions import run as install_additions
+        install_additions(install=True)
+        return
     source, output = args.source.resolve(), args.output.resolve()
     if source == output or source in output.parents or output in source.parents:
         parser.error("Source and output must be separate")
@@ -613,6 +617,9 @@ def main():
     if source == SOURCE and output == OUTPUT and all((ACTOR/"SourceSpriteFrames/Attack"/name/(step+".png")).exists()
             for name in ATTACK_CONTACT for step in ATTACK_ORDERS.get(name,ATTACK_ORDER)):
         attack_sequences(args.wire_prefab)
+    if args.wire_prefab and source == SOURCE and output == OUTPUT:
+        from slab_mihail_animation_additions import run as install_additions
+        install_additions(install=True)
     assert all(digest(path) == old for path, old in hashes.items()), "Source artwork changed"
     (args.review / "manifest.json").write_text(json.dumps(dict(frameSize=FRAME_SIZE,
         bodyHeight=BODY_HEIGHT, baseline=BASELINE, pixelsPerUnit=PIXELS_PER_UNIT, widthScale=BODY_WIDTH_SCALE,

@@ -62,12 +62,16 @@
   <img src="./SpriteFrames/Default/South.png" width="128" />
   <img src="./SpriteFrames/Walk/South/LeftFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/South/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/PassingRight.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/PassingLeft.png" width="128" />
   <img src="./SpriteFrames/Walk/South/LeftFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/South/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/PassingRight.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/South/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/South/PassingLeft.png" width="128" />
   <img src="./SpriteFrames/Default/South.png" width="128" />
 </p>
 
@@ -122,12 +126,16 @@
   <img src="./SpriteFrames/Default/North.png" width="128" />
   <img src="./SpriteFrames/Walk/North/LeftFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/PassingRight.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/PassingLeft.png" width="128" />
   <img src="./SpriteFrames/Walk/North/LeftFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/LeftSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/PassingRight.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightFirst.png" width="128" />
   <img src="./SpriteFrames/Walk/North/RightSecond.png" width="128" />
+  <img src="./SpriteFrames/Walk/North/PassingLeft.png" width="128" />
   <img src="./SpriteFrames/Default/North.png" width="128" />
 </p>
 
@@ -317,6 +325,7 @@
 <p align="center">
   <img src="./SpriteFrames/Default/West.png" width="128" />
   <img src="./SpriteFrames/Attack/West/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/West/Windup.png" width="128" />
   <img src="./SpriteFrames/Attack/West/Second.png" width="128" />
   <img src="./SpriteFrames/Attack/West/Third.png" width="128" />
   <img src="./SpriteFrames/Attack/West/Third.png" width="128" />
@@ -369,10 +378,12 @@
 <p align="center">
   <img src="./SpriteFrames/Default/East.png" width="128" />
   <img src="./SpriteFrames/Attack/East/First.png" width="128" />
+  <img src="./SpriteFrames/Attack/East/Extension.png" width="128" />
   <img src="./SpriteFrames/Attack/East/Second.png" width="128" />
   <img src="./SpriteFrames/Attack/East/Third.png" width="128" />
   <img src="./SpriteFrames/Attack/East/Third.png" width="128" />
   <img src="./SpriteFrames/Attack/East/Second.png" width="128" />
+  <img src="./SpriteFrames/Attack/East/Extension.png" width="128" />
   <img src="./SpriteFrames/Attack/East/First.png" width="128" />
   <img src="./SpriteFrames/Default/East.png" width="128" />
 </p>
