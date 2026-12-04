@@ -11,6 +11,8 @@ public class MovementSlowdown : MonoBehaviour
 
     public void ApplySlowdown(MonoBehaviour source, float speedMultiplier)
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.ForwardSlowdown(this, source, speedMultiplier, true)) return;
         if (source == null)
         {
             return;
@@ -22,6 +24,8 @@ public class MovementSlowdown : MonoBehaviour
 
     public void RemoveSlowdown(MonoBehaviour source)
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.ForwardSlowdown(this, source, 1, false)) return;
         if (source != null && slowdowns.Remove(source))
         {
             RecalculateSpeedMultiplier();

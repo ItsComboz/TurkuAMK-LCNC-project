@@ -1,0 +1,107 @@
+using System;
+using System.Collections.Generic;
+
+namespace HorsingAround.Networking
+{
+    public enum NetworkPeer { None, Player1, Player2 }
+    public enum NetworkTargetKind { Session, World, Player, Enemy, Item, Projectile }
+    public enum NetworkEventKind
+    {
+        Hello, HelloAccepted, StartStage, StageReady, Baseline, BaselineAccepted,
+        PlayerState, PlayerAttack, PlayerDamage, EnemySpawn, EnemyState, EnemyAttack,
+        EnemyHitRequest, EnemyDamage, EnemyDeath, EnemyOwnershipTransfer,
+        WorldState, ItemSpawn, ItemPickup, StageComplete, Leave, ResyncRequest, Despawn, EnemyStatusRequest, ProjectileSpawn,
+        PlayerSlowdown, DamageCredit, LobbyPresence
+    }
+
+    [Serializable]
+    public struct NetworkTarget : IEquatable<NetworkTarget>
+    {
+        public NetworkTargetKind Kind;
+        public uint Id;
+        public NetworkTarget(NetworkTargetKind kind, uint id = 0) { Kind = kind; Id = id; }
+        public bool Equals(NetworkTarget other) => Kind == other.Kind && Id == other.Id;
+        public override bool Equals(object obj) => obj is NetworkTarget other && Equals(other);
+        public override int GetHashCode() => ((int)Kind * 397) ^ (int)Id;
+        public override string ToString() => Kind + ":" + Id;
+    }
+
+    [Serializable]
+    public sealed class NetworkMessage
+    {
+        public const int CurrentProtocol = 1;
+        public int Protocol = CurrentProtocol;
+        public string Session;
+        public uint Stage;
+        public NetworkPeer Sender;
+        public ulong Sequence;
+        public NetworkEventKind Event;
+        public NetworkTarget Target;
+        public string Payload;
+    }
+
+    [Serializable]
+    public sealed class NetworkPose
+    {
+        public float X, Y, Z, VelocityX, VelocityY, Rotation;
+        public ulong Sequence;
+        public int Sprite;
+        public int Material;
+        public float VisualX, VisualY, VisualScaleX = 1, VisualScaleY = 1;
+        public bool FlipX, FlipY;
+        public float Alpha = 1;
+        public float Red = 1, Green = 1, Blue = 1;
+        public float RootScaleX = 1, RootScaleY = 1, VisualRotation, Fade, Blur;
+        public NetworkPose Copy() => (NetworkPose)MemberwiseClone();
+        public bool IsFinite => Finite(X) && Finite(Y) && Finite(Z) && Finite(VelocityX) && Finite(VelocityY)
+            && Finite(Rotation) && Finite(VisualX) && Finite(VisualY) && Finite(VisualScaleX) && Finite(VisualScaleY)
+            && Finite(RootScaleX) && Finite(RootScaleY) && Finite(VisualRotation) && Finite(Fade) && Finite(Blur)
+            && Finite(Red) && Finite(Green) && Finite(Blue) && Finite(Alpha) && Alpha >= 0 && Alpha <= 1;
+        private static bool Finite(float value) => !float.IsNaN(value) && !float.IsInfinity(value) && Math.Abs(value) < 1000000;
+    }
+
+    [Serializable]
+    public sealed class NetworkEntityState
+    {
+        public NetworkTarget Target;
+        public NetworkPeer Owner;
+        public uint OwnershipVersion = 1;
+        public ulong Revision = 1;
+        public string Prefab;
+        public bool Boss, Alive = true, Collected;
+        public float Health, MaxHealth;
+        public NetworkPose Pose = new NetworkPose();
+        // A migration adapter must capture ALL AI timers, attack state and status
+        // effects before opting into migration. Shipping Stage1 AI stays on P1.
+        public string SimulationState;
+        public bool GroundSprite;
+        public bool Engaged;
+        public int SortingOrder;
+        public NetworkEntityState Copy()
+        {
+            var result = (NetworkEntityState)MemberwiseClone();
+            result.Pose = Pose?.Copy();
+            return result;
+        }
+    }
+
+    [Serializable] public sealed class NetworkStateBatch { public NetworkEntityState[] Entities; }
+    [Serializable] public sealed class NetworkStageStart { public int Seed; public string Scene, ContentHash; }
+    [Serializable] public sealed class NetworkHello { public string ContentHash; }
+    [Serializable] public sealed class NetworkHitRequest
+    {
+        public ulong Attack;
+        public uint OwnershipVersion;
+        public uint Player;
+        public int Damage;
+        public float OriginX, OriginY;
+        public bool Knockback;
+    }
+    [Serializable] public sealed class NetworkPickupRequest { public uint Player; }
+    [Serializable] public sealed class NetworkPlayerDamage { public int Damage; public bool IgnoreCooldown; }
+    [Serializable] public sealed class NetworkSlowdown { public uint Source; public float Multiplier; public bool Active; }
+    [Serializable] public sealed class NetworkDamageCredit { public uint Player; public int Damage; }
+    [Serializable] public sealed class NetworkStatusRequest
+    { public uint Player, OwnershipVersion; public int Damage; public float Interval, Duration; public bool Poison; }
+    [Serializable] public sealed class NetworkAttack { public float X, Y; public ulong Attack; }
+}

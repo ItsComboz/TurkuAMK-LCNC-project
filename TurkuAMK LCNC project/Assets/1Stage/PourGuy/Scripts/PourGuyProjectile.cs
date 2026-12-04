@@ -46,6 +46,7 @@ public sealed class PourGuyProjectile : MonoBehaviour
         image.transform.localScale = Vector3.one * visualScale;
         gameObject.AddComponent<ActorDepthSorting>().SetGroundOffset(Vector2.zero);
         initialized = true;
+        HorsingAround.Networking.NetworkManager.Instance?.RegisterTransient(gameObject);
     }
     private void Update()
     {

@@ -103,6 +103,7 @@ public sealed class ItemProjectile : MonoBehaviour
         poisonEffectDuration = poisonDuration;
         poisonEffectParticles = poisonParticles;
         owner = projectileOwner;
+        HorsingAround.Networking.NetworkManager.Instance?.RegisterTransient(gameObject);
     }
 
     private void FixedUpdate()

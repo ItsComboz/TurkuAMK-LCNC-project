@@ -17,6 +17,13 @@ public sealed class NailGunnerHealth : MonoBehaviour, IItemDamageable, IHealthBa
     [SerializeField, Range(0, 3)] private float corpseBlurPixels = 2.5f;
 
     public int CurrentHealth { get; private set; }
+    public int NetworkMaxHealth => maxHealth;
+    public void ApplyNetworkHealth(int health, int maximum)
+    {
+        maxHealth = Mathf.Max(1, maximum); CurrentHealth = Mathf.Clamp(health, 0, maxHealth);
+        HealthRatioChanged?.Invoke(HealthRatio);
+    }
+
     public float HealthRatio => Mathf.Clamp01((float)CurrentHealth / Mathf.Max(1, maxHealth));
     public event System.Action<float> HealthRatioChanged;
     public bool IsAlive => CurrentHealth > 0;
@@ -35,6 +42,9 @@ public sealed class NailGunnerHealth : MonoBehaviour, IItemDamageable, IHealthBa
     public void TakeDamage(int damage) => TakeItemDamage(damage, transform.position);
     public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true)
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.ForwardHit(this, damage, hitOrigin, applyKnockback)) return 0;
+
         if (!IsAlive || damage <= 0) return 0;
         int dealt = Mathf.Min(CurrentHealth, damage);
         CurrentHealth -= dealt;

@@ -67,6 +67,7 @@ public sealed class PourGuyAttack : MonoBehaviour
             committedTarget = target;
             throwTarget = player;
             phase = Phase.Windup; phaseEnd = Time.time + windupDuration;
+            HorsingAround.Networking.NetworkManager.Instance?.NotifyAttack(this, target - movement.BodyCenter);
             if (animator) animator.BeginAttack(target - movement.BodyCenter, windupDuration, throwDuration, recoveryDuration);
             return;
         }

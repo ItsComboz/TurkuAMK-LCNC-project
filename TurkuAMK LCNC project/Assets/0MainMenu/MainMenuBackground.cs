@@ -42,6 +42,17 @@ public sealed class MainMenuBackground : MonoBehaviour
     public UnityEvent SinglePlayerClicked => onSinglePlayerClicked;
     public UnityEvent CoOpClicked => onCoOpClicked;
     public bool IsP2PVisible { get; private set; }
+    public bool IsLobbyVisible { get; private set; }
+    [Header("Co-op lobby presentation (source artwork pixels)")]
+    [SerializeField] private Vector2 secondHorseOffset = new Vector2(-105, -42);
+    [SerializeField, Range(.5f, 1)] private float secondHorseScale = .88f;
+    [SerializeField, Min(8)] private float lobbyIndicatorWidth = 45;
+    private RectTransform lobbyHorse;
+    private RectTransform foregroundHorse;
+    private Image playerOneIndicator, playerTwoIndicator;
+    private Material unreadyMaterial;
+    private Material readyIndicatorMaterial;
+    private Material disabledReadyMaterial;
 
     public void SetMenuInputEnabled(bool enabled)
     {
@@ -113,6 +124,9 @@ public sealed class MainMenuBackground : MonoBehaviour
     private void OnEnable()
     {
         if (Application.isPlaying) GameUIInput.Ensure(eventSystem);
+        if (Application.isPlaying && !GetComponent<CoopLobbyMenu>()) gameObject.AddComponent<CoopLobbyMenu>();
+        if (Application.isPlaying && HorsingAround.Networking.NetworkManager.Instance)
+            IsLobbyVisible = HorsingAround.Networking.NetworkManager.Instance.Lobby.LocalInLobby;
         Rebuild();
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.update += EditorTick;
@@ -187,7 +201,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         AddSmoke(new Vector2(656, 783), 3, 5.5f, new Vector2(12, -38), 8, .22f);
         AddLight("Cabin door light", new Vector2(1048, 436), 70);
         AddLight("Cabin roof light", new Vector2(1142, 321), 76);
-        BuildMenuContent(false);
+        BuildMenuContent(IsLobbyVisible);
         Tick(0);
     }
 
@@ -200,6 +214,28 @@ public sealed class MainMenuBackground : MonoBehaviour
         Fit();
     }
 
+    public void SetLobbyVisible(bool visible)
+    {
+        ClearLobbyHorses();
+        IsLobbyVisible = visible; IsP2PVisible = false;
+        ClearMenuContent(); BuildMenuContent(true);
+        Fit();
+    }
+    public void RefreshLobby(HorsingAround.Networking.NetworkManager network)
+    {
+        if (!IsLobbyVisible || !network) return;
+        var state = network.Lobby.State;
+        if (logoImage) logoImage.sprite = state.BothPresent ? network.Catalog.LobbyTitle : network.Catalog.LobbyWaitTitle;
+        if (singlePlayerButton)
+        {
+            singlePlayerButton.interactable = network.Lobby.CanReady && !state.IsReady(network.LocalPeer);
+            singlePlayerButton.targetGraphic.color = Color.white;
+            singlePlayerButton.targetGraphic.material = singlePlayerButton.interactable ? runtimePixelMaterial : disabledReadyMaterial;
+        }
+        if (playerOneIndicator) playerOneIndicator.material = state.IsReady(HorsingAround.Networking.NetworkPeer.Player1) ? readyIndicatorMaterial : unreadyMaterial;
+        if (playerTwoIndicator) playerTwoIndicator.material = state.IsReady(HorsingAround.Networking.NetworkPeer.Player2) ? readyIndicatorMaterial : unreadyMaterial;
+    }
+
     private void BuildMenuContent(bool settled)
     {
         contentRoot = Rect(IsP2PVisible ? "P2PSetupMenu" : "Main menu content", generatedRoot);
@@ -208,6 +244,7 @@ public sealed class MainMenuBackground : MonoBehaviour
         contentRoot.sizeDelta = Vector2.zero;
         AddLogo();
         AddButtons();
+        if (IsLobbyVisible) BuildLobbyHorses();
         if (settled)
             foreach (var intro in contentRoot.GetComponentsInChildren<MainMenuLogoIntro>()) intro.SetElapsedTime(2);
     }
@@ -259,6 +296,8 @@ public sealed class MainMenuBackground : MonoBehaviour
     private void AddLogo()
     {
         Sprite titleSprite = IsP2PVisible ? p2pTitle : logo;
+        if (IsLobbyVisible && HorsingAround.Networking.NetworkManager.Instance)
+            titleSprite = HorsingAround.Networking.NetworkManager.Instance.Catalog.LobbyTitle;
         if (!titleSprite) return;
         // UI follows the viewport independently of the cropped background.
         RectTransform rect = Rect(IsP2PVisible ? "P2P Setup Title" : "Horsing Around Logo", contentRoot);
@@ -273,7 +312,15 @@ public sealed class MainMenuBackground : MonoBehaviour
 
     private void AddButtons()
     {
-        if (IsP2PVisible)
+        if (IsLobbyVisible && HorsingAround.Networking.NetworkManager.Instance)
+        {
+            var assets = HorsingAround.Networking.NetworkManager.Instance.Catalog;
+            var lobby = GetComponent<CoopLobbyMenu>();
+            singlePlayerButton = AddButton("Ready Up Button", assets.ReadyButton, lobby.ReadyUp, out singlePlayerIntro);
+            coOpButton = AddButton("Leave Lobby Button", assets.LeaveLobbyButton, lobby.LeaveLobby, out coOpIntro,
+                woodButtonClickSound, woodButtonClickVolume);
+        }
+        else if (IsP2PVisible)
         {
             var setup = GetComponent<P2PSetupMenu>();
             singlePlayerButton = AddButton("Create Offer Button", createOfferSprite, setup.CreateOffer, out singlePlayerIntro);
@@ -374,6 +421,61 @@ public sealed class MainMenuBackground : MonoBehaviour
         return image;
     }
 
+    private void BuildLobbyHorses()
+    {
+        ClearLobbyHorses();
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (!IsLobbyVisible || !network || !artwork) return;
+        var assets = network.Catalog;
+        var horse = Array.Find(definition.layers, layer => layer.kind == 2);
+        if (horse == null || !assets.LobbyHorse) return;
+        float height = horse.height * secondHorseScale;
+        float width = height * assets.LobbyHorse.rect.width / assets.LobbyHorse.rect.height;
+        var copy = AddImage("Lobby Player 2 horse", assets.LobbyHorse,
+            horse.x + secondHorseOffset.x, horse.y + secondHorseOffset.y, width, height);
+        lobbyHorse = copy.rectTransform;
+        var original = moving.Find(layer => layer.kind == 2);
+        if (original != null)
+        {
+            lobbyHorse.SetSiblingIndex(original.rect.GetSiblingIndex());
+            foregroundHorse = Rect("Lobby P1 foreground silhouette", artwork);
+            foregroundHorse.sizeDelta = new Vector2(definition.width, definition.height);
+            var front = foregroundHorse.gameObject.AddComponent<MainMenuHorseOcclusionImage>();
+            front.sprite = background; front.material = runtimePixelMaterial; front.raycastTarget = false;
+            foregroundHorse.SetSiblingIndex(original.rect.GetSiblingIndex());
+        }
+        unreadyMaterial = new Material(runtimePixelMaterial) { hideFlags = HideFlags.HideAndDontSave };
+        unreadyMaterial.SetFloat("_Saturation", 0);
+        readyIndicatorMaterial = new Material(runtimePixelMaterial) { hideFlags = HideFlags.HideAndDontSave };
+        disabledReadyMaterial = new Material(runtimePixelMaterial) { hideFlags = HideFlags.HideAndDontSave };
+        disabledReadyMaterial.SetFloat("_Saturation", 0);
+        playerOneIndicator = AddLobbyIndicator("Lobby P1 indicator", assets.PlayerOneIndicator,
+            new Vector2(horse.x + 82, horse.y - 22));
+        playerTwoIndicator = AddLobbyIndicator("Lobby P2 indicator", assets.PlayerTwoIndicator,
+            new Vector2(horse.x + secondHorseOffset.x + width * .59f, horse.y + secondHorseOffset.y - 15));
+        RefreshLobby(network);
+    }
+    private Image AddLobbyIndicator(string label, Sprite sprite, Vector2 center)
+    {
+        if (!sprite) return null;
+        float height = lobbyIndicatorWidth * sprite.rect.height / sprite.rect.width;
+        return AddImage(label, sprite, center.x - lobbyIndicatorWidth / 2, center.y - height / 2, lobbyIndicatorWidth, height);
+    }
+    private void ClearLobbyHorses()
+    {
+        foreach (var target in new UnityEngine.Object[] { lobbyHorse ? lobbyHorse.gameObject : null,
+            foregroundHorse ? foregroundHorse.gameObject : null,
+            playerOneIndicator ? playerOneIndicator.gameObject : null, playerTwoIndicator ? playerTwoIndicator.gameObject : null,
+            unreadyMaterial, readyIndicatorMaterial, disabledReadyMaterial })
+        {
+            if (!target) continue;
+            if (target is GameObject go) go.SetActive(false);
+            if (Application.isPlaying) Destroy(target); else DestroyImmediate(target);
+        }
+        lobbyHorse = foregroundHorse = null; playerOneIndicator = playerTwoIndicator = null;
+        unreadyMaterial = readyIndicatorMaterial = disabledReadyMaterial = null;
+    }
+
     private static RectTransform Rect(string objectName, Transform parent)
     {
         var rect = new GameObject(objectName, typeof(RectTransform)).GetComponent<RectTransform>();
@@ -401,6 +503,11 @@ public sealed class MainMenuBackground : MonoBehaviour
             generatorAudio.transform.position = generatorVisual.position;
         if (runtimePixelMaterial)
             runtimePixelMaterial.SetFloat(PixelSizeId, GamePixelGridSettings.ScreenPixelSize);
+        // Tiny player labels need a finer sample than large background artwork.
+        float labelPixel = Mathf.Max(1, Screen.height / 720f);
+        if (unreadyMaterial) unreadyMaterial.SetFloat(PixelSizeId, labelPixel);
+        if (readyIndicatorMaterial) readyIndicatorMaterial.SetFloat(PixelSizeId, labelPixel);
+        if (disabledReadyMaterial) disabledReadyMaterial.SetFloat(PixelSizeId, GamePixelGridSettings.ScreenPixelSize);
         float buttonsTop = FitButtons(available);
         if (logoImage && logoIntro)
         {
@@ -424,6 +531,11 @@ public sealed class MainMenuBackground : MonoBehaviour
             createOfferSprite ? createOfferSprite.rect.height / createOfferSprite.rect.width : 0);
         float secondRatio = Mathf.Max(coOpButtonSprite.rect.height / coOpButtonSprite.rect.width,
             acceptOfferSprite ? acceptOfferSprite.rect.height / acceptOfferSprite.rect.width : 0);
+        if (IsLobbyVisible)
+        {
+            firstRatio = singlePlayerButton.targetGraphic.GetComponent<Image>().sprite.rect.height / singlePlayerButton.targetGraphic.GetComponent<Image>().sprite.rect.width;
+            secondRatio = coOpButton.targetGraphic.GetComponent<Image>().sprite.rect.height / coOpButton.targetGraphic.GetComponent<Image>().sprite.rect.width;
+        }
         Button thirdButton = returnButton ? returnButton : quitButton;
         MainMenuLogoIntro thirdIntro = returnButton ? returnIntro : quitIntro;
         Sprite thirdSprite = returnButtonSprite ? returnButtonSprite : exitGameButtonSprite;
@@ -484,6 +596,7 @@ public sealed class MainMenuBackground : MonoBehaviour
     private void Clear()
     {
         ClearMenuContent();
+        ClearLobbyHorses();
         moving.Clear(); particles.Clear(); lights.Clear();
         if (generatedRoot)
         {

@@ -1,0 +1,254 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using HorsingAround.Networking;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+
+[InitializeOnLoad]
+public static class CoopLobbyValidation
+{
+    static CoopLobbyValidation()
+    {
+        EditorApplication.playModeStateChanged += state => {
+            if (state == PlayModeStateChange.EnteredPlayMode && SessionState.GetBool("CoopLobbyTest", false))
+            { SessionState.SetBool("CoopLobbyTest", false); new GameObject("Lobby validation").AddComponent<CoopLobbyRunner>(); }
+        };
+    }
+    public static void Host() => Begin(true);
+    public static void Guest() => Begin(false);
+    public static void SinglePlayer() { SessionState.SetBool("CoopSinglePlayerTest", true); Begin(true); }
+    private static void Begin(bool host)
+    {
+        if (!Application.dataPath.Contains("LCNC-MergeVerification-")) throw new Exception("Isolated validation only");
+        SessionState.SetBool("CoopLobbyHost", host); SessionState.SetBool("CoopLobbyTest", true);
+        EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        EditorSceneManager.playModeStartScene = null; EditorApplication.EnterPlaymode();
+    }
+}
+public sealed class CoopLobbyRunner : MonoBehaviour
+{
+    private bool host;
+    private string directory, captures;
+    private NetworkManager manager;
+    private MainMenuBackground Menu => FindObjectsByType<MainMenuBackground>().FirstOrDefault();
+    private string Own => host ? "host" : "guest";
+    private string Other => host ? "guest" : "host";
+    private static void Check(bool success, string detail)
+    {
+        if (!success) { Debug.LogError("COOP_LOBBY_FAIL: " + detail); EditorApplication.Exit(1); throw new Exception(detail); }
+        Debug.Log("COOP_LOBBY_CHECK: " + detail);
+    }
+    private void Write(string name, string value = "ready")
+    {
+        string path = Path.Combine(directory, name + ".txt"); File.WriteAllText(path + ".tmp", value);
+        if (File.Exists(path)) File.Delete(path); File.Move(path + ".tmp", path);
+    }
+    private IEnumerator Until(Func<bool> done, string detail, float timeout = 60)
+    {
+        float deadline = Time.realtimeSinceStartup + timeout;
+        while (!done() && Time.realtimeSinceStartup < deadline) yield return null;
+        Check(done(), detail);
+    }
+    private IEnumerator FileReady(string name) => Until(() => File.Exists(Path.Combine(directory, name + ".txt")), "Barrier " + name, 240);
+    private Button Button(string name) => Menu.GetComponentsInChildren<Button>().Single(b => b.name == name);
+    private void Click(string name)
+    {
+        var button = Button(name); Canvas.ForceUpdateCanvases();
+        Check(button.IsInteractable() && EventSystem.current && EventSystem.current.isActiveAndEnabled, "Menu input is enabled for " + name);
+        var rect = (RectTransform)button.transform;
+        var pointer = new PointerEventData(EventSystem.current) { position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center)), button = PointerEventData.InputButton.Left };
+        var results = new System.Collections.Generic.List<RaycastResult>(); EventSystem.current.RaycastAll(pointer, results);
+        Check(results.Count > 0 && results[0].gameObject.GetComponentInParent<Button>() == button, "Pointer reaches " + name + " through the actual menu raycasters");
+        ExecuteEvents.Execute(button.gameObject, pointer, ExecuteEvents.pointerClickHandler);
+    }
+    private IEnumerator Start()
+    {
+        DontDestroyOnLoad(gameObject); host = SessionState.GetBool("CoopLobbyHost", false); AudioListener.volume = 0;
+        bool singlePlayer = SessionState.GetBool("CoopSinglePlayerTest", false); SessionState.SetBool("CoopSinglePlayerTest", false);
+        var args = Environment.GetCommandLineArgs(); directory = singlePlayer ? Path.Combine(Application.temporaryCachePath, "CoopSinglePlayerValidation") : args[Array.IndexOf(args, "-coopTestDirectory") + 1];
+        captures = Path.Combine(directory, "Captures"); Directory.CreateDirectory(captures);
+        var work = singlePlayer ? TestSinglePlayer() : Test();
+        while (true)
+        {
+            object step;
+            try { if (!work.MoveNext()) break; step = work.Current; }
+            catch (Exception error) { Debug.LogError("COOP_LOBBY_FAIL: " + error); EditorApplication.Exit(1); yield break; }
+            yield return step;
+        }
+        Debug.Log(singlePlayer ? "COOP_SINGLE_PLAYER_PASS: main menu input, single-player scene transition, no co-op markers, Quit return and setup/back navigation remain interactive."
+            : "COOP_LOBBY_PASS: automatic connection handoff, ready colors, independent Quit/death return, hidden host simulation, waiting UI, same-session rematch and leave cleanup.");
+        EditorApplication.Exit(0);
+    }
+    private IEnumerator TestSinglePlayer()
+    {
+        yield return SceneManager.LoadSceneAsync(GameFlow.MainMenuScenePath);
+        yield return new WaitForSecondsRealtime(1.7f);
+        Check(Menu && !Menu.IsLobbyVisible && !NetworkManager.Instance, "Single-player main menu remains the default");
+        Click("Single Player Button");
+        yield return Until(() => SceneManager.GetActiveScene().path == GameFlow.FirstStageScenePath && !SceneTransition.IsTransitioning, "Single player still loads the stage with its existing transition");
+        Check(!NetworkManager.Instance && FindObjectsByType<PlayerPeerIndicator>().Length == 0, "Standalone game has no co-op entities or badges");
+        yield return new WaitForSecondsRealtime(1.8f);
+        FindAnyObjectByType<StageQuitButton>().ReturnToMainMenu();
+        yield return Until(() => Menu && !SceneTransition.IsTransitioning, "Standalone Quit returns to the ordinary main menu");
+        yield return new WaitForSecondsRealtime(1.5f);
+        Click("Co-op Button");
+        yield return Until(() => Menu.IsP2PVisible && !SceneTransition.IsTransitioning, "Existing co-op setup navigation still works");
+        Click("Return Button");
+        yield return Until(() => !Menu.IsP2PVisible && !SceneTransition.IsTransitioning, "Existing setup Return remains interactive");
+    }
+    private IEnumerator Test()
+    {
+        yield return SceneManager.LoadSceneAsync(GameFlow.MainMenuScenePath);
+        yield return new WaitForSecondsRealtime(1.7f);
+        Write(Own + "-loaded"); yield return FileReady(Other + "-loaded");
+        var peer = Menu.GetComponent<P2PSession>();
+        if (host)
+        {
+            var offer = peer.CreateOffer(); while (!offer.IsCompleted) yield return null; Write("offer", offer.GetAwaiter().GetResult());
+            yield return FileReady("answer"); var answer = peer.AcceptAnswer(File.ReadAllText(Path.Combine(directory, "answer.txt")));
+            while (!answer.IsCompleted) yield return null; answer.GetAwaiter().GetResult();
+        }
+        else
+        {
+            yield return FileReady("offer"); var answer = peer.AcceptOffer(File.ReadAllText(Path.Combine(directory, "offer.txt")));
+            while (!answer.IsCompleted) yield return null; Write("answer", answer.GetAwaiter().GetResult());
+        }
+        yield return Until(() => NetworkManager.Instance && NetworkManager.Instance.IsPeerValidated && Menu && Menu.IsLobbyVisible && NetworkManager.Instance.Lobby.CanReady,
+            "Native connection automatically opens the same-scene lobby");
+        manager = NetworkManager.Instance;
+        string session = manager.Replicas.Session;
+        Check(SceneManager.GetActiveScene().path == GameFlow.MainMenuScenePath && manager.Stage == 0, "Lobby uses existing MainMenu scene");
+        Check(Menu.GetComponentsInChildren<Image>().Count(i => i.name == "Lobby P1 indicator" || i.name == "Lobby P2 indicator") == 2, "Two player markers in the menu");
+        Check(Menu.GetComponentsInChildren<Image>().Where(i => i.name == "Lobby P1 indicator" || i.name == "Lobby P2 indicator").All(i => i.material.GetFloat("_Saturation") == 0), "Both indicators begin grayscale");
+        var foreground = Menu.GetComponentInChildren<MainMenuHorseOcclusionImage>();
+        var backHorse = Menu.GetComponentsInChildren<Image>().Single(i => i.name == "Lobby Player 2 horse");
+        var breathing = Menu.GetComponentsInChildren<MainMenuLayerImage>().Single(i => i.name == "horse");
+        Check(foreground && backHorse.transform.GetSiblingIndex() < foreground.transform.GetSiblingIndex()
+            && foreground.transform.GetSiblingIndex() < breathing.transform.GetSiblingIndex(), "P2 draws behind P1's complete silhouette and its breathing layer");
+        if (host) Capture("01-lobby-unready.png");
+        Write(Own + "-unready"); yield return FileReady(Other + "-unready");
+        if (host) Click("Ready Up Button");
+        yield return Until(() => manager.Lobby.State.IsReady(NetworkPeer.Player1), "Player1 ready propagates"); yield return null;
+        Check(!manager.Lobby.State.IsReady(NetworkPeer.Player2) && manager.Stage == 0, "One ready does not start the game");
+        if (host) Check(Button("Ready Up Button").targetGraphic.material.GetFloat("_Saturation") == 0
+            && Button("Ready Up Button").targetGraphic.color.a == 1, "Disabled Ready Up is opaque grayscale");
+        if (host) { Capture("02-lobby-player-one-ready.png"); Write("one-ready-captured"); }
+        yield return FileReady("one-ready-captured");
+        if (!host) Click("Ready Up Button");
+        yield return Until(() => manager.IsRunning && manager.Stage == 1 && !SceneTransition.IsTransitioning, "Both ready start Stage1");
+        var firstPlayer = manager.Entities[new NetworkTarget(NetworkTargetKind.Player,1)];
+        var secondPlayer = manager.Entities[new NetworkTarget(NetworkTargetKind.Player,2)];
+        Vector3 formation = secondPlayer.transform.position - firstPlayer.transform.position;
+        Check(formation.x < -.5f && formation.y > .5f, "P2 starts northwest behind P1, matching the menu formation");
+        yield return new WaitForSecondsRealtime(1.8f);
+        FreezeCombat();
+        Check(FindObjectsByType<PlayerPeerIndicator>().Length == 2, "Both player indicators follow their game avatars");
+        Check(firstPlayer.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder > secondPlayer.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingOrder,
+            "The front player's body draws above the player behind");
+        if (host) Capture("03-coop-stage.png");
+        Write(Own + "-playing"); yield return FileReady(Other + "-playing");
+        if (!host) FindAnyObjectByType<StageQuitButton>().ReturnToMainMenu();
+        yield return Until(() => manager.Lobby.State.IsPresent(NetworkPeer.Player2) && (host || Menu && Menu.IsLobbyVisible && !SceneTransition.IsTransitioning), "Quit returns only Player2 to lobby");
+        if (host)
+        {
+            Check(!manager.Lobby.LocalInLobby && manager.LocalPlayer.gameObject.activeInHierarchy && Time.timeScale == 1, "Player1 continues in the stage");
+        }
+        else
+        {
+            Check(!Button("Ready Up Button").interactable, "Ready is disabled while peer remains in game");
+            Check(Button("Ready Up Button").targetGraphic.material.GetFloat("_Saturation") == 0
+                && Button("Ready Up Button").targetGraphic.color.a == 1, "Waiting Ready Up stays grayscale without fading through the artwork");
+            Check(Menu.GetComponentsInChildren<Image>().Any(i => i.sprite == manager.Catalog.LobbyWaitTitle), "Waiting title replaces lobby title");
+            Capture("04-lobby-waiting.png");
+        }
+        Write(Own + "-waiting-checked"); yield return FileReady(Other + "-waiting-checked");
+        if (host) manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000, true);
+        yield return Until(() => manager.Lobby.State.BothPresent && Menu && Menu.IsLobbyVisible && manager.Lobby.CanReady && !SceneTransition.IsTransitioning,
+            "Death returns Player1; both are back in the same live lobby");
+        Check(manager.Replicas.Session == session && !manager.Lobby.State.BothReady, "Connection survives and rematch requires fresh ready states");
+        if (host) Capture("05-lobby-returned.png");
+        Write(Own + "-rematch"); yield return FileReady(Other + "-rematch");
+        Click("Ready Up Button");
+        yield return Until(() => manager.IsRunning && manager.Stage == 2, "Second run starts on the same connection");
+        yield return new WaitForSecondsRealtime(1.8f); FreezeCombat();
+        Check(manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().CurrentHealth > 0 && Camera.main && Camera.main.enabled, "New run restores health, camera and controls");
+        Write(Own + "-rematch-playing"); yield return FileReady(Other + "-rematch-playing");
+        if (host) FindAnyObjectByType<StageQuitButton>().ReturnToMainMenu();
+        yield return Until(() => manager.Lobby.State.IsPresent(NetworkPeer.Player1) && (!host || Menu && Menu.IsLobbyVisible && !SceneTransition.IsTransitioning), "Host can return independently too");
+        Check(Time.timeScale == 1 && (host || manager.LocalPlayer.gameObject.activeInHierarchy), "Host lobby does not pause Player2's game");
+        if (host)
+        {
+            Check(SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath).isLoaded, "Host keeps the authoritative stage alive behind the menu");
+            var enemy = manager.Entities.Values.First(e => e && e.Target.Kind == NetworkTargetKind.Enemy);
+            enemy.transform.position += Vector3.right;
+            Write("hidden-host-state", enemy.NetworkId + "," + enemy.transform.position.x.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
+        }
+        yield return FileReady("hidden-host-state");
+        if (!host)
+        {
+            var data = File.ReadAllText(Path.Combine(directory,"hidden-host-state.txt")).Split(',');
+            var enemy = manager.Entities[new NetworkTarget(NetworkTargetKind.Enemy,uint.Parse(data[0]))];
+            float expected = float.Parse(data[1],System.Globalization.CultureInfo.InvariantCulture);
+            yield return Until(() => Mathf.Abs(enemy.transform.position.x-expected)<.05f,"Hidden host continues sending authoritative enemy state");
+            FindAnyObjectByType<StageQuitButton>().ReturnToMainMenu();
+        }
+        yield return Until(() => Menu && Menu.IsLobbyVisible && manager.Lobby.CanReady && !SceneTransition.IsTransitioning, "Both can return after rematch");
+        Write(Own + "-leaving"); yield return FileReady(Other + "-leaving");
+        if (host) Click("Leave Lobby Button");
+        yield return Until(() => !NetworkManager.Instance && Menu && !Menu.IsLobbyVisible && !SceneTransition.IsTransitioning, "Leave fades back to the original main menu on both peers");
+        Check(!Menu.GetComponentsInChildren<Image>().Any(i => i.name.StartsWith("Lobby P")), "Lobby horses and markers removed");
+        yield return Until(() => !SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath).isLoaded, "Hidden stage unloaded after leaving");
+        if (host) Capture("06-main-menu-after-leaving.png");
+        Write(Own + "-done"); yield return FileReady(Other + "-done");
+    }
+    private void FreezeCombat()
+    {
+        foreach (var e in manager.Entities.Values.Where(e => e && e.Target.Kind == NetworkTargetKind.Enemy))
+        {
+            foreach (var mb in e.GetComponents<MonoBehaviour>())
+                if (mb is TrowelManiacMovement || mb is TrowelManiacAttack || mb is PourGuyMovement || mb is PourGuyAttack || mb is NailGunnerMovement || mb is NailGunnerAttack || mb is SlabMihailMovement || mb is SlabMihailAttack) mb.enabled = false;
+            if (e.TryGetComponent<Rigidbody2D>(out var body)) body.linearVelocity = Vector2.zero;
+        }
+    }
+    private void Capture(string name)
+    {
+        const int width = 1920, height = 1080;
+        var camera = Camera.main; var target = new RenderTexture(width, height, 24);
+        var oldTarget = camera.targetTexture; camera.targetTexture = target;
+        var canvases = FindObjectsByType<Canvas>().Where(c => c.isRootCanvas && c.enabled && c.renderMode == RenderMode.ScreenSpaceOverlay).ToArray();
+        foreach (var canvas in canvases) { canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = camera; canvas.planeDistance = 1; }
+        Canvas.ForceUpdateCanvases();
+        foreach (var menu in FindObjectsByType<MainMenuBackground>()) menu.Tick(Time.unscaledTimeAsDouble);
+        foreach (var indicator in FindObjectsByType<PlayerPeerIndicator>()) indicator.SendMessage("LateUpdate", SendMessageOptions.DontRequireReceiver);
+        Canvas.ForceUpdateCanvases();
+        var draws = new System.Collections.Generic.List<(Mesh Mesh, Matrix4x4 Matrix, Material Material)>();
+        foreach (var graphic in FindObjectsByType<Image>().Where(i => i.isActiveAndEnabled && i.canvas && i.canvas.rootCanvas.enabled && i.color.a > 0)
+            .OrderBy(i => i.canvas.sortingOrder).ThenBy(i => i.canvasRenderer.absoluteDepth))
+        {
+            var sourceMesh = graphic.canvasRenderer.GetMesh();
+            if (!sourceMesh) continue;
+            var mesh = Instantiate(sourceMesh);
+            if (mesh.vertexCount == 0) { Destroy(mesh); continue; }
+            var material = new Material(graphic.materialForRendering); material.SetTexture("_MainTex", graphic.mainTexture); material.DisableKeyword("UNITY_UI_CLIP_RECT");
+            draws.Add((mesh, graphic.transform.localToWorldMatrix, material));
+        }
+        foreach (var canvas in canvases) canvas.enabled = false;
+        camera.Render(); var commands = new UnityEngine.Rendering.CommandBuffer(); commands.SetRenderTarget(target); commands.SetViewport(new Rect(0, 0, width, height));
+        commands.SetViewProjectionMatrices(camera.worldToCameraMatrix, camera.projectionMatrix);
+        commands.SetGlobalFloat("unity_GUIZTestMode", (float)UnityEngine.Rendering.CompareFunction.Always);
+        foreach (var draw in draws) commands.DrawMesh(draw.Mesh, draw.Matrix, draw.Material);
+        Graphics.ExecuteCommandBuffer(commands); commands.Release();
+        foreach (var canvas in canvases) { canvas.enabled = true; canvas.renderMode = RenderMode.ScreenSpaceOverlay; }
+        var active = RenderTexture.active; RenderTexture.active = target; var image = new Texture2D(width, height, TextureFormat.RGB24, false);
+        image.ReadPixels(new Rect(0, 0, width, height), 0, 0); image.Apply(); File.WriteAllBytes(Path.Combine(captures, name), image.EncodeToPNG());
+        RenderTexture.active = active; camera.targetTexture = oldTarget;
+        foreach (var draw in draws) { Destroy(draw.Mesh); Destroy(draw.Material); }
+        Destroy(image); target.Release(); Destroy(target);
+    }
+}

@@ -26,6 +26,7 @@ public sealed class NailGunnerProjectile : MonoBehaviour
         // The root stays upright; only the visual child rotates. Sort at the
         // ground projection instead of at the elevated barrel position.
         gameObject.AddComponent<ActorDepthSorting>().SetGroundOffset(new Vector2(0, -sortingGroundHeight));
+        HorsingAround.Networking.NetworkManager.Instance?.RegisterTransient(gameObject);
     }
 
     private void Update()

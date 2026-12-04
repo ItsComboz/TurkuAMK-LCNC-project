@@ -16,7 +16,7 @@ public sealed class SceneTransition : MonoBehaviour
     private static void ResetState() => active = null;
 
     public static bool LoadScene(string scenePath, Shader blurShader, float blurDuration = .16f,
-        float dissolveDuration = .22f)
+        float dissolveDuration = .22f, LoadSceneMode loadMode = LoadSceneMode.Single)
     {
         if (!Application.isPlaying || active) return false;
         if (!Application.CanStreamedLevelBeLoaded(scenePath))
@@ -33,11 +33,11 @@ public sealed class SceneTransition : MonoBehaviour
         active = new GameObject("Scene Transition", typeof(RectTransform)).AddComponent<SceneTransition>();
         DontDestroyOnLoad(active.gameObject);
         active.StartCoroutine(active.Transition(scenePath, blurShader,
-            Mathf.Max(.01f, blurDuration), Mathf.Max(.01f, dissolveDuration)));
+            Mathf.Max(.01f, blurDuration), Mathf.Max(.01f, dissolveDuration), loadMode));
         return true;
     }
 
-    private IEnumerator Transition(string scenePath, Shader shader, float blurDuration, float dissolveDuration)
+    private IEnumerator Transition(string scenePath, Shader shader, float blurDuration, float dissolveDuration, LoadSceneMode loadMode)
     {
         EventSystem previousEvents = EventSystem.current;
         bool eventsWereEnabled = previousEvents && previousEvents.enabled;
@@ -54,14 +54,14 @@ public sealed class SceneTransition : MonoBehaviour
         try
         {
             // Load while animating; keep the old scene alive until its final UI frame is captured.
-            load = SceneManager.LoadSceneAsync(scenePath, LoadSceneMode.Single);
+            load = SceneManager.LoadSceneAsync(scenePath, loadMode);
             if (load == null) yield break;
             load.allowSceneActivation = false;
             // A snapshot would freeze a partially visible HUD. Finish its short
             // exit while the incoming scene preloads, then capture the stage.
             while (System.Array.Exists(healthBars, bar => bar && bar.isActiveAndEnabled && !bar.IsHidden))
                 yield return null;
-            yield return new WaitForEndOfFrame();
+            yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
 
             var group = CaptureOverlay(shader);
             float radius = 6 * Screen.height / 1080f;
@@ -83,7 +83,7 @@ public sealed class SceneTransition : MonoBehaviour
             load.allowSceneActivation = true;
             yield return load;
             // Cover the first rendered gameplay frame so scene activation cannot flash through.
-            yield return new WaitForEndOfFrame();
+            yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
             for (float elapsed = 0; elapsed < dissolveDuration; elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 30))
             {
                 float eased = Smooth(elapsed / dissolveDuration);
@@ -98,7 +98,7 @@ public sealed class SceneTransition : MonoBehaviour
             // Restore surviving objects too, for example audio owned by a persistent game manager.
             for (int i = 0; i < sounds.Length; i++)
                 if (sounds[i]) sounds[i].volume = volumes[i];
-            if (previousEvents) previousEvents.enabled = eventsWereEnabled;
+            if (previousEvents && loadMode != LoadSceneMode.Additive) previousEvents.enabled = eventsWereEnabled;
             if (load != null && !load.isDone) load.allowSceneActivation = true;
             ReleaseResources();
             Destroy(gameObject);
@@ -126,7 +126,7 @@ public sealed class SceneTransition : MonoBehaviour
         if (events) events.enabled = false;
         try
         {
-            yield return new WaitForEndOfFrame();
+            yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
             var group = CaptureOverlay(shader);
             float radius = 6 * Screen.height / 1080f;
             for (float elapsed = 0; elapsed < blurDuration; elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 30))
@@ -135,7 +135,7 @@ public sealed class SceneTransition : MonoBehaviour
                 yield return null;
             }
             change();
-            yield return new WaitForEndOfFrame();
+            yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
             for (float elapsed = 0; elapsed < dissolveDuration; elapsed += Mathf.Min(Time.unscaledDeltaTime, 1f / 30))
             {
                 float eased = Mathf.SmoothStep(0, 1, elapsed / dissolveDuration);

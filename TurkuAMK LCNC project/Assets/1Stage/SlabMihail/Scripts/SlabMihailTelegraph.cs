@@ -17,6 +17,7 @@ public sealed class SlabMihailTelegraph : MonoBehaviour
         result.marker=go.AddComponent<SpriteRenderer>();result.marker.sprite=result.ownedSprite;
         result.marker.sortingOrder=sortingOrder;result.marker.color=new Color(1,1,1,.8f);
         go.transform.position=center;go.transform.localScale=new Vector3(radius*2/result.ownedSprite.bounds.size.x,radius*2/result.ownedSprite.bounds.size.y,1);
+        HorsingAround.Networking.NetworkManager.Instance?.RegisterTransient(go, true);
         Destroy(go,Mathf.Max(.01f,duration));return result;
     }
 

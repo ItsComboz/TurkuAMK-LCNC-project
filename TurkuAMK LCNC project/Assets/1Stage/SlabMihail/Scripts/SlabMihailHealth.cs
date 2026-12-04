@@ -27,6 +27,12 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
     [SerializeField] private Stage1VictoryCondition.Settings victory = new Stage1VictoryCondition.Settings();
 
     public int CurrentHealth { get; private set; }
+    public int NetworkMaxHealth => maxHealth;
+    public void ApplyNetworkHealth(int health, int maximum)
+    {
+        maxHealth = Mathf.Max(1, maximum); CurrentHealth = Mathf.Clamp(health, 0, maxHealth);
+    }
+
     public bool IsAlive => CurrentHealth > 0;
     public float HealthNormalized => maxHealth > 0 ? Mathf.Clamp01((float)CurrentHealth / maxHealth) : 0f;
     public float AttackSpeedMultiplier
@@ -54,6 +60,8 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
 
     private void Update()
     {
+        var networkEntity = GetComponent<HorsingAround.Networking.NetworkEntity>();
+        if (networkEntity && !networkEntity.IsOwner) return;
         if (!regenerationEnabled || !IsAlive || CurrentHealth >= maxHealth || regenerationHealthPerSecond <= 0)
         { regenerationRemainder = 0; return; }
         if (Time.deltaTime <= 0 || SceneTransition.IsTransitioning) return;
@@ -72,6 +80,9 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
     public void TakeDamage(int damage) => TakeItemDamage(damage, transform.position);
     public int TakeItemDamage(int damage, Vector2 hitOrigin, bool applyKnockback = true)
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.ForwardHit(this, damage, hitOrigin, applyKnockback)) return 0;
+
         if (!IsAlive || damage <= 0) return 0;
         lastDamageTime = Time.timeAsDouble;
         regenerationRemainder = 0;

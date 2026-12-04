@@ -96,6 +96,14 @@ if ($result.result -ne 'Succeeded' -or $result.errors -ne 0) { throw "Build fail
 # Publish the playable folder only after Unity and the ZIP step both succeeded.
 Sync-Directory $output $published (Join-Path $project 'Builds')
 
+# The build preprocessor refreshes this catalog in the isolated project. Keep
+# editor peers on the same content handshake as the newly published player.
+$catalogRelativePath = 'Assets/Networking/Resources/CoopNetworkCatalog.asset'
+$builtCatalogPath = Join-Path $cache $catalogRelativePath
+if (Test-Path -LiteralPath $builtCatalogPath) {
+    Copy-Item -LiteralPath $builtCatalogPath -Destination (Join-Path $project $catalogRelativePath)
+}
+
 # Keep the project's branding in sync, without overwriting unrelated editor changes.
 $settingsPath = Join-Path $project 'ProjectSettings/ProjectSettings.asset'
 $settings = [IO.File]::ReadAllText($settingsPath)

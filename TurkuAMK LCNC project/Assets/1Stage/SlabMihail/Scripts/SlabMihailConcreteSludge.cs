@@ -66,6 +66,7 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour
         if (owner)
             foreach (var collider in owner.GetComponentsInChildren<Collider2D>())
                 Physics2D.IgnoreCollision(trigger,collider);
+        HorsingAround.Networking.NetworkManager.Instance?.RegisterTransient(gameObject);
     }
 
     private void FixedUpdate()

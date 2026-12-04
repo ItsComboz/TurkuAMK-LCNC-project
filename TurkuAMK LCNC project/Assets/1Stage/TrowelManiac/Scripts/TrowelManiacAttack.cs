@@ -96,6 +96,7 @@ public sealed class TrowelManiacAttack : MonoBehaviour
         movement.Face(offset, true);
         Vector2 direction = offset.normalized;
         IsAttacking = true;
+        HorsingAround.Networking.NetworkManager.Instance?.NotifyAttack(this, direction);
         attackRoutine = StartCoroutine(PerformAttack(direction));
     }
 

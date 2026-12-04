@@ -18,7 +18,7 @@ public sealed class GameFlow : MonoBehaviour
     private void Update()
     {
         var menu = GetComponent<MainMenuBackground>();
-        if (menu && !menu.IsP2PVisible && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (menu && !menu.IsP2PVisible && !menu.IsLobbyVisible && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             QuitGame();
     }
 
@@ -41,6 +41,7 @@ public sealed class GameFlow : MonoBehaviour
             return;
         }
 
+        if (HorsingAround.Networking.NetworkManager.Instance) HorsingAround.Networking.NetworkManager.Instance.StopSession();
         loading = true;
         Time.timeScale = 1;
         loading = SceneTransition.LoadScene(singlePlayerScene, transitionBlurShader, blurDuration, dissolveDuration);
@@ -48,5 +49,14 @@ public sealed class GameFlow : MonoBehaviour
         {
             ItemPoolRunState.BeginNewRun();
         }
+    }
+
+    /// <summary>UI entry point on BOTH peers, once the existing P2P contract is connected.</summary>
+    public void StartTwoPlayerCoop()
+    {
+        if (loading || !Application.isPlaying) return;
+        if (HorsingAround.Networking.NetworkManager.Instance)
+        { HorsingAround.Networking.NetworkManager.Instance.Lobby.ReadyUp(); return; }
+        HorsingAround.Networking.NetworkManager.StartCoop(GetComponent<P2PSession>());
     }
 }

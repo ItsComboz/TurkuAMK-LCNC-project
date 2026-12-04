@@ -155,6 +155,7 @@ public class PlayerAttack : MonoBehaviour
         }
         nextAttackTime = Time.time + attackCooldown;
         AttackDirection = Assist(direction.normalized);
+        HorsingAround.Networking.NetworkManager.Instance?.NotifyAttack(this, AttackDirection);
         attacking = true;
         pendingInput = false;
         var body = GetComponent<Rigidbody2D>(); if (body) body.linearVelocity = Vector2.zero;

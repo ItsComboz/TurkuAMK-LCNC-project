@@ -1,0 +1,249 @@
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using UnityEngine;
+using Unity.WebRTC;
+using PeerRole = P2PSession.PeerRole;
+
+namespace HorsingAround.Networking
+{
+public sealed class WebRtcTransport : IDisposable
+{
+    private RTCPeerConnection connection;
+    private RTCDataChannel channel, stateChannel;
+    public const string EventsLabel = "ha.events.v1", StateLabel = "ha.state.v1";
+    private const ulong MaximumBufferedBytes = 262144;
+    private CancellationTokenSource lifetime;
+    private bool busy;
+    private double connectingSince;
+    private double disconnectedSince;
+    private bool closedRaised;
+    private static int backgroundUsers;
+    private static bool previousBackground;
+    private bool keepsBackgroundActive;
+
+
+    public PeerRole Role { get; private set; }
+    public string SessionId { get; private set; }
+    public string LocalSignature { get; private set; }
+    public string Status { get; private set; } = "Awaiting signatures.";
+    public bool IsConnected => channel != null && channel.ReadyState == RTCDataChannelState.Open && stateChannel != null && stateChannel.ReadyState == RTCDataChannelState.Open;
+    public bool IsBusy => busy;
+
+    public event Action<byte[]> Message;
+    public event Action<byte[]> StateMessage;
+    public event Action Closed;
+    public event Action Changed;
+
+    private void NewConnection(PeerRole role, string sessionId)
+    {
+        Disconnect();
+        if (backgroundUsers++ == 0)
+        {
+            previousBackground = Application.runInBackground;
+            Application.runInBackground = true;
+        }
+        keepsBackgroundActive = true;
+        Role = role;
+        SessionId = sessionId;
+        lifetime = new CancellationTokenSource();
+        closedRaised = false;
+        connection = new RTCPeerConnection();
+        var current = connection;
+        connection.OnDataChannel = incoming => { if (connection == current) AttachChannel(incoming); else incoming.Dispose(); };
+        connection.OnConnectionStateChange = state =>
+        {
+            if (connection != current) return;
+            if (state == RTCPeerConnectionState.Failed)
+                RaiseClosed("Connection failed. Check the Wi-Fi network and start a fresh agreement.");
+            else if (state == RTCPeerConnectionState.Disconnected)
+            {
+                disconnectedSince = Time.realtimeSinceStartupAsDouble;
+                SetStatus("Your peer disconnected. Waiting briefly for the connection to recover...");
+            }
+            else if (state == RTCPeerConnectionState.Connected) disconnectedSince = 0;
+            else if (state == RTCPeerConnectionState.Closed) RaiseClosed("Your peer has left the agreement.");
+        };
+    }
+
+    public async Task<string> CreateOffer()
+    {
+        NewConnection(PeerRole.Player1, Guid.NewGuid().ToString("N"));
+        busy = true;
+        SetStatus("Preparing Player 1's signature...");
+        var token = lifetime.Token;
+        try
+        {
+            AttachChannel(connection.CreateDataChannel(EventsLabel, new RTCDataChannelInit { ordered = true, protocol = "horsingaround.coop.v1" }));
+            AttachChannel(connection.CreateDataChannel(StateLabel, new RTCDataChannelInit { ordered = false, maxRetransmits = 0, protocol = "horsingaround.coop.v1" }));
+            var operation = connection.CreateOffer();
+            await Wait(operation, token);
+            if (operation.IsError) throw new InvalidOperationException(operation.Error.message);
+            var offer = operation.Desc;
+            var local = connection.SetLocalDescription(ref offer);
+            await Wait(local, token);
+            if (local.IsError) throw new InvalidOperationException(local.Error.message);
+            await GatherCandidates(token);
+            LocalSignature = P2PInvitation.Encode("O", SessionId, connection.LocalDescription.sdp);
+            SetStatus("Send your signature to Player 2, then wait for their answer.");
+            return LocalSignature;
+        }
+        finally { if (!token.IsCancellationRequested) { busy = false; Changed?.Invoke(); } }
+    }
+
+    public async Task<string> AcceptOffer(string serializedOffer)
+    {
+        var signature = P2PInvitation.Decode(serializedOffer, "O");
+        NewConnection(PeerRole.Player2, signature.sessionId);
+        busy = true;
+        SetStatus("Adding Player 2's countersignature...");
+        var token = lifetime.Token;
+        try
+        {
+            var offer = new RTCSessionDescription { type = RTCSdpType.Offer, sdp = signature.sdp };
+            var remote = connection.SetRemoteDescription(ref offer);
+            await Wait(remote, token);
+            if (remote.IsError) throw new InvalidOperationException(remote.Error.message);
+            var operation = connection.CreateAnswer();
+            await Wait(operation, token);
+            if (operation.IsError) throw new InvalidOperationException(operation.Error.message);
+            var answer = operation.Desc;
+            var local = connection.SetLocalDescription(ref answer);
+            await Wait(local, token);
+            if (local.IsError) throw new InvalidOperationException(local.Error.message);
+            await GatherCandidates(token);
+            LocalSignature = P2PInvitation.Encode("A", SessionId, connection.LocalDescription.sdp);
+            SetStatus("Send your answer to Player 1 so they can seal the agreement.");
+            return LocalSignature;
+        }
+        finally { if (!token.IsCancellationRequested) { busy = false; Changed?.Invoke(); } }
+    }
+
+    public async Task AcceptAnswer(string serializedAnswer)
+    {
+        var signature = P2PInvitation.Decode(serializedAnswer, "A");
+        if (connection == null || Role != PeerRole.Player1 || signature.sessionId != SessionId)
+            throw new FormatException("This answer belongs to a different agreement. Ask Player 2 to answer your current offer.");
+        if (connection.SignalingState != RTCSignalingState.HaveLocalOffer)
+            throw new InvalidOperationException("This agreement already has an answer. Start a fresh one to reconnect.");
+        var token = lifetime.Token;
+        busy = true;
+        try
+        {
+            var answer = new RTCSessionDescription { type = RTCSdpType.Answer, sdp = signature.sdp };
+            var operation = connection.SetRemoteDescription(ref answer);
+            await Wait(operation, token);
+            if (operation.IsError) throw new InvalidOperationException(operation.Error.message);
+            connectingSince = Time.realtimeSinceStartupAsDouble;
+            SetStatus("Both signatures received. Connecting the two players...");
+        }
+        finally { if (!token.IsCancellationRequested) { busy = false; Changed?.Invoke(); } }
+    }
+
+    public bool TrySend(byte[] data, bool reliable)
+    {
+        var selected = reliable ? channel : stateChannel;
+        if (!IsConnected || data == null || data.Length == 0 || data.Length > 12288 || selected.BufferedAmount > MaximumBufferedBytes) return false;
+        selected.Send(data);
+        return true;
+    }
+
+    public void Send(byte[] data)
+    {
+        if (!TrySend(data, true)) throw new InvalidOperationException("Peer is disconnected or its event channel is busy.");
+    }
+
+    private void AttachChannel(RTCDataChannel dataChannel)
+    {
+        bool reliable = dataChannel.Label == EventsLabel;
+        if ((!reliable && dataChannel.Label != StateLabel) || (reliable ? channel != null : stateChannel != null))
+        { dataChannel.Dispose(); return; }
+        if (reliable) channel = dataChannel; else stateChannel = dataChannel;
+        dataChannel.OnMessage = bytes => { if (reliable) Message?.Invoke(bytes); else StateMessage?.Invoke(bytes); };
+        dataChannel.OnOpen = ChannelsOpened;
+        dataChannel.OnClose = () => RaiseClosed("Your peer has left the agreement.");
+        ChannelsOpened();
+    }
+
+    private void ChannelsOpened()
+    {
+        if (!IsConnected) return;
+        connectingSince = 0;
+        SetStatus("Contract sealed. Player 1 and Player 2 are connected.");
+    }
+
+    private static async Task Wait(CustomYieldInstruction operation, CancellationToken token)
+    {
+        double deadline = Time.realtimeSinceStartupAsDouble + 15;
+        while (true)
+        {
+            token.ThrowIfCancellationRequested();
+            if (!operation.keepWaiting) break;
+            if (Time.realtimeSinceStartupAsDouble > deadline) throw new TimeoutException("The connection took too long. Try a fresh agreement.");
+            await Task.Yield();
+        }
+        token.ThrowIfCancellationRequested();
+    }
+
+    private async Task GatherCandidates(CancellationToken token)
+    {
+        double deadline = Time.realtimeSinceStartupAsDouble + 15;
+        while (true)
+        {
+            token.ThrowIfCancellationRequested();
+            if (connection.GatheringState == RTCIceGatheringState.Complete) break;
+            if (Time.realtimeSinceStartupAsDouble > deadline) throw new TimeoutException("Could not finish the signature. Check your network and try again.");
+            await Task.Yield();
+        }
+        token.ThrowIfCancellationRequested();
+        if (!connection.LocalDescription.sdp.Contains("a=candidate:"))
+            throw new InvalidOperationException("No local network address was found. Connect to Wi-Fi and try again.");
+    }
+
+    public void Tick()
+    {
+        if (disconnectedSince > 0 && Time.realtimeSinceStartupAsDouble - disconnectedSince > 10)
+        { disconnectedSince = 0; RaiseClosed("Your peer disconnected."); return; }
+        if (connectingSince > 0 && !IsConnected && Time.realtimeSinceStartupAsDouble - connectingSince > 45)
+        {
+            connectingSince = 0;
+            SetStatus("Still not connected. Check the Wi-Fi network, then exchange fresh signatures.");
+        }
+    }
+
+    private void SetStatus(string status) { Status = status; Changed?.Invoke(); }
+    private void RaiseClosed(string reason)
+    {
+        if (closedRaised) return;
+        closedRaised = true; SetStatus(reason); Closed?.Invoke();
+    }
+
+    public void Disconnect()
+    {
+        lifetime?.Cancel();
+        lifetime?.Dispose();
+        lifetime = null;
+        if (channel != null) { channel.OnOpen = null; channel.OnClose = null; channel.OnMessage = null; channel.Dispose(); }
+        if (connection != null) { connection.OnDataChannel = null; connection.OnConnectionStateChange = null; connection.Dispose(); }
+        if (stateChannel != null) { stateChannel.OnOpen = null; stateChannel.OnClose = null; stateChannel.OnMessage = null; stateChannel.Dispose(); }
+        stateChannel = null;
+        channel = null;
+        connection = null;
+        busy = false;
+        connectingSince = 0;
+        disconnectedSince = 0;
+        Role = PeerRole.None;
+        SessionId = LocalSignature = null;
+        Status = "Awaiting signatures.";
+        if (keepsBackgroundActive)
+        {
+            keepsBackgroundActive = false;
+            if (--backgroundUsers == 0) Application.runInBackground = previousBackground;
+        }
+        Changed?.Invoke();
+    }
+
+    public void Dispose() => Disconnect();
+}
+
+}

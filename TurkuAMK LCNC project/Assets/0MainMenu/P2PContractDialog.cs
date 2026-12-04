@@ -80,7 +80,7 @@ public sealed class P2PContractDialog : MonoBehaviour
 
     private IEnumerator Enter()
     {
-        yield return new WaitForEndOfFrame();
+        yield return Application.isBatchMode ? null : new WaitForEndOfFrame();
         capturedFrame = new RenderTexture(Mathf.Max(1, Screen.width), Mathf.Max(1, Screen.height), 0, RenderTextureFormat.ARGB32)
         {
             name = "P2P contract backdrop", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp

@@ -202,6 +202,8 @@ public sealed class ItemPickup : MonoBehaviour
     public bool TryCollect(ItemSystem itemSystem)
     {
         if (collected || !itemSystem) return false;
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.World.RequestPickup(this, itemSystem)) return false;
         const ItemEffectType supportedEffects =
             ItemEffectType.StatBoost | ItemEffectType.ProjectileWeapon
             | ItemEffectType.FireDamage | ItemEffectType.PoisonDamage;

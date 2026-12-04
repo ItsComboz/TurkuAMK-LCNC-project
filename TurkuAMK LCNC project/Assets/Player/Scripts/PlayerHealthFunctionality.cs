@@ -30,6 +30,10 @@ public class PlayerHealthFunctionality : MonoBehaviour
     public float CurrentHealth => currentHealth;
     public float MaxHealth => Mathf.Max(1f, maxHealth);
     public float NormalizedHealth => Mathf.Clamp01(CurrentHealth / MaxHealth);
+    public void ApplyNetworkHealth(float health, float maximum)
+    {
+        maxHealth = Mathf.Max(1, maximum); currentHealth = Mathf.Clamp(health, 0, maxHealth);
+    }
 
     private SpriteRenderer[] spriteRenderers;
     private Color[] originalSpriteColors;
@@ -97,6 +101,8 @@ public class PlayerHealthFunctionality : MonoBehaviour
     /// <summary>Committed boss impacts can bypass the brief cooldown from an ordinary hit.</summary>
     public void TakeDamage(int damage, bool ignoreDamageCooldown)
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.ForwardPlayerDamage(this, damage, ignoreDamageCooldown)) return;
         if (damage <= 0 || currentHealth <= 0 || (!ignoreDamageCooldown && Time.time < nextDamageTime))
         {
             return;

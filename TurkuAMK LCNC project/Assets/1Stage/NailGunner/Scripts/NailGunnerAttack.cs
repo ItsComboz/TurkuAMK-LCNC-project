@@ -84,6 +84,7 @@ public class NailGunnerAttack : MonoBehaviour
             attacking = true;
             fired = aimLocked = false;
             movement.SetAttacking(true);
+            HorsingAround.Networking.NetworkManager.Instance?.NotifyAttack(this, aimPoint - movement.BodyCenter);
             spriteAnimator.BeginAttack(aimPoint - movement.BodyCenter, windupDuration, releaseDuration, recoveryDuration);
             return;
         }

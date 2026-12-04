@@ -1,0 +1,277 @@
+fileFormatVersion: 2
+guid: 7a55cb8f618d53c4ea0855295465c577
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2900792111998247760
+    second: lobby_wait_title_0
+  - first:
+      213: 2260764671736298019
+    second: lobby_wait_title_1
+  - first:
+      213: 7893316841991850709
+    second: lobby_wait_title_2
+  - first:
+      213: -8081844009862057398
+    second: lobby_wait_title_3
+  - first:
+      213: -7610566196854081184
+    second: lobby_wait_title_4
+  - first:
+      213: -1538487308287838585
+    second: lobby_wait_title_5
+  - first:
+      213: 4498083477921675622
+    second: lobby_wait_title_6
+  - first:
+      213: -9090031444050151064
+    second: lobby_wait_title_7
+  - first:
+      213: -2474646723406997354
+    second: lobby_wait_title_8
+  - first:
+      213: -1762662942827068950
+    second: lobby_wait_title_9
+  - first:
+      213: -1096442728307749973
+    second: lobby_wait_title_10
+  - first:
+      213: -2012109252973940122
+    second: lobby_wait_title_11
+  - first:
+      213: -4339806535354428858
+    second: lobby_wait_title_12
+  - first:
+      213: -3889241785569783632
+    second: lobby_wait_title_13
+  - first:
+      213: -2518383684841005467
+    second: lobby_wait_title_14
+  - first:
+      213: -5427452305443020775
+    second: lobby_wait_title_15
+  - first:
+      213: 2089054515089359415
+    second: lobby_wait_title_16
+  - first:
+      213: -5097424002171484127
+    second: lobby_wait_title_17
+  - first:
+      213: -4119679131390704978
+    second: lobby_wait_title_18
+  - first:
+      213: -8943473524903945167
+    second: lobby_wait_title_19
+  - first:
+      213: -4997388763384821051
+    second: lobby_wait_title_20
+  - first:
+      213: 8033505699631329998
+    second: lobby_wait_title_21
+  - first:
+      213: 4826258603878567458
+    second: lobby_wait_title_22
+  - first:
+      213: -7769555913155429838
+    second: lobby_wait_title_23
+  - first:
+      213: 982300881683055353
+    second: lobby_wait_title_24
+  - first:
+      213: -2284598990836010564
+    second: lobby_wait_title_25
+  - first:
+      213: 2079932246580484494
+    second: lobby_wait_title_26
+  - first:
+      213: -1887961475960216615
+    second: lobby_wait_title_27
+  - first:
+      213: -6560691363392214124
+    second: lobby_wait_title_28
+  - first:
+      213: 3439703367673389448
+    second: lobby_wait_title_29
+  - first:
+      213: -1151772482702883141
+    second: lobby_wait_title_30
+  - first:
+      213: 8296199581877762348
+    second: lobby_wait_title_31
+  - first:
+      213: 6457548599791243903
+    second: lobby_wait_title_32
+  - first:
+      213: 2426921113744393991
+    second: lobby_wait_title_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: lobby_wait_title_0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 57
+        width: 2046
+        height: 624
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bcd61571f05eb7d0800000000000000
+      internalID: -2900792111998247760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      lobby_wait_title_0: -2900792111998247760
+      lobby_wait_title_1: 2260764671736298019
+      lobby_wait_title_10: -1096442728307749973
+      lobby_wait_title_11: -2012109252973940122
+      lobby_wait_title_12: -4339806535354428858
+      lobby_wait_title_13: -3889241785569783632
+      lobby_wait_title_14: -2518383684841005467
+      lobby_wait_title_15: -5427452305443020775
+      lobby_wait_title_16: 2089054515089359415
+      lobby_wait_title_17: -5097424002171484127
+      lobby_wait_title_18: -4119679131390704978
+      lobby_wait_title_19: -8943473524903945167
+      lobby_wait_title_2: 7893316841991850709
+      lobby_wait_title_20: -4997388763384821051
+      lobby_wait_title_21: 8033505699631329998
+      lobby_wait_title_22: 4826258603878567458
+      lobby_wait_title_23: -7769555913155429838
+      lobby_wait_title_24: 982300881683055353
+      lobby_wait_title_25: -2284598990836010564
+      lobby_wait_title_26: 2079932246580484494
+      lobby_wait_title_27: -1887961475960216615
+      lobby_wait_title_28: -6560691363392214124
+      lobby_wait_title_29: 3439703367673389448
+      lobby_wait_title_3: -8081844009862057398
+      lobby_wait_title_30: -1151772482702883141
+      lobby_wait_title_31: 8296199581877762348
+      lobby_wait_title_32: 6457548599791243903
+      lobby_wait_title_33: 2426921113744393991
+      lobby_wait_title_4: -7610566196854081184
+      lobby_wait_title_5: -1538487308287838585
+      lobby_wait_title_6: 4498083477921675622
+      lobby_wait_title_7: -9090031444050151064
+      lobby_wait_title_8: -2474646723406997354
+      lobby_wait_title_9: -1762662942827068950
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

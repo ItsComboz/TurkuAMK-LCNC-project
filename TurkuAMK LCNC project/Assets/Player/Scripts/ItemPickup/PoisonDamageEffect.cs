@@ -32,6 +32,9 @@ public sealed class PoisonDamageEffect : MonoBehaviour
             return false;
         }
 
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.ForwardStatus(targetComponent, damage, interval, effectDuration, true, owner)) return true;
+
         PoisonDamageEffect effect = targetComponent.GetComponent<PoisonDamageEffect>();
         if (effect == null)
         {

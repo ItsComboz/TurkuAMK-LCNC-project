@@ -65,7 +65,14 @@ public sealed class SlabMihailMovement : MonoBehaviour
     public bool IsIdling => State == MovementState.Idling;
     public Vector2 HomePosition => homePosition;
     public float HomeRadius => homeAreaRadius;
-    public bool IsEngaged => target && !IsDead && !IsReturningHome && !returnRequested;
+    public bool IsEngaged
+    {
+        get
+        {
+            var entity = GetComponent<HorsingAround.Networking.NetworkEntity>();
+            return entity && !entity.IsOwner ? entity.State.Engaged : target && !IsDead && !IsReturningHome && !returnRequested;
+        }
+    }
     public Vector2 GroundPosition => bodyCollider ? (Vector2)bodyCollider.bounds.center : body.position;
     public Vector2 Velocity => body ? body.linearVelocity : Vector2.zero;
     public float AirborneProgress => IsAirborne ? Mathf.Clamp01(actionTimer / Mathf.Max(.01f, actionDuration)) : 0;

@@ -32,6 +32,9 @@ public sealed class FireDamageEffect : MonoBehaviour
             return false;
         }
 
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.ForwardStatus(targetComponent, damage, interval, effectDuration, false, owner)) return true;
+
         FireDamageEffect effect = targetComponent.GetComponent<FireDamageEffect>();
         if (effect == null)
         {

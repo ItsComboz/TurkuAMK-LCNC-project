@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -56,13 +57,23 @@ public sealed class PlayerDeathSequence : MonoBehaviour
 
     public bool Play()
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && !network.ApplyingOutcome)
+        {
+            network.Lobby.ReturnAfterDeath();
+            return true;
+        }
         return Play(false);
     }
 
     public bool PlayWin()
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && !network.ApplyingOutcome) { network.CompleteStage(true); return true; }
         return Play(true);
     }
+
+    public bool PlayNetworkOutcome(bool win) => Play(win);
 
     private bool Play(bool win)
     {
@@ -186,6 +197,11 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         audioSource.Stop();
         Time.timeScale = 1;
         ownsPause = false;
+        if (HorsingAround.Networking.NetworkManager.Instance)
+        {
+            HorsingAround.Networking.NetworkManager.Instance.Lobby.ReturnToLobby(transitionBlurShader);
+            yield break;
+        }
         if (transitionBlurShader && transitionBlurShader.isSupported &&
             SceneTransition.LoadScene(GameFlow.MainMenuScenePath,transitionBlurShader,blurDuration,dissolveDuration)) yield break;
         SceneManager.LoadScene(GameFlow.MainMenuScenePath);

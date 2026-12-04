@@ -139,6 +139,17 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
     public void GenerateMap()
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.Stage > 0)
+        {
+            using (network.World.GenerationScope()) GenerateMapContents();
+            if (generatedObjectsRoot) network.World.Bind(this, generatedObjectsRoot);
+        }
+        else GenerateMapContents();
+    }
+
+    private void GenerateMapContents()
+    {
         if (mapSize < 1)
         {
             Debug.LogError("Map size must be at least 1.", this);

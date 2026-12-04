@@ -46,6 +46,7 @@ public sealed class PourGuyPuddle : MonoBehaviour
         trigger.size = new Vector2(Mathf.Max(.01f, footprint.x * radius), Mathf.Max(.01f, footprint.y * radius));
         trigger.offset = footprintOffset * radius;
         createdAt = Time.time; initialized = true;
+        HorsingAround.Networking.NetworkManager.Instance?.RegisterTransient(gameObject, true);
     }
     private void Update()
     {

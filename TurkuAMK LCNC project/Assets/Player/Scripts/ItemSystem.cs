@@ -124,6 +124,8 @@ public class ItemSystem : MonoBehaviour
 
     public void RegisterDamageDealt(int damage)
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.ForwardCredit(this, damage)) return;
         if (damage <= 0 || lifeStealPercent <= 0f || health == null)
         {
             return;

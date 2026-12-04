@@ -108,6 +108,8 @@ public sealed class StageQuitButton : MonoBehaviour
     {
         if (!Application.isPlaying || !button || !button.IsInteractable() || SceneTransition.IsTransitioning) return;
         MenuButtonClickSound.Play(clickSound, clickVolume);
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network) { network.Lobby.ReturnToLobby(transitionBlurShader); return; }
         Time.timeScale = 1;
         SceneTransition.LoadScene(GameFlow.MainMenuScenePath, transitionBlurShader);
     }

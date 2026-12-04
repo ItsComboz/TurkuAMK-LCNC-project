@@ -99,6 +99,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
         // never interrupt it with an immediate, untelegraphed close strike.
         if (distance <= closeAttackRange && nearbyTime < closePlayerGrace) return;
         Pattern pattern = distance <= closeAttackRange ? Pattern.Melee : ChoosePattern();
+        HorsingAround.Networking.NetworkManager.Instance?.NotifyAttack(this, movement.TargetCenter - movement.BodyCenter);
         nearbyTime = 0;
         attackRoutine = StartCoroutine(PerformAttack(pattern));
     }
