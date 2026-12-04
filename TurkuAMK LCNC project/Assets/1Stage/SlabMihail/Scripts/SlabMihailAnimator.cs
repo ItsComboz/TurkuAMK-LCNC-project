@@ -31,6 +31,14 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     [Header("Basic strike presentation")]
     [Tooltip("Standing anticipation within the existing wind-up. Changing this does not change hit or projectile timing.")]
     [SerializeField, Range(0, .35f)] private float attackStandingHoldFraction = .12f;
+    [Header("Jump ultimate presentation")]
+    [SerializeField] private bool showJumpShadow = true;
+    [SerializeField] private Vector2 jumpShadowOffset = new Vector2(0, -.81f);
+    [SerializeField] private Vector2 jumpShadowSize = new Vector2(1.7f, .42f);
+    [SerializeField, Range(0, .5f)] private float jumpShadowOpacity = .23f;
+    [SerializeField] private int jumpShadowSortingOrder = 2;
+    [Header("Shared landing dust and concrete")]
+    [SerializeField] private SlabMihailImpactEffect.Settings landingImpact = new SlabMihailImpactEffect.Settings();
     [Header("Optional legacy cycles")]
     [SerializeField] private Sprite[] walkFrames;
     [SerializeField] private Sprite[] attackFrames;
@@ -73,6 +81,17 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         public Vector2 idleHammerPixel;
         [Tooltip("First through Eighth, played once in the direction at death.")]
         public Sprite[] death;
+        [Tooltip("Jump ultimate preparation, including standing and the crouch/rebound. Empty keeps this direction's standing view.")]
+        public Sprite[] ultimateWindup;
+        public float[] ultimateWindupWeights;
+        [Tooltip("Takeoff through descent. Ground contact belongs to recovery, never to the airborne interval.")]
+        public Sprite[] ultimateFlight;
+        public float[] ultimateFlightWeights;
+        [Tooltip("Ground impact, lifting the tool and returning to standing. Starts on the physics landing event.")]
+        public Sprite[] ultimateRecovery;
+        public float[] ultimateRecoveryWeights;
+        [Tooltip("Ground contact point on the ultimate's landing image, in pixels from its top-left corner.")]
+        public Vector2 ultimateImpactPixel;
     }
 
     public SlabMihailDirection Facing { get; private set; } = SlabMihailDirection.South;
@@ -101,9 +120,17 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     private bool basicAttack;
     private float attackStarted, attackWindup, attackActive, attackRecovery;
     private SlabMihailDirection attackFacing;
+    private bool ultimatePresentation, ultimateInFlight, ultimateLanded;
+    private SlabMihailDirection ultimateFacing;
+    private float ultimateStarted, ultimateWindupDuration, ultimateRecoveryStarted, ultimateRecoveryDuration;
+    private float ultimatePreparationStarted = float.NaN;
+    private SpriteRenderer jumpShadow;
+    private Sprite jumpShadowSprite;
+    private Texture2D jumpShadowTexture;
     private void Awake()
     {
         movement = GetComponent<SlabMihailMovement>();
+        if (movement) movement.SlamLanded += OnUltimateLanded;
         navigation = GetComponent<EnemyNavigationAgent>();
         if (!spriteRenderer) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (!spriteRenderer)
@@ -144,6 +171,15 @@ public sealed class SlabMihailAnimator : MonoBehaviour
             return;
         }
         if (!movement || movement.IsDead || !spriteRenderer) return;
+        if (ultimatePresentation)
+        {
+            if (movement.State == SlabMihailMovement.MovementState.SlamWindup || movement.IsAirborne || movement.IsSlamRecovering)
+            {
+                if (!ultimateInFlight) AdvanceFacing();
+                ShowUltimate(); PositionVisual(); return;
+            }
+            EndUltimate();
+        }
         if (basicAttack)
         {
             ShowBasicAttack();
@@ -274,7 +310,7 @@ public sealed class SlabMihailAnimator : MonoBehaviour
     // Explicit attack requests commit immediately; ordinary locomotion confirms first.
     public void Face(Vector2 direction, bool force = true)
     {
-        if (IsDying || basicAttack || direction.sqrMagnitude < .0001f) return;
+        if (IsDying || basicAttack || (ultimatePresentation && ultimateInFlight) || direction.sqrMagnitude < .0001f) return;
         if (!directionCamera) directionCamera = Camera.main;
         Vector2 right = directionCamera ? (Vector2)directionCamera.transform.right : Vector2.right;
         Vector2 up = directionCamera ? (Vector2)directionCamera.transform.up : Vector2.up;
@@ -363,11 +399,89 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         if (!IsDying) Show(FindSprite(Facing));
     }
 
+    public void BeginUltimate(float windup, float recovery)
+    {
+        if (IsDying) return;
+        basicAttack = false; ultimatePresentation = true;
+        ultimateInFlight = ultimateLanded = false;
+        ultimateStarted = Time.time; ultimateWindupDuration = Mathf.Max(.02f, windup);
+        ultimatePreparationStarted = float.NaN;
+        ultimateRecoveryDuration = Mathf.Max(.02f, recovery);
+        wasWalking = false; walkTime = 0;
+        ShowUltimate();
+    }
+
+    private void ShowUltimate()
+    {
+        if (movement.IsAirborne && !ultimateInFlight)
+        {
+            ultimateInFlight = true; ultimateFacing = Facing; requestedFacing = Facing;
+        }
+        var view = FindView(ultimateInFlight ? ultimateFacing : Facing);
+        Sprite[] poses; float[] weights; float progress;
+        if (movement.IsAirborne)
+        {
+            poses = view?.ultimateFlight; weights = view?.ultimateFlightWeights;
+            progress = movement.AirborneProgress;
+        }
+        else if (ultimateLanded && movement.IsSlamRecovering)
+        {
+            poses = view?.ultimateRecovery; weights = view?.ultimateRecoveryWeights;
+            progress = (Time.time - ultimateRecoveryStarted) / ultimateRecoveryDuration;
+        }
+        else
+        {
+            if (IsTurning)
+            {
+                ultimatePreparationStarted = float.NaN;
+                Show(view?.sprite);
+                return;
+            }
+            // Turning uses the same combat wind-up, but must not consume the
+            // first crouch poses. Fit the complete preparation into its
+            // remaining window; takeoff and damage timing stay unchanged.
+            if (float.IsNaN(ultimatePreparationStarted)) ultimatePreparationStarted = Time.time;
+            poses = view?.ultimateWindup; weights = view?.ultimateWindupWeights;
+            float remaining = Mathf.Max(.02f, ultimateStarted + ultimateWindupDuration - ultimatePreparationStarted);
+            progress = (Time.time - ultimatePreparationStarted) / remaining;
+        }
+        Show(poses is { Length: > 0 } ? poses[WeightedIndex(progress, weights, poses.Length)] : view?.sprite);
+    }
+
+    private void OnUltimateLanded()
+    {
+        if (!ultimatePresentation || IsDying || ultimateLanded) return;
+        // FixedUpdate delivers this before damage polling: impact art and lift
+        // reach the ground on the very same landing tick as the hit.
+        if (!ultimateInFlight) { ultimateInFlight = true; ultimateFacing = Facing; }
+        ultimateLanded = true; ultimateRecoveryStarted = Time.time;
+        ShowUltimate(); PositionVisual();
+        var view = FindView(ultimateFacing);
+        Vector3 point = movement.GroundPosition;
+        if (view != null && view.ultimateImpactPixel != Vector2.zero && spriteRenderer.sprite)
+        {
+            var sprite = spriteRenderer.sprite;
+            point = spriteRenderer.transform.TransformPoint(new Vector2(
+                (view.ultimateImpactPixel.x-sprite.pivot.x)/sprite.pixelsPerUnit,
+                (sprite.rect.height-view.ultimateImpactPixel.y-sprite.pivot.y)/sprite.pixelsPerUnit));
+        }
+        SlabMihailImpactEffect.Play(point, landingImpact, spriteRenderer.sortingLayerID);
+    }
+
+    public void EndUltimate()
+    {
+        ultimatePresentation = ultimateInFlight = ultimateLanded = false;
+        wasWalking = false; walkTime = 0;
+        if (jumpShadow) jumpShadow.enabled = false;
+        if (!IsDying) Show(FindSprite(Facing));
+    }
+
     public float BeginDeath()
     {
         if (IsDying) return 0;
         IsDying = true;
         basicAttack = false;
+        ultimatePresentation = ultimateInFlight = ultimateLanded = false;
         requestedFacing = Facing;
         wasWalking = false;
         deathStart = Time.unscaledTimeAsDouble;
@@ -430,7 +544,46 @@ public sealed class SlabMihailAnimator : MonoBehaviour
         spriteRenderer.transform.localScale = Vector3.one * visualScale;
         spriteRenderer.transform.localRotation = Quaternion.identity;
         spriteRenderer.spriteSortPoint = SpriteSortPoint.Pivot;
+        UpdateJumpShadow();
     }
 
-    private void OnDestroy() { if (fallbackSprite) Destroy(fallbackSprite); }
+    private void UpdateJumpShadow()
+    {
+        bool visible = showJumpShadow && movement && movement.IsAirborne && !IsDying;
+        if (!visible) { if (jumpShadow) jumpShadow.enabled = false; return; }
+        if (!jumpShadow)
+        {
+            jumpShadowTexture = new Texture2D(32, 12, TextureFormat.RGBA32, false) { name = "Mihail jump shadow", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave };
+            var pixels = new Color[32*12];
+            for (int y=0;y<12;y++) for (int x=0;x<32;x++)
+            {
+                float nx=(x+.5f-16)/16, ny=(y+.5f-6)/6;
+                float alpha=Mathf.Clamp01(1-nx*nx-ny*ny);
+                pixels[y*32+x]=new Color(0,0,0,alpha*alpha);
+            }
+            jumpShadowTexture.SetPixels(pixels); jumpShadowTexture.Apply(false,true);
+            jumpShadowSprite=Sprite.Create(jumpShadowTexture,new Rect(0,0,32,12),new Vector2(.5f,.5f),32,0,SpriteMeshType.FullRect);
+            jumpShadowSprite.hideFlags=HideFlags.HideAndDontSave;
+            // Separate from the actor SortingGroup: this must stay on the ground
+            // below every actor and raised prop, like the existing target marker.
+            var shadowObject=new GameObject("Mihail jump ground shadow");
+            jumpShadow=shadowObject.AddComponent<SpriteRenderer>();jumpShadow.sprite=jumpShadowSprite;
+            jumpShadow.sortingLayerID=spriteRenderer.sortingLayerID;jumpShadow.sortingOrder=jumpShadowSortingOrder;
+        }
+        float height=Mathf.Sin(movement.AirborneProgress*Mathf.PI);
+        jumpShadow.enabled=true;jumpShadow.transform.position=transform.TransformPoint(jumpShadowOffset);
+        jumpShadow.transform.localScale=new Vector3(jumpShadowSize.x,jumpShadowSize.y*32/12,1)*(1-height*.18f);
+        jumpShadow.color=new Color(0,0,0,jumpShadowOpacity*(1-height*.35f));
+    }
+
+    private void OnDisable() { if (jumpShadow) jumpShadow.enabled=false; }
+
+    private void OnDestroy()
+    {
+        if (movement) movement.SlamLanded -= OnUltimateLanded;
+        if (fallbackSprite) Destroy(fallbackSprite);
+        if (jumpShadow) Destroy(jumpShadow.gameObject);
+        if (jumpShadowSprite) Destroy(jumpShadowSprite);
+        if (jumpShadowTexture) Destroy(jumpShadowTexture);
+    }
 }

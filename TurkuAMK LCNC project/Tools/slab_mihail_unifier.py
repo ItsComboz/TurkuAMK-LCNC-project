@@ -1,4 +1,4 @@
-"""Normalize SlabMihail's Default, Walk, Attack and Death views and optionally wire the prefab.
+"""Normalize SlabMihail's Default, Walk, Attack, Death and Ultimate views and optionally wire the prefab.
 
 python Tools/slab_mihail_unifier.py --wire-prefab
 Requires Pillow, NumPy and SciPy, like the other actor unifiers.
@@ -555,11 +555,19 @@ def main():
     parser.add_argument("--wire-prefab", action="store_true")
     parser.add_argument("--attack-only", action="store_true", help="Unify and install the reviewed attack poses only")
     parser.add_argument("--walk-only", action="store_true", help="Unify walking without regenerating Default, Death or Attack artwork")
+    parser.add_argument("--ultimate-only", action="store_true", help="Normalize the reviewed Ultimate poses for all eight reviewed directions without changing other cycles")
+    parser.add_argument("--ultimate-directions", nargs="+", choices=("North","East","South","West","SouthWest","SouthEast","NorthWest","NorthEast"), help="Limit an ultimate update to selected reviewed directions")
     parser.add_argument("--attack-directions", nargs="+", choices=DIRECTIONS,
         help="Limit an attack-only update to these directions, preserving other generated artwork")
     parser.add_argument("--walk-directions", nargs="+", choices=DIRECTIONS,
         help="Process a reviewed set of walk directions; otherwise use all complete four-pose sets")
     args = parser.parse_args()
+    if args.ultimate_only:
+        if args.attack_only or args.walk_only:
+            parser.error("Choose one cycle family at a time")
+        from slab_mihail_ultimate import run as install_ultimate
+        install_ultimate(args.wire_prefab,args.ultimate_directions)
+        return
     if args.attack_only and args.walk_only:
         parser.error("Choose one cycle family at a time")
     if args.walk_only:
@@ -646,6 +654,9 @@ def main():
     if source == SOURCE and output == OUTPUT:
         from slab_mihail_animation_additions import run as install_additions
         install_additions(install=True, wire_prefab=args.wire_prefab)
+        if (ACTOR / "SourceSpriteFrames/Ultimate/East/Eighth.png").exists():
+            from slab_mihail_ultimate import run as install_ultimate
+            install_ultimate(args.wire_prefab,args.ultimate_directions)
     assert all(digest(path) == old for path, old in hashes.items()), "Source artwork changed"
     (args.review / "manifest.json").write_text(json.dumps(dict(frameSize=FRAME_SIZE,
         bodyHeight=BODY_HEIGHT, baseline=BASELINE, pixelsPerUnit=PIXELS_PER_UNIT, widthScale=BODY_WIDTH_SCALE,

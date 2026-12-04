@@ -380,6 +380,45 @@ MonoBehaviour:
     - 0.38
     - 0.42
     - 0.2
+    ultimateWindup:
+    - {fileID: 21300000, guid: ed03ac2cef0252f1ac243ac15a3ee198, type: 3}
+    - {fileID: 21300000, guid: 7162957941ed54629fd095b3966dcc12, type: 3}
+    - {fileID: 21300000, guid: 99119d804a6051c0903eab186bae64b9, type: 3}
+    - {fileID: 21300000, guid: 7162957941ed54629fd095b3966dcc12, type: 3}
+    ultimateWindupWeights:
+    - 0.16
+    - 0.27
+    - 0.31
+    - 0.26
+    ultimateFlight:
+    - {fileID: 21300000, guid: 7162957941ed54629fd095b3966dcc12, type: 3}
+    - {fileID: 21300000, guid: 31201a39e2155608853363f9717e078c, type: 3}
+    - {fileID: 21300000, guid: 7bd156dc466c5c9cb4bd2089677aa246, type: 3}
+    - {fileID: 21300000, guid: de11309c204950f4bdcfd0da3575bdaf, type: 3}
+    - {fileID: 21300000, guid: ff72cde656da50d884ad98373012ce84, type: 3}
+    - {fileID: 21300000, guid: c45081c7d13f5a13aff51eac81e0fe28, type: 3}
+    - {fileID: 21300000, guid: 03b9067555ee5215aed1af57623618d8, type: 3}
+    ultimateFlightWeights:
+    - 0.08
+    - 0.12
+    - 0.14
+    - 0.2
+    - 0.12
+    - 0.14
+    - 0.2
+    ultimateRecovery:
+    - {fileID: 21300000, guid: d850c4e63c0958839f10fb9ed12592a6, type: 3}
+    - {fileID: 21300000, guid: 376e5993fe64594d9d4d64a936aebcce, type: 3}
+    - {fileID: 21300000, guid: ee151bdd005a54faa2a88a29478b8cec, type: 3}
+    - {fileID: 21300000, guid: 7162957941ed54629fd095b3966dcc12, type: 3}
+    - {fileID: 21300000, guid: ed03ac2cef0252f1ac243ac15a3ee198, type: 3}
+    ultimateRecoveryWeights:
+    - 0.3
+    - 0.22
+    - 0.2
+    - 0.17
+    - 0.11
+    ultimateImpactPixel: {x: 268.000000, y: 286.000000}
   - direction: 1
     sprite: {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
     death:
@@ -419,6 +458,45 @@ MonoBehaviour:
     - 0.38
     - 0.42
     - 0.2
+    ultimateWindup:
+    - {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
+    - {fileID: 21300000, guid: bcdb6c80057856acb9c9aaa0b1c4497a, type: 3}
+    - {fileID: 21300000, guid: 2e2d714794725850ab56ba3b8230005f, type: 3}
+    - {fileID: 21300000, guid: c42f85026cbf59dca2cd3376b6055584, type: 3}
+    ultimateWindupWeights:
+    - 0.16
+    - 0.24
+    - 0.38
+    - 0.22
+    ultimateFlight:
+    - {fileID: 21300000, guid: c42f85026cbf59dca2cd3376b6055584, type: 3}
+    - {fileID: 21300000, guid: e6177736ec7e59d68bfca6ec1b25df4c, type: 3}
+    - {fileID: 21300000, guid: 014a8c5bc8d95a41bd41de6534801a42, type: 3}
+    - {fileID: 21300000, guid: cf6dd0f2d43c5d42ab44a300a0434d34, type: 3}
+    - {fileID: 21300000, guid: e7a5f08e342757b2bb41a5959307dd12, type: 3}
+    - {fileID: 21300000, guid: 90f1871fce105910b07af1e3751a8b30, type: 3}
+    - {fileID: 21300000, guid: 36605770b8e95d73b1ef4cc92d17a1ae, type: 3}
+    ultimateFlightWeights:
+    - 0.08
+    - 0.1
+    - 0.12
+    - 0.16
+    - 0.16
+    - 0.16
+    - 0.22
+    ultimateRecovery:
+    - {fileID: 21300000, guid: 554739b8921a5df49711e0768977b2cc, type: 3}
+    - {fileID: 21300000, guid: 901965163b0159ab80ddb740d325d248, type: 3}
+    - {fileID: 21300000, guid: 8da34d6624045f1e9c7cc322891d1087, type: 3}
+    - {fileID: 21300000, guid: bcdb6c80057856acb9c9aaa0b1c4497a, type: 3}
+    - {fileID: 21300000, guid: c6ddfd59b26e553bb808ca1134d4cd51, type: 3}
+    ultimateRecoveryWeights:
+    - 0.3
+    - 0.22
+    - 0.2
+    - 0.17
+    - 0.11
+    ultimateImpactPixel: {x: 259.000000, y: 285.000000}
   - direction: 2
     sprite: {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
     death:
@@ -462,6 +540,43 @@ MonoBehaviour:
     - 0.22
     - 0.32
     - 0.18
+    ultimateWindup:
+    - {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
+    - {fileID: 21300000, guid: ebb87294653d5acea45f02e872663973, type: 3}
+    - {fileID: 21300000, guid: 4bda822a015550b6aa9796d73b5c1d9c, type: 3}
+    - {fileID: 21300000, guid: ebb87294653d5acea45f02e872663973, type: 3}
+    ultimateWindupWeights:
+    - 0.16
+    - 0.27
+    - 0.31
+    - 0.26
+    ultimateFlight:
+    - {fileID: 21300000, guid: ebb87294653d5acea45f02e872663973, type: 3}
+    - {fileID: 21300000, guid: f03fe8743ce55427b10707401e45f686, type: 3}
+    - {fileID: 21300000, guid: 9b34b44b7413592b87bf310aa1ad83b6, type: 3}
+    - {fileID: 21300000, guid: f3ab03721cee5790857e7273663b9172, type: 3}
+    - {fileID: 21300000, guid: 8fbdd29eb97f556793997f1e9830b6e0, type: 3}
+    - {fileID: 21300000, guid: f6a8912bbdb653c59409aa8f2b98e7a7, type: 3}
+    - {fileID: 21300000, guid: 155811d128525ac080c11785fed0063f, type: 3}
+    ultimateFlightWeights:
+    - 0.08
+    - 0.1
+    - 0.12
+    - 0.16
+    - 0.16
+    - 0.2
+    - 0.18
+    ultimateRecovery:
+    - {fileID: 21300000, guid: 2f57f9a4da9c55909c0f873a17dbd412, type: 3}
+    - {fileID: 21300000, guid: 3d3ea5d219e25b4c9dd42b3c48d18a9d, type: 3}
+    - {fileID: 21300000, guid: ebb87294653d5acea45f02e872663973, type: 3}
+    - {fileID: 21300000, guid: 18366c7474485ee69969f68d3e280739, type: 3}
+    ultimateRecoveryWeights:
+    - 0.34
+    - 0.3
+    - 0.23
+    - 0.13
+    ultimateImpactPixel: {x: 265.316736, y: 284.854339}
   - direction: 3
     sprite: {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
     death:
@@ -499,6 +614,43 @@ MonoBehaviour:
     attackRecoveryWeights:
     - 0.62
     - 0.38
+    ultimateWindup:
+    - {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
+    - {fileID: 21300000, guid: 06c2cc7278da5c34acd4cc3de61684a0, type: 3}
+    - {fileID: 21300000, guid: 8e85fcc8263d5c9abf8dc435dbd4f8ff, type: 3}
+    - {fileID: 21300000, guid: 06c2cc7278da5c34acd4cc3de61684a0, type: 3}
+    ultimateWindupWeights:
+    - 0.16
+    - 0.27
+    - 0.31
+    - 0.26
+    ultimateFlight:
+    - {fileID: 21300000, guid: 06c2cc7278da5c34acd4cc3de61684a0, type: 3}
+    - {fileID: 21300000, guid: 9a319bcb3f2e5fdea9f3fce294bebc11, type: 3}
+    - {fileID: 21300000, guid: 8748869fce5a551ca7778fe57ea7715a, type: 3}
+    - {fileID: 21300000, guid: 8220491c723f56a5be5c3eca4f9871bb, type: 3}
+    - {fileID: 21300000, guid: f6fdb8b4088a51849cd69a0ace487adf, type: 3}
+    - {fileID: 21300000, guid: 33d2398f7201579994745df6152b0eaf, type: 3}
+    ultimateFlightWeights:
+    - 0.08
+    - 0.16
+    - 0.16
+    - 0.2
+    - 0.16
+    - 0.24
+    ultimateRecovery:
+    - {fileID: 21300000, guid: ba47070e77c85b1c86ccc30ff45f9c9a, type: 3}
+    - {fileID: 21300000, guid: f4d01908c906548c8d2be03f00fbc023, type: 3}
+    - {fileID: 21300000, guid: f0fbc4b1d8a75f939e8530affc23e667, type: 3}
+    - {fileID: 21300000, guid: 06c2cc7278da5c34acd4cc3de61684a0, type: 3}
+    - {fileID: 21300000, guid: fb2e1db7bd8657469e4f18272cd1e263, type: 3}
+    ultimateRecoveryWeights:
+    - 0.32
+    - 0.16
+    - 0.2
+    - 0.2
+    - 0.12
+    ultimateImpactPixel: {x: 238.201992, y: 290.335782}
   - direction: 4
     sprite: {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
     death:
@@ -547,6 +699,39 @@ MonoBehaviour:
     attackRecoveryWeights:
     - 0.62
     - 0.38
+    ultimateWindup:
+    - {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+    - {fileID: 21300000, guid: 626dcd6adf9c542b80b28880e3b74787, type: 3}
+    - {fileID: 21300000, guid: 41b33fbda6fc5d0aa6a3cd0020840676, type: 3}
+    ultimateWindupWeights:
+    - 0.16
+    - 0.48
+    - 0.36
+    ultimateFlight:
+    - {fileID: 21300000, guid: 41b33fbda6fc5d0aa6a3cd0020840676, type: 3}
+    - {fileID: 21300000, guid: c5a8fcfcb94e52a3ba55ecbcfadc9cb8, type: 3}
+    - {fileID: 21300000, guid: d0071e28588c5ce3b5e51d853600a51a, type: 3}
+    - {fileID: 21300000, guid: 19a8078788f953b585deae1eb6e084c5, type: 3}
+    - {fileID: 21300000, guid: 9aa35dc0fb8357eaa11547f50acb052b, type: 3}
+    - {fileID: 21300000, guid: 568619dc0a635918a75d1360b0bb3eef, type: 3}
+    ultimateFlightWeights:
+    - 0.08
+    - 0.16
+    - 0.16
+    - 0.2
+    - 0.16
+    - 0.24
+    ultimateRecovery:
+    - {fileID: 21300000, guid: e2bbf1132d515a9cb8c5fb7d1759eae2, type: 3}
+    - {fileID: 21300000, guid: d01507830de0584e8e72bfd84ee0eb00, type: 3}
+    - {fileID: 21300000, guid: 6eb15f06f5d95683a0b9bdd72d040d29, type: 3}
+    - {fileID: 21300000, guid: 401a4adaee4e52a184a7c7b27203ef10, type: 3}
+    ultimateRecoveryWeights:
+    - 0.34
+    - 0.24
+    - 0.28
+    - 0.14
+    ultimateImpactPixel: {x: 178.134335, y: 302.313305}
   - direction: 5
     sprite: {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
     death:
@@ -584,6 +769,43 @@ MonoBehaviour:
     attackRecoveryWeights:
     - 0.62
     - 0.38
+    ultimateWindup:
+    - {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
+    - {fileID: 21300000, guid: 212489dedf425b1d8e085ee709006c80, type: 3}
+    - {fileID: 21300000, guid: 1562b68dcd0d5367a1e44781514dd191, type: 3}
+    ultimateWindupWeights:
+    - 0.16
+    - 0.48
+    - 0.36
+    ultimateFlight:
+    - {fileID: 21300000, guid: 1562b68dcd0d5367a1e44781514dd191, type: 3}
+    - {fileID: 21300000, guid: 047e22f8de315e09991545b76d8d9ffd, type: 3}
+    - {fileID: 21300000, guid: 445dca417889575fac6e85f1cca4825c, type: 3}
+    - {fileID: 21300000, guid: c687204358bc57fe9d6374720a3f51f8, type: 3}
+    - {fileID: 21300000, guid: 01e23ad517955bfb8db8a7e924e40f02, type: 3}
+    - {fileID: 21300000, guid: c5e5873490c5523b80e7229786da2a6b, type: 3}
+    ultimateFlightWeights:
+    - 0.08
+    - 0.16
+    - 0.16
+    - 0.2
+    - 0.16
+    - 0.24
+    ultimateRecovery:
+    - {fileID: 21300000, guid: 051c5592cb01506ea309d977d86734bb, type: 3}
+    - {fileID: 21300000, guid: feecb36d1ab55935928edec986b33861, type: 3}
+    - {fileID: 21300000, guid: bb3b38c7901a518295d3f834e7022df1, type: 3}
+    - {fileID: 21300000, guid: f4985abc92145faabfb02f5ed8a5d5ba, type: 3}
+    - {fileID: 21300000, guid: 212489dedf425b1d8e085ee709006c80, type: 3}
+    - {fileID: 21300000, guid: 857bb131dd025226a8aae0ba136e58a9, type: 3}
+    ultimateRecoveryWeights:
+    - 0.3
+    - 0.16
+    - 0.15
+    - 0.15
+    - 0.14
+    - 0.1
+    ultimateImpactPixel: {x: 79.286585, y: 300.093496}
   - direction: 6
     sprite: {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
     death:
@@ -623,6 +845,45 @@ MonoBehaviour:
     attackRecoveryWeights:
     - 0.62
     - 0.38
+    ultimateWindup:
+    - {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+    - {fileID: 21300000, guid: f543e513851257a28565405326fdfba8, type: 3}
+    - {fileID: 21300000, guid: d68af879d2845845825c455d76cc8ad8, type: 3}
+    - {fileID: 21300000, guid: f543e513851257a28565405326fdfba8, type: 3}
+    ultimateWindupWeights:
+    - 0.16
+    - 0.27
+    - 0.31
+    - 0.26
+    ultimateFlight:
+    - {fileID: 21300000, guid: f543e513851257a28565405326fdfba8, type: 3}
+    - {fileID: 21300000, guid: a1abdeb5e57f5a178945d1e5ca4259d6, type: 3}
+    - {fileID: 21300000, guid: 6d13eda0d3105404be2294f9187a7cbd, type: 3}
+    - {fileID: 21300000, guid: 9536df42f36c52ecb87fc318cd8a5dcb, type: 3}
+    - {fileID: 21300000, guid: 3a83b070ff415abbb894d11a55286adc, type: 3}
+    - {fileID: 21300000, guid: 01f8fdd3ca2a50db9b2597735e06f7a9, type: 3}
+    - {fileID: 21300000, guid: 45b2966b9c7e5d918d301b16138c97a8, type: 3}
+    ultimateFlightWeights:
+    - 0.08
+    - 0.1
+    - 0.12
+    - 0.16
+    - 0.16
+    - 0.2
+    - 0.18
+    ultimateRecovery:
+    - {fileID: 21300000, guid: e41f53fae06b5b54b4fcae4630795063, type: 3}
+    - {fileID: 21300000, guid: 7b49a60812fa5bbb9c0788d83b7718a0, type: 3}
+    - {fileID: 21300000, guid: 68cd42486abb58bba6b9e5ebda3ef692, type: 3}
+    - {fileID: 21300000, guid: f543e513851257a28565405326fdfba8, type: 3}
+    - {fileID: 21300000, guid: fc0d89d5c41d5f24a14deb7cb024490f, type: 3}
+    ultimateRecoveryWeights:
+    - 0.3
+    - 0.22
+    - 0.2
+    - 0.17
+    - 0.11
+    ultimateImpactPixel: {x: 87.429342, y: 288.700895}
   - direction: 7
     sprite: {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
     death:
@@ -663,6 +924,41 @@ MonoBehaviour:
     attackRecoveryWeights:
     - 0.7
     - 0.3
+    ultimateWindup:
+    - {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
+    - {fileID: 21300000, guid: bf778eebb6af593fbca722d9f7920aa4, type: 3}
+    - {fileID: 21300000, guid: cfa10f5ff4a1566fb7b3a3897d5764c2, type: 3}
+    - {fileID: 21300000, guid: bf778eebb6af593fbca722d9f7920aa4, type: 3}
+    ultimateWindupWeights:
+    - 0.16
+    - 0.27
+    - 0.31
+    - 0.26
+    ultimateFlight:
+    - {fileID: 21300000, guid: bf778eebb6af593fbca722d9f7920aa4, type: 3}
+    - {fileID: 21300000, guid: 207e15c382c2522a99078df21e2da126, type: 3}
+    - {fileID: 21300000, guid: cce9d4fc373a5af98f7f6605beae20f5, type: 3}
+    - {fileID: 21300000, guid: ea6145b51d34566291a6de39a51f3aab, type: 3}
+    - {fileID: 21300000, guid: 4c06e1eace60554e909205ea383ccff8, type: 3}
+    - {fileID: 21300000, guid: 2afb2113dc40502782a182d70c9c187d, type: 3}
+    ultimateFlightWeights:
+    - 0.08
+    - 0.14
+    - 0.13
+    - 0.21
+    - 0.14
+    - 0.3
+    ultimateRecovery:
+    - {fileID: 21300000, guid: adfe0042df8a53e58d8f8ff0a8f510b5, type: 3}
+    - {fileID: 21300000, guid: ce9327e1be3459408a0a06f471cec751, type: 3}
+    - {fileID: 21300000, guid: bf778eebb6af593fbca722d9f7920aa4, type: 3}
+    - {fileID: 21300000, guid: a0801624cd515bbd80a423eaf3825197, type: 3}
+    ultimateRecoveryWeights:
+    - 0.34
+    - 0.3
+    - 0.23
+    - 0.13
+    ultimateImpactPixel: {x: 81.292266, y: 287.374641}
   directionCamera: {fileID: 0}
   directionHysteresis: 7
   turnStepDuration: 0.065
@@ -673,6 +969,27 @@ MonoBehaviour:
   startWalkGrounded: 1
   sprintFramesPerSecond: 14
   attackStandingHoldFraction: 0.12
+  landingImpact:
+    enabled: 1
+    material: {fileID: 2100000, guid: 9b108ef5c59b56698d5bb9037c26bdee, type: 2}
+    fragmentCount: 11
+    dustCount: 6
+    lifetime: 0.85
+    fragmentSize: {x: 0.065, y: 0.13}
+    fragmentSpeed: {x: 1.8, y: 3.4}
+    fragmentLift: {x: 2.4, y: 3.5}
+    gravity: 9
+    groundDrag: 3.5
+    groundDepth: 0.35
+    fragmentOpacity: 0.86
+    concreteDark: {r: 0.32, g: 0.26, b: 0.21, a: 1}
+    concreteLight: {r: 0.53, g: 0.43, b: 0.34, a: 1}
+    dustSize: {x: 0.24, y: 0.43}
+    dustOpacity: 0.19
+    dustColor: {r: 0.56, g: 0.41, b: 0.29, a: 1}
+    dustFadeIn: 0.04
+    sortByGroundDepth: 1
+    sortingOrder: 4
   walkFrames: []
   attackFrames: []
   framesPerSecond: 6

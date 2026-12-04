@@ -1,0 +1,33 @@
+{
+  "unity": "6000.6.4f1",
+  "scene": "Stage1",
+  "newFrames": {
+    "SouthEast": 6
+  },
+  "sourceSizes": [
+    443,
+    256
+  ],
+  "nativeOutputSize": 320,
+  "pixelsPerUnit": 160,
+  "contourPixels": 2,
+  "testedDirections": [
+    "North",
+    "East",
+    "South",
+    "West",
+    "SouthWest",
+    "SouthEast"
+  ],
+  "checks": [
+    "ordered airborne poses",
+    "contact pose exactly at physics landing",
+    "one 100HP hit",
+    "one visible ground-sorted impact",
+    "effect cleanup during Game Over pause",
+    "gameplay RNG unchanged"
+  ],
+  "preexistingPngsPreserved": 350,
+  "otherDirectionalPrefabBlocksPreserved": 7,
+  "repeatInstall": "identical sprites, metadata and prefab"
+}

@@ -1,0 +1,35 @@
+{
+  "unity": "6000.6.4f1",
+  "scene": "Stage1",
+  "newFrames": {
+    "NorthEast": 6
+  },
+  "nativeOutputSize": 320,
+  "pixelsPerUnit": 160,
+  "contourPixels": 2,
+  "toolReview": {
+    "airbornePins": "four source pins normalized to three complete painted cylinders",
+    "finalViews": "occluded head protected; no arm deformation"
+  },
+  "testedDirections": [
+    "North",
+    "NorthEast",
+    "East",
+    "SouthEast",
+    "South",
+    "SouthWest",
+    "West",
+    "NorthWest"
+  ],
+  "checks": [
+    "ordered airborne poses",
+    "contact pose at physics landing",
+    "one 100HP hit",
+    "one visible ground-sorted impact",
+    "effect cleanup during Game Over pause",
+    "gameplay RNG unchanged"
+  ],
+  "preexistingPngsPreserved": 374,
+  "otherDirectionalPrefabBlocksPreserved": 7,
+  "repeatInstall": "identical sprites, metadata and prefab"
+}

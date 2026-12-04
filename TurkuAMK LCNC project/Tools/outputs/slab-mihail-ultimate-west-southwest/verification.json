@@ -1,0 +1,27 @@
+{
+  "unity": "6000.6.4f1",
+  "scene": "Stage1",
+  "newFrames": {
+    "West": 8,
+    "SouthWest": 7
+  },
+  "testedDirections": [
+    "North",
+    "East",
+    "South",
+    "West",
+    "SouthWest"
+  ],
+  "checks": [
+    "ordered flight poses",
+    "landing pose on physics contact",
+    "one 100HP hit",
+    "one ground-sorted impact",
+    "effect visible in game camera",
+    "effect cleanup during Game Over pause",
+    "gameplay RNG unchanged"
+  ],
+  "preexistingPngsPreserved": 329,
+  "otherDirectionalPrefabBlocksPreserved": 6,
+  "repeatInstall": "identical sprites, metadata and prefab"
+}

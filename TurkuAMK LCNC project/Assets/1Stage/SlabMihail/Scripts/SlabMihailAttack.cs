@@ -179,6 +179,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
         float windup = ScaledDuration(slamWindup);
         float jumpDuration = ScaledDuration(slamJumpDuration);
         float recovery = ScaledDuration(slamRecovery);
+        if (visual) visual.BeginUltimate(windup, recovery);
         PlayUltimateVoice();
         yield return Aim(target,windup,slamRadius,true,jumpDuration);
         landingPoint=aimedPoint;
@@ -198,6 +199,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
                 new HashSet<PlayerHealthFunctionality>(), true);
             while (movement.IsSlamRecovering) yield return new WaitForFixedUpdate();
         }
+        if (visual) visual.EndUltimate();
     }
 
     private IEnumerator SludgeAttack()
@@ -351,6 +353,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
         nearbyTime = 0;
         if (visual) visual.EndBasicAttack();
         ClearTarget();
+        if (visual) visual.EndUltimate();
         if(ultimateVoice)ultimateVoice.Stop();
         if (movement && !movement.IsDead && movement.State != SlabMihailMovement.MovementState.Stunned) movement.CancelAttackMovement();
         nextAttackTime = Time.time + ScaledDuration(attackCooldown);

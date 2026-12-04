@@ -6,11 +6,15 @@
 
 # 03-12-2026
 
-- Generate new default frames for Mihail using ChatGPT, very difficult to get mihails weapon look correct using image generation. The rebars point to weird directions or the concrete piece looks wrong etc.
+- Generated new default frames for Mihail using ChatGPT, very difficult to get mihails weapon look correct using image generation. The rebars point to weird directions or the concrete piece looks wrong etc.
 
-- Generate death frames using ChatGPT, this is usually easier it is enough to give the default frame of a direction and ask it to make a death animation. Sometimes you have to correct but a few times max does the job.
+- Generated death frames using ChatGPT, this is usually easier it is enough to give the default frame of a direction and ask it to make a death animation. Sometimes you have to correct but a few times max does the job.
 
-- Generate walk frames using ChatGPT, this is hard as usual. The image generation model has a hard time understanding when walking for every other step one foot moves forward and for every other the other one moves forward. The solution is to generate more and more frames until there are all the positions you want by chance and then pick the best ones. Instructing the model does not really help it just repeats the same mistakes or does something weird.
+- Generated walk frames using ChatGPT, this is hard as usual. The image generation model has a hard time understanding when walking for every other step one foot moves forward and for every other the other one moves forward. The solution is to generate more and more frames until there are all the positions you want by chance and then pick the best ones. Instructing the model does not really help it just repeats the same mistakes or does something weird.
 
-- Generate attack frames using ChatGPT. This is super hard the model does some very random stuff when you get a few good ones there is always missing frames in between that are really hard to get the model to autofill no matter the prompt or context.
+- Generated attack frames using ChatGPT. This is super hard the model does some very random stuff when you get a few good ones there is always missing frames in between that are really hard to get the model to autofill no matter the prompt or context.
 
+
+# 04-12-2026
+
+- Generated slab mihail ultimate attack frames using ChatGPT. Here it generating frames for some directions was easier tan others, but over the image generation model has diffculties understanding how to place the weapon in different scenarios which is overall the biggest pain point in all of the generations I guess.

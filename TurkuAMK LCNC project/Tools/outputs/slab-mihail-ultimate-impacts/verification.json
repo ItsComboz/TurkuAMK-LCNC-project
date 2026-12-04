@@ -1,0 +1,34 @@
+{
+  "unity": "6000.6.4f1",
+  "scene": "Stage1",
+  "ultimateFrames": {
+    "North": 6,
+    "East": 8,
+    "South": 7
+  },
+  "directionValidation": "PASS",
+  "existingAnimationChecks": [
+    "SLAB_MASTER_TRANSITIONS_PASS",
+    "SLAB_SPRINT_PASS",
+    "SLAB_ATTACK_PASS",
+    "SLAB_DEATH_PASS",
+    "SLAB_WALK_CAPTURE_PASS"
+  ],
+  "sourceAndExistingPngsPreserved": 301,
+  "repeatInstall": "identical sprites, metadata and prefab",
+  "landingEffect": {
+    "implementation": "ground-sorted pixel sprites",
+    "fragments": 11,
+    "dustPuffs": 6,
+    "lifetimeSeconds": 0.85,
+    "inspectorConfigurable": true,
+    "contactDamageOnce": 100,
+    "expiresDuringGameOverPause": true,
+    "usesGameplayRandom": false
+  },
+  "visibleImpactPixels": {
+    "North": 369,
+    "South": 364,
+    "East": 373
+  }
+}

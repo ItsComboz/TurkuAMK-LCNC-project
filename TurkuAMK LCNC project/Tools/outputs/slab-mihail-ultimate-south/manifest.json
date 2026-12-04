@@ -1,0 +1,457 @@
+{
+  "frameSize": 320,
+  "pixelsPerUnit": 160,
+  "baseline": 288,
+  "pivotY": 0.078125,
+  "contourPixels": 2,
+  "contourColor": [
+    33,
+    27,
+    26
+  ],
+  "profiles": {
+    "ultimateWindup": [
+      "Default",
+      "First",
+      "Second"
+    ],
+    "ultimateWindupWeights": [
+      0.16,
+      0.48,
+      0.36
+    ],
+    "ultimateFlight": [
+      "Second",
+      "Third",
+      "Launch",
+      "Fourth",
+      "Fifth",
+      "Downstroke"
+    ],
+    "ultimateFlightWeights": [
+      0.08,
+      0.16,
+      0.16,
+      0.2,
+      0.16,
+      0.24
+    ],
+    "ultimateRecovery": [
+      "Sixth",
+      "Recover",
+      "Seventh",
+      "Default"
+    ],
+    "ultimateRecoveryWeights": [
+      0.34,
+      0.24,
+      0.28,
+      0.14
+    ]
+  },
+  "frames": [
+    {
+      "name": "First",
+      "sourceSha256": "29c8902e2590a9856bd3fb6d9922b0cfc87f3d5793f4552d7bc54f9d064db9b1",
+      "outputSha256": "84860ed183a38c6582ee52d8e34cb6d6b79c02e3c3a44a90a0dfe2a715e985cc",
+      "bounds": [
+        99,
+        170,
+        218,
+        289
+      ],
+      "helmetSourceBounds": [
+        88,
+        59,
+        157,
+        111
+      ],
+      "soleSourcePoint": [
+        130,
+        246
+      ],
+      "sourceShadowPixelsRemoved": 362,
+      "canonicalPinCount": 3,
+      "scale": 0.6223175965665236,
+      "scaleX": 0.7716738197424893,
+      "widthScale": 1.24,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        53,
+        59,
+        203,
+        246
+      ],
+      "sourceBootCenter": 130,
+      "mortarPixels": 4626,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 243,
+      "weaponMaxCorrection": 3.0000000000000004,
+      "weaponHeadSpan": 29.244599625087034,
+      "weaponHeadDepth": 16.0,
+      "weaponPinLength": 12.9,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.12,
+      "protectedBodyPixels": 8859
+    },
+    {
+      "name": "Second",
+      "sourceSha256": "4559dfc720ec9e28baa25728fe14659adc36e24110b600534b4e2cfe4724e552",
+      "outputSha256": "e5d4cf99fe424fcc9c8bccbe5e786ab5e0b930aff2e76c6a750adb0839e7808e",
+      "bounds": [
+        105,
+        152,
+        208,
+        289
+      ],
+      "helmetSourceBounds": [
+        80,
+        29,
+        147,
+        82
+      ],
+      "soleSourcePoint": [
+        131.5,
+        246
+      ],
+      "sourceShadowPixelsRemoved": 356,
+      "canonicalPinCount": 3,
+      "scale": 0.6223175965665236,
+      "scaleX": 0.7716738197424893,
+      "widthScale": 1.24,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        62,
+        29,
+        192,
+        246
+      ],
+      "sourceBootCenter": 131.5,
+      "mortarPixels": 4058,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 254,
+      "weaponMaxCorrection": 3.0000000000000004,
+      "weaponHeadSpan": 33.5,
+      "weaponHeadDepth": 16.0,
+      "weaponPinLength": 12.9,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.12,
+      "protectedBodyPixels": 9149
+    },
+    {
+      "name": "Third",
+      "sourceSha256": "b4e0ca3ac4d917b3762347cd6a4aa18a4a74a3beb7b89aefbf9fec42f4cb2eb2",
+      "outputSha256": "e60fb209e4be7a3a0869460b1584ab110cd5c44dfdfe807a92e0134692a6309b",
+      "bounds": [
+        105,
+        150,
+        208,
+        289
+      ],
+      "helmetSourceBounds": [
+        92,
+        55,
+        161,
+        110
+      ],
+      "soleSourcePoint": [
+        132.5,
+        246
+      ],
+      "sourceShadowPixelsRemoved": 449,
+      "canonicalPinCount": 3,
+      "scale": 0.6223175965665236,
+      "scaleX": 0.7716738197424893,
+      "widthScale": 1.24,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        63,
+        27,
+        193,
+        246
+      ],
+      "sourceBootCenter": 132.5,
+      "mortarPixels": 3337,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 278,
+      "weaponMaxCorrection": 3.0000000000000004,
+      "weaponHeadSpan": 31.825,
+      "weaponHeadDepth": 15.2,
+      "weaponPinLength": 11.610000000000001,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.12,
+      "protectedBodyPixels": 8950
+    },
+    {
+      "name": "Fourth",
+      "sourceSha256": "8a2965017c3925cc27175d4748787252022ddce4302a30753a5d8c528c66ed58",
+      "outputSha256": "cae5e770d043e83c6f81eb94719c298d5d0f01ac73380401d5f6864d4a50dd13",
+      "bounds": [
+        101,
+        138,
+        205,
+        289
+      ],
+      "helmetSourceBounds": [
+        103,
+        67,
+        172,
+        112
+      ],
+      "soleSourcePoint": [
+        136,
+        248
+      ],
+      "sourceShadowPixelsRemoved": 458,
+      "canonicalPinCount": 3,
+      "scale": 0.6223175965665236,
+      "scaleX": 0.7716738197424893,
+      "widthScale": 1.24,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        62,
+        8,
+        193,
+        248
+      ],
+      "sourceBootCenter": 136,
+      "mortarPixels": 3021,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 334,
+      "weaponMaxCorrection": 3.0,
+      "weaponHeadSpan": 31.825,
+      "weaponHeadDepth": 17.883816177511157,
+      "weaponPinLength": 11.610000000000001,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.12,
+      "protectedBodyPixels": 9003
+    },
+    {
+      "name": "Fifth",
+      "sourceSha256": "652fb41f090fcb79a291cc58e7749a2d242d1e52a4494a23d3754a818be6d2fc",
+      "outputSha256": "adb7ee42f65cc954cb43c09780af104c8f1f8f2f5c131bb548937ed7ee964030",
+      "bounds": [
+        100,
+        172,
+        226,
+        289
+      ],
+      "helmetSourceBounds": [
+        91,
+        64,
+        160,
+        114
+      ],
+      "soleSourcePoint": [
+        123.5,
+        248
+      ],
+      "sourceShadowPixelsRemoved": 369,
+      "canonicalPinCount": 3,
+      "scale": 0.6223175965665236,
+      "scaleX": 0.7716738197424893,
+      "widthScale": 1.24,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        48,
+        64,
+        208,
+        248
+      ],
+      "sourceBootCenter": 123.5,
+      "mortarPixels": 4205,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 232,
+      "weaponMaxCorrection": 2.871208743819418,
+      "weaponHeadSpan": 27.466868880833573,
+      "weaponHeadDepth": 15.2,
+      "weaponPinLength": 11.610000000000001,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.12,
+      "protectedBodyPixels": 8922
+    },
+    {
+      "name": "Sixth",
+      "sourceSha256": "55f7918fa9e99a25f5b83c005aa3eaedb9e0a69dfdc0758e20c482f21afb2330",
+      "outputSha256": "79e1c780afe55bc39a6be21adeffd2a180edc69460c91765d705b2c0db4fb01b",
+      "bounds": [
+        81,
+        170,
+        244,
+        309
+      ],
+      "helmetSourceBounds": [
+        115,
+        30,
+        185,
+        86
+      ],
+      "soleSourcePoint": [
+        124.5,
+        218
+      ],
+      "sourceShadowPixelsRemoved": 386,
+      "canonicalPinCount": 3,
+      "scale": 0.6223175965665236,
+      "scaleX": 0.7716738197424893,
+      "widthScale": 1.24,
+      "exposureGain": 1.065,
+      "sourceBounds": [
+        35,
+        30,
+        216,
+        218
+      ],
+      "sourceBootCenter": 124.5,
+      "mortarPixels": 6675,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 199,
+      "weaponMaxCorrection": 3.0000000000000004,
+      "weaponHeadSpan": 24.2330472103002,
+      "weaponHeadDepth": 15.621078170368872,
+      "weaponPinLength": 11.610000000000001,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.12,
+      "protectedBodyPixels": 11402
+    },
+    {
+      "name": "Seventh",
+      "sourceSha256": "fe7c3f574aa66a7e2e8a6ed98b6e9da7dffb83b9d50cd7fbe71296b6c97a040e",
+      "outputSha256": "28fced0ec5533359f7217917fe0ae648a097854218b8afa42b7a59edfdf8459f",
+      "bounds": [
+        83,
+        148,
+        247,
+        290
+      ],
+      "helmetSourceBounds": [
+        84,
+        26,
+        157,
+        79
+      ],
+      "soleSourcePoint": [
+        121,
+        249
+      ],
+      "sourceShadowPixelsRemoved": 114,
+      "canonicalPinCount": 3,
+      "scale": 0.6223175965665236,
+      "scaleX": 0.7716738197424893,
+      "widthScale": 1.24,
+      "exposureGain": 1.0266146319497542,
+      "sourceBounds": [
+        23,
+        26,
+        232,
+        249
+      ],
+      "sourceBootCenter": 121,
+      "mortarPixels": 6566,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 226,
+      "weaponMaxCorrection": 3.0000000000000004,
+      "weaponHeadSpan": 27.817236705914077,
+      "weaponHeadDepth": 16.0,
+      "weaponPinLength": 12.9,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.12,
+      "protectedBodyPixels": 12839
+    },
+    {
+      "name": "Launch",
+      "outputSha256": "c43b69cb23b7920240ec5fec35e78ff9bf01d883f15c91d17825d8bc230f71e3",
+      "addition": true,
+      "sourceSha256": "35f47a2c7a136f28dab7575861ee4cba37feaeeddcd7f5479aae8ab4e54bb591",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "bounds": [
+        105,
+        129,
+        201,
+        289
+      ],
+      "helmetSourceBounds": [
+        504,
+        682,
+        592,
+        787
+      ],
+      "sourceSole": [
+        644.5,
+        1132
+      ],
+      "scale": 0.24,
+      "exposureGain": 0.9674126936347578,
+      "contourPixels": 2,
+      "policy": "Isotropic helmet-size match and boot registration; no limb warping or crossfades"
+    },
+    {
+      "name": "Downstroke",
+      "outputSha256": "d8e6d471cdcd725ad724d935b59c6e1a0dd75cac5dbbccfe2900f556f1be474a",
+      "addition": true,
+      "sourceSha256": "25e057e57cd724d57d81d782ca03ca0b20ba149676c743b35604e6c833d2da45",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "bounds": [
+        136,
+        178,
+        267,
+        297
+      ],
+      "helmetSourceBounds": [
+        536,
+        741,
+        737,
+        803
+      ],
+      "sourceSole": [
+        485.5,
+        1121
+      ],
+      "scale": 0.24378109452736318,
+      "exposureGain": 1.0103484693215432,
+      "contourPixels": 2,
+      "policy": "Isotropic helmet-size match and boot registration; no limb warping or crossfades"
+    },
+    {
+      "name": "Recover",
+      "outputSha256": "a20abce7dbf3c7a3c77b22e745d423c7011b177f661deb3993f930b68763c7b2",
+      "addition": true,
+      "sourceSha256": "1790db854d2cc9d9d3ee3adf06d6a6b9aa3c6289e65129fdc55aa6b4045ab2a9",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "bounds": [
+        125,
+        150,
+        267,
+        290
+      ],
+      "helmetSourceBounds": [
+        520,
+        643,
+        731,
+        713
+      ],
+      "sourceSole": [
+        463.5,
+        1129
+      ],
+      "scale": 0.25118483412322273,
+      "exposureGain": 0.9828462101029096,
+      "contourPixels": 2,
+      "policy": "Isotropic helmet-size match and boot registration; no limb warping or crossfades"
+    }
+  ],
+  "impactPixel": [
+    178.1343347639485,
+    302.31330472103
+  ],
+  "policy": "Reviewed full helmet size, preserved crouching anatomy, sole registration, local three-pin tool calibration, shared canonical palette."
+}

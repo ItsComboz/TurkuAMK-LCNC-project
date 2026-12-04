@@ -1,0 +1,27 @@
+{
+  "sourceSha256": "98ad88324b9192ee28ec44f92a3742a347d9057598c51e67f7c034487b2ac373",
+  "sourceSize": [
+    1254,
+    1254
+  ],
+  "bounds": [
+    52,
+    178,
+    181,
+    289
+  ],
+  "helmetSourceBounds": [
+    437,
+    729,
+    627,
+    816
+  ],
+  "sourceSole": [
+    724.0,
+    1118
+  ],
+  "scale": 0.25263157894736843,
+  "exposureGain": 1.05248056685352,
+  "contourPixels": 2,
+  "policy": "Isotropic helmet-size match and boot registration; no limb warping or crossfades"
+}

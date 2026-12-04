@@ -1,0 +1,62 @@
+{
+  "unity": "6000.6.4f1",
+  "scene": "Stage1",
+  "newFrames": {
+    "NorthWest": 6
+  },
+  "nativeOutputSize": 320,
+  "pixelsPerUnit": 160,
+  "contourPixels": 2,
+  "toolCorrections": {
+    "First": {
+      "maximumOutputPixelDisplacement": 3.0000000000000004,
+      "headSpan": 36.35493203434663,
+      "protectedBodyPixels": 9849
+    },
+    "Second": {
+      "maximumOutputPixelDisplacement": 3.0000000000000004,
+      "headSpan": 36.590005536093315,
+      "protectedBodyPixels": 8315
+    },
+    "Third": {
+      "maximumOutputPixelDisplacement": 6.000000000000001,
+      "headSpan": 34.6159723567185,
+      "protectedBodyPixels": 9581
+    },
+    "Fourth": {
+      "maximumOutputPixelDisplacement": 3.0000000000000004,
+      "headSpan": 33.38707299006136,
+      "protectedBodyPixels": 8560
+    },
+    "Fifth": {
+      "maximumOutputPixelDisplacement": 6.0,
+      "headSpan": 31.825,
+      "protectedBodyPixels": 10387
+    },
+    "Sixth": {
+      "maximumOutputPixelDisplacement": 3.0000000000000004,
+      "headSpan": 29.516963772283816,
+      "protectedBodyPixels": 9096
+    }
+  },
+  "testedDirections": [
+    "North",
+    "East",
+    "South",
+    "West",
+    "SouthWest",
+    "SouthEast",
+    "NorthWest"
+  ],
+  "checks": [
+    "ordered airborne poses",
+    "contact pose at physics landing",
+    "one 100HP hit",
+    "one visible ground-sorted impact",
+    "effect cleanup during Game Over pause",
+    "gameplay RNG unchanged"
+  ],
+  "preexistingPngsPreserved": 362,
+  "otherDirectionalPrefabBlocksPreserved": 7,
+  "repeatInstall": "identical sprites, metadata and prefab"
+}
