@@ -1,0 +1,39 @@
+Tool icons used in the repository README.
+
+git.svg
+https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg
+
+github.svg
+https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg
+
+unity.svg
+https://raw.githubusercontent.com/devicons/devicon/master/icons/unity/unity-original.svg
+
+copilot.svg
+https://raw.githubusercontent.com/devicons/devicon/master/icons/githubcopilot/githubcopilot-line.svg
+
+canva.svg
+https://raw.githubusercontent.com/devicons/devicon/master/icons/canva/canva-original.svg
+
+vscode.svg
+https://raw.githubusercontent.com/devicons/devicon/master/icons/vscode/vscode-original.svg
+
+python.svg
+https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg
+
+powershell.svg
+https://raw.githubusercontent.com/devicons/devicon/master/icons/powershell/powershell-original.svg
+
+openai.svg
+https://raw.githubusercontent.com/simple-icons/simple-icons/11.0.0/icons/openai.svg
+
+microsoftteams.svg
+https://raw.githubusercontent.com/simple-icons/simple-icons/11.0.0/icons/microsoftteams.svg
+
+gemini.svg
+https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/googlegemini.svg
+
+The OpenAI icon is used for both ChatGPT and Codex.
+Devicon: MIT license (LICENSE.devicon.txt).
+Simple Icons: CC0 (LICENSE.simple-icons.txt).
+Logos and trademarks belong to their respective owners.

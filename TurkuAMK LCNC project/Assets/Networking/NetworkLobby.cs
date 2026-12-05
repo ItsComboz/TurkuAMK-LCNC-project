@@ -16,6 +16,8 @@ namespace HorsingAround.Networking
         public bool LocalInLobby => State.IsPresent(manager.LocalPeer);
         public bool CanReady => manager.IsPeerValidated && !manager.IsLeaving && State.BothPresent && LocalInLobby && !returning && !SceneTransition.IsTransitioning;
         public bool Returning => returning;
+        public bool StageStarting { get; private set; }
+        public bool ReadyForDisplay(NetworkPeer peer) => StageStarting || State.IsReady(peer);
         private NetworkManager manager;
         private ulong revision;
         private bool announced, returning, deathPending;
@@ -35,6 +37,7 @@ namespace HorsingAround.Networking
         public void ReadyUp() { if (CanReady && !State.IsReady(manager.LocalPeer)) SetLocal(true, true); }
         private void SetLocal(bool present, bool ready)
         {
+            if (present) StageStarting = false;
             var value = new NetworkLobbyPresence { InLobby = present, Ready = ready, Revision = ++revision };
             State.Apply(manager.LocalPeer, value);
             if (manager.IsPeerValidated) Announce();
@@ -50,6 +53,7 @@ namespace HorsingAround.Networking
         }
         internal void EnterStage()
         {
+            StageStarting = true;
             presentation.Clear(); nextPresentationDiscovery = 0;
             State.EnterStage(); returning = deathPending = false; announced = true;
             ++revision; Announce(); manager.NotifyLobbyChanged();

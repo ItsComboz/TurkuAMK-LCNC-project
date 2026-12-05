@@ -61,6 +61,7 @@ namespace HorsingAround.Networking
         private double lastPeerActivity, nextHeartbeat, leaveDeadline, peerCloseAfter;
         private ulong localLeaveSequence, remoteLeaveSequence;
         private byte[] leavePacket, leaveAcknowledgement;
+        private bool canContinueAfterLeave;
         private string peerMapHash;
         private uint runtimeId;
         private readonly Dictionary<(NetworkPeer, NetworkTarget), ulong> hitWatermarks = new Dictionary<(NetworkPeer, NetworkTarget), ulong>();
@@ -131,7 +132,7 @@ namespace HorsingAround.Networking
                 float silenceLimit = Mathf.Max(peerSilenceTimeout, heartbeatInterval * 3);
                 if (loadingSince > 0 && !IsRunning) silenceLimit = Mathf.Max(silenceLimit, loadingTimeout);
                 if (now - lastPeerActivity > silenceLimit)
-                { Fail("Your co-op peer stopped responding."); return; }
+                { SetStatus("Your co-op peer stopped responding. Continuing solo."); FinishSession(true); return; }
                 if (now >= nextHeartbeat)
                 {
                     nextHeartbeat = now + heartbeatInterval;
@@ -245,11 +246,23 @@ namespace HorsingAround.Networking
                     break;
                 case NetworkEventKind.PlayerDamage: ApplyPlayerDamage(message); break;
                 case NetworkEventKind.PlayerSlowdown: ApplySlowdown(message); break;
+                case NetworkEventKind.ReviveHold:
+                    if (!reliable) break;
+                    var hold = JsonUtility.FromJson<NetworkReviveHold>(message.Payload);
+                    if (hold != null && message.Target.Kind == NetworkTargetKind.Player
+                        && Entities.TryGetValue(message.Target, out var downed) && downed && downed.IsOwner
+                        && Entities.TryGetValue(new NetworkTarget(NetworkTargetKind.Player, hold.Reviver), out var helper)
+                        && helper && helper.OwnerId == message.Sender && !Lobby.State.IsPresent(message.Sender))
+                        downed.GetComponent<CoopRevive>()?.ReceiveHold(helper, hold.LifeVersion, hold.Held);
+                    break;
                 case NetworkEventKind.PlayerAttack:
                 case NetworkEventKind.EnemyAttack:
                     if (!Entities.TryGetValue(message.Target, out var attacker) || attacker.State.Owner != message.Sender) return;
                     break; // Presentation is sampled from the owner's actual animation; never re-run a remote hitbox.
                 case NetworkEventKind.ItemPickup: World.ApplyPickup(message); break;
+                case NetworkEventKind.AudioCue:
+                    if (reliable) ReceiveSound(message);
+                    break;
                 case NetworkEventKind.StageComplete:
                     if (!IsHost && reliable) ApplyOutcome(JsonUtility.FromJson<NetworkHello>(message.Payload)?.ContentHash == "win");
                     break;
@@ -283,6 +296,7 @@ namespace HorsingAround.Networking
                     World.SpawnReplica(state);
                 }
                 else if (!Replicas.Apply(message.Sender, state, !reliable)) continue;
+                World.Observe(state);
                 if (Entities.TryGetValue(state.Target, out var entity) && entity && !entity.IsOwner
                     && Replicas.Entities.TryGetValue(state.Target, out var canonical)) entity.Apply(canonical);
                 // Consumers subscribe to an entity target, irrespective of how
@@ -301,6 +315,7 @@ namespace HorsingAround.Networking
             foreach (var entity in Entities.Values) if (entity && entity.IsOwner) capturedStates.Add(entity.Capture());
             var states = capturedStates;
             foreach (var state in states) Replicas.Apply(LocalPeer, state, false);
+            foreach (var state in states) World.Observe(state);
             if (reliable) foreach (var state in states) durableSent[state.Target] = state.Revision;
             if (!reliable)
             {
@@ -316,7 +331,7 @@ namespace HorsingAround.Networking
             {
                 if (!lastMotion.TryGetValue(state.Target, out var previous) || !state.Pose.SameContent(previous.Pose))
                 { previous = (state.Pose, now); lastMotion[state.Target] = previous; }
-                if (reliable || now - previous.ChangedAt <= motionResendDuration) motionStates.Add(state);
+                if (reliable || state.Downed || now - previous.ChangedAt <= motionResendDuration) motionStates.Add(state);
             }
             for (int i = 0; i < motionStates.Count; i += 8)
             {
@@ -396,6 +411,43 @@ namespace HorsingAround.Networking
             if (!IsRunning || !entity || !entity.IsOwner) return;
             Send(entity.Target.Kind == NetworkTargetKind.Player ? NetworkEventKind.PlayerAttack : NetworkEventKind.EnemyAttack,
                 entity.Target, new NetworkAttack { Attack = ++runtimeId, X = direction.x, Y = direction.y });
+        }
+        public void NotifySound(Component actor, AudioClip clip, GameAudioBus bus, Vector2 position, float volume, float duration, float start, float pitch, float delay = 0, Transform follow = null, int priority = 150)
+        {
+            var entity = actor ? actor.GetComponent<NetworkEntity>() : null;
+            if (!IsRunning || IsLeaving || !entity || !entity.IsOwner) return;
+            int id = Catalog.AudioId(clip); if (id == 0) return;
+            var follower = follow ? follow.GetComponent<NetworkEntity>() : null;
+            Send(NetworkEventKind.AudioCue, entity.Target, new NetworkSound { Clip = id, Bus = (int)bus, Priority = Mathf.Clamp(priority, 0, 256),
+                Follower = follower ? follower.Target : default,
+                X = position.x, Y = position.y, Volume = volume, Duration = duration, Start = start, Pitch = pitch, Delay = delay });
+        }
+        private void ReceiveSound(NetworkMessage message)
+        {
+            if (!IsRunning || !Entities.TryGetValue(message.Target, out var actor) || !actor || actor.OwnerId != message.Sender) return;
+            var cue = JsonUtility.FromJson<NetworkSound>(message.Payload);
+            if (cue == null || !float.IsFinite(cue.X) || !float.IsFinite(cue.Y) || !float.IsFinite(cue.Volume)
+                || !float.IsFinite(cue.Duration) || !float.IsFinite(cue.Start) || !float.IsFinite(cue.Pitch)
+                || cue.Volume < 0 || cue.Volume > 1 || cue.Duration <= 0 || cue.Duration > 5 || cue.Priority < 0 || cue.Priority > 256
+                || !float.IsFinite(cue.Delay) || cue.Delay < 0 || cue.Delay > 2 || cue.Start < 0 || cue.Pitch < .5f || cue.Pitch > 2) return;
+            var bus = (GameAudioBus)cue.Bus;
+            if (actor.Target.Kind == NetworkTargetKind.Player)
+            { if (bus != GameAudioBus.Player && bus != GameAudioBus.PlayerProjectile) return; }
+            else if (actor.Target.Kind == NetworkTargetKind.Enemy)
+            { if (bus != GameAudioBus.Enemy && bus != GameAudioBus.Boss && bus != GameAudioBus.WorldProjectile) return; }
+            else return;
+            var clip = Catalog.Audio(cue.Clip); if (!clip || cue.Start >= clip.length) return;
+            if (bus == GameAudioBus.Player) bus = GameAudioBus.Partner;
+            if (bus == GameAudioBus.PlayerProjectile) bus = GameAudioBus.WorldProjectile;
+            Transform follow = null;
+            if (cue.Follower.Id != 0)
+            {
+                if (cue.Follower.Kind != NetworkTargetKind.Projectile || !Entities.TryGetValue(cue.Follower, out var follower)
+                    || !follower || follower.OwnerId != message.Sender) return;
+                follow = follower.transform;
+            }
+            // Remote cues may replace other remote details, while important local feedback retains priority.
+            GameAudio.Play(clip, bus, actor.gameObject.scene, new Vector2(cue.X, cue.Y), cue.Volume, cue.Duration, cue.Start, cue.Pitch, follow, priority: Mathf.Max(100, cue.Priority), delay: cue.Delay);
         }
         private void ApplyHit(NetworkMessage message)
         {
@@ -500,8 +552,8 @@ namespace HorsingAround.Networking
         internal void NotifyLobbyChanged() => Changed?.Invoke();
         private void PeerLeft()
         {
-            if (IsLeaving) FinishSession();
-            else Fail("Your co-op peer disconnected.");
+            SetStatus("Your co-op peer disconnected.");
+            FinishSession(localLeaveSequence == 0);
         }
         private void SetStatus(string value) { Status = value; Changed?.Invoke(); }
         public void Fail(string reason)
@@ -513,6 +565,12 @@ namespace HorsingAround.Networking
         public void LeaveSession()
         {
             if (disposing || IsLeaving || transport == null) return;
+            // Ordered SCTP delivers the latest durable world state before Leave.
+            if (IsRunning)
+            {
+                SendOwned(true);
+                while (outgoing.Count > 0 && transport != null && transport.TrySend(outgoing.Peek(), true)) outgoing.Dequeue();
+            }
             IsLeaving = true; IsRunning = false;
             leaveDeadline = Time.unscaledTimeAsDouble + leaveAcknowledgementTimeout;
             localLeaveSequence = sequence + 1;
@@ -539,6 +597,7 @@ namespace HorsingAround.Networking
             if (signal.LeaveSequence != message.Sequence) return;
             if (!IsLeaving)
             {
+                canContinueAfterLeave = IsRunning && World.IsBound && !Lobby.LocalInLobby && LocalPlayer;
                 IsLeaving = true; IsRunning = false;
                 leaveDeadline = Time.unscaledTimeAsDouble + leaveAcknowledgementTimeout;
                 outgoing.Clear(); SetStatus("Your co-op peer left the session.");
@@ -559,15 +618,21 @@ namespace HorsingAround.Networking
             // The initiator waits for the matching application ACK, not merely an empty send buffer.
             // The receiver keeps SCTP alive briefly so its ACK can leave before disposing WebRTC.
             if (now >= leaveDeadline || (localLeaveSequence == 0 && peerCloseAfter > 0
-                && now >= peerCloseAfter && transport.ReliableBufferedAmount == 0)) FinishSession();
+                && now >= peerCloseAfter && transport.ReliableBufferedAmount == 0)) FinishSession(localLeaveSequence == 0);
         }
-        private void FinishSession()
+        private void FinishSession(bool allowSolo = false)
         {
             if (disposing) return;
             bool hadStage = Stage > 0;
+            bool finishingOutcome = allowSolo && applyingOutcome && !Lobby.LocalInLobby && PlayerDeathSequence.IsPlaying;
+            float outcomeTimeScale = Time.timeScale;
+            bool solo = allowSolo && localLeaveSequence == 0 && World && World.IsBound && LocalPlayer
+                && !finishingOutcome && !Lobby.LocalInLobby && (IsRunning || canContinueAfterLeave);
             Shader blur = Catalog ? Catalog.TransitionBlur : null;
+            if (solo) World.ContinueSolo();
             StopSession();
-            if (hadStage) NetworkSessionExit.ReturnToMenu(blur);
+            if (finishingOutcome) { Time.timeScale = outcomeTimeScale; return; }
+            if (hadStage && !solo) NetworkSessionExit.ReturnToMenu(blur);
         }
         public void StopSession()
         {

@@ -104,6 +104,10 @@ public sealed class PlayerDeathSequence : MonoBehaviour
             stage.PrepareForGameOver();
             stageSounds.AddRange(stage.GetComponentsInChildren<AudioSource>());
         }
+        // Boss loops and enemy voices live outside the stage presentation root.
+        // Fade those too so the outcome voice has a clean, quiet foreground.
+        foreach (var source in FindObjectsByType<AudioSource>())
+            if (source != audioSource && source.gameObject.scene == gameObject.scene && !stageSounds.Contains(source)) stageSounds.Add(source);
         // Clear keyboard/gamepad selection as well as pointer input. Otherwise
         // a selected Quit button could skip the death title and its sound.
         if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
@@ -159,7 +163,8 @@ public sealed class PlayerDeathSequence : MonoBehaviour
         audioSource.loop = false;
         audioSource.spatialBlend = 0;
         audioSource.ignoreListenerPause = true;
-        audioSource.priority = 64;
+        audioSource.priority = 32;
+        GameAudio.Route(audioSource, GameAudioBus.Outcome);
         audioSource.volume = activeSoundVolume;
         audioSource.clip = activeSound;
         Canvas.ForceUpdateCanvases();

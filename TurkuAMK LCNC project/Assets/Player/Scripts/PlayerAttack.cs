@@ -25,13 +25,19 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private LayerMask obstructionLayers = ~0;
     [SerializeField] private bool requireLineOfSight = true;
     [SerializeField, Min(0)] private float projectileHammerClearance = .02f;
+    [Header("Projectile assistance at hammer release")]
+    [Tooltip("Target center must be inside this angle on either side of the chosen eight-way heading. Values below 22.5 leave gaps between directions. The flight line then compensates for the hammer's offset.")]
+    [SerializeField, Range(0, 20)] private float projectileAimAssistDegrees = 5;
+    [SerializeField, Min(0)] private float projectileAimAssistRange = 14;
+    [Tooltip("Very close targets are handled by the hammer; avoids sideways snaps from a muzzle already past the target.")]
+    [SerializeField, Min(0)] private float projectileAimAssistMinimumRange = 2.5f;
     [Header("Hammer swing sound (also on misses)")]
     [SerializeField] private AudioClip swingSound;
-    [SerializeField, Range(0f, 1f)] private float swingSoundVolume = .12f;
+    [SerializeField, Range(0f, 1f)] private float swingSoundVolume = .18f;
     [SerializeField, Range(0f, .1f)] private float swingSoundPitchVariation = .035f;
     [Header("Melee impact sound")]
     [SerializeField] private AudioClip hitSound;
-    [SerializeField, Range(0f, 1f)] private float hitSoundVolume = .45f;
+    [SerializeField, Range(0f, 1f)] private float hitSoundVolume = .36f;
     [SerializeField, Range(0f, .1f)] private float hitSoundPitchVariation = .035f;
     [Tooltip("Skip the clip's quiet lead-in so its impact lines up with the melee hit.")]
     [SerializeField, Min(0f)] private float hitSoundStartTime = .31f;
@@ -80,8 +86,10 @@ public class PlayerAttack : MonoBehaviour
         source.spatialBlend = 0;
         source.dopplerLevel = 0;
         source.priority = priority;
+        source.priority = sourceName.Contains("impact") ? 65 : 85;
         source.ignoreListenerVolume = false;
         source.ignoreListenerPause = false;
+        GameAudio.Route(source, GameAudioBus.Player);
         return source;
     }
 
@@ -94,6 +102,9 @@ public class PlayerAttack : MonoBehaviour
         swingAudioSource.pitch = 1f + ((float)audioRandom.NextDouble() * 2f - 1f) * swingSoundPitchVariation;
         // A separate voice lets the whoosh finish naturally beneath a successful impact.
         swingAudioSource.Play();
+        GameAudio.FocusPlayer();
+        HorsingAround.Networking.NetworkManager.Instance?.NotifySound(this, swingSound, GameAudioBus.Player,
+            transform.position, swingSoundVolume, Mathf.Min(1, swingSound.length), 0, swingAudioSource.pitch);
     }
 
     private void PlayHitSound()
@@ -108,6 +119,9 @@ public class PlayerAttack : MonoBehaviour
         hitAudioSource.Play();
         hitAudioSource.timeSamples = Mathf.Clamp(Mathf.RoundToInt(hitSoundStartTime * hitSound.frequency), 0,
             Mathf.Max(0, hitSound.samples - 1));
+        GameAudio.FocusPlayer(.2f);
+        HorsingAround.Networking.NetworkManager.Instance?.NotifySound(this, hitSound, GameAudioBus.Player,
+            transform.position, hitSoundVolume, Mathf.Min(1, hitSound.length - hitSoundStartTime), hitSoundStartTime, hitAudioSource.pitch);
     }
 
     private void OnDisable()
@@ -131,7 +145,7 @@ public class PlayerAttack : MonoBehaviour
     private void Update()
     {
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || Time.timeScale <= 0 || attacking || Time.time < nextAttackTime)
+        if (keyboard == null || GameplayInputGate.IsBlocked || Time.timeScale <= 0 || attacking || Time.time < nextAttackTime)
         {
             pendingInput = false;
             return;
@@ -146,7 +160,7 @@ public class PlayerAttack : MonoBehaviour
 
     public bool TryAttack(Vector2 direction)
     {
-        if (!isActiveAndEnabled || Time.timeScale <= 0 || attacking || Time.time < nextAttackTime
+        if (!isActiveAndEnabled || GameplayInputGate.IsBlocked || Time.timeScale <= 0 || attacking || Time.time < nextAttackTime
             || direction.sqrMagnitude < .0001f || (spriteAnimator && spriteAnimator.IsDying)) return false;
         if (hitboxPrefab == null)
         {
@@ -305,6 +319,7 @@ public class PlayerAttack : MonoBehaviour
         {
             return;
         }
+        direction = AssistProjectile(direction, hammer);
 
         const float maximumProjectileSpread = 180f;
         float configuredSeparation = Mathf.Max(0f, projectileSeparationDegrees);
@@ -324,5 +339,32 @@ public class PlayerAttack : MonoBehaviour
                 direction.x * Mathf.Sin(radians) + direction.y * Mathf.Cos(radians));
             itemSystem.TryFireProjectile(projectileDirection, i, hammer + direction * projectileHammerClearance);
         }
+    }
+
+    private Vector2 AssistProjectile(Vector2 direction, Vector2 hammer)
+    {
+        if (projectileAimAssistDegrees <= 0 || projectileAimAssistRange <= 0) return direction;
+        float heading = Mathf.Round(Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg / 45) * 45 * Mathf.Deg2Rad;
+        Vector2 sector = new Vector2(Mathf.Cos(heading), Mathf.Sin(heading));
+        var filter = new ContactFilter2D { useTriggers = true }; filter.SetLayerMask(aimAssistLayers);
+        aimCandidates.Clear(); aimTargets.Clear();
+        Physics2D.OverlapCircle(BodyCenter, projectileAimAssistRange, filter, aimCandidates);
+        float score = float.PositiveInfinity; Vector2 best = direction;
+        foreach (var other in aimCandidates)
+        {
+            if (!other || other.transform.IsChildOf(transform) || !ItemDamageableUtility.TryGet(other, out var enemy, out var component)
+                || !enemy.IsAlive || !aimTargets.Add(component)) continue;
+            var collider = component.GetComponent<Collider2D>();
+            Vector2 point = collider ? (Vector2)collider.bounds.center : (Vector2)component.transform.position;
+            Vector2 fromBody = point - BodyCenter, flight = point - hammer;
+            float distance = fromBody.magnitude, angle = Vector2.Angle(sector, fromBody);
+            if (distance < projectileAimAssistMinimumRange || distance > projectileAimAssistRange
+                || angle > projectileAimAssistDegrees || Vector2.Dot(flight.normalized, sector) < .9f
+                || !Clear(hammer, point, component.transform)) continue;
+            float value = angle / Mathf.Max(.01f, projectileAimAssistDegrees) + distance / projectileAimAssistRange * .2f;
+            if (value >= score) continue;
+            score = value; best = flight.normalized;
+        }
+        return best;
     }
 }

@@ -50,6 +50,7 @@ public sealed class PlayerAnimator : MonoBehaviour
     public PlayerDirection Facing { get; private set; } = PlayerDirection.South;
     public Vector2 FacingDirection => DirectionVector(Facing);
     public bool IsDying { get; private set; }
+    public bool IsRecovering { get; private set; }
     public bool IsTurning => attackVisual && turning && !IsDying;
     public bool HasAttackAnimation => Find(Facing)?.attack is { Length: > 0 };
     public float MeleeSweepBlend => Find(Facing)?.meleeSweepBlend ?? 0;
@@ -62,6 +63,8 @@ public sealed class PlayerAnimator : MonoBehaviour
     private double deathStarted;
     private float lastMovementTime = float.NegativeInfinity;
     private Sprite[] deathFrames;
+    private double reviveStarted;
+    private float reviveDuration;
     private bool attackVisual, turning, swinging;
     private int turnFrom, turnTo, turnSign, turnSteps, turnProgress;
     private float nextTurnStep, turnStepTime, swingStarted, swingWindup, swingActive, swingRecovery;
@@ -96,6 +99,13 @@ public sealed class PlayerAnimator : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (IsRecovering)
+        {
+            float t = Mathf.Clamp01((float)(Time.unscaledTimeAsDouble - reviveStarted) / reviveDuration);
+            if (deathFrames != null && deathFrames.Length > 0) Show(deathFrames[ActorPoseTiming.Index(1 - t, deathFrames.Length, deathPoseWeights)]);
+            if (t >= 1) { IsRecovering = IsDying = false; Show(Find(Facing)?.idle); }
+            return;
+        }
         if (IsDying)
         {
             if (deathFrames != null && deathFrames.Length > 0)
@@ -158,6 +168,12 @@ public sealed class PlayerAnimator : MonoBehaviour
     }
 
     private float DeathDuration => deathFrames != null ? deathFrames.Length / Mathf.Max(.01f, deathFramesPerSecond * animationSpeed) : 0;
+    public void BeginRevive(float duration)
+    {
+        if (deathFrames == null || deathFrames.Length == 0) deathFrames = Find(Facing)?.death;
+        reviveStarted = Time.unscaledTimeAsDouble; reviveDuration = Mathf.Max(.1f, duration);
+        IsRecovering = IsDying = true; attackVisual = turning = swinging = false; walkPlayback.Reset();
+    }
 
     public float BeginAttackTurn(Vector2 direction, float secondsPerSector)
     {

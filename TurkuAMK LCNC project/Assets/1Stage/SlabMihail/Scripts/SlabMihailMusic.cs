@@ -8,12 +8,19 @@ public sealed class SlabMihailMusic : MonoBehaviour
     [SerializeField] private AudioClip bossMusic;
     [SerializeField, Range(0,1)] private float bossVolume = .66f;
     [SerializeField, Min(.05f)] private float crossfadeDuration = 1.1f;
+    [SerializeField, Min(.01f)] private float deathFadeDuration = .35f;
     private SlabMihailMovement movement;
     private StagePresentation presentation;
     private AudioSource source;
     private float blend;
     public float Blend => blend;
     public AudioSource BossSource => source;
+    public void BossDefeated()
+    {
+        if (!presentation) presentation = FindAnyObjectByType<StagePresentation>();
+        if (presentation) presentation.SilenceAfterBossDefeat(source, deathFadeDuration);
+        else if (source) source.Stop();
+    }
 
     private void Awake()
     {
@@ -21,13 +28,14 @@ public sealed class SlabMihailMusic : MonoBehaviour
         source=gameObject.AddComponent<AudioSource>();
         source.clip=bossMusic;source.loop=true;source.playOnAwake=false;
         source.spatialBlend=0;source.volume=0;source.priority=64;
+        GameAudio.Route(source, GameAudioBus.Music);
         if(bossMusic)bossMusic.LoadAudioData();
     }
 
     private void Update()
     {
         if(!presentation)presentation=FindAnyObjectByType<StagePresentation>();
-        if(!presentation || presentation.IsExiting || SceneTransition.IsTransitioning || !presentation.MusicReady || !bossMusic)return;
+        if(!presentation || presentation.IsExiting || presentation.MusicSuppressed || SceneTransition.IsTransitioning || !presentation.MusicReady || !bossMusic)return;
         float target=movement.IsEngaged?1:0;
         if(target>0 && !source.isPlaying)source.Play();
         blend=Mathf.MoveTowards(blend,target,Time.unscaledDeltaTime/Mathf.Max(.05f,crossfadeDuration));
@@ -40,7 +48,7 @@ public sealed class SlabMihailMusic : MonoBehaviour
     private void OnDisable()
     {
         if(source)source.Stop();
-        if(presentation && !presentation.IsExiting && presentation.MusicReady && presentation.MusicSource)
+        if(presentation && !presentation.IsExiting && !presentation.MusicSuppressed && presentation.MusicReady && presentation.MusicSource)
             presentation.MusicSource.volume=presentation.MusicVolume;
     }
 }

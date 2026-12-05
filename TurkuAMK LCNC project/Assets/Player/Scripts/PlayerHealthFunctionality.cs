@@ -38,6 +38,7 @@ public class PlayerHealthFunctionality : MonoBehaviour
     private SpriteRenderer[] spriteRenderers;
     private Color[] originalSpriteColors;
     private float nextDamageTime;
+    private float reviveProtectedUntil;
     private Coroutine flashCoroutine;
     private AudioSource hurtAudioSource;
     private Coroutine hurtCoroutine;
@@ -103,7 +104,7 @@ public class PlayerHealthFunctionality : MonoBehaviour
     {
         var network = HorsingAround.Networking.NetworkManager.Instance;
         if (network && network.ForwardPlayerDamage(this, damage, ignoreDamageCooldown)) return;
-        if (damage <= 0 || currentHealth <= 0 || (!ignoreDamageCooldown && Time.time < nextDamageTime))
+        if (damage <= 0 || currentHealth <= 0 || Time.time < reviveProtectedUntil || (!ignoreDamageCooldown && Time.time < nextDamageTime))
         {
             return;
         }
@@ -141,7 +142,8 @@ public class PlayerHealthFunctionality : MonoBehaviour
             hurtAudioSource.loop = false;
             hurtAudioSource.spatialBlend = 0;
             hurtAudioSource.dopplerLevel = 0;
-            hurtAudioSource.priority = 80;
+            hurtAudioSource.priority = 45;
+            GameAudio.Route(hurtAudioSource, GameAudioBus.Player);
             hurtAudioSource.ignoreListenerVolume = false;
             hurtAudioSource.ignoreListenerPause = false;
         }
@@ -157,6 +159,9 @@ public class PlayerHealthFunctionality : MonoBehaviour
         float duration = Mathf.Min(Mathf.Max(.05f, hurtSoundMaxDuration), (clip.length - startTime) / hurtAudioSource.pitch);
         // The audio thread enforces the end even during a slow rendering frame.
         hurtAudioSource.SetScheduledEndTime(AudioSettings.dspTime + duration);
+        GameAudio.FocusPlayer(.35f);
+        HorsingAround.Networking.NetworkManager.Instance?.NotifySound(this, clip, GameAudioBus.Player,
+            transform.position, activeHurtSoundVolume, duration, startTime, hurtAudioSource.pitch);
         hurtCoroutine = StartCoroutine(FadeHurtSound(duration));
     }
 
@@ -228,6 +233,8 @@ public class PlayerHealthFunctionality : MonoBehaviour
         if (flashCoroutine != null) StopCoroutine(flashCoroutine);
         for (int i = 0; i < spriteRenderers.Length; i++)
             if (spriteRenderers[i]) spriteRenderers[i].color = originalSpriteColors[i];
+        var rescue = GetComponent<HorsingAround.Networking.CoopRevive>();
+        if (rescue && rescue.TryBeginDown()) return;
         var movement = GetComponent<PlayerMovement>();
         var attack = GetComponent<PlayerAttack>();
         var animation = GetComponent<PlayerAnimator>();
@@ -245,5 +252,13 @@ public class PlayerHealthFunctionality : MonoBehaviour
         }
         var deathSequence = GetComponent<PlayerDeathSequence>();
         if (!deathSequence || !deathSequence.Play()) Destroy(gameObject, deathAnimationDuration);
+    }
+
+    internal void RestoreAfterRevive(float healthFraction, float protection)
+    {
+        currentHealth = Mathf.Clamp(maxHealth * healthFraction, 1, maxHealth);
+        reviveProtectedUntil = Time.time + Mathf.Max(0, protection);
+        nextDamageTime = reviveProtectedUntil;
+        for (int i = 0; i < spriteRenderers.Length; i++) if (spriteRenderers[i]) spriteRenderers[i].color = originalSpriteColors[i];
     }
 }

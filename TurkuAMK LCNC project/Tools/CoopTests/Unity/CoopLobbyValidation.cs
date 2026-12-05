@@ -179,7 +179,14 @@ public sealed class CoopLobbyRunner : MonoBehaviour
             Capture("04-lobby-waiting.png");
         }
         Write(Own + "-waiting-checked"); yield return FileReady(Other + "-waiting-checked");
-        if (host) manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000, true);
+        if (host)
+        {
+            // The production rescue window is covered by CoopReviveValidation;
+            // shorten only this fixture's expiry before testing a rematch.
+            typeof(CoopRevive).GetField("downDuration",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)
+                .SetValue(manager.LocalPlayer.GetComponent<CoopRevive>(),3f);
+            manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000, true);
+        }
         yield return Until(() => manager.Lobby.State.BothPresent && Menu && Menu.IsLobbyVisible && manager.Lobby.CanReady && !SceneTransition.IsTransitioning,
             "Death returns Player1; both are back in the same live lobby");
         Check(manager.Replicas.Session == session && !manager.Lobby.State.BothReady, "Connection survives and rematch requires fresh ready states");

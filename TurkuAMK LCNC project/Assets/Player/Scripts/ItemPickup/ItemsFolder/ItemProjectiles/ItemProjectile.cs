@@ -104,6 +104,7 @@ public sealed class ItemProjectile : MonoBehaviour
         poisonEffectParticles = poisonParticles;
         owner = projectileOwner;
         HorsingAround.Networking.NetworkManager.Instance?.RegisterTransient(gameObject);
+        GetComponent<ProjectileFlightSound>()?.Begin(projectileOwner);
     }
 
     private void FixedUpdate()

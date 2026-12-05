@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 11400000}
   - component: {fileID: 5588346523381061202}
   - component: {fileID: 4984404996528638225}
+  - component: {fileID: 6739177577379687233}
   m_Layer: 0
   m_Name: SlabMihailConcreteSludge
   m_TagString: Untagged
@@ -209,3 +210,21 @@ MonoBehaviour:
   sortingCamera: {fileID: 0}
   baseSortingOrder: 1000
   depthPrecision: 0.01
+--- !u!114 &6739177577379687233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce36dbc6ed14c969142b3be5141555f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileFlightSound
+  flight: {fileID: 8300000, guid: e8d4127f8f424fad8ff9c1039cbf178d, type: 3}
+  volume: 0.2
+  startTime: 0.08
+  duration: 0.42
+  pitchVariation: 0.025
+  releaseClusterSpacing: 0.065

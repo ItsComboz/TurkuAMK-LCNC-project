@@ -32,16 +32,21 @@ public sealed class Stage1VictoryCondition : MonoBehaviour
     public static void NotifyBossDefeated(SlabMihailHealth boss, Settings options)
     {
         if (!boss || boss.IsAlive) return;
+        RestoreDefeatedBoss(boss.gameObject.scene, options, boss.transform.parent);
+    }
+
+    internal static void RestoreDefeatedBoss(Scene scene, Settings options, Transform parent = null)
+    {
         Stage1VictoryCondition condition = null;
         foreach (var existing in FindObjectsByType<Stage1VictoryCondition>())
-            if (existing.gameObject.scene == boss.gameObject.scene) { condition = existing; break; }
+            if (existing.gameObject.scene == scene) { condition = existing; break; }
         if (!condition)
         {
             // A sibling survives the corpse fade, but is still removed with
             // this generated map or scene. No persistent/static victory state.
             var root = new GameObject("Stage1 victory condition");
-            SceneManager.MoveGameObjectToScene(root, boss.gameObject.scene);
-            root.transform.SetParent(boss.transform.parent, false);
+            SceneManager.MoveGameObjectToScene(root, scene);
+            root.transform.SetParent(parent, false);
             condition = root.AddComponent<Stage1VictoryCondition>();
         }
         if (condition.VictoryStarted) return;

@@ -14,7 +14,7 @@ namespace HorsingAround.Networking.Editor
         {
             foreach (string file in new[] { "Assets/Player/Indicators/P1.png", "Assets/Player/Indicators/P2.png",
                 "Assets/0MainMenu/P2PSetupAssets/lobby_title.png", "Assets/0MainMenu/P2PSetupAssets/lobby_wait_title.png",
-                "Assets/0MainMenu/P2PSetupAssets/ready_up_button.png", "Assets/0MainMenu/P2PSetupAssets/leave_lobby_button.png" })
+                "Assets/0MainMenu/P2PSetupAssets/ready-up_button.png", "Assets/0MainMenu/P2PSetupAssets/leave_lobby_button.png" })
             {
                 var importer = (TextureImporter)AssetImporter.GetAtPath(file);
                 importer.textureType = TextureImporterType.Sprite;

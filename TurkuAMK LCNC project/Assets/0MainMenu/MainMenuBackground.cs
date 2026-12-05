@@ -231,15 +231,15 @@ public sealed class MainMenuBackground : MonoBehaviour
     {
         if (!IsLobbyVisible || !network) return;
         var state = network.Lobby.State;
-        if (logoImage) logoImage.sprite = state.BothPresent ? network.Catalog.LobbyTitle : network.Catalog.LobbyWaitTitle;
+        if (logoImage) logoImage.sprite = state.BothPresent || network.Lobby.StageStarting ? network.Catalog.LobbyTitle : network.Catalog.LobbyWaitTitle;
         if (singlePlayerButton)
         {
             singlePlayerButton.interactable = network.Lobby.CanReady && !state.IsReady(network.LocalPeer);
             singlePlayerButton.targetGraphic.color = Color.white;
             singlePlayerButton.targetGraphic.material = singlePlayerButton.interactable ? runtimePixelMaterial : disabledReadyMaterial;
         }
-        if (playerOneIndicator) playerOneIndicator.material = state.IsReady(HorsingAround.Networking.NetworkPeer.Player1) ? readyIndicatorMaterial : unreadyMaterial;
-        if (playerTwoIndicator) playerTwoIndicator.material = state.IsReady(HorsingAround.Networking.NetworkPeer.Player2) ? readyIndicatorMaterial : unreadyMaterial;
+        if (playerOneIndicator) playerOneIndicator.material = network.Lobby.ReadyForDisplay(HorsingAround.Networking.NetworkPeer.Player1) ? readyIndicatorMaterial : unreadyMaterial;
+        if (playerTwoIndicator) playerTwoIndicator.material = network.Lobby.ReadyForDisplay(HorsingAround.Networking.NetworkPeer.Player2) ? readyIndicatorMaterial : unreadyMaterial;
     }
 
     private void BuildMenuContent(bool settled)

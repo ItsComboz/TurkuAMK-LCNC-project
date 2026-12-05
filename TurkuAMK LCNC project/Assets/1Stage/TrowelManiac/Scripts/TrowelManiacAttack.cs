@@ -175,6 +175,9 @@ public sealed class TrowelManiacAttack : MonoBehaviour
     {
         double now = AudioSettings.dspTime;
         if (!attackSound || attackSoundVolume <= 0 || now < nextAttackSoundTime) return;
+        HorsingAround.Networking.NetworkManager.Instance?.NotifySound(this, attackSound, GameAudioBus.Enemy, movement.BodyCenter,
+            attackSoundVolume, Mathf.Min(1, attackSound.length), 0, 1, Mathf.Max(0, windupDuration - attackSoundPeakTime));
+        if (!GameAudio.LocallyAudible(gameObject.scene)) return;
         float volume = attackSoundVolume;
         var camera = Camera.main;
         if (camera)
@@ -194,6 +197,7 @@ public sealed class TrowelManiacAttack : MonoBehaviour
             attackAudioSource.spatialBlend = 0;
             attackAudioSource.dopplerLevel = 0;
             attackAudioSource.priority = 190;
+            GameAudio.Route(attackAudioSource, GameAudioBus.Enemy);
         }
         attackAudioSource.clip = attackSound;
         attackAudioSource.volume = volume;

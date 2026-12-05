@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5546721407255394092}
   - component: {fileID: 9067217299347374991}
   - component: {fileID: -7608586739892517404}
+  - component: {fileID: 4587491125218019231}
   m_Layer: 0
   m_Name: Mud projectile
   m_TagString: Untagged
@@ -169,10 +170,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f7bd962be6d460fb216e644f9e39c18, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ItemProjectile
   lifetime: 4
   projectileColor: {r: 1, g: 0.75, b: 0.2, a: 1}
   enemyImpactEffect: {fileID: 1226922959834056202, guid: c3f1954b2ebfe1c498b6e09634aa8188, type: 3}
   areaOfEffect: 0
   areaOfEffectRadius: 1
+--- !u!114 &4587491125218019231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8242052868962914940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce36dbc6ed14c969142b3be5141555f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileFlightSound
+  flight: {fileID: 8300000, guid: e8d4127f8f424fad8ff9c1039cbf178d, type: 3}
+  volume: 0.2
+  startTime: 0.08
+  duration: 0.42
+  pitchVariation: 0.025
+  releaseClusterSpacing: 0.065

@@ -59,7 +59,8 @@ public sealed class Stage1EnemyPlacement : MonoBehaviour
         foreach (var pedestal in generatedRoot.GetComponentsInChildren<ItemPedestal>(true)) pedestalPositions.Add(pedestal.transform.position);
         int roomMinimum = map.SpecialRoomRoots.Count * Mathf.Max(0, enemiesPerItemRoom);
         int roamingReserve = Mathf.CeilToInt(requested * minimumRoamingShare);
-        TargetPopulation = Mathf.Max(requested, roomMinimum + roamingReserve);
+        TargetPopulation = owner.ScaleEnemyPopulation(Mathf.Max(requested, roomMinimum + roamingReserve));
+        roamingReserve = Mathf.CeilToInt(TargetPopulation * minimumRoamingShare);
         CollectStations();
 
         for (int room = 0; room < map.SpecialRoomRoots.Count; room++)

@@ -70,20 +70,32 @@ namespace HorsingAround.Networking
         {
             if (!Valid(incoming) || !Entities.TryGetValue(incoming.Target, out var current)
                 || current.Owner != sender || incoming.Owner != current.Owner || incoming.OwnershipVersion != current.OwnershipVersion) return false;
+            if (incoming.LifeVersion < current.LifeVersion) return false;
+            // A new life phase is durable. A fast State channel must not show
+            // a future resurrection before its ordered confirmation arrives.
+            if (motionOnly && incoming.LifeVersion != current.LifeVersion) return false;
             bool changed = false;
-            if (incoming.Pose.Sequence > current.Pose.Sequence)
-            { current.Pose = incoming.Pose.Copy(); changed = true; }
+            if (incoming.Pose.Sequence > current.Pose.Sequence || (!motionOnly && incoming.Revision > current.Revision && incoming.LifeVersion > current.LifeVersion))
+            {
+                current.Pose = incoming.Pose.Copy(); changed = true;
+                if (incoming.LifeVersion == current.LifeVersion)
+                { current.DownSecondsRemaining = incoming.DownSecondsRemaining; current.ReviveProgress = incoming.ReviveProgress; }
+            }
             if (!motionOnly && incoming.Revision > current.Revision)
             {
                 // Death is terminal within an entity generation; a late alive
                 // keyframe cannot resurrect a corpse, even with a newer pose.
-                current.Alive &= incoming.Alive;
+                bool newPlayerLife = current.Target.Kind == NetworkTargetKind.Player && incoming.LifeVersion > current.LifeVersion;
+                current.Alive = newPlayerLife ? incoming.Alive : current.Alive && incoming.Alive;
                 current.Health = current.Alive ? incoming.Health : 0;
                 current.MaxHealth = incoming.MaxHealth;
                 current.Collected |= incoming.Collected;
                 current.Engaged = incoming.Engaged;
                 current.Revision = incoming.Revision;
                 current.SimulationState = incoming.SimulationState;
+                current.LifeVersion = incoming.LifeVersion;
+                current.Downed = incoming.Downed; current.Recovering = incoming.Recovering;
+                current.DownSecondsRemaining = incoming.DownSecondsRemaining; current.ReviveProgress = incoming.ReviveProgress;
                 changed = true;
             }
             return changed;
@@ -106,6 +118,11 @@ namespace HorsingAround.Networking
             && (state.Target.Kind != NetworkTargetKind.Player || state.Target.Id == (uint)state.Owner)
             && (state.Target.Kind != NetworkTargetKind.Item || state.Owner == NetworkPeer.Player1)
             && state.Target.Id != 0 && state.OwnershipVersion > 0 && state.Revision > 0
+            && state.LifeVersion > 0 && !float.IsNaN(state.DownSecondsRemaining) && !float.IsInfinity(state.DownSecondsRemaining)
+            && state.DownSecondsRemaining >= 0 && state.DownSecondsRemaining <= 3600
+            && !float.IsNaN(state.ReviveProgress) && state.ReviveProgress >= 0 && state.ReviveProgress <= 1
+            && (!state.Downed || (state.Target.Kind == NetworkTargetKind.Player && !state.Alive))
+            && (!state.Recovering || (state.Target.Kind == NetworkTargetKind.Player && state.Alive && !state.Downed))
             && (state.Owner == NetworkPeer.Player1 || state.Owner == NetworkPeer.Player2)
             && !float.IsNaN(state.Health) && !float.IsInfinity(state.Health) && state.Health >= 0
             && !float.IsNaN(state.MaxHealth) && !float.IsInfinity(state.MaxHealth) && state.MaxHealth >= state.Health;

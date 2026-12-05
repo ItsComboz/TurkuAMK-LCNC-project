@@ -17,6 +17,8 @@ namespace HorsingAround.Networking
         private Canvas canvas;
         private Material material;
         private Vector3 headAnchor;
+        private CanvasGroup visibility;
+        private float soloFade = -1;
         public void Initialize(NetworkEntity value, NetworkCatalog assets)
         {
             entity = value; var animator = GetComponent<PlayerAnimator>(); character = animator?.Renderer;
@@ -29,6 +31,7 @@ namespace HorsingAround.Networking
             root = new GameObject("Peer indicator " + value.NetworkId, typeof(RectTransform), typeof(Canvas)).GetComponent<RectTransform>();
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root.gameObject, gameObject.scene);
             canvas = root.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceOverlay; canvas.sortingOrder = 90;
+            visibility = root.gameObject.AddComponent<CanvasGroup>(); visibility.blocksRaycasts = false;
             marker = new GameObject("P" + value.NetworkId, typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
             marker.SetParent(root, false);
             marker.anchorMin = marker.anchorMax = marker.pivot = Vector2.zero;
@@ -38,8 +41,16 @@ namespace HorsingAround.Networking
         }
         private void LateUpdate()
         {
-            if (!root || !entity) return;
+            if (!root) return;
             var manager = NetworkManager.Instance;
+            if (!manager)
+            {
+                if (soloFade < 0) soloFade = Time.unscaledTime;
+                visibility.alpha = 1 - Mathf.SmoothStep(0, 1, (Time.unscaledTime - soloFade) / .25f);
+                if (visibility.alpha <= 0) Destroy(this);
+                return;
+            }
+            if (!entity) return;
             var camera = Camera.main;
             bool visible = manager && !manager.Lobby.LocalInLobby && !manager.Lobby.State.IsPresent(entity.OwnerId)
                 && entity.State.Alive && camera && character && gameObject.activeInHierarchy;

@@ -24,6 +24,12 @@ public static class CoopGameValidation
 }
 public sealed class CoopGameRunner:MonoBehaviour
 {
+    readonly System.Collections.Generic.HashSet<ItemPickupSound> pickupVoices = new();
+    bool trackingPickupVoices;
+    void LateUpdate()
+    {
+        if(trackingPickupVoices)foreach(var voice in FindObjectsByType<ItemPickupSound>())pickupVoices.Add(voice);
+    }
     private int runtimeExceptions;
     string directory;bool host;NetworkManager manager;NetworkEntity victim;
     static void Check(bool success,string detail){if(!success){Debug.LogError("COOP_GAME_FAIL: "+detail);EditorApplication.Exit(1);throw new Exception(detail);}Debug.Log("COOP_GAME_CHECK: "+detail);}
@@ -123,13 +129,14 @@ public sealed class CoopGameRunner:MonoBehaviour
             "Actual P2 melee overlap commits on the owner exactly once");
         // A reliable attack event has an explicit entity target; no remote
         // controller or hitbox is run a second time.
-        int remoteAttacks=0;
-        using(manager.Events.Subscribe(remote.Target,m=>{if(m.Event==NetworkEventKind.PlayerAttack)remoteAttacks++;}))
+        int remoteAttacks=0,remoteSounds=0;
+        using(manager.Events.Subscribe(remote.Target,m=>{if(m.Event==NetworkEventKind.PlayerAttack)remoteAttacks++;if(m.Event==NetworkEventKind.AudioCue)remoteSounds++;}))
         {
             Write(Path.Combine(directory,(host?"host":"guest")+"-attack-ready.txt"),"ready");yield return WaitFile((host?"guest":"host")+"-attack-ready.txt");
             Check(manager.LocalPlayer.GetComponent<PlayerAttack>().TryAttack(Vector2.right),"Local attack starts immediately");
             yield return new WaitForSecondsRealtime(1.5f);
             Check(remoteAttacks==1,"Remote attack delivered once to the correct entity target");
+            Check(remoteSounds>=1,"Player action audio reaches the other peer through its actor target");
         }
         // Configure one real spawned pickup to a deterministic stat boost;
         // both peers request it while standing in valid pickup range.
@@ -144,12 +151,16 @@ public sealed class CoopGameRunner:MonoBehaviour
         yield return new WaitForSecondsRealtime(.6f);
         int totalBefore=manager.Entities.Values.Where(e=>e&&e.Target.Kind==NetworkTargetKind.Player).Sum(e=>e.GetComponent<PlayerAttack>().AttackDamage);
         uint pickupId=pickupEntity.NetworkId;
+        int ownBefore=manager.LocalPlayer.GetComponent<PlayerAttack>().AttackDamage;
+        pickupVoices.Clear();trackingPickupVoices=true;
         Write(Path.Combine(directory,(host?"host":"guest")+"-pickup-ready.txt"),"ready");yield return WaitFile((host?"guest":"host")+"-pickup-ready.txt");
         pickup.TryCollect(manager.LocalPlayer.GetComponent<ItemSystem>());
         yield return new WaitForSecondsRealtime(1);
         Check(!manager.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Item,pickupId)),"Contested pickup removed on both peers");
         int totalAfter=manager.Entities.Values.Where(e=>e&&e.Target.Kind==NetworkTargetKind.Player).Sum(e=>e.GetComponent<PlayerAttack>().AttackDamage);
         Check(totalAfter==totalBefore+7,"Contested item granted exactly once across both players");
+        trackingPickupVoices=false;
+        Check(pickupVoices.Count==(manager.LocalPlayer.GetComponent<PlayerAttack>().AttackDamage>ownBefore?1:0),"Pickup audio plays once on the collecting peer only");
         var stats=string.Join(",",manager.Entities.Values.Where(e=>e&&e.Target.Kind==NetworkTargetKind.Player).OrderBy(e=>e.NetworkId).Select(e=>e.GetComponent<PlayerAttack>().AttackDamage));
         Write(Path.Combine(directory,(host?"host":"guest")+"-items.txt"),stats);yield return WaitFile((host?"guest":"host")+"-items.txt");
         Check(File.ReadAllText(Path.Combine(directory,(host?"guest":"host")+"-items.txt"))==stats,"Both inventories agree on the pickup winner");
@@ -179,6 +190,7 @@ public sealed class CoopGameRunner:MonoBehaviour
         while(manager.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Enemy,victimId))&&Time.realtimeSinceStartup<end)yield return null;
         Check(!manager.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Enemy,victimId)),"Lethal remote hit finishes the owner's death animation and despawns both corpses");
         var playerTwo=manager.Entities[new NetworkTarget(NetworkTargetKind.Player,2)];
+        var playerTwoHealth=playerTwo.GetComponent<PlayerHealthFunctionality>();
         float hpBefore=playerTwo.GetComponent<PlayerHealthFunctionality>().CurrentHealth;
         Write(Path.Combine(directory,(host?"host":"guest")+"-health-ready.txt"),"ready");yield return WaitFile((host?"guest":"host")+"-health-ready.txt");
         if(host)playerTwo.GetComponent<PlayerHealthFunctionality>().TakeDamage(9,true);
@@ -195,8 +207,10 @@ public sealed class CoopGameRunner:MonoBehaviour
         {
             end=Time.realtimeSinceStartup+15;while(NetworkManager.Instance&&Time.realtimeSinceStartup<end)yield return null;
             Check(!NetworkManager.Instance,"Peer departure tears down the gameplay session");
-            end=Time.realtimeSinceStartup+20;while(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path!=GameFlow.MainMenuScenePath&&Time.realtimeSinceStartup<end)yield return null;
-            Check(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path==GameFlow.MainMenuScenePath&&Time.timeScale==1,"Disconnect returns to a usable unpaused main menu");
+            yield return new WaitForSecondsRealtime(1.2f);
+            Check(UnityEngine.SceneManagement.SceneManager.GetActiveScene().path==GameFlow.FirstStageScenePath&&Time.timeScale==1,"Disconnect keeps the current solo stage unpaused");
+            Check(playerTwoHealth&&playerTwoHealth.CurrentHealth>0,"Downed solo survivor recovers instead of remaining stuck");
+            yield return UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(GameFlow.MainMenuScenePath);
         }
     }
 }

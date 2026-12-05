@@ -17,7 +17,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField, Min(.01f)] private float maximumGroundCorrection = .5f;
 
     public Vector2 MoveInput { get; private set; }
-    public Vector2 DesiredVelocity => attack && attack.IsAttacking ? Vector2.zero : MoveInput * moveSpeed * slowdown.SpeedMultiplier;
+    public Vector2 DesiredVelocity => GameplayInputGate.IsBlocked || (attack && attack.IsAttacking) ? Vector2.zero : MoveInput * moveSpeed * slowdown.SpeedMultiplier;
     public bool IsMoving { get; private set; }
 
     private Rigidbody2D body;
@@ -77,7 +77,7 @@ public class PlayerMovement : MonoBehaviour
     private void Update()
     {
         var keyboard = Keyboard.current;
-        if (keyboard == null)
+        if (keyboard == null || GameplayInputGate.IsBlocked)
         {
             MoveInput = Vector2.zero;
             return;

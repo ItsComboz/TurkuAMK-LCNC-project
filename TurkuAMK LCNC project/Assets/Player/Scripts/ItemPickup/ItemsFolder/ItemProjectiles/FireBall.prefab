@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2869409961016656254}
   - component: {fileID: 1209721269432994881}
   - component: {fileID: 8789149753916903475}
+  - component: {fileID: 3908681679708145934}
   m_Layer: 0
   m_Name: FireBall
   m_TagString: Untagged
@@ -169,10 +170,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f7bd962be6d460fb216e644f9e39c18, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ItemProjectile
   lifetime: 4
   projectileColor: {r: 1, g: 0.75, b: 0.2, a: 1}
   enemyImpactEffect: {fileID: 4347173831636443003, guid: 3b89fb4c37df0c446a9ddf4fc00626d9, type: 3}
   areaOfEffect: 1
   areaOfEffectRadius: 3
+--- !u!114 &3908681679708145934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6470522389435382067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce36dbc6ed14c969142b3be5141555f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileFlightSound
+  flight: {fileID: 8300000, guid: 136826649f35484491b1a8aa7b7538df, type: 3}
+  volume: 0.14
+  startTime: 0.4
+  duration: 0.65
+  pitchVariation: 0.025
+  releaseClusterSpacing: 0.065

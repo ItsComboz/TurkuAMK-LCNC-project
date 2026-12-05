@@ -17,6 +17,12 @@ public sealed class ItemPickup : MonoBehaviour
 {
     private static Sprite defaultSprite;
 
+    [Header("Local pickup sound")]
+    [SerializeField] private AudioClip pickupSound;
+    [SerializeField, Range(0, 1)] private float pickupVolume = .32f;
+    [SerializeField, Min(0)] private float pickupSoundStart;
+    [SerializeField, Min(.05f)] private float pickupSoundDuration = 1.4f;
+
     [SerializeField] private ItemEffectType effects = ItemEffectType.StatBoost;
     [SerializeField, Min(0), Tooltip("Attack damage added when picked up. Set to 0 when the item should only grant other stats.")]
     private int damageBonus = 5;
@@ -310,6 +316,10 @@ public sealed class ItemPickup : MonoBehaviour
         }
 
         collected = true;
+        // Replicated collection also runs on the other peer. Only the player
+        // receiving the item hears the pickup, and only after it succeeds.
+        if (!network || (network.LocalPlayer && network.LocalPlayer.gameObject == itemSystem.gameObject))
+            ItemPickupSound.Play(pickupSound, pickupVolume, pickupSoundStart, pickupSoundDuration);
         Collected?.Invoke(this);
         if (pickupCollider) pickupCollider.enabled = false;
         Destroy(gameObject);

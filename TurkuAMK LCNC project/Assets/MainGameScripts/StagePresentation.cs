@@ -19,12 +19,14 @@ public sealed class StagePresentation : MonoBehaviour
     public float MusicVolume => musicVolume;
     public bool MusicReady { get; private set; }
     public bool IsExiting { get; private set; }
+    public bool MusicSuppressed { get; private set; }
 
     private Image title;
     private CanvasGroup titleOpacity;
     private Material runtimeMaterial;
     private Coroutine sequence;
     private float dropProgress, musicVolume;
+    private Coroutine silence;
 
     private void OnEnable()
     {
@@ -35,7 +37,9 @@ public sealed class StagePresentation : MonoBehaviour
             return;
         }
 
-        MusicReady=false;IsExiting=false;
+        MusicReady=false;IsExiting=false;MusicSuppressed=false;
+        GameAudio.Route(musicAudio, GameAudioBus.Music);
+        GameAudio.Route(introAudio, GameAudioBus.Outcome);
         musicVolume = musicAudio.volume;
         musicAudio.Stop();
         musicAudio.volume = 0;
@@ -113,6 +117,34 @@ public sealed class StagePresentation : MonoBehaviour
         if (title && title.gameObject.activeSelf) FitTitle();
     }
 
+    /// <summary>Boss death is permanent for this stage, even while pursuers remain.</summary>
+    public void SilenceAfterBossDefeat(AudioSource bossLoop = null, float fadeDuration = .35f)
+    {
+        if (MusicSuppressed) return;
+        MusicSuppressed = true; MusicReady = false;
+        if (sequence != null) StopCoroutine(sequence);
+        sequence = null;
+        if (introAudio) introAudio.Stop();
+        if (title) title.gameObject.SetActive(false);
+        silence = StartCoroutine(SilenceLoops(bossLoop, Mathf.Max(.01f, fadeDuration)));
+    }
+
+    private IEnumerator SilenceLoops(AudioSource bossLoop, float duration)
+    {
+        float normal = musicAudio ? musicAudio.volume : 0, boss = bossLoop ? bossLoop.volume : 0;
+        double started = Time.unscaledTimeAsDouble;
+        while (Time.unscaledTimeAsDouble - started < duration)
+        {
+            float gain = 1 - Mathf.SmoothStep(0, 1, (float)(Time.unscaledTimeAsDouble - started) / duration);
+            if (musicAudio) musicAudio.volume = normal * gain;
+            if (bossLoop) bossLoop.volume = boss * gain;
+            yield return null;
+        }
+        if (musicAudio) { musicAudio.Stop(); musicAudio.volume = 0; }
+        if (bossLoop) { bossLoop.Stop(); bossLoop.volume = 0; }
+        silence = null;
+    }
+
     private void FitTitle()
     {
         if (!title) return;
@@ -147,6 +179,8 @@ public sealed class StagePresentation : MonoBehaviour
 
     private void OnDisable()
     {
+        if (silence != null) StopCoroutine(silence);
+        silence = null;
         PrepareForSceneExit();
         if (introAudio) introAudio.Stop();
         if (musicAudio && Application.isPlaying)

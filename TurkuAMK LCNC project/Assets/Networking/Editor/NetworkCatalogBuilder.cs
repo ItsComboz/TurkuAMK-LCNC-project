@@ -26,12 +26,12 @@ namespace HorsingAround.Networking.Editor
             catalog.PlayerTwoIndicator = LoadSprite("Assets/Player/Indicators/P2.png");
             catalog.LobbyTitle = LoadSprite("Assets/0MainMenu/P2PSetupAssets/lobby_title.png");
             catalog.LobbyWaitTitle = LoadSprite("Assets/0MainMenu/P2PSetupAssets/lobby_wait_title.png");
-            catalog.ReadyButton = LoadSprite("Assets/0MainMenu/P2PSetupAssets/ready_up_button.png");
+            catalog.ReadyButton = LoadSprite("Assets/0MainMenu/P2PSetupAssets/ready-up_button.png");
             catalog.LeaveLobbyButton = LoadSprite("Assets/0MainMenu/P2PSetupAssets/leave_lobby_button.png");
             catalog.LobbyHorse = LoadSprite("Assets/Player/SpriteFrames/Default/SouthEast.png");
             catalog.MenuPixelMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/0MainMenu/MainMenuPixelArt.mat");
             catalog.TransitionBlur = AssetDatabase.LoadAssetAtPath<Shader>("Assets/MainGameScripts/SceneTransitionBlur.shader");
-            var roots = new[] { GameFlow.FirstStageScenePath, GameFlow.MainMenuScenePath, "Assets/Player/Prefabs/Player.prefab" }
+            var roots = new[] { GameFlow.FirstStageScenePath, GameFlow.MainMenuScenePath, "Assets/Player/Prefabs/Player.prefab", "Assets/MainGameScripts/Resources/GameAudioSettings.asset" }
                 .Concat(new[] { catalog.PlayerOneIndicator, catalog.PlayerTwoIndicator, catalog.LobbyTitle, catalog.LobbyWaitTitle, catalog.ReadyButton, catalog.LeaveLobbyButton }.Select(AssetDatabase.GetAssetPath)).ToArray();
             var dependencies = AssetDatabase.GetDependencies(roots, true)
                 .Where(p => p.StartsWith("Assets/", StringComparison.Ordinal) && File.Exists(p) && p != path).OrderBy(p => p, StringComparer.Ordinal).ToArray();
@@ -54,12 +54,14 @@ namespace HorsingAround.Networking.Editor
             var duplicate = catalog.Prefabs.GroupBy(p => p.Prefab.name).FirstOrDefault(g => g.Select(e => e.Id).Distinct().Count() > 1);
             if (duplicate != null) throw new BuildFailedException("Ambiguous co-op prefab name: " + duplicate.Key);
             catalog.Player = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Player/Prefabs/Player.prefab");
+            catalog.AudioClips = dependencies.Where(p => AssetDatabase.GetMainAssetTypeAtPath(p) == typeof(AudioClip))
+                .Select(AssetDatabase.LoadAssetAtPath<AudioClip>).ToArray();
             using (var hash = SHA256.Create())
             {
-                var fingerprint = new StringBuilder("HorsingAround-Coop-1\n");
+                var fingerprint = new StringBuilder("HorsingAround-Coop-" + NetworkMessage.CurrentProtocol + "\n");
                 var fingerprintFiles = dependencies.Concat(dependencies.Select(p => p + ".meta"))
                     .Concat(Directory.GetFiles("Assets/Networking", "*.cs", SearchOption.AllDirectories))
-                    .Concat(new[] { "Assets/MainGameScripts/P2PSession.cs", "Assets/MainGameScripts/P2PInvitation.cs", "Packages/manifest.json", "Packages/packages-lock.json", "ProjectSettings/Physics2DSettings.asset", "ProjectSettings/TagManager.asset" })
+                    .Concat(new[] { "Assets/MainGameScripts/P2PSession.cs", "Assets/MainGameScripts/P2PInvitation.cs", "Assets/MainGameScripts/GameAudio.cs", "Packages/manifest.json", "Packages/packages-lock.json", "ProjectSettings/Physics2DSettings.asset", "ProjectSettings/TagManager.asset" })
                     .Where(File.Exists).Distinct().OrderBy(p => p, StringComparer.Ordinal);
                 foreach (string dependency in fingerprintFiles)
                     fingerprint.Append(dependency).Append(':').Append(Convert.ToBase64String(hash.ComputeHash(File.ReadAllBytes(dependency)))).Append('\n');

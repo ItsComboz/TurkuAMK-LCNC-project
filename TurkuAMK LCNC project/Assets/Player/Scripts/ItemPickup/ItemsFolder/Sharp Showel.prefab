@@ -152,6 +152,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b33db8e93fc4e5e9f46b11a2b9cb98e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemPickup
+  pickupSound: {fileID: 8300000, guid: f3f4f6070d0c423e8e3013e085f82eb7, type: 3}
+  pickupVolume: 0.6500
+  pickupSoundStart: 0.294
+  pickupSoundDuration: 0.858
   effects: 1
   damageBonus: 3
   movementSpeedBonus: 0

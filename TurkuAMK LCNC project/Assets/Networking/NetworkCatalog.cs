@@ -11,6 +11,7 @@ namespace HorsingAround.Networking
         public string ContentHash;
         public Sprite[] Sprites;
         public Material[] Materials;
+        public AudioClip[] AudioClips;
         public PrefabEntry[] Prefabs;
         public GameObject Player;
         public Sprite PlayerOneIndicator, PlayerTwoIndicator;
@@ -19,16 +20,21 @@ namespace HorsingAround.Networking
         public Material MenuPixelMaterial;
         [NonSerialized] private Dictionary<Sprite, int> spriteIds;
         [NonSerialized] private Dictionary<Material, int> materialIds;
-        private void OnEnable() { spriteIds = null; materialIds = null; }
+        [NonSerialized] private Dictionary<AudioClip, int> audioIds;
+        private void OnEnable() { spriteIds = null; materialIds = null; audioIds = null; }
         private void EnsureLookups()
         {
             if (spriteIds != null) return;
-            spriteIds = new Dictionary<Sprite, int>(); materialIds = new Dictionary<Material, int>();
+            spriteIds = new Dictionary<Sprite, int>(); materialIds = new Dictionary<Material, int>(); audioIds = new Dictionary<AudioClip, int>();
             if (Sprites != null) for (int i = 0; i < Sprites.Length; i++)
                 if (Sprites[i] && !spriteIds.ContainsKey(Sprites[i])) spriteIds.Add(Sprites[i], i + 1);
             if (Materials != null) for (int i = 0; i < Materials.Length; i++)
                 if (Materials[i] && !materialIds.ContainsKey(Materials[i])) materialIds.Add(Materials[i], i + 1);
+            if (AudioClips != null) for (int i = 0; i < AudioClips.Length; i++)
+                if (AudioClips[i] && !audioIds.ContainsKey(AudioClips[i])) audioIds.Add(AudioClips[i], i + 1);
         }
+        public int AudioId(AudioClip clip) { EnsureLookups(); return clip && audioIds.TryGetValue(clip, out int id) ? id : 0; }
+        public AudioClip Audio(int id) => id > 0 && AudioClips != null && id <= AudioClips.Length ? AudioClips[id - 1] : null;
         public int SpriteId(Sprite sprite)
         {
             if (!sprite || Sprites == null) return 0;

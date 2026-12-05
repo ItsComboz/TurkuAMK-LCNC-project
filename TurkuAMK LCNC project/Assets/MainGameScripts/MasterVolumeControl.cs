@@ -95,6 +95,13 @@ public sealed class MasterVolumeControl : MonoBehaviour
         Rect source = frameSprite.rect;
         Vector2 openingMin = (fillPixels.min - source.min) / source.size;
         Vector2 openingMax = (fillPixels.max - source.min) / source.size;
+        // Cover the complete transparent opening, including screen-grid rounding
+        // at its edges. The opaque artwork hides this generous underlap.
+        var backing = Image("Opaque track backing", bar, emptyColor);
+        backing.material = null;
+        backing.rectTransform.anchorMin = (fillPixels.min - Vector2.one * 48 - source.min) / source.size;
+        backing.rectTransform.anchorMax = (fillPixels.max + Vector2.one * 48 - source.min) / source.size;
+        backing.rectTransform.offsetMin = backing.rectTransform.offsetMax = Vector2.zero;
         var track = Rect("Volume track", bar);
         track.anchorMin = openingMin; track.anchorMax = openingMax;
         track.offsetMin = track.offsetMax = Vector2.zero;

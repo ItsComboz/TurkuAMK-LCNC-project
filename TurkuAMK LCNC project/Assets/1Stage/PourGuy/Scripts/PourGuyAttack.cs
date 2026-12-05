@@ -109,7 +109,7 @@ public sealed class PourGuyAttack : MonoBehaviour
             projectileDamage, impactRadius, splashFrames, renderer ? renderer.sharedMaterial : null,
             puddleDuration, puddleRadius, movementSpeedMultiplier, puddleFadeDuration,
             puddleBlurPixels, puddleFadeMaterial, puddleSortingOrder, puddleColliderSize, puddleColliderOffset);
-        PourGuyConcreteAudio.Play(concreteSound, projectile.transform.position, projectileFlightTime, gameObject.scene);
+        PourGuyConcreteAudio.Play(concreteSound, projectile.transform.position, projectileFlightTime, gameObject.scene, this);
     }
     public void CancelAttack()
     {

@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 4207869230984573887}
   - component: {fileID: 2770050295946986093}
   - component: {fileID: 8897557607461111659}
+  - component: {fileID: 6564104644267509027}
   m_Layer: 0
   m_Name: Nail 2.0
   m_TagString: Untagged
@@ -262,10 +263,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f7bd962be6d460fb216e644f9e39c18, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::ItemProjectile
   lifetime: 4
   projectileColor: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 0}
   enemyImpactEffect: {fileID: 1226922959834056202, guid: c3f1954b2ebfe1c498b6e09634aa8188, type: 3}
   areaOfEffect: 0
   areaOfEffectRadius: 1
+--- !u!114 &6564104644267509027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4657544878560941873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ce36dbc6ed14c969142b3be5141555f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectileFlightSound
+  flight: {fileID: 8300000, guid: 4ce9af4a9365459ab95c8ab61d88cd01, type: 3}
+  volume: 0.15
+  startTime: 0.12
+  duration: 0.55
+  pitchVariation: 0.025
+  releaseClusterSpacing: 0.065

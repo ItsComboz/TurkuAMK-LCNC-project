@@ -82,6 +82,9 @@ public sealed class EnemyAudio : MonoBehaviour
     private AudioSource PlayVoice(AudioClip clip, float volume, bool isDeath)
     {
         if (!clip || volume <= 0) return null;
+        if (!GameAudio.LocallyAudible(gameObject.scene)) return null;
+        volume *= GameAudio.DistanceGain(transform.position);
+        if (volume < .001f) return null;
         ActiveVoices.RemoveAll(source => !source || !source.isPlaying);
         if (ActiveVoices.Count >= Mathf.Max(1, maxSimultaneousVoices))
         {
@@ -109,6 +112,7 @@ public sealed class EnemyAudio : MonoBehaviour
         audio.volume = volume;
         audio.pitch = 1 + Random.Range(-pitchVariation, pitchVariation);
         audio.priority = isDeath ? 160 : 180;
+        GameAudio.Route(audio, GameAudioBus.Enemy);
         audio.clip = clip;
         audio.Play();
         ActiveVoices.Add(audio);

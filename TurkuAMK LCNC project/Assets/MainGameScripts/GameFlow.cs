@@ -17,6 +17,7 @@ public sealed class GameFlow : MonoBehaviour
 
     private void Update()
     {
+        if (GameplayInputGate.IsBlocked) return;
         var menu = GetComponent<MainMenuBackground>();
         if (menu && !menu.IsP2PVisible && !menu.IsLobbyVisible && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
             QuitGame();

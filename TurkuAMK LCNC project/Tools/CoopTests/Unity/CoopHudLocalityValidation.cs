@@ -177,6 +177,13 @@ public sealed class CoopHudLocalityRunner : MonoBehaviour
         Check(host ? !sign || sign.Visibility == 0 : sign && sign.Visibility > .99f, "Lobby host sees no remote player's card; P2 still sees its local card");
         yield return Barrier("lobby-checked");
         if (host) manager.Lobby.Leave();
+        if (!host)
+        {
+            yield return Until(() => !NetworkManager.Instance, "P2 continues solo after host leaves");
+            yield return new WaitForSecondsRealtime(.4f);
+            Check(sign && sign.Visibility > .99f, "Local item card survives conversion to solo");
+            yield return SceneManager.LoadSceneAsync(GameFlow.MainMenuScenePath);
+        }
         yield return Until(() => !NetworkManager.Instance && FindFirstObjectByType<MainMenuBackground>() && !SceneTransition.IsTransitioning
             && !SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath).isLoaded, "Disconnected stage fully unloaded");
         yield return Until(() => FindObjectsByType<ItemPreviewSign>().Length == 0 && !FindObjectsByType<Canvas>().Any(c => c.name == "Item info (overlay)"),

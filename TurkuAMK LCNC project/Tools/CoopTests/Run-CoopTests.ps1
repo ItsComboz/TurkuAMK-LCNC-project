@@ -26,7 +26,7 @@ function Copy-Tree([string] $From, [string] $To) {
     }
     # Mirror only the checked clone subtree; deleted scripts must not survive
     # from an earlier run and make a stale clone appear to pass.
-    & robocopy $resolvedSource $resolvedTarget /MIR /XJ /R:1 /W:1 /NFL /NDL /NJH /NJS /NP /XX | Out-Null
+    & robocopy $resolvedSource $resolvedTarget /MIR /XJ /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -gt 7) { throw "Copy failed: $From" }
 }
 function Prepare-Clone([string] $Name) {
@@ -43,10 +43,11 @@ function Prepare-Clone([string] $Name) {
     Copy-Item -Path (Join-Path $PSScriptRoot 'Unity/*.cs') -Destination $editor
     return $path
 }
-function Start-Unity([string] $Project, [string] $Method, [string] $Log, [switch] $Quit, [string] $Pair) {
+function Start-Unity([string] $Project, [string] $Method, [string] $Log, [switch] $Quit, [string] $Pair, [switch] $HostLeaves) {
     $arguments = @('-batchmode', '-projectPath', ('"' + $Project + '"'), '-executeMethod', $Method, '-logFile', ('"' + $Log + '"'))
     if ($Quit) { $arguments += '-quit' }
     if ($Pair) { $arguments += @('-coopTestDirectory', ('"' + $Pair + '"')) }
+    if ($HostLeaves) { $arguments += '-hostLeaves' }
     return Start-Process -FilePath $UnityPath -ArgumentList $arguments -WindowStyle Hidden -PassThru
 }
 function Wait-Unity($Process, [string] $Log, [string] $Marker) {
@@ -66,18 +67,31 @@ $guestClone = Prepare-Clone 'LCNC-MergeVerification-CoopGuest'
 $catalogLog = Join-Path $logs 'catalog.log'
 Wait-Unity (Start-Unity $hostClone 'HorsingAround.Networking.Editor.NetworkCatalogBuilder.Rebuild' $catalogLog -Quit) $catalogLog 'COOP_CATALOG_READY'
 Copy-Tree (Join-Path $hostClone 'Assets/Networking/Resources') (Join-Path $guestClone 'Assets/Networking/Resources')
+$expansionLog = Join-Path $logs 'expansion.log'
+Wait-Unity (Start-Unity $hostClone 'CoopExpansionValidation.FinalChecks' $expansionLog -Quit) $expansionLog 'COOP_EXPANSION_STATIC_PASS'
+Copy-Tree (Join-Path $hostClone 'Assets/Networking/Resources') (Join-Path $guestClone 'Assets/Networking/Resources')
+$helpCaptures = Join-Path $logs 'Help'
+New-Item -ItemType Directory -Path $helpCaptures -Force | Out-Null
+$helpLog = Join-Path $logs 'help.log'
+Wait-Unity (Start-Unity $hostClone 'PaperHelpValidation.Run' $helpLog -Pair $helpCaptures) $helpLog 'PAPER_HELP_PASS'
 $nativeLog = Join-Path $logs 'transport.log'
 Wait-Unity (Start-Unity $hostClone 'CoopTransportValidation.Run' $nativeLog) $nativeLog 'COOP_TRANSPORT_PASS'
+$audioLog = Join-Path $logs 'audio-mix.log'
+Wait-Unity (Start-Unity $hostClone 'AudioMixValidation.Run' $audioLog -Pair (Join-Path $logs 'AudioReview')) $audioLog 'AUDIO_MIX_PASS'
 foreach ($scenario in @(@{ Name = 'game'; Method = 'CoopGameValidation'; Marker = 'COOP_GAME_PASS' },
+    @{ Name = 'audio'; Method = 'CoopAudioValidation'; Marker = 'COOP_AUDIO_PASS' },
     @{ Name = 'lobby'; Method = 'CoopLobbyValidation'; Marker = 'COOP_LOBBY_PASS' },
     @{ Name = 'session-exit'; Method = 'CoopSessionExitValidation'; Marker = 'COOP_EXIT_PASS' },
-    @{ Name = 'local-hud'; Method = 'CoopHudLocalityValidation'; Marker = 'COOP_HUD_PASS' })) {
+    @{ Name = 'local-hud'; Method = 'CoopHudLocalityValidation'; Marker = 'COOP_HUD_PASS' },
+    @{ Name = 'solo-host-leaves'; Method = 'CoopSoloValidation'; Marker = 'COOP_SOLO_PASS'; HostLeaves = $true },
+    @{ Name = 'solo-guest-leaves'; Method = 'CoopSoloValidation'; Marker = 'COOP_SOLO_PASS' },
+    @{ Name = 'revive'; Method = 'CoopReviveValidation'; Marker = 'COOP_REVIVE_PASS' })) {
 $pair = Join-Path $WorkRoot ('Pair-' + $scenario.Name + '-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $pair | Out-Null
 $hostLog = Join-Path $logs ($scenario.Name + '-host.log')
 $guestLog = Join-Path $logs ($scenario.Name + '-guest.log')
-$hostTest = Start-Unity $hostClone ($scenario.Method + '.Host') $hostLog -Pair $pair
-$guestTest = Start-Unity $guestClone ($scenario.Method + '.Guest') $guestLog -Pair $pair
+$hostTest = Start-Unity $hostClone ($scenario.Method + '.Host') $hostLog -Pair $pair -HostLeaves:([bool] $scenario.HostLeaves)
+$guestTest = Start-Unity $guestClone ($scenario.Method + '.Guest') $guestLog -Pair $pair -HostLeaves:([bool] $scenario.HostLeaves)
 try {
     Wait-Unity $hostTest $hostLog $scenario.Marker
     Wait-Unity $guestTest $guestLog $scenario.Marker

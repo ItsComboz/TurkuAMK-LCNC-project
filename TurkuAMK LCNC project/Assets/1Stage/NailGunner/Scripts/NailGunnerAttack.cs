@@ -162,6 +162,9 @@ public class NailGunnerAttack : MonoBehaviour
     {
         double now = AudioSettings.dspTime;
         if (!shotSound || shotSoundVolume <= 0 || now < nextShotSoundTime) return;
+        HorsingAround.Networking.NetworkManager.Instance?.NotifySound(this, shotSound, GameAudioBus.Enemy, muzzle,
+            shotSoundVolume, Mathf.Min(1, shotSound.length - shotSoundStartTime), shotSoundStartTime, 1);
+        if (!GameAudio.LocallyAudible(gameObject.scene)) return;
         float volume = shotSoundVolume;
         var camera = Camera.main;
         if (camera)
@@ -182,6 +185,7 @@ public class NailGunnerAttack : MonoBehaviour
             shotAudioSource.spatialBlend = 0;
             shotAudioSource.dopplerLevel = 0;
             shotAudioSource.priority = 190;
+            GameAudio.Route(shotAudioSource, GameAudioBus.Enemy);
         }
         shotAudioSource.clip = shotSound;
         shotAudioSource.volume = volume;

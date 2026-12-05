@@ -17,10 +17,19 @@ namespace HorsingAround.Networking
         public int Seed { get; private set; }
         public bool IsBound { get; private set; }
         public string MapHash { get; private set; }
+        public bool BossDefeated { get; private set; }
+        private Stage1VictoryCondition.Settings victorySettings;
         private NetworkManager manager;
         private bool collecting;
         internal bool ApplyingPickup => collecting;
-        public void Configure(int seed) { Seed = seed; IsBound = false; MapHash = null; manager = GetComponent<NetworkManager>(); }
+        public void Configure(int seed) { Seed = seed; IsBound = BossDefeated = false; victorySettings = null; MapHash = null; manager = GetComponent<NetworkManager>(); }
+        internal void Observe(NetworkEntityState state) { if (state.Boss && !state.Alive) BossDefeated = true; }
+        internal void ContinueSolo()
+        {
+            var continuation = new GameObject("Continue current stage solo").AddComponent<SoloContinuation>();
+            UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(continuation.gameObject, manager.LocalPlayer.gameObject.scene);
+            continuation.Initialize(manager, BossDefeated, victorySettings);
+        }
         public IDisposable GenerationScope()
         {
             var old = UnityEngine.Random.state; UnityEngine.Random.InitState(Seed);
@@ -47,6 +56,7 @@ namespace HorsingAround.Networking
             Physics2D.SyncTransforms();
             RegisterPlayer(original, ownId); RegisterPlayer(remote, otherId);
             manager.LocalPlayer = manager.Entities[new NetworkTarget(NetworkTargetKind.Player, ownId)];
+            victorySettings = root.GetComponentInChildren<SlabMihailHealth>()?.VictorySettings;
             foreach (var a in original.GetComponentsInChildren<Collider2D>()) foreach (var b in remote.GetComponentsInChildren<Collider2D>()) Physics2D.IgnoreCollision(a, b);
             foreach (var camera in FindObjectsByType<CameraFollow>()) camera.SetTarget(original.transform, true);
 

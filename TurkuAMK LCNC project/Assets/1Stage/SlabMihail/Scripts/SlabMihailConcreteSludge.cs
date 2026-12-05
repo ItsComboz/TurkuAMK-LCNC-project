@@ -46,7 +46,7 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour
         }
     }
 
-    public void Initialize(Vector2 travelDirection, float projectileSpeed, int projectileDamage, Transform projectileOwner)
+    public void Initialize(Vector2 travelDirection, float projectileSpeed, int projectileDamage, Transform projectileOwner, float sizeMultiplier = 1)
     {
         if (travelDirection.sqrMagnitude < .0001f || projectileSpeed <= 0 || projectileDamage <= 0)
         {
@@ -55,6 +55,9 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour
         }
 
         direction = travelDirection.normalized;
+        sizeMultiplier = Mathf.Clamp(sizeMultiplier, .5f, 2);
+        transform.localScale *= sizeMultiplier;
+        collisionRadius *= sizeMultiplier;
         speed = projectileSpeed;
         damage = projectileDamage;
         owner = projectileOwner;
@@ -67,6 +70,7 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour
             foreach (var collider in owner.GetComponentsInChildren<Collider2D>())
                 Physics2D.IgnoreCollision(trigger,collider);
         HorsingAround.Networking.NetworkManager.Instance?.RegisterTransient(gameObject);
+        GetComponent<ProjectileFlightSound>()?.Begin(projectileOwner ? projectileOwner.GetComponent<SlabMihailAttack>() : null);
     }
 
     private void FixedUpdate()
@@ -126,6 +130,7 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour
 
     private void BeginFade()
     {
+        GetComponent<ProjectileFlightSound>()?.End();
         initialized=false; fading=true; fadeElapsed=0;
         if (trigger) trigger.enabled=false;
         body.linearVelocity=Vector2.zero;

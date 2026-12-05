@@ -83,6 +83,8 @@ public sealed class MapGenerationLogic : MonoBehaviour
     [SerializeField] private int maximumSpecialTiles = 0;
 
     [Header("Enemies")]
+    [SerializeField, Min(1), Tooltip("Regular enemy population in co-op; applied after the item-room minimum, once per generation.")]
+    private float coopEnemyCountMultiplier = 1.5f;
     [SerializeField] private GameObject[] enemyPrefabs;
     [Min(0)]
     [SerializeField] private int enemiesPerTileGroup = 2;
@@ -96,6 +98,15 @@ public sealed class MapGenerationLogic : MonoBehaviour
     public Vector3 PlayerSpawnPosition { get; private set; }
     public int MapSize => mapSize;
     public float TileSpacing => tileSpacing;
+    internal int ScaleEnemyPopulation(int soloCount)
+    {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        // Keep authored guards in their work spots; add their co-op share to
+        // the generated population instead of duplicating them in place.
+        return network && network.Stage > 0
+            ? Mathf.CeilToInt((soloCount + FixedEnemyCount) * coopEnemyCountMultiplier) - FixedEnemyCount : soloCount;
+    }
+    internal int FixedEnemyCount { get; private set; }
     public int PlayableInsetTiles => Mathf.Clamp(boundaryInsetTiles, 0, (mapSize - 1) / 2);
     public float PlayableHalfExtent => (mapSize - 2 * PlayableInsetTiles) * tileSpacing * .5f;
     public IReadOnlyList<Vector3> SpecialRoomPositions => specialRoomPositions;
@@ -557,6 +568,9 @@ public sealed class MapGenerationLogic : MonoBehaviour
 
     private void SpawnEnemies(bool[,] occupiedCells)
     {
+        FixedEnemyCount = 0;
+        foreach (var actor in generatedObjectsRoot.GetComponentsInChildren<MonoBehaviour>())
+            if (actor is TrowelManiacHealth || actor is PourGuyHealth || actor is NailGunnerHealth) ++FixedEnemyCount;
         if (enemyPrefabs == null || enemyPrefabs.Length == 0)
         {
             if (enemiesPerTileGroup > 0)
@@ -579,6 +593,7 @@ public sealed class MapGenerationLogic : MonoBehaviour
         Physics2D.SyncTransforms();
         int spawned = enemyPlacement ? enemyPlacement.SpawnAnchored(this, generatedObjectsRoot, enemyPrefabs, enemyCount, filter) : 0;
         if (enemyPlacement) enemyCount = enemyPlacement.TargetPopulation;
+        else enemyCount = ScaleEnemyPopulation(enemyCount);
 
         List<Vector2Int> eligibleCells = new List<Vector2Int>();
         int inset = Mathf.Max(PlayableInsetTiles, enemyBorderInsetTiles);

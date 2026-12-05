@@ -24,6 +24,8 @@ public sealed class MapMinimap : MonoBehaviour
     private Material collectedRoomMaterial;
     private Material playerOneMaterial, playerTwoMaterial;
     private bool playerStyleDirty = true;
+    private float peerOutlineOpacity;
+    private readonly Dictionary<PlayerHealthFunctionality, Material> peerStyles = new();
     private readonly List<RectTransform> specialRoomMarkers = new List<RectTransform>();
     private readonly List<RectTransform> playerMarkers = new List<RectTransform>();
     private readonly List<PlayerHealthFunctionality> players = new List<PlayerHealthFunctionality>();
@@ -100,6 +102,8 @@ public sealed class MapMinimap : MonoBehaviour
         }
 
         RefreshPlayers();
+        float opacity = Mathf.MoveTowards(peerOutlineOpacity, HorsingAround.Networking.NetworkManager.InCoop ? 1 : 0, Time.unscaledDeltaTime / .25f);
+        if (opacity != peerOutlineOpacity) { peerOutlineOpacity = opacity; playerStyleDirty = true; }
         RefreshPlayerMaterials();
         for (int i = 0; i < playerMarkers.Count; i++)
         {
@@ -111,7 +115,11 @@ public sealed class MapMinimap : MonoBehaviour
             Material style = null;
             if (HorsingAround.Networking.NetworkManager.InCoop
                 && player.TryGetComponent<HorsingAround.Networking.NetworkEntity>(out var entity) && entity.State != null)
+            {
                 style = entity.OwnerId == HorsingAround.Networking.NetworkPeer.Player1 ? playerOneMaterial : playerTwoMaterial;
+                peerStyles[player] = style;
+            }
+            else if (peerOutlineOpacity > 0) peerStyles.TryGetValue(player, out style);
             marker.GetComponent<Image>().material = style;
         }
 
@@ -216,6 +224,7 @@ public sealed class MapMinimap : MonoBehaviour
         material.SetFloat("_PixelSize", 1);
         material.SetFloat("_Saturation", 1);
         material.SetFloat("_OutlineWidth", playerOutlinePixels);
+        color.a *= peerOutlineOpacity;
         material.SetColor("_OutlineColor", color);
         if (playerIcon) material.SetVector("_SpriteUVRect", UnityEngine.Sprites.DataUtility.GetOuterUV(playerIcon));
     }

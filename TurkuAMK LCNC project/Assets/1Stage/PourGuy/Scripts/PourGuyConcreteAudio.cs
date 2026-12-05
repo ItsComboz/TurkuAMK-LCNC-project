@@ -30,9 +30,14 @@ public static class PourGuyConcreteAudio
         nextCue = float.NegativeInfinity;
     }
 
-    public static void Play(Settings settings, Vector2 position, float flightTime, Scene scene)
+    public static void Play(Settings settings, Vector2 position, float flightTime, Scene scene, Component owner = null)
     {
         if (settings == null || !settings.clip || Time.unscaledTime < nextCue) return;
+        float cueImpact = Mathf.Clamp(settings.impactTimeInClip, 0, settings.clip.length);
+        HorsingAround.Networking.NetworkManager.Instance?.NotifySound(owner, settings.clip, GameAudioBus.Enemy, position,
+            settings.volume, Mathf.Min(5, settings.clip.length - Mathf.Max(0, cueImpact - flightTime)),
+            Mathf.Max(0, cueImpact - flightTime), 1, Mathf.Max(0, flightTime - cueImpact));
+        if (!GameAudio.LocallyAudible(scene)) return;
         float volume = settings.volume;
         var camera = Camera.main;
         if (camera)
@@ -62,6 +67,7 @@ public static class PourGuyConcreteAudio
         audio.spatialBlend = 0;
         audio.dopplerLevel = 0;
         audio.priority = 190;
+        GameAudio.Route(audio, GameAudioBus.Enemy);
         audio.volume = Mathf.Clamp01(volume);
         audio.pitch = 1;
         audio.clip = settings.clip;

@@ -93,6 +93,21 @@ public sealed class Stage1EnemyWorkPost : MonoBehaviour
         GetComponent<NailGunnerAnimator>()?.Face(LookDirection, true);
     }
 
+    internal void ResumeAfterNetwork()
+    {
+        var station = StationPosition;
+        foreach (var behaviour in GetComponents<MonoBehaviour>())
+            if (behaviour is TrowelManiacMovement || behaviour is TrowelManiacAttack ||
+                behaviour is PourGuyMovement || behaviour is PourGuyAttack ||
+                behaviour is NailGunnerMovement || behaviour is NailGunnerAttack) behaviour.enabled = true;
+        heldBehaviours.Clear();
+        // A pursuing worker continues pursuing; a worker at its station keeps its idle.
+        if (Vector2.Distance(transform.position, station) > idle.wanderRadius + 1) return;
+        enabled = true;
+        Configure(WorkFocus, ItemRoomIndex, awarenessRadius, requireLineOfSight);
+        StationPosition = station;
+    }
+
     private float Next(Vector2 range)
         => Mathf.Lerp(Mathf.Max(.1f, range.x), Mathf.Max(.1f, Mathf.Max(range.x, range.y)), (float)idleRandom.NextDouble());
 

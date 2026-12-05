@@ -31,6 +31,7 @@ public sealed class MenuButtonClickSound : MonoBehaviour
         source.playOnAwake = false;
         source.spatialBlend = 0;
         source.dopplerLevel = 0;
+        GameAudio.Route(source, GameAudioBus.UI);
         source.clip = clip;
         float clipStart = Mathf.Clamp(startTime, 0, Mathf.Max(0, clip.length - .01f));
         source.time = clipStart;

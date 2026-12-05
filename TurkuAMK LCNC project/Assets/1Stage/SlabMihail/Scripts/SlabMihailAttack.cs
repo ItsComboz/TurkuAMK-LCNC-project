@@ -11,22 +11,24 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [SerializeField, Min(.1f)] private float firstAttackDelay = 1.5f;
     [SerializeField, Min(.1f)] private float attackCooldown = 2.2f;
     [SerializeField] private bool chooseRandomPattern = true;
+    [Tooltip("Relative ranged-pattern chances: lunge, jump ultimate, concrete ball. At most two repeats in a row.")]
+    [SerializeField] private Vector3 patternWeights = new Vector3(1, 1, 2.4f);
     [SerializeField, Min(.1f)] private float attackRange = 12;
     [Header("Basic hammer strike")]
-    [SerializeField, Min(.05f)] private float meleeWindup = .42f;
-    [SerializeField, Min(.02f)] private float meleeContactDuration = .1f;
+    [SerializeField, Min(.05f)] private float meleeWindup = .32f;
+    [SerializeField, Min(.02f)] private float meleeContactDuration = .14f;
     [SerializeField, Min(.05f)] private float meleeRecovery = .32f;
-    [SerializeField, Min(0)] private int meleeDamage = 22;
-    [SerializeField, Min(.1f)] private float meleeRange = 2.75f;
-    [SerializeField, Range(30, 180)] private float meleeArcDegrees = 110;
+    [SerializeField, Min(0)] private int meleeDamage = 20;
+    [SerializeField, Min(.1f)] private float meleeRange = 3.05f;
+    [SerializeField, Range(30, 180)] private float meleeArcDegrees = 125;
     [SerializeField, Min(.1f)] private float meleeCooldown = 1.4f;
     [SerializeField, Min(.1f)] private float closeAttackRange = 3.1f;
-    [SerializeField, Min(.05f)] private float closePlayerGrace = .85f;
+    [SerializeField, Min(.05f)] private float closePlayerGrace = .55f;
     [SerializeField] private LayerMask obstructionLayers = ~0;
 
     [Header("Jump ultimate voice") ]
     [SerializeField] private AudioClip[] ultimateClips;
-    [SerializeField, Range(0,1)] private float ultimateVolume = .26f;
+    [SerializeField, Range(0,1)] private float ultimateVolume = .14f;
 
     [Header("Jump ultimate ground targeting") ]
     [SerializeField] private Sprite targetingSprite;
@@ -40,7 +42,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [SerializeField, Range(0, 360)] private float lungeSteeringDegrees = 110;
     [SerializeField, Min(.1f)] private float lungeStoppingDistance = 2.1f;
     [SerializeField, Min(.05f)] private float lungeStrikeWindup = .28f;
-    [SerializeField, Min(0)] private int lungeStrikeDamage = 26;
+    [SerializeField, Min(0)] private int lungeStrikeDamage = 20;
 
     [Header("Jump slam")]
     [SerializeField, Min(.05f)] private float slamWindup = .9f;
@@ -53,7 +55,9 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [SerializeField] private GameObject sludgePrefab;
     [SerializeField, Min(.05f)] private float sludgeWindup = .65f;
     [SerializeField, Min(.1f)] private float sludgeSpeed = 12f;
-    [SerializeField, Min(0)] private int sludgeDamage = 12;
+    [SerializeField, Min(0)] private int sludgeDamage = 20;
+    [Tooltip("Scales the ball artwork and its swept collision radius together.")]
+    [SerializeField, Range(.5f, 2)] private float sludgeSizeMultiplier = 1.2f;
     [SerializeField, Min(.1f)] private float sludgeSpawnDistance = 1.1f;
     [SerializeField, Min(0)] private float sludgeHammerClearance = .08f;
 
@@ -63,6 +67,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
     private Coroutine attackRoutine;
     private float nextAttackTime;
     private int previousPattern = -1;
+    private int patternRepeats;
     private SlabMihailTelegraph activeTarget;
     private Vector2 aimedPoint;
     private AudioSource ultimateVoice;
@@ -78,6 +83,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
         visual = GetComponent<SlabMihailAnimator>();
         ultimateVoice=gameObject.AddComponent<AudioSource>();ultimateVoice.playOnAwake=false;
         ultimateVoice.loop=false;ultimateVoice.spatialBlend=0;ultimateVoice.dopplerLevel=0;ultimateVoice.priority=70;ultimateVoice.volume=ultimateVolume;
+        GameAudio.Route(ultimateVoice, GameAudioBus.Boss);
         if (!sludgePrefab) Debug.LogWarning("SlabMihailAttack has no concrete sludge prefab assigned.", this);
     }
 
@@ -112,8 +118,17 @@ public sealed class SlabMihailAttack : MonoBehaviour
             return (Pattern)previousPattern;
         }
 
-        int selected = Random.Range(0, 3);
-        if (selected == previousPattern) selected = (selected + 1) % 3;
+        float total = 0;
+        for (int i = 0; i < 3; i++) if (i != previousPattern || patternRepeats < 2) total += Mathf.Max(0, patternWeights[i]);
+        int selected = (previousPattern + 1) % 3;
+        float roll = Random.value * total;
+        for (int i = 0; i < 3 && total > 0; i++)
+        {
+            if (i == previousPattern && patternRepeats >= 2) continue;
+            roll -= Mathf.Max(0, patternWeights[i]);
+            if (roll < 0) { selected = i; break; }
+        }
+        patternRepeats = selected == previousPattern ? patternRepeats + 1 : 1;
         previousPattern = selected;
         return (Pattern)selected;
     }
@@ -192,10 +207,18 @@ public sealed class SlabMihailAttack : MonoBehaviour
             movement.CancelAttackMovement();
             yield break;
         }
-        while (movement.IsAirborne && CanContinue()) yield return null;
+        bool landingSwingPlayed = false;
+        while (movement.IsAirborne && CanContinue())
+        {
+            float remaining = jumpDuration * (1 - movement.AirborneProgress);
+            if (!landingSwingPlayed && remaining <= .18f)
+            { landingSwingPlayed = true; GetComponent<SlabMihailAudio>()?.Swing(remaining); }
+            yield return null;
+        }
         ClearTarget();
         if (CanContinue() && movement.IsSlamRecovering)
         {
+            GetComponent<SlabMihailAudio>()?.Land(landingPoint);
             DamagePlayersInCircle(landingPoint, slamRadius, slamDamage,
                 new HashSet<PlayerHealthFunctionality>(), true);
             while (movement.IsSlamRecovering) yield return new WaitForFixedUpdate();
@@ -218,18 +241,20 @@ public sealed class SlabMihailAttack : MonoBehaviour
         if (!CanContinue()) yield break;
         float active = ScaledDuration(meleeContactDuration), recovery = ScaledDuration(meleeRecovery);
         if (visual) visual.BeginBasicAttack(windup, active, recovery);
+        GetComponent<SlabMihailAudio>()?.Swing(windup);
         float until = Time.time + windup;
         while (Time.time < until && CanContinue()) yield return null;
         if (!CanContinue()) yield break;
         Vector2 hammer = visual ? visual.ShowImpactAndGetHammerPoint(direction, sludgeSpawnDistance)
             : movement.BodyCenter + direction * sludgeSpawnDistance;
         var damaged = new HashSet<PlayerHealthFunctionality>();
+        GetComponent<SlabMihailAudio>()?.Contact(hammer);
         if (ranged && ClearPath(movement.BodyCenter, hammer))
         {
             Vector2 flight = (committedAim-hammer).sqrMagnitude > .0001f ? (committedAim-hammer).normalized : direction;
             var sludge = Instantiate(sludgePrefab, hammer + flight * sludgeHammerClearance, Quaternion.identity);
             var projectile = sludge.GetComponent<SlabMihailConcreteSludge>();
-            if (projectile) projectile.Initialize(flight, sludgeSpeed, sludgeDamage, transform);
+            if (projectile) projectile.Initialize(flight, sludgeSpeed, sludgeDamage, transform, sludgeSizeMultiplier);
             else Destroy(sludge);
         }
         until = Time.time + active;
@@ -279,6 +304,8 @@ public sealed class SlabMihailAttack : MonoBehaviour
         if(ultimateClips.Length>1 && selected==lastUltimateClip)selected=(selected+1+Random.Range(0,ultimateClips.Length-1))%ultimateClips.Length;
         var clip=ultimateClips[selected];if(!clip)return;
         lastUltimateClip=selected;ultimateVoice.clip=clip;ultimateVoice.volume=ultimateVolume;ultimateVoice.Play();
+        HorsingAround.Networking.NetworkManager.Instance?.NotifySound(this, clip, GameAudioBus.Boss, transform.position,
+            ultimateVolume, Mathf.Min(5, clip.length), 0, 1);
     }
 
     private IEnumerator FaceBeforeStrike(Vector2 direction)
@@ -352,6 +379,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
         if (attackRoutine != null) StopCoroutine(attackRoutine);
         attackRoutine = null;
         nearbyTime = 0;
+        GetComponent<SlabMihailAudio>()?.CancelSwing();
         if (visual) visual.EndBasicAttack();
         ClearTarget();
         if (visual) visual.EndUltimate();

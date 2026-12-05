@@ -14,8 +14,29 @@ static class Program
     static NetworkReplicaStore Store() { var result = new NetworkReplicaStore(); result.Begin("test-session", 1, NetworkPeer.Player1); return result; }
     static void Main()
     {
-        Routing(); EpochsAndReplay(); AuthorityAndMigration(); Convergence(); Lobby(); MotionContent();
-        Console.WriteLine("COOP_CORE_PASS: " + assertions + " assertions; 200 seeded loss/reordering/duplication scenarios; targeted routing, epochs, replay fencing, owner versions, reliable convergence, terminal death, tombstones and lobby readiness.");
+        Routing(); EpochsAndReplay(); AuthorityAndMigration(); Convergence(); ReviveConvergence(); Lobby(); MotionContent();
+        Console.WriteLine("COOP_CORE_PASS: " + assertions + " assertions; 400 seeded loss/reordering/duplication scenarios; targeted routing, epochs, replay fencing, owner versions, reliable convergence, terminal enemy death, versioned player revival, tombstones and lobby readiness.");
+    }
+    static void ReviveConvergence()
+    {
+        for(int seed=0;seed<200;seed++)
+        {
+            var random=new Random(seed);var store=Store();
+            var initial=new NetworkEntityState{Target=new NetworkTarget(NetworkTargetKind.Player,2),Owner=NetworkPeer.Player2,Health=100,MaxHealth=100};
+            Check(store.Spawn(NetworkPeer.Player1,initial),"Player spawn for revive scenario");
+            var down=initial.Copy();down.Alive=false;down.Downed=true;down.Health=0;down.LifeVersion=2;down.Revision=2;down.Pose.Sequence=2;
+            var rising=down.Copy();rising.Alive=true;rising.Downed=false;rising.Recovering=true;rising.Health=40;rising.LifeVersion=3;rising.Revision=3;rising.Pose.Sequence=3;
+            var standing=rising.Copy();standing.Recovering=false;standing.LifeVersion=4;standing.Revision=4;standing.Pose.Sequence=4;
+            var packets=new[]{down,rising,standing,down.Copy(),rising.Copy()}.OrderBy(_=>random.Next()).ToArray();
+            foreach(var packet in packets)store.Apply(NetworkPeer.Player2,packet,random.Next(2)==0);
+            store.Apply(NetworkPeer.Player2,standing,false); // The next reliable keyframe repairs loss.
+            down.Pose.Sequence=1000;Check(!store.Apply(NetworkPeer.Player2,down,true),"Old-life motion rejected after resurrection");
+            var state=store.Entities[initial.Target];
+            Check(state.Alive&&!state.Downed&&!state.Recovering&&state.Health==40&&state.LifeVersion==4,"Revive converges after duplication, loss and reordering");
+            Check(state.Pose.Sequence==4,"Old-life pose cannot contaminate the revived player");
+            var future=standing.Copy();future.LifeVersion=5;future.Pose.Sequence=5;
+            Check(!store.Apply(NetworkPeer.Player2,future,true),"Unreliable motion cannot authorize a new life phase");
+        }
     }
     static void MotionContent()
     {

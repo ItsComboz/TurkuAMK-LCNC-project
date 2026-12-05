@@ -11,7 +11,7 @@ namespace HorsingAround.Networking
         PlayerState, PlayerAttack, PlayerDamage, EnemySpawn, EnemyState, EnemyAttack,
         EnemyHitRequest, EnemyDamage, EnemyDeath, EnemyOwnershipTransfer,
         WorldState, ItemSpawn, ItemPickup, StageComplete, Leave, ResyncRequest, Despawn, EnemyStatusRequest, ProjectileSpawn,
-        PlayerSlowdown, DamageCredit, LobbyPresence, LeaveAccepted, SessionHeartbeat
+        PlayerSlowdown, DamageCredit, LobbyPresence, LeaveAccepted, SessionHeartbeat, ReviveHold, AudioCue
     }
 
     [Serializable]
@@ -29,7 +29,7 @@ namespace HorsingAround.Networking
     [Serializable]
     public sealed class NetworkMessage
     {
-        public const int CurrentProtocol = 1;
+        public const int CurrentProtocol = 3;
         public int Protocol = CurrentProtocol;
         public string Session;
         public uint Stage;
@@ -79,6 +79,9 @@ namespace HorsingAround.Networking
         public string Prefab;
         public bool Boss, Alive = true, Collected;
         public float Health, MaxHealth;
+        public uint LifeVersion = 1;
+        public bool Downed, Recovering;
+        public float DownSecondsRemaining, ReviveProgress;
         public NetworkPose Pose = new NetworkPose();
         // A migration adapter must capture ALL AI timers, attack state and status
         // effects before opting into migration. Shipping Stage1 AI stays on P1.
@@ -98,6 +101,13 @@ namespace HorsingAround.Networking
     [Serializable] public sealed class NetworkStageStart { public int Seed; public string Scene, ContentHash; }
     [Serializable] public sealed class NetworkHello { public string ContentHash; }
     [Serializable] public sealed class NetworkSessionSignal { public ulong LeaveSequence; }
+    [Serializable] public sealed class NetworkReviveHold { public uint Reviver, LifeVersion; public bool Held; }
+    [Serializable] public sealed class NetworkSound
+    {
+        public int Clip, Bus, Priority = 150;
+        public NetworkTarget Follower;
+        public float X, Y, Volume, Duration, Start, Pitch, Delay;
+    }
     [Serializable] public sealed class NetworkHitRequest
     {
         public ulong Attack;

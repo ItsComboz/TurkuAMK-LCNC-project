@@ -6,6 +6,8 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
 {
     [Header("Health")]
     [SerializeField, Min(1)] private int maxHealth = 1500;
+    [SerializeField, Min(1), Tooltip("Applied once when a co-op stage spawns Mihail. Retained if the surviving player continues solo.")]
+    private float coopHealthMultiplier = 1.5f;
     [Header("Slow recovery between hits (gameplay seconds)")]
     [SerializeField] private bool regenerationEnabled = true;
     [Tooltip("Every damaging hit, including fire and poison ticks, restarts this delay.")]
@@ -27,10 +29,13 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
     [SerializeField] private Stage1VictoryCondition.Settings victory = new Stage1VictoryCondition.Settings();
 
     public int CurrentHealth { get; private set; }
+    public Stage1VictoryCondition.Settings VictorySettings => victory.Copy();
     public int NetworkMaxHealth => maxHealth;
     public void ApplyNetworkHealth(int health, int maximum)
     {
+        bool wasAlive = IsAlive;
         maxHealth = Mathf.Max(1, maximum); CurrentHealth = Mathf.Clamp(health, 0, maxHealth);
+        if (wasAlive && !IsAlive) GetComponent<SlabMihailMusic>()?.BossDefeated();
     }
 
     public bool IsAlive => CurrentHealth > 0;
@@ -52,6 +57,8 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
 
     private void Awake()
     {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.Stage > 0) maxHealth = Mathf.CeilToInt(maxHealth * coopHealthMultiplier);
         CurrentHealth = maxHealth;
         sprites = GetComponentsInChildren<SpriteRenderer>();
         colors = new Color[sprites.Length];
@@ -91,6 +98,8 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
         if (feedback != null) StopCoroutine(feedback);
         if (!IsAlive)
         {
+            GetComponent<SlabMihailMusic>()?.BossDefeated();
+            GetComponent<SlabMihailAudio>()?.Die();
             DamageFlashFeedback.Cancel(this);
             var attack = GetComponent<SlabMihailAttack>();
             if (attack) attack.enabled = false;
@@ -104,6 +113,7 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
         }
         else
         {
+            GetComponent<SlabMihailAudio>()?.Hurt();
             GetComponent<SlabMihailMovement>()?.NotifyDamaged(hitOrigin);
             if (applyKnockback) GetComponent<SlabMihailMovement>()?.Knockback((Vector2)transform.position - hitOrigin);
             DamageFlashFeedback.Play(this, sprites, colors, damageFlashColor, damageFlashDuration);
