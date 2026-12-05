@@ -8,6 +8,10 @@ public sealed class MapMinimap : MonoBehaviour
 {
     [Header("Collected item rooms")]
     [SerializeField] private Color collectedRoomColor = new Color(.45f, .45f, .45f, 1);
+    [Header("Co-op player head outlines")]
+    [SerializeField] private Color playerOneOutlineColor = new Color(.15f, .56f, 1, 1);
+    [SerializeField] private Color playerTwoOutlineColor = new Color(1, .2f, .16f, 1);
+    [SerializeField, Range(.5f, 3)] private float playerOutlinePixels = 1;
 
     private RectTransform mapRect;
     private MapGenerationLogic map;
@@ -18,6 +22,8 @@ public sealed class MapMinimap : MonoBehaviour
     private Color specialRoomColor;
     private Color southEastAreaColor;
     private Material collectedRoomMaterial;
+    private Material playerOneMaterial, playerTwoMaterial;
+    private bool playerStyleDirty = true;
     private readonly List<RectTransform> specialRoomMarkers = new List<RectTransform>();
     private readonly List<RectTransform> playerMarkers = new List<RectTransform>();
     private readonly List<PlayerHealthFunctionality> players = new List<PlayerHealthFunctionality>();
@@ -33,6 +39,7 @@ public sealed class MapMinimap : MonoBehaviour
         Color backgroundColor, Sprite specialIcon, Color specialColor, Sprite southEastIcon,
         Color southEastColor, Sprite playerMarkerIcon, Vector2 markerSize, Color collectedColor, Material artworkMaterial)
     {
+        ReleaseMaterials();
         var rect = (RectTransform)transform;
         rect.anchorMin = rect.anchorMax = anchor;
         rect.pivot = anchor;
@@ -56,6 +63,14 @@ public sealed class MapMinimap : MonoBehaviour
             collectedRoomMaterial.SetFloat("_Saturation", 0);
             collectedRoomMaterial.SetFloat("_PixelSize", 1);
             collectedRoomMaterial.SetFloat("_OutlineWidth", 0);
+        }
+        var markerShader = artworkMaterial ? artworkMaterial.shader : Shader.Find("UI/MainMenuPixelArt");
+        if (markerShader)
+        {
+            playerOneMaterial = artworkMaterial ? new Material(artworkMaterial) : new Material(markerShader);
+            playerTwoMaterial = artworkMaterial ? new Material(artworkMaterial) : new Material(markerShader);
+            playerOneMaterial.hideFlags = playerTwoMaterial.hideFlags = HideFlags.HideAndDontSave;
+            playerStyleDirty = true;
         }
         southEastAreaColor = southEastColor;
         iconSize = markerSize;
@@ -85,8 +100,20 @@ public sealed class MapMinimap : MonoBehaviour
         }
 
         RefreshPlayers();
+        RefreshPlayerMaterials();
         for (int i = 0; i < playerMarkers.Count; i++)
-            SetMarkerPosition(playerMarkers[i], players[i].transform.position);
+        {
+            var player = players[i];
+            var marker = playerMarkers[i];
+            marker.gameObject.SetActive(playerIcon && player && player.gameObject.activeInHierarchy);
+            if (!player || !player.gameObject.activeInHierarchy) continue;
+            SetMarkerPosition(marker, player.transform.position);
+            Material style = null;
+            if (HorsingAround.Networking.NetworkManager.InCoop
+                && player.TryGetComponent<HorsingAround.Networking.NetworkEntity>(out var entity) && entity.State != null)
+                style = entity.OwnerId == HorsingAround.Networking.NetworkPeer.Player1 ? playerOneMaterial : playerTwoMaterial;
+            marker.GetComponent<Image>().material = style;
+        }
 
         if (southEastMarker)
         {
@@ -173,10 +200,36 @@ public sealed class MapMinimap : MonoBehaviour
         marker.anchoredPosition = Vector2.zero;
     }
 
-    private void OnDestroy()
+    private void OnValidate() => playerStyleDirty = true;
+
+    private void RefreshPlayerMaterials()
     {
-        if (!collectedRoomMaterial) return;
-        if (Application.isPlaying) Destroy(collectedRoomMaterial);
-        else DestroyImmediate(collectedRoomMaterial);
+        if (!playerStyleDirty) return;
+        playerStyleDirty = false;
+        ConfigurePlayerMaterial(playerOneMaterial, playerOneOutlineColor);
+        ConfigurePlayerMaterial(playerTwoMaterial, playerTwoOutlineColor);
+    }
+
+    private void ConfigurePlayerMaterial(Material material, Color color)
+    {
+        if (!material) return;
+        material.SetFloat("_PixelSize", 1);
+        material.SetFloat("_Saturation", 1);
+        material.SetFloat("_OutlineWidth", playerOutlinePixels);
+        material.SetColor("_OutlineColor", color);
+        if (playerIcon) material.SetVector("_SpriteUVRect", UnityEngine.Sprites.DataUtility.GetOuterUV(playerIcon));
+    }
+
+    private void OnDestroy() => ReleaseMaterials();
+    private void ReleaseMaterials()
+    {
+        ReleaseMaterial(collectedRoomMaterial); ReleaseMaterial(playerOneMaterial); ReleaseMaterial(playerTwoMaterial);
+        collectedRoomMaterial = playerOneMaterial = playerTwoMaterial = null;
+    }
+    private static void ReleaseMaterial(Material material)
+    {
+        if (!material) return;
+        if (Application.isPlaying) Destroy(material);
+        else DestroyImmediate(material);
     }
 }

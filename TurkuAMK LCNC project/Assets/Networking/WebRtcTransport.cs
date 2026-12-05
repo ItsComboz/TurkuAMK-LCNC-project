@@ -29,6 +29,7 @@ public sealed class WebRtcTransport : IDisposable
     public string Status { get; private set; } = "Awaiting signatures.";
     public bool IsConnected => channel != null && channel.ReadyState == RTCDataChannelState.Open && stateChannel != null && stateChannel.ReadyState == RTCDataChannelState.Open;
     public bool IsBusy => busy;
+    internal ulong ReliableBufferedAmount => channel != null ? channel.BufferedAmount : 0;
 
     public event Action<byte[]> Message;
     public event Action<byte[]> StateMessage;

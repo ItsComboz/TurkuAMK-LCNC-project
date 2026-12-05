@@ -70,6 +70,7 @@ public sealed class CoopLobbyRunner : MonoBehaviour
     private IEnumerator Start()
     {
         DontDestroyOnLoad(gameObject); host = SessionState.GetBool("CoopLobbyHost", false); AudioListener.volume = 0;
+        CoopSessionExitRunner.VerifyPrevalidationHeartbeat();
         bool singlePlayer = SessionState.GetBool("CoopSinglePlayerTest", false); SessionState.SetBool("CoopSinglePlayerTest", false);
         var args = Environment.GetCommandLineArgs(); directory = singlePlayer ? Path.Combine(Application.temporaryCachePath, "CoopSinglePlayerValidation") : args[Array.IndexOf(args, "-coopTestDirectory") + 1];
         captures = Path.Combine(directory, "Captures"); Directory.CreateDirectory(captures);
@@ -215,8 +216,10 @@ public sealed class CoopLobbyRunner : MonoBehaviour
         }
         yield return Until(() => Menu && Menu.IsLobbyVisible && manager.Lobby.CanReady && !SceneTransition.IsTransitioning, "Both can return after rematch");
         Write(Own + "-leaving"); yield return FileReady(Other + "-leaving");
+        double leaveStarted = Time.realtimeSinceStartupAsDouble;
         if (host) Click("Leave Lobby Button");
-        yield return Until(() => !NetworkManager.Instance && Menu && !Menu.IsLobbyVisible && !SceneTransition.IsTransitioning, "Leave fades back to the original main menu on both peers");
+        yield return Until(() => !NetworkManager.Instance && Menu && !Menu.IsLobbyVisible && !SceneTransition.IsTransitioning, "Leave fades back to the original main menu on both peers", 4);
+        Check(Time.realtimeSinceStartupAsDouble - leaveStarted < 4, "Explicit leave completes without waiting for ICE disconnect detection");
         Check(!Menu.GetComponentsInChildren<Image>().Any(i => i.name.StartsWith("Lobby P")), "Lobby horses and markers removed");
         Check(!Menu.GetComponentsInChildren<MainMenuLayerImage>().Single(i=>i.name=="horse").material.IsKeywordEnabled("MENU_SILHOUETTE_CLIP"),
             "Leaving the lobby restores the ordinary breathing material");

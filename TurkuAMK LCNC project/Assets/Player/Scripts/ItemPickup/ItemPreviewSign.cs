@@ -24,6 +24,9 @@ public sealed class ItemPreviewSign : MonoBehaviour
     [SerializeField, Min(12)] private float minimumTextPixels = 14;
     [Header("Above world artwork, below health/volume and transitions")]
     [SerializeField, Range(32002, 32760)] private int sortingOrder = 32500;
+    [Header("Local visibility")]
+    [SerializeField, Min(.01f)] private float fadeInDuration = .16f;
+    [SerializeField, Min(.01f)] private float fadeOutDuration = .2f;
 
     private Canvas overlay;
     private RectTransform panel;
@@ -34,12 +37,50 @@ public sealed class ItemPreviewSign : MonoBehaviour
     private int layoutWidth, layoutHeight;
     private bool layoutDirty = true;
     private Material titleMaterial, effectMaterial;
+    private CanvasGroup opacity;
+    private float visibility, fadeFrom, fadeTarget, fadeElapsed, fadeDuration;
+    private bool requestedVisible, destroyWhenHidden;
 
     public Vector2 PanelScreenSize => panelPixels;
+    public bool IsVisible => visibility > 0;
+    public float Visibility => visibility;
 
     private void Awake() => EnsureVisuals();
-    private void OnEnable() { EnsureVisuals(); overlay.enabled = true; }
-    private void OnDisable() { if (overlay) overlay.enabled = false; }
+    private void OnEnable() { EnsureVisuals(); SetVisible(true); }
+    private void OnDisable()
+    {
+        visibility = fadeTarget = 0; requestedVisible = false;
+        if (opacity) opacity.alpha = 0;
+        if (overlay) overlay.enabled = false;
+    }
+
+    public void SetVisible(bool visible, bool immediate = false)
+    {
+        // Hiding during scene teardown must not recreate an already-destroyed overlay.
+        if (!visible && !overlay) { requestedVisible = false; visibility = fadeTarget = 0; return; }
+        EnsureVisuals();
+        if (destroyWhenHidden) visible = false;
+        if (immediate)
+        {
+            visibility = fadeFrom = fadeTarget = visible ? 1 : 0;
+            fadeElapsed = fadeDuration = 0;
+        }
+        else if (requestedVisible != visible)
+        {
+            fadeFrom = visibility; fadeTarget = visible ? 1 : 0; fadeElapsed = 0;
+            fadeDuration = Mathf.Max(.01f, visible ? fadeInDuration : fadeOutDuration) * Mathf.Abs(fadeTarget - fadeFrom);
+        }
+        requestedVisible = visible;
+        opacity.alpha = visibility;
+        overlay.enabled = visibility > 0 && isActiveAndEnabled;
+    }
+
+    public void HideAndDestroy()
+    {
+        destroyWhenHidden = true;
+        if (!overlay || !isActiveAndEnabled) { Destroy(gameObject); return; }
+        SetVisible(false);
+    }
     private void OnDestroy()
     {
         if (overlay) Destroy(overlay.gameObject);
@@ -75,8 +116,21 @@ public sealed class ItemPreviewSign : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (visibility != fadeTarget)
+        {
+            fadeElapsed += Time.unscaledDeltaTime;
+            visibility = Mathf.Lerp(fadeFrom, fadeTarget, Mathf.SmoothStep(0, 1, fadeElapsed / Mathf.Max(.0001f, fadeDuration)));
+            opacity.alpha = visibility;
+        }
+        if (visibility <= 0)
+        {
+            if (overlay) overlay.enabled = false;
+            if (destroyWhenHidden) Destroy(gameObject);
+            return;
+        }
         var camera = Camera.main;
-        if (!camera || !overlay || !panel) return;
+        if (!overlay || !panel) return;
+        if (!camera) { overlay.enabled = false; return; }
         RefreshLayout(camera);
         Vector3 screen = camera.WorldToScreenPoint(transform.position);
         overlay.enabled = screen.z > 0;
@@ -125,8 +179,11 @@ public sealed class ItemPreviewSign : MonoBehaviour
     private void EnsureVisuals()
     {
         if (overlay) return;
-        var root = new GameObject("Item info (overlay)", typeof(RectTransform), typeof(Canvas));
+        var root = new GameObject("Item info (overlay)", typeof(RectTransform), typeof(Canvas), typeof(CanvasGroup));
         overlay = root.GetComponent<Canvas>();
+        opacity = root.GetComponent<CanvasGroup>();
+        opacity.alpha = visibility;
+        opacity.interactable = opacity.blocksRaycasts = false;
         overlay.renderMode = RenderMode.ScreenSpaceOverlay;
         overlay.sortingOrder = sortingOrder;
         overlay.pixelPerfect = true;

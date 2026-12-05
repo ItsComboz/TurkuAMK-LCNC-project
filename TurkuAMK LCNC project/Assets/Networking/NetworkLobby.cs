@@ -14,7 +14,7 @@ namespace HorsingAround.Networking
         [SerializeField, Min(.1f)] private float presentationDiscoveryInterval = .5f;
         public CoopLobbyState State { get; } = new CoopLobbyState();
         public bool LocalInLobby => State.IsPresent(manager.LocalPeer);
-        public bool CanReady => manager.IsPeerValidated && State.BothPresent && LocalInLobby && !returning && !SceneTransition.IsTransitioning;
+        public bool CanReady => manager.IsPeerValidated && !manager.IsLeaving && State.BothPresent && LocalInLobby && !returning && !SceneTransition.IsTransitioning;
         public bool Returning => returning;
         private NetworkManager manager;
         private ulong revision;
@@ -121,10 +121,7 @@ namespace HorsingAround.Networking
         public void Leave()
         {
             if (!LocalInLobby) return;
-            manager.StopSession();
-            // The hidden authoritative stage is no longer needed after leaving the agreement.
-            var stage = SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath);
-            if (stage.isLoaded) SceneManager.UnloadSceneAsync(stage);
+            manager.LeaveSession();
         }
     }
 }

@@ -11,7 +11,7 @@ namespace HorsingAround.Networking
         PlayerState, PlayerAttack, PlayerDamage, EnemySpawn, EnemyState, EnemyAttack,
         EnemyHitRequest, EnemyDamage, EnemyDeath, EnemyOwnershipTransfer,
         WorldState, ItemSpawn, ItemPickup, StageComplete, Leave, ResyncRequest, Despawn, EnemyStatusRequest, ProjectileSpawn,
-        PlayerSlowdown, DamageCredit, LobbyPresence
+        PlayerSlowdown, DamageCredit, LobbyPresence, LeaveAccepted, SessionHeartbeat
     }
 
     [Serializable]
@@ -97,6 +97,7 @@ namespace HorsingAround.Networking
     [Serializable] public sealed class NetworkStateBatch { public NetworkEntityState[] Entities; }
     [Serializable] public sealed class NetworkStageStart { public int Seed; public string Scene, ContentHash; }
     [Serializable] public sealed class NetworkHello { public string ContentHash; }
+    [Serializable] public sealed class NetworkSessionSignal { public ulong LeaveSequence; }
     [Serializable] public sealed class NetworkHitRequest
     {
         public ulong Attack;

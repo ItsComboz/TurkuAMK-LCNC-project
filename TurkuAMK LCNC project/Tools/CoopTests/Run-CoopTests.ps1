@@ -69,7 +69,9 @@ Copy-Tree (Join-Path $hostClone 'Assets/Networking/Resources') (Join-Path $guest
 $nativeLog = Join-Path $logs 'transport.log'
 Wait-Unity (Start-Unity $hostClone 'CoopTransportValidation.Run' $nativeLog) $nativeLog 'COOP_TRANSPORT_PASS'
 foreach ($scenario in @(@{ Name = 'game'; Method = 'CoopGameValidation'; Marker = 'COOP_GAME_PASS' },
-    @{ Name = 'lobby'; Method = 'CoopLobbyValidation'; Marker = 'COOP_LOBBY_PASS' })) {
+    @{ Name = 'lobby'; Method = 'CoopLobbyValidation'; Marker = 'COOP_LOBBY_PASS' },
+    @{ Name = 'session-exit'; Method = 'CoopSessionExitValidation'; Marker = 'COOP_EXIT_PASS' },
+    @{ Name = 'local-hud'; Method = 'CoopHudLocalityValidation'; Marker = 'COOP_HUD_PASS' })) {
 $pair = Join-Path $WorkRoot ('Pair-' + $scenario.Name + '-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $pair | Out-Null
 $hostLog = Join-Path $logs ($scenario.Name + '-host.log')
@@ -81,12 +83,13 @@ try {
     Wait-Unity $guestTest $guestLog $scenario.Marker
 } finally {
     foreach ($process in @($hostTest, $guestTest)) { if (!$process.HasExited) { $process.Kill() } }
-    foreach ($file in @('offer.txt', 'answer.txt')) {
-        $signature = Join-Path $pair $file
-        if (Test-Path -LiteralPath $signature) { Remove-Item -LiteralPath $signature -Force }
+    foreach ($signature in Get-ChildItem -LiteralPath $pair -File | Where-Object { $_.Name -match '(offer|answer)\.txt$' }) {
+        Set-Content -LiteralPath $signature.FullName -Value '' -NoNewline
     }
 }
 }
 $singleLog = Join-Path $logs 'single-player.log'
 Wait-Unity (Start-Unity $hostClone 'CoopLobbyValidation.SinglePlayer' $singleLog) $singleLog 'COOP_SINGLE_PLAYER_PASS'
+$hudLog = Join-Path $logs 'single-player-hud.log'
+Wait-Unity (Start-Unity $hostClone 'CoopHudLocalityValidation.SinglePlayer' $hudLog -Pair $logs) $hudLog 'SINGLE_HUD_PASS'
 Write-Host "Co-op validation passed. Logs: $logs"

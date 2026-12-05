@@ -25,6 +25,11 @@ namespace HorsingAround.Networking
         [SerializeField, Min(1)] private int maximumDamagePerHit = 2000;
         [SerializeField, Min(.1f)] private float maximumHitOriginDistance = 8;
         [SerializeField, Min(.1f)] private float maximumPickupDistance = 4;
+        [Header("Session liveness (unscaled seconds)")]
+        [SerializeField, Min(.25f)] private float heartbeatInterval = 1;
+        [SerializeField, Min(3)] private float peerSilenceTimeout = 8;
+        [SerializeField, Min(.25f)] private float leaveAcknowledgementTimeout = 2;
+        [SerializeField, Min(.05f)] private float leaveAcknowledgementGrace = .2f;
 
         public static NetworkManager Instance { get; private set; }
         public static bool InCoop => Instance && Instance.transport != null;
@@ -34,6 +39,7 @@ namespace HorsingAround.Networking
         public float MaximumPickupDistance => maximumPickupDistance;
         public bool IsRunning { get; private set; }
         public bool IsPeerValidated { get; private set; }
+        public bool IsLeaving { get; private set; }
         public uint Stage { get; private set; }
         public string Status { get; private set; }
         public NetworkWorldManager World { get; private set; }
@@ -52,6 +58,9 @@ namespace HorsingAround.Networking
         private ulong sequence;
         private double nextState, nextKeyframe, nextHello, loadingSince;
         private bool startRequested, disposing, applyingOutcome;
+        private double lastPeerActivity, nextHeartbeat, leaveDeadline, peerCloseAfter;
+        private ulong localLeaveSequence, remoteLeaveSequence;
+        private byte[] leavePacket, leaveAcknowledgement;
         private string peerMapHash;
         private uint runtimeId;
         private readonly Dictionary<(NetworkPeer, NetworkTarget), ulong> hitWatermarks = new Dictionary<(NetworkPeer, NetworkTarget), ulong>();
@@ -91,7 +100,7 @@ namespace HorsingAround.Networking
         }
         public void BeginRun()
         {
-            if (!IsHost || !IsPeerValidated || !Lobby.State.BothReady) throw new InvalidOperationException("Both players must ready up in the lobby first.");
+            if (!IsHost || !IsPeerValidated || IsLeaving || !Lobby.State.BothReady) throw new InvalidOperationException("Both players must ready up in the lobby first.");
             StartStage(new NetworkStageStart { Scene = GameFlow.FirstStageScenePath, Seed = Guid.NewGuid().GetHashCode(), ContentHash = Catalog.ContentHash }, true);
         }
         private void ReceiveEvents(byte[] bytes) => Enqueue(bytes, true);
@@ -116,6 +125,19 @@ namespace HorsingAround.Networking
                 if (transport == null) return;
             }
             double now = Time.unscaledTimeAsDouble;
+            if (IsLeaving) { AdvanceLeave(now); return; }
+            if (IsPeerValidated)
+            {
+                float silenceLimit = Mathf.Max(peerSilenceTimeout, heartbeatInterval * 3);
+                if (loadingSince > 0 && !IsRunning) silenceLimit = Mathf.Max(silenceLimit, loadingTimeout);
+                if (now - lastPeerActivity > silenceLimit)
+                { Fail("Your co-op peer stopped responding."); return; }
+                if (now >= nextHeartbeat)
+                {
+                    nextHeartbeat = now + heartbeatInterval;
+                    transport.TrySend(SessionPacket(NetworkEventKind.SessionHeartbeat, 0), true);
+                }
+            }
             if (!IsPeerValidated && now >= nextHello)
             { nextHello = now + 1; Send(NetworkEventKind.Hello, new NetworkTarget(NetworkTargetKind.Session), new NetworkHello { ContentHash = Catalog.ContentHash }); }
             if (startRequested && Lobby.CanReady) { startRequested = false; Lobby.ReadyUp(); }
@@ -126,7 +148,7 @@ namespace HorsingAround.Networking
         // swing/hit can leave on the same frame instead of waiting for Update.
         internal void PublishFrame()
         {
-            if (transport == null) return;
+            if (transport == null || IsLeaving) return;
             double now = Time.unscaledTimeAsDouble;
             if (IsRunning && !Lobby.State.BothPresent)
             {
@@ -149,7 +171,7 @@ namespace HorsingAround.Networking
         }
         public void Send<T>(NetworkEventKind kind, NetworkTarget target, T payload, bool reliable = true)
         {
-            if (transport == null || disposing) return;
+            if (transport == null || disposing || IsLeaving) return;
             var message = new NetworkMessage { Session = transport.SessionId, Stage = Stage, Sender = LocalPeer,
                 Sequence = ++sequence, Event = kind, Target = target, Payload = JsonUtility.ToJson(payload) };
             byte[] bytes = encoding.GetBytes(JsonUtility.ToJson(message));
@@ -162,6 +184,21 @@ namespace HorsingAround.Networking
         {
             if (message == null || message.Protocol != NetworkMessage.CurrentProtocol || message.Session != transport.SessionId || message.Sender != RemotePeer) return;
             if (!reliable && message.Event != NetworkEventKind.PlayerState && message.Event != NetworkEventKind.EnemyState) return;
+            // Session shutdown/liveness survives stage transitions: the two peers can be
+            // in different stage epochs while returning to the lobby or starting a rematch.
+            if (reliable && message.Target.Kind == NetworkTargetKind.Session && message.Target.Id == 0 && message.Sequence > 0)
+            {
+                if (message.Event == NetworkEventKind.Leave || message.Event == NetworkEventKind.LeaveAccepted)
+                { ReceiveLeave(message); return; }
+                if (message.Event == NetworkEventKind.SessionHeartbeat)
+                {
+                    // A direct heartbeat can overtake our queued HelloAccepted. Never
+                    // let an ignored pre-validation heartbeat advance the event watermark.
+                    if (IsPeerValidated) lastPeerActivity = Time.unscaledTimeAsDouble;
+                    return;
+                }
+            }
+            if (IsLeaving) return;
             if (reliable && message.Event == NetworkEventKind.StartStage && !IsHost && IsPeerValidated && message.Stage == Stage + 1)
             {
                 var start = JsonUtility.FromJson<NetworkStageStart>(message.Payload);
@@ -169,6 +206,7 @@ namespace HorsingAround.Networking
                 StartStage(start, false); return;
             }
             if (!Replicas.AcceptEnvelope(message, reliable)) return;
+            lastPeerActivity = Time.unscaledTimeAsDouble;
             if (message.Event == NetworkEventKind.Hello || message.Event == NetworkEventKind.HelloAccepted)
             {
                 if (!reliable || Stage != 0 || message.Target.Kind != NetworkTargetKind.Session) return;
@@ -226,7 +264,6 @@ namespace HorsingAround.Networking
                     }
                     break;
                 case NetworkEventKind.ResyncRequest: if (IsHost) World.SendBaseline(); break;
-                case NetworkEventKind.Leave: Fail("Your co-op peer left the session."); break;
             }
             Events.Dispatch(message);
         }
@@ -461,16 +498,76 @@ namespace HorsingAround.Networking
             if (scene.path == GameFlow.MainMenuScenePath) Lobby.MenuLoaded(scene);
         }
         internal void NotifyLobbyChanged() => Changed?.Invoke();
-        private void PeerLeft() => Fail("Your co-op peer disconnected.");
+        private void PeerLeft()
+        {
+            if (IsLeaving) FinishSession();
+            else Fail("Your co-op peer disconnected.");
+        }
         private void SetStatus(string value) { Status = value; Changed?.Invoke(); }
         public void Fail(string reason)
         {
+            if (disposing) return;
             SetStatus(reason); Debug.LogWarning(reason, this);
-            bool returnToMenu = Stage > 0 && !Lobby.LocalInLobby;
-            if (Stage > 0 && Lobby.LocalInLobby && SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath).isLoaded)
-                SceneManager.UnloadSceneAsync(GameFlow.FirstStageScenePath);
+            FinishSession();
+        }
+        public void LeaveSession()
+        {
+            if (disposing || IsLeaving || transport == null) return;
+            IsLeaving = true; IsRunning = false;
+            leaveDeadline = Time.unscaledTimeAsDouble + leaveAcknowledgementTimeout;
+            localLeaveSequence = sequence + 1;
+            leavePacket = SessionPacket(NetworkEventKind.Leave, localLeaveSequence);
+            outgoing.Clear(); SetStatus("Leaving the co-op session...");
+            AdvanceLeave(Time.unscaledTimeAsDouble);
+        }
+        private byte[] SessionPacket(NetworkEventKind kind, ulong leaving)
+        {
+            return encoding.GetBytes(JsonUtility.ToJson(new NetworkMessage {
+                Session = transport.SessionId, Stage = Stage, Sender = LocalPeer, Sequence = ++sequence,
+                Event = kind, Target = new NetworkTarget(NetworkTargetKind.Session),
+                Payload = JsonUtility.ToJson(new NetworkSessionSignal { LeaveSequence = leaving }) }));
+        }
+        private void ReceiveLeave(NetworkMessage message)
+        {
+            var signal = JsonUtility.FromJson<NetworkSessionSignal>(message.Payload);
+            if (signal == null || signal.LeaveSequence == 0) return;
+            if (message.Event == NetworkEventKind.LeaveAccepted)
+            {
+                if (IsLeaving && localLeaveSequence != 0 && signal.LeaveSequence == localLeaveSequence) FinishSession();
+                return;
+            }
+            if (signal.LeaveSequence != message.Sequence) return;
+            if (!IsLeaving)
+            {
+                IsLeaving = true; IsRunning = false;
+                leaveDeadline = Time.unscaledTimeAsDouble + leaveAcknowledgementTimeout;
+                outgoing.Clear(); SetStatus("Your co-op peer left the session.");
+            }
+            if (remoteLeaveSequence == 0)
+            {
+                remoteLeaveSequence = signal.LeaveSequence;
+                leaveAcknowledgement = SessionPacket(NetworkEventKind.LeaveAccepted, remoteLeaveSequence);
+            }
+            AdvanceLeave(Time.unscaledTimeAsDouble);
+        }
+        private void AdvanceLeave(double now)
+        {
+            if (transport == null || disposing) return;
+            if (leavePacket != null && transport.TrySend(leavePacket, true)) leavePacket = null;
+            if (leaveAcknowledgement != null && transport.TrySend(leaveAcknowledgement, true))
+            { leaveAcknowledgement = null; peerCloseAfter = now + leaveAcknowledgementGrace; }
+            // The initiator waits for the matching application ACK, not merely an empty send buffer.
+            // The receiver keeps SCTP alive briefly so its ACK can leave before disposing WebRTC.
+            if (now >= leaveDeadline || (localLeaveSequence == 0 && peerCloseAfter > 0
+                && now >= peerCloseAfter && transport.ReliableBufferedAmount == 0)) FinishSession();
+        }
+        private void FinishSession()
+        {
+            if (disposing) return;
+            bool hadStage = Stage > 0;
+            Shader blur = Catalog ? Catalog.TransitionBlur : null;
             StopSession();
-            if (returnToMenu) { Time.timeScale = 1; if (!SceneTransition.IsTransitioning) SceneManager.LoadSceneAsync(GameFlow.MainMenuScenePath); }
+            if (hadStage) NetworkSessionExit.ReturnToMenu(blur);
         }
         public void StopSession()
         {

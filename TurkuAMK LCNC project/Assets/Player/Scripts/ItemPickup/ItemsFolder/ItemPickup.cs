@@ -44,6 +44,8 @@ public sealed class ItemPickup : MonoBehaviour
     private string itemDisplayName;
     [SerializeField, Min(0.1f), Tooltip("World-space distance at which the preview sign appears.")]
     private float previewProximityRadius = 2.5f;
+    [SerializeField, Min(0), Tooltip("Small exit-distance tolerance prevents the local card flickering at the proximity boundary.")]
+    private float previewExitPadding = .15f;
     [SerializeField, Tooltip("Optional sign prefab. Uses Resources/ItemPreviewSign when left empty.")]
     private GameObject previewSignPrefab;
     [SerializeField, Min(0.1f), Tooltip("World-space sign footprint, also used to avoid covering players and leaving the camera view.")]
@@ -72,6 +74,7 @@ public sealed class ItemPickup : MonoBehaviour
     private bool previewSignUnavailable;
     private string previewName;
     private string previewDescription;
+    private bool previewRequested;
 
     private void Reset()
     {
@@ -138,9 +141,10 @@ public sealed class ItemPickup : MonoBehaviour
     private void Update()
     {
         RemoveDestroyedPlayers();
-        if (collected || nearbyPlayers.Count == 0)
+        if (collected || !LocalPlayerIsNearby())
         {
             SetPreviewVisible(false);
+            if (previewSign && previewSign.IsVisible) PositionPreviewSign();
             return;
         }
 
@@ -174,8 +178,35 @@ public sealed class ItemPickup : MonoBehaviour
         if (previewProximity && !previewProximity.IsChildOf(transform)) Destroy(previewProximity.gameObject);
         if (previewSign != null)
         {
-            Destroy(previewSign.gameObject);
+            previewSign.HideAndDestroy();
         }
+    }
+
+    private void OnDisable()
+    {
+        SetPreviewVisible(false);
+        nearbyPlayers.Clear();
+    }
+
+    private bool LocalPlayerIsNearby()
+    {
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && (!network.IsRunning || network.IsLeaving || network.Lobby.LocalInLobby || !network.LocalPlayer)) return false;
+        float radius = Mathf.Max(.1f, previewProximityRadius) + (previewRequested ? previewExitPadding : 0);
+        Vector3 center = previewProximity ? previewProximity.position : transform.position;
+        foreach (var player in nearbyPlayers.Keys)
+        {
+            if (!player || !player.isActiveAndEnabled) continue;
+            if (network)
+            {
+                if (network.LocalPlayer.gameObject != player.gameObject || !network.LocalPlayer.IsOwner) continue;
+            }
+            else if (player.TryGetComponent<HorsingAround.Networking.NetworkEntity>(out _)) continue;
+            var health = player.GetComponent<PlayerHealthFunctionality>();
+            if (health && health.CurrentHealth <= 0) continue;
+            if (((Vector2)(player.transform.position - center)).sqrMagnitude <= radius * radius) return true;
+        }
+        return false;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -365,14 +396,16 @@ public sealed class ItemPickup : MonoBehaviour
             return;
         }
 
-        instance.SetActive(false);
+        previewSign.SetVisible(false, true);
     }
 
     private void SetPreviewVisible(bool visible)
     {
-        if (previewSign != null && previewSign.gameObject.activeSelf != visible)
+        previewRequested = visible;
+        if (previewSign)
         {
-            previewSign.gameObject.SetActive(visible);
+            if (visible && !previewSign.gameObject.activeSelf) previewSign.gameObject.SetActive(true);
+            previewSign.SetVisible(visible);
         }
     }
 
