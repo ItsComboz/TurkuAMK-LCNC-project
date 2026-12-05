@@ -11,7 +11,9 @@ param(
 # Build versioned desktop release ZIPs in an isolated Unity project.
 $ErrorActionPreference = 'Stop'
 $repository = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
-$project = Join-Path $repository 'TurkuAMK LCNC project'
+$project = Join-Path $repository 'Source'
+$buildEntryPoint = Join-Path $PSScriptRoot 'Unity/DesktopBuild.cs'
+if (!(Test-Path -LiteralPath $buildEntryPoint -PathType Leaf)) { throw "Unity build entry point not found: $buildEntryPoint" }
 $cache = [IO.Path]::GetFullPath($BuildProjectPath).TrimEnd('\', '/')
 $utf8 = New-Object Text.UTF8Encoding($false)
 $selected = if ($Targets -contains 'All') { @('windows-x64', 'linux-x64', 'macos-universal') } else { @($Targets | Select-Object -Unique) }
@@ -36,7 +38,7 @@ function Publish-File([string]$Source, [string]$Destination) {
     $temporary = $Destination + '.publishing'
     try {
         [IO.File]::Copy($Source, $temporary, $true)
-        if ([IO.File]::Exists($Destination)) { [IO.File]::Replace($temporary, $Destination, $null) }
+        if ([IO.File]::Exists($Destination)) { [IO.File]::Replace($temporary, $Destination, [System.Management.Automation.Language.NullString]::Value) }
         else { [IO.File]::Move($temporary, $Destination) }
     } finally { if ([IO.File]::Exists($temporary)) { [IO.File]::Delete($temporary) } }
 }
@@ -140,6 +142,11 @@ Write-Host 'Synchronizing the current project into the isolated build cache...'
 foreach ($directory in @('Assets', 'Packages', 'ProjectSettings')) {
     Sync-Directory (Join-Path $project $directory) (Join-Path $cache $directory) $cache
 }
+# Unity compiles the build entry point only in the isolated build project.
+$buildEditor = Join-Path $cache 'Assets/Editor/BuildTools'
+Assert-ChildPath $buildEditor $cache
+New-Item -ItemType Directory -Force -Path $buildEditor | Out-Null
+Copy-Item -LiteralPath $buildEntryPoint -Destination (Join-Path $buildEditor 'DesktopBuild.cs') -Force
 # Fresh output directories prevent stale files from leaking between architectures.
 $run = Join-Path $cache ('ReleaseWork/' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
 Assert-ChildPath $run $cache
@@ -158,7 +165,7 @@ foreach ($id in $selected) {
     $arguments = @(
         '-batchmode', '-quit', '-buildTarget', $definition.Unity,
         '-projectPath', ('"' + $cache + '"'),
-        '-executeMethod', 'HorsingAround.Editor.WindowsBuild.Build',
+        '-executeMethod', 'HorsingAround.Editor.DesktopBuild.Build',
         '-horsingAroundTarget', $id, '-horsingAroundVersion', $Version,
         '-horsingAroundBuildPath', ('"' + $executable + '"'),
         '-horsingAroundRepository', ('"' + $repository + '"'),

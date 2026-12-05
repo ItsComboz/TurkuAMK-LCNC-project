@@ -1,0 +1,29 @@
+{
+  "sourceFramesPreserved": 135,
+  "processedFramesReviewed": 135,
+  "processedFramesRefined": 19,
+  "allDirections": 8,
+  "orderedTurnPairs": 64,
+  "stopResumePhases": 96,
+  "steeredSprint": true,
+  "projectilesFromPaintedHammer": true,
+  "deathPosesTested": 64,
+  "unscaledCorpseFade": true,
+  "sharedNativePalette": true,
+  "renderOnlyUnifierPreservesPrefab": true,
+  "reproducibleOutputs": true,
+  "unityPasses": [
+    "SLAB_MASTER_TRANSITIONS_PASS",
+    "SLAB_SPRINT_PASS",
+    "SLAB_ATTACK_PASS",
+    "SLAB_DEATH_PASS",
+    "SLAB_WALK_CAPTURE_PASS"
+  ],
+  "validationLog": "Logs/slab-mihail-mastering/unity-mastered-validation.log",
+  "previews": [
+    "WalkMastered.gif",
+    "AttackMastered.gif",
+    "DeathMastered.gif",
+    "RotationMastered.gif"
+  ]
+}

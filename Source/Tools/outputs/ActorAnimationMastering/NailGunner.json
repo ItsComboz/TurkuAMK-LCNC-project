@@ -1,0 +1,857 @@
+{
+  "actor": "NailGunner",
+  "walkFPS": 8.0,
+  "referenceSpeed": 2.200000047683716,
+  "idleHold": 0.10000000149011612,
+  "referenceCount": 4,
+  "views": [
+    {
+      "direction": "North",
+      "idle": {
+        "path": "Assets/Stage1/NailGunner/SpriteFrames/Default/North.png",
+        "mirror": false
+      },
+      "walk": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/North/RightFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/North/RightSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/North/LeftFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/North/LeftSecond.png",
+          "mirror": false
+        }
+      ],
+      "attack": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/North/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/North/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/North/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/North/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/North/Fifth.png",
+          "mirror": false
+        }
+      ],
+      "death": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/North/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/North/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/North/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/North/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/North/Fifth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/North/Sixth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/North/Seventh.png",
+          "mirror": false
+        }
+      ],
+      "plants": [
+        1,
+        3
+      ],
+      "walkWeights": [],
+      "attackWeights": [],
+      "preparationWeights": [
+        0.20000000298023224,
+        0.2199999988079071,
+        0.2800000011920929,
+        0.30000001192092896
+      ],
+      "recoveryWeights": [
+        0.25,
+        0.23999999463558197,
+        0.20999999344348907,
+        0.18000000715255737,
+        0.11999999731779099
+      ],
+      "deathWeights": [
+        0.550000011920929,
+        0.800000011920929,
+        1.0,
+        1.100000023841858,
+        1.100000023841858,
+        1.0,
+        1.4500000476837158
+      ],
+      "contact": 4
+    },
+    {
+      "direction": "NorthEast",
+      "idle": {
+        "path": "Assets/Stage1/NailGunner/SpriteFrames/Default/NorthEast.png",
+        "mirror": false
+      },
+      "walk": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/NorthEast/RightFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/NorthEast/RightSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/NorthEast/LeftFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/NorthEast/LeftSecond.png",
+          "mirror": false
+        }
+      ],
+      "attack": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthEast/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthEast/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthEast/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthEast/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthEast/Fifth.png",
+          "mirror": false
+        }
+      ],
+      "death": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthEast/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthEast/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthEast/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthEast/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthEast/Fifth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthEast/Sixth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthEast/Seventh.png",
+          "mirror": false
+        }
+      ],
+      "plants": [
+        1,
+        3
+      ],
+      "walkWeights": [],
+      "attackWeights": [],
+      "preparationWeights": [
+        0.20000000298023224,
+        0.2199999988079071,
+        0.2800000011920929,
+        0.30000001192092896
+      ],
+      "recoveryWeights": [
+        0.25,
+        0.23999999463558197,
+        0.20999999344348907,
+        0.18000000715255737,
+        0.11999999731779099
+      ],
+      "deathWeights": [
+        0.550000011920929,
+        0.800000011920929,
+        1.0,
+        1.100000023841858,
+        1.100000023841858,
+        1.0,
+        1.4500000476837158
+      ],
+      "contact": 4
+    },
+    {
+      "direction": "East",
+      "idle": {
+        "path": "Assets/Stage1/NailGunner/SpriteFrames/Default/East.png",
+        "mirror": false
+      },
+      "walk": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/East/RightFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/East/RightSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/East/LeftFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/East/LeftSecond.png",
+          "mirror": false
+        }
+      ],
+      "attack": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/East/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/East/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/East/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/East/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/East/Fifth.png",
+          "mirror": false
+        }
+      ],
+      "death": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/East/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/East/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/East/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/East/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/East/Fifth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/East/Sixth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/East/Seventh.png",
+          "mirror": false
+        }
+      ],
+      "plants": [
+        1,
+        3
+      ],
+      "walkWeights": [],
+      "attackWeights": [],
+      "preparationWeights": [
+        0.20000000298023224,
+        0.2199999988079071,
+        0.2800000011920929,
+        0.30000001192092896
+      ],
+      "recoveryWeights": [
+        0.25,
+        0.23999999463558197,
+        0.20999999344348907,
+        0.18000000715255737,
+        0.11999999731779099
+      ],
+      "deathWeights": [
+        0.550000011920929,
+        0.800000011920929,
+        1.0,
+        1.100000023841858,
+        1.100000023841858,
+        1.0,
+        1.4500000476837158
+      ],
+      "contact": 4
+    },
+    {
+      "direction": "SouthEast",
+      "idle": {
+        "path": "Assets/Stage1/NailGunner/SpriteFrames/Default/SouthEast.png",
+        "mirror": false
+      },
+      "walk": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/SouthEast/RightFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/SouthEast/RightSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/SouthEast/LeftFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/SouthEast/LeftSecond.png",
+          "mirror": false
+        }
+      ],
+      "attack": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthEast/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthEast/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthEast/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthEast/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthEast/Fifth.png",
+          "mirror": false
+        }
+      ],
+      "death": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthEast/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthEast/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthEast/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthEast/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthEast/Fifth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthEast/Sixth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthEast/Seventh.png",
+          "mirror": false
+        }
+      ],
+      "plants": [
+        1,
+        3
+      ],
+      "walkWeights": [],
+      "attackWeights": [],
+      "preparationWeights": [
+        0.20000000298023224,
+        0.2199999988079071,
+        0.2800000011920929,
+        0.30000001192092896
+      ],
+      "recoveryWeights": [
+        0.25,
+        0.23999999463558197,
+        0.20999999344348907,
+        0.18000000715255737,
+        0.11999999731779099
+      ],
+      "deathWeights": [
+        0.550000011920929,
+        0.800000011920929,
+        1.0,
+        1.100000023841858,
+        1.100000023841858,
+        1.0,
+        1.4500000476837158
+      ],
+      "contact": 4
+    },
+    {
+      "direction": "South",
+      "idle": {
+        "path": "Assets/Stage1/NailGunner/SpriteFrames/Default/South.png",
+        "mirror": false
+      },
+      "walk": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/South/RightFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/South/RightSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/South/LeftFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/South/LeftSecond.png",
+          "mirror": false
+        }
+      ],
+      "attack": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/South/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/South/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/South/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/South/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/South/Fifth.png",
+          "mirror": false
+        }
+      ],
+      "death": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/South/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/South/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/South/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/South/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/South/Fifth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/South/Sixth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/South/Seventh.png",
+          "mirror": false
+        }
+      ],
+      "plants": [
+        1,
+        3
+      ],
+      "walkWeights": [],
+      "attackWeights": [],
+      "preparationWeights": [
+        0.20000000298023224,
+        0.2199999988079071,
+        0.2800000011920929,
+        0.30000001192092896
+      ],
+      "recoveryWeights": [
+        0.25,
+        0.23999999463558197,
+        0.20999999344348907,
+        0.18000000715255737,
+        0.11999999731779099
+      ],
+      "deathWeights": [
+        0.550000011920929,
+        0.800000011920929,
+        1.0,
+        1.100000023841858,
+        1.100000023841858,
+        1.0,
+        1.4500000476837158
+      ],
+      "contact": 4
+    },
+    {
+      "direction": "SouthWest",
+      "idle": {
+        "path": "Assets/Stage1/NailGunner/SpriteFrames/Default/SouthWest.png",
+        "mirror": false
+      },
+      "walk": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/SouthWest/RightFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/SouthWest/RightSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/SouthWest/LeftSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/SouthWest/LeftFirst.png",
+          "mirror": false
+        }
+      ],
+      "attack": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthWest/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthWest/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthWest/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthWest/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/SouthWest/Fifth.png",
+          "mirror": false
+        }
+      ],
+      "death": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthWest/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthWest/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthWest/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthWest/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthWest/Fifth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthWest/Sixth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/SouthWest/Seventh.png",
+          "mirror": false
+        }
+      ],
+      "plants": [
+        0,
+        2
+      ],
+      "walkWeights": [],
+      "attackWeights": [],
+      "preparationWeights": [
+        0.20000000298023224,
+        0.2199999988079071,
+        0.2800000011920929,
+        0.30000001192092896
+      ],
+      "recoveryWeights": [
+        0.25,
+        0.23999999463558197,
+        0.20999999344348907,
+        0.18000000715255737,
+        0.11999999731779099
+      ],
+      "deathWeights": [
+        0.550000011920929,
+        0.800000011920929,
+        1.0,
+        1.100000023841858,
+        1.100000023841858,
+        1.0,
+        1.4500000476837158
+      ],
+      "contact": 4
+    },
+    {
+      "direction": "West",
+      "idle": {
+        "path": "Assets/Stage1/NailGunner/SpriteFrames/Default/West.png",
+        "mirror": false
+      },
+      "walk": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/West/RightSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/West/LeftFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/West/LeftSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/West/RightFirst.png",
+          "mirror": false
+        }
+      ],
+      "attack": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/West/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/West/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/West/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/West/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/West/Fifth.png",
+          "mirror": false
+        }
+      ],
+      "death": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/West/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/West/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/West/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/West/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/West/Fifth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/West/Sixth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/West/Seventh.png",
+          "mirror": false
+        }
+      ],
+      "plants": [
+        0,
+        2
+      ],
+      "walkWeights": [],
+      "attackWeights": [],
+      "preparationWeights": [
+        0.20000000298023224,
+        0.2199999988079071,
+        0.2800000011920929,
+        0.30000001192092896
+      ],
+      "recoveryWeights": [
+        0.25,
+        0.23999999463558197,
+        0.20999999344348907,
+        0.18000000715255737,
+        0.11999999731779099
+      ],
+      "deathWeights": [
+        0.550000011920929,
+        0.800000011920929,
+        1.0,
+        1.100000023841858,
+        1.100000023841858,
+        1.0,
+        1.4500000476837158
+      ],
+      "contact": 4
+    },
+    {
+      "direction": "NorthWest",
+      "idle": {
+        "path": "Assets/Stage1/NailGunner/SpriteFrames/Default/NorthWest.png",
+        "mirror": false
+      },
+      "walk": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/NorthWest/RightFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/NorthWest/RightSecond.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/NorthWest/LeftFirst.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Walk/NorthWest/LeftSecond.png",
+          "mirror": false
+        }
+      ],
+      "attack": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthWest/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthWest/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthWest/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthWest/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Attack/NorthWest/Fifth.png",
+          "mirror": false
+        }
+      ],
+      "death": [
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthWest/First.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthWest/Second.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthWest/Third.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthWest/Fourth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthWest/Fifth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthWest/Sixth.png",
+          "mirror": false
+        },
+        {
+          "path": "Assets/Stage1/NailGunner/SpriteFrames/Death/NorthWest/Seventh.png",
+          "mirror": false
+        }
+      ],
+      "plants": [
+        1,
+        3
+      ],
+      "walkWeights": [],
+      "attackWeights": [],
+      "preparationWeights": [
+        0.20000000298023224,
+        0.2199999988079071,
+        0.2800000011920929,
+        0.30000001192092896
+      ],
+      "recoveryWeights": [
+        0.25,
+        0.23999999463558197,
+        0.20999999344348907,
+        0.18000000715255737,
+        0.11999999731779099
+      ],
+      "deathWeights": [
+        0.550000011920929,
+        0.800000011920929,
+        1.0,
+        1.100000023841858,
+        1.100000023841858,
+        1.0,
+        1.4500000476837158
+      ],
+      "contact": 4
+    }
+  ]
+}

@@ -1,6 +1,19 @@
 <img src="./Icons/HorsingAroundTextLogo.png" width="300" />
 
-Horsing Around is a 2D top-down action roguelike game with two-player co-op over a local network. The game was developed as a group project during a six-week Low-Code/No-Code course in the Bachelor's Degree Programme in ICT Engineering at [Turku University of Applied Sciences (TUAS)](https://www.turkuamk.fi/en/).
+Horsing Around is a 2D top-down action roguelike game that supports two-player co-op over a local network. The game was developed as a group project during a six-week Low-Code/No-Code course for ICT engineering students at Turku University of Applied Sciences (TUAS).
+
+
+**It started with the image on the left...**
+<p>
+<a href="./Icons/Idea.webp">
+  <img src="./Icons/Idea.webp" height="250" />
+</a>
+<a href="./Icons/Concept.webp">
+  <img src="./Icons/Concept.webp" height="250" />
+</a> 
+</p>
+
+**While others in our group laughed at how unexpected and absurd the image was, one of our group members used it to generate the image on the right. We decided to start ideating and building based on that. What you find in the ZIP files below is what it turned in to.**
 
 ## Getting Started
 
@@ -11,6 +24,18 @@ Version **1.0.0-beta.1**. Choose your platform and extract the ZIP before launch
 | Windows | x64 (Intel / AMD) | [Download ZIP](https://github.com/ItsComboz/TurkuAMK-LCNC-project/raw/refs/heads/main/Install/HorsingAround-v1.0.0-beta.1-windows-x64.zip) | `HorsingAround.exe` |
 | Linux | x64 (Intel / AMD) | [Download ZIP](https://github.com/ItsComboz/TurkuAMK-LCNC-project/raw/refs/heads/main/Install/HorsingAround-v1.0.0-beta.1-linux-x64.zip) | `./HorsingAround.x86_64` |
 | macOS | Universal: Intel x64 + Apple Silicon ARM64 | [Download ZIP](https://github.com/ItsComboz/TurkuAMK-LCNC-project/raw/refs/heads/main/Install/HorsingAround-v1.0.0-beta.1-macos-universal.zip) | `HorsingAround.app` |
+
+## The Game's Premise
+
+A construction site has been set up on a meadow inhabited by wild horses.
+
+You play as the wild horse(s) who infiltrated the construction site and brought down a building's ceiling slab in an attempt to drive away the construction workers.
+
+However, things didn't quite go according to plan. Your escape route is blocked, and the enraged construction workers have begun their chase. You now have to defeat them and their boss to clear an escape route...
+
+Fortunately, you are armed with a massive sledgehammer!
+
+</br>
 
 ## Technologies and Tools
 
@@ -54,12 +79,11 @@ Version **1.0.0-beta.1**. Choose your platform and extract the ZIP before launch
 | Builds and version control | [PowerShell](https://learn.microsoft.com/en-us/powershell/), Unity BuildPipeline, ZIP packaging, [Git](https://git-scm.com/), [Git LFS](https://git-lfs.com/) |
 | Validation | [.NET 10](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/overview) protocol tests and Unity Play Mode integration tests |
 
-Unity package dependencies and versions are listed in [manifest.json](./TurkuAMK%20LCNC%20project/Packages/manifest.json).
-
+</br>
 
 ## Audio assets
 
-Most audio clips are from Pixabay and use the [Pixabay Content License](https://pixabay.com/service/license-summary/).
+Most audio clips are from Pixabay and use [Pixabay Content License](https://pixabay.com/service/license-summary/).
 ### Creators
 
 | Audio | Creators and contributors |
@@ -72,7 +96,9 @@ Most audio clips are from Pixabay and use the [Pixabay Content License](https://
 | Interface and stage sounds | [Johnnyfarmer](https://freesound.org/people/Johnnyfarmer/), [jawbutch](https://freesound.org/people/jawbutch/), [floraphonic](https://pixabay.com/users/floraphonic-38928062/), [the1957files](https://pixabay.com/users/the1957files-55721178/), [ROHHSADOTCOM](https://pixabay.com/users/rohhsadotcom-52149831/) |
 | Item pickup sounds | [OxidVideos](https://pixabay.com/users/oxidvideos-37598254/), [Kinoton](https://freesound.org/people/Kinoton/), [Universfield](https://pixabay.com/users/universfield-28281460/), [floraphonic](https://pixabay.com/users/floraphonic-38928062/), [reg7783](https://freesound.org/people/reg7783/), [Freesound Community](https://pixabay.com/users/freesound_community-46691455/), [Christopherderp](https://freesound.org/people/Christopherderp/), [Yodguard](https://pixabay.com/users/yodguard-12455005/), [freakinbehemoth](https://freesound.org/people/freakinbehemoth/) |
 
-Slab Mihail's jump attack voice-line recording comes from a [YouTube video](https://www.youtube.com/shorts/1nR4HJCZWRI) uploaded by [hp ht](https://www.youtube.com/@hpht9437).
+Slab Mihail's jump attack voice-line recordings comes from a [YouTube video](https://www.youtube.com/shorts/1nR4HJCZWRI) uploaded by [hp ht](https://www.youtube.com/@hpht9437).
+
+</br>
 
 ## Licence
 
