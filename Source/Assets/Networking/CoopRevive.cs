@@ -53,7 +53,8 @@ namespace HorsingAround.Networking
         public bool TryBeginDown()
         {
             var manager = NetworkManager.Instance; var entity = GetComponent<NetworkEntity>();
-            if (!manager || !manager.IsRunning || !entity || !entity.IsOwner || manager.Lobby.LocalInLobby) return false;
+            if (!manager || !manager.IsRunning || !entity || !entity.IsOwner || manager.Lobby.LocalInLobby
+                || manager.Lobby.State.IsPresent(manager.RemotePeer)) return false;
             if (IsDowned || terminal) return true;
             colliders = GetComponentsInChildren<Collider2D>(); enabledColliders = new bool[colliders.Length];
             for (int i = 0; i < colliders.Length; i++) { enabledColliders[i] = colliders[i].enabled; colliders[i].enabled = false; }
@@ -101,7 +102,8 @@ namespace HorsingAround.Networking
                 if (terminal) { manager.Lobby.ReturnToLobby(); SetPrompt(false, false, 0, 0); return; }
                 if (IsDowned)
                 {
-                    if (Time.unscaledTime >= deadline)
+                    // A teammate already in the lobby cannot return to this run to rescue us.
+                    if (manager.Lobby.State.IsPresent(manager.RemotePeer) || Time.unscaledTime >= deadline)
                     {
                         terminal = true; IsDowned = false; ++LifeVersion; ResetHold();
                         manager.Lobby.ReturnToLobby(); SetPrompt(false, false, 0, 0); return;

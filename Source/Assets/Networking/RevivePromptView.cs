@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,17 +8,15 @@ namespace HorsingAround.Networking
     [DefaultExecutionOrder(20001)]
     public sealed class RevivePromptView : MonoBehaviour
     {
-        [SerializeField, Range(.25f, 1)] private float textPixelFraction = .5f;
-        [SerializeField, Range(.5f, 4)] private float titleBoldWeight = 2.2f;
         private Transform anchor;
         private RectTransform root, panel;
         private Canvas canvas;
         private CanvasGroup opacity;
-        private TextMeshProUGUI title, detail;
+        private RescuePixelText title, detail;
         private ReviveProgressRing ring;
         private float height, fadeIn, fadeOut;
         private bool visible;
-        private readonly System.Collections.Generic.List<Material> textMaterials = new();
+        private int displayedSeconds = -1;
         public float Visibility => opacity ? opacity.alpha : 0;
         public bool IsDownNotice { get; private set; }
         public float DisplayedProgress => ring ? ring.Progress : 0;
@@ -37,26 +34,19 @@ namespace HorsingAround.Networking
             view.panel.sizeDelta = new Vector2(240,78); var background=view.panel.GetComponent<Image>(); background.color=new Color(.055f,.05f,.045f,.8f); background.raycastTarget=false;
             var outline=view.panel.gameObject.AddComponent<Outline>(); outline.effectColor=new Color(.4f,.31f,.18f,.6f);outline.effectDistance=new Vector2(1,-1);
             view.title = view.Text("Title",24,new Vector2(18,12),new Vector2(204,28));
-            view.title.fontSharedMaterial.SetFloat("_WeightBold",view.titleBoldWeight);
-            view.detail = view.Text("Detail",18,new Vector2(12,43),new Vector2(216,24));
+            view.detail = view.Text("Detail",22,new Vector2(12,43),new Vector2(216,28));
             var ringRoot=new GameObject("Hold E",typeof(RectTransform),typeof(CanvasRenderer),typeof(ReviveProgressRing)).GetComponent<RectTransform>(); ringRoot.SetParent(view.panel,false);
             ringRoot.anchorMin=ringRoot.anchorMax=new Vector2(0,.5f); ringRoot.anchoredPosition=new Vector2(38,0);ringRoot.sizeDelta=new Vector2(40,40);
             view.ring=ringRoot.GetComponent<ReviveProgressRing>();view.ring.raycastTarget=false;
             var key=view.Text("Key",23,Vector2.zero,new Vector2(40,40));key.rectTransform.SetParent(ringRoot,false);
-            key.rectTransform.anchorMin=key.rectTransform.anchorMax=new Vector2(.5f,.5f);key.rectTransform.pivot=new Vector2(.5f,.5f);key.rectTransform.anchoredPosition=Vector2.zero;key.text="E";
+            key.rectTransform.anchorMin=key.rectTransform.anchorMax=new Vector2(.5f,.5f);key.rectTransform.pivot=new Vector2(.5f,.5f);key.rectTransform.anchoredPosition=Vector2.zero;key.Text="E";
             return view;
         }
-        private TextMeshProUGUI Text(string name,float size,Vector2 offset,Vector2 dimensions)
+        private RescuePixelText Text(string name,float size,Vector2 offset,Vector2 dimensions)
         {
-            var label=new GameObject(name,typeof(RectTransform),typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>(); label.transform.SetParent(panel,false);
-            label.font=Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");label.fontSize=size;
-            var shader=Shader.Find("UI/HorsingAround/ReadableText");
-            if(shader)
-            {
-                var material=new Material(label.fontSharedMaterial){shader=shader,hideFlags=HideFlags.HideAndDontSave};
-                material.mainTexture=label.font.atlasTexture;label.fontSharedMaterial=material;textMaterials.Add(material);
-            }
-            label.color=new Color(1,.93f,.78f,.95f);label.alignment=TextAlignmentOptions.Center;label.raycastTarget=false;
+            var label=new GameObject(name,typeof(RectTransform),typeof(CanvasRenderer),typeof(RescuePixelText)).GetComponent<RescuePixelText>(); label.transform.SetParent(panel,false);
+            label.FontSize=size;
+            label.color=new Color(1,.93f,.78f,.95f);label.raycastTarget=false;
             label.rectTransform.anchorMin=label.rectTransform.anchorMax=new Vector2(0,1);label.rectTransform.pivot=new Vector2(0,1);
             label.rectTransform.anchoredPosition=new Vector2(offset.x,-offset.y);label.rectTransform.sizeDelta=dimensions;return label;
         }
@@ -66,19 +56,17 @@ namespace HorsingAround.Networking
             if(!show)return; // Fade the existing message instead of switching its text during exit.
             IsDownNotice=downed;
             ring.gameObject.SetActive(!downed); detail.gameObject.SetActive(downed);
-            title.text=downed?"DOWNED":"REVIVE";
-            title.fontStyle=FontStyles.Bold;
+            title.Text=downed?"DOWNED":"REVIVE";
             title.rectTransform.anchoredPosition=downed?new Vector2(18,-12):new Vector2(67,-25);
             title.rectTransform.sizeDelta=downed?new Vector2(204,28):new Vector2(160,28);
-            if(downed)detail.text="Rescue window · "+Mathf.CeilToInt(seconds)+"s";
+            if(downed && displayedSeconds != Mathf.CeilToInt(seconds))
+            { displayedSeconds=Mathf.CeilToInt(seconds); detail.Text=displayedSeconds+"s LEFT"; }
             ring.SetProgress(progress);
         }
         private void LateUpdate()
         {
             if(!anchor)visible=false;
             opacity.alpha=Mathf.MoveTowards(opacity.alpha,visible?1:0,Time.unscaledDeltaTime/Mathf.Max(.01f,visible?fadeIn:fadeOut));
-            float pixels=Mathf.Max(1,GamePixelGridSettings.GetHudScreenPixelSize(Screen.width,Screen.height)*textPixelFraction);
-            foreach(var material in textMaterials)material.SetFloat("_PixelSize",pixels);
             var camera=Camera.main;canvas.enabled=opacity.alpha>0&&camera;
             if(!canvas.enabled||!anchor)return;
             Vector3 screen=camera.WorldToScreenPoint(anchor.position+Vector3.up*height);
@@ -89,7 +77,6 @@ namespace HorsingAround.Networking
             point.y=Mathf.Clamp(point.y,-root.rect.height/2+50,root.rect.height/2-50);
             panel.anchoredPosition=new Vector2(Mathf.Round(point.x),Mathf.Round(point.y));
         }
-        private void OnDestroy(){foreach(var material in textMaterials)if(material)Destroy(material);}
     }
 
     [RequireComponent(typeof(CanvasRenderer))]

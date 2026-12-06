@@ -254,9 +254,10 @@ public sealed class CoopPresentationRunner : MonoBehaviour
         cameraRoot.transform.position = player.transform.position + new Vector3(0, 1, -10);
         var view = RevivePromptView.Create(gameObject.scene, player.transform, 3.2f, .1f, .1f);
         view.Set(true, false, 0, .6f); yield return new WaitForSeconds(.3f);
-        var title = view.GetComponentsInChildren<TMPro.TextMeshProUGUI>().Single(t => t.name == "Title");
-        Check(title.fontSharedMaterial.HasProperty("_PixelSize") && title.fontSharedMaterial.GetFloat("_WeightBold") > 1 && (title.fontStyle & TMPro.FontStyles.Bold) != 0 && title.textInfo.characterCount == 6,
-            "REVIVE renders all six bold glyphs with the item-card pixel shader");
+        Canvas.ForceUpdateCanvases();
+        var title = view.GetComponentsInChildren<RescuePixelText>().Single(t => t.name == "Title");
+        Check(title.Text == "REVIVE" && title.canvasRenderer.GetMesh().vertexCount > 100,
+            "REVIVE renders actual bold block-letter geometry without a smooth font fallback");
         var args = Environment.GetCommandLineArgs(); int index = Array.IndexOf(args, "-coopTestDirectory");
         if (index >= 0)
         {

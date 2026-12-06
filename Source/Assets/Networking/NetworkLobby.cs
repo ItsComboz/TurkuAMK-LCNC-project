@@ -71,7 +71,11 @@ namespace HorsingAround.Networking
         }
         private IEnumerator AfterDeath()
         {
-            yield return new WaitForSecondsRealtime(deathReturnDelay);
+            if (!State.IsPresent(manager.RemotePeer))
+                yield return new WaitForSecondsRealtime(deathReturnDelay);
+            // A lethal hit can coincide with the end of another transition.
+            // Queue the return instead of losing it when LoadScene is busy.
+            while (SceneTransition.IsTransitioning) yield return null;
             ReturnToLobby();
         }
         public void ReturnToLobby(Shader blur = null)

@@ -416,7 +416,8 @@ namespace HorsingAround.Networking
             World.Configure(start.Seed); ItemPoolRunState.BeginNewRun();
             if (announce) Send(NetworkEventKind.StartStage, new NetworkTarget(NetworkTargetKind.Session), start);
             applyingOutcome = false; Time.timeScale = 1; Lobby.EnterStage();
-            SceneManager.LoadSceneAsync(start.Scene, LoadSceneMode.Single);
+            if (!SceneTransition.LoadScene(start.Scene, Catalog.TransitionBlur))
+                SceneManager.LoadSceneAsync(start.Scene, LoadSceneMode.Single);
             SetStatus("Synchronizing Stage 1...");
         }
         public void Resume()

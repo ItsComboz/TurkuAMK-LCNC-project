@@ -67,7 +67,7 @@ public sealed class CoopReviveRunner:MonoBehaviour
             catch(Exception e){Debug.LogError("COOP_REVIVE_FAIL: "+e);EditorApplication.Exit(1);yield break;}
             yield return step;
         }
-        InputSystem.RemoveDevice(keyboard);Debug.Log("COOP_REVIVE_PASS: "+Own+" down, interrupted hold, two-way revival, reverse death, stale-state immunity, local prompts, expiry and solo rescue");EditorApplication.Exit(0);
+        InputSystem.RemoveDevice(keyboard);Debug.Log("COOP_REVIVE_PASS: "+Own+" interrupted hold, two-way revival, pixel prompts, expiry, unrescuable death and teammate lobby return");EditorApplication.Exit(0);
     }
     IEnumerator Test()
     {
@@ -130,8 +130,10 @@ public sealed class CoopReviveRunner:MonoBehaviour
         Check(properties.GetTexture("_MainTex")==renderer.sprite.texture,"Downed renderer binds the death texture, not the suspended animator's idle texture");
         Check(!manager.Lobby.LocalInLobby,"down does not immediately leave stage");
         var view=FindObjectsByType<RevivePromptView>().Single(v=>v.Visibility>.99f);
-        var label=view.GetComponentsInChildren<TMPro.TextMeshProUGUI>().Single(t=>t.name=="Title");
-        Check((label.fontStyle&TMPro.FontStyles.Bold)!=0&&label.fontSharedMaterial.HasProperty("_PixelSize")&&label.fontSharedMaterial.GetFloat("_WeightBold")>1,"Rescue title uses bold pixel text with a responsive SDF scale");
+        var label=view.GetComponentsInChildren<RescuePixelText>().Single(t=>t.name=="Title");
+        Canvas.ForceUpdateCanvases();
+        Check(label.Text==(host?"REVIVE":"DOWNED") && label.canvasRenderer.GetMesh().vertexCount>100,
+            "Rescue title has actual block-letter geometry instead of a smooth fallback font");
         Check(PlayerMarkerMaterial(two).GetFloat("_Saturation")==0&&PlayerMarkerMaterial(one).GetFloat("_Saturation")==1,"Only the downed P2 minimap head is grayscale on both peers");
         Check(view.IsDownNotice==!host,"only the downed owner sees the countdown; teammate sees REVIVE");
         if(!host)Check(two.GetComponent<CoopRevive>().RemainingSeconds>25&&two.GetComponent<CoopRevive>().RemainingSeconds<=30,"30 second rescue window");
@@ -170,18 +172,40 @@ public sealed class CoopReviveRunner:MonoBehaviour
             var ready=GameObject.Find("Ready Up Button").GetComponent<UnityEngine.UI.Button>();
             Check(!ready.interactable&&ready.targetGraphic.material.GetFloat("_Saturation")==0,"Waiting lobby Ready Up is disabled and grayscale");
         }
-        if(host)one.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000,true);
-        yield return Until(()=>one.State.Downed,"survivor down before peer leaves");yield return Barrier("solo-down");
-        if(!host)manager.Lobby.Leave();
-        yield return Until(()=>!NetworkManager.Instance,"session closes");
         if(host)
         {
-            yield return Until(()=>one==null&&FindFirstObjectByType<PlayerHealthFunctionality>()&&FindFirstObjectByType<PlayerHealthFunctionality>().CurrentHealth>0,"downed solo survivor recovers",5);
-            yield return new WaitForSecondsRealtime(1);
-            var survivor=FindFirstObjectByType<PlayerHealthFunctionality>();
-            Check(survivor.GetComponent<PlayerMovement>().enabled&&survivor.GetComponent<Rigidbody2D>().simulated,"solo rescue leaves playable character");
-            yield return SceneManager.LoadSceneAsync(GameFlow.MainMenuScenePath);
+            one.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000,true);
+            Check(manager.Lobby.LocalInLobby && !one.GetComponent<CoopRevive>().IsDowned,
+                "The surviving player dies immediately when the only teammate is in the lobby");
         }
+        yield return Until(()=>manager.Lobby.CanReady&&!SceneTransition.IsTransitioning,"both return without waiting thirty seconds",4);
+        yield return Barrier("unrescuable-death");
+        // Check the race in both roles: already downed, then teammate quits.
+        for(uint patientId=1;patientId<=2;patientId++)
+        {
+            uint nextStage=manager.Stage+1; manager.Lobby.ReadyUp();
+            yield return Until(()=>manager.Stage==nextStage&&manager.IsRunning&&!SceneTransition.IsTransitioning,"rematch starts");
+            yield return new WaitForSecondsRealtime(2.5f);
+            foreach(var enemy in manager.Entities.Values.Where(e=>e&&e.Target.Kind==NetworkTargetKind.Enemy))
+                foreach(var behaviour in enemy.GetComponents<MonoBehaviour>())
+                    if(behaviour is EnemyNavigationAgent||behaviour is Stage1EnemyWorkPost||behaviour.GetType().Name.EndsWith("Movement")||behaviour.GetType().Name.EndsWith("Attack"))
+                    {behaviour.StopAllCoroutines();behaviour.enabled=false;}
+            manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().ApplyNetworkHealth(100,100);
+            var patient=manager.Entities[new NetworkTarget(NetworkTargetKind.Player,patientId)];
+            yield return Barrier("before-quit-"+patientId);
+            if(host)patient.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000,true);
+            yield return Until(()=>patient.State.Downed,"patient initially has a rescue window");
+            yield return Barrier("down-before-quit-"+patientId);
+            if((uint)manager.LocalPeer!=patientId)manager.Lobby.ReturnToLobby();
+            yield return Until(()=>manager.Lobby.State.BothPresent,"downed player returns as soon as teammate enters lobby",2);
+            if((uint)manager.LocalPeer==patientId)Check(!patient.GetComponent<CoopRevive>().IsDowned,"Down state cancelled without waiting for expiry");
+            yield return Until(()=>!SceneTransition.IsTransitioning&&manager.Lobby.CanReady,"lobby UI settles");
+            yield return new WaitForSecondsRealtime(.3f);
+            Check(FindObjectsByType<RevivePromptView>().All(v=>v.Visibility==0),"No rescue prompt remains over the lobby");
+            yield return Barrier("quit-finished-"+patientId);
+        }
+        if(!host)manager.Lobby.Leave();
+        yield return Until(()=>!NetworkManager.Instance,"session closes");
         yield return Until(()=>SceneManager.GetActiveScene().path==GameFlow.MainMenuScenePath&&!SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath).isLoaded,"menu cleanup");
         yield return Until(()=>FindObjectsByType<RevivePromptView>().Length==0,"no orphan rescue UI after asynchronous unload",3);yield return Barrier("done");
         File.WriteAllText(Path.Combine(folder,host?"offer.txt":"answer.txt"),"");

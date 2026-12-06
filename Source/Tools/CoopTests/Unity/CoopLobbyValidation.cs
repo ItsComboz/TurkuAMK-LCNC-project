@@ -36,6 +36,17 @@ public sealed class CoopLobbyRunner : MonoBehaviour
     private bool host;
     private string directory, captures;
     private NetworkManager manager;
+    private bool sawStartBlur, sawStartDissolve;
+    private void Update()
+    {
+        if (!manager || manager.Stage == 0 || manager.Lobby.LocalInLobby || !SceneTransition.IsTransitioning) return;
+        var transition = FindFirstObjectByType<SceneTransition>();
+        var frame = transition ? transition.GetComponentInChildren<RawImage>() : null;
+        if (!frame) return;
+        sawStartBlur |= frame.material && frame.material.GetFloat("_Blur") > .01f;
+        var group = frame.GetComponentInParent<CanvasGroup>();
+        sawStartDissolve |= group && group.alpha > .01f && group.alpha < .99f;
+    }
     private MainMenuBackground Menu => FindObjectsByType<MainMenuBackground>().FirstOrDefault();
     private string Own => host ? "host" : "guest";
     private string Other => host ? "guest" : "host";
@@ -152,6 +163,7 @@ public sealed class CoopLobbyRunner : MonoBehaviour
         yield return FileReady("one-ready-captured");
         if (!host) Click("Ready Up Button");
         yield return Until(() => manager.IsRunning && manager.Stage == 1 && !SceneTransition.IsTransitioning, "Both ready start Stage1");
+        Check(sawStartBlur && sawStartDissolve, "Co-op startup renders both the blur and fade phases on this peer");
         var firstPlayer = manager.Entities[new NetworkTarget(NetworkTargetKind.Player,1)];
         var secondPlayer = manager.Entities[new NetworkTarget(NetworkTargetKind.Player,2)];
         Vector3 formation = secondPlayer.transform.position - firstPlayer.transform.position;
@@ -181,11 +193,9 @@ public sealed class CoopLobbyRunner : MonoBehaviour
         Write(Own + "-waiting-checked"); yield return FileReady(Other + "-waiting-checked");
         if (host)
         {
-            // The production rescue window is covered by CoopReviveValidation;
-            // shorten only this fixture's expiry before testing a rematch.
-            typeof(CoopRevive).GetField("downDuration",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)
-                .SetValue(manager.LocalPlayer.GetComponent<CoopRevive>(),3f);
             manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000, true);
+            Check(!manager.LocalPlayer.GetComponent<CoopRevive>().IsDowned && manager.Lobby.LocalInLobby,
+                "P1 dies straight into the lobby when P2 is already waiting; no rescue countdown");
         }
         yield return Until(() => manager.Lobby.State.BothPresent && Menu && Menu.IsLobbyVisible && manager.Lobby.CanReady && !SceneTransition.IsTransitioning,
             "Death returns Player1; both are back in the same live lobby");
@@ -219,7 +229,9 @@ public sealed class CoopLobbyRunner : MonoBehaviour
             var enemy = manager.Entities[new NetworkTarget(NetworkTargetKind.Enemy,uint.Parse(data[0]))];
             float expected = float.Parse(data[1],System.Globalization.CultureInfo.InvariantCulture);
             yield return Until(() => Mathf.Abs(enemy.transform.position.x-expected)<.05f,"Hidden host continues sending authoritative enemy state");
-            FindAnyObjectByType<StageQuitButton>().ReturnToMainMenu();
+            manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000, true);
+            Check(!manager.LocalPlayer.GetComponent<CoopRevive>().IsDowned && manager.Lobby.LocalInLobby,
+                "P2 dies straight into the lobby when P1 is already waiting; no rescue countdown");
         }
         yield return Until(() => Menu && Menu.IsLobbyVisible && manager.Lobby.CanReady && !SceneTransition.IsTransitioning, "Both can return after rematch");
         Write(Own + "-leaving"); yield return FileReady(Other + "-leaving");
