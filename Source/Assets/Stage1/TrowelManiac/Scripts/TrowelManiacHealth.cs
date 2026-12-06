@@ -18,6 +18,7 @@ public sealed class TrowelManiacHealth : MonoBehaviour, IItemDamageable, IHealth
     [SerializeField, Min(.01f)] private float corpseFadeDuration = .5f;
 
     public int CurrentHealth { get; private set; }
+    public bool KnockbackOnHit => knockbackOnHit;
     public int NetworkMaxHealth => maxHealth;
     public void ApplyNetworkHealth(int health, int maximum)
     {

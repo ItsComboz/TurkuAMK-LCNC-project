@@ -64,6 +64,7 @@ public sealed class CoopPresentationRunner : MonoBehaviour
     }
     IEnumerator Test()
     {
+        CoopMotionValidation.Run();
         var catalog = Resources.Load<NetworkCatalog>("CoopNetworkCatalog");
         var root = new GameObject("Guest scene item seed");
         root.transform.position = new Vector3(12, -9, 0); root.transform.localScale = Vector3.one * .17f;

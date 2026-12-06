@@ -29,7 +29,7 @@ namespace HorsingAround.Networking
     [Serializable]
     public sealed class NetworkMessage
     {
-        public const int CurrentProtocol = 4;
+        public const int CurrentProtocol = 5;
         public int Protocol = CurrentProtocol;
         public string Session;
         public uint Stage;
@@ -52,7 +52,8 @@ namespace HorsingAround.Networking
         public bool FlipX, FlipY;
         public float Alpha = 1;
         public float Red = 1, Green = 1, Blue = 1;
-        public float RootScaleX = 1, RootScaleY = 1, VisualRotation, Fade, Blur;
+        public float RootScaleX = 1, RootScaleY = 1, VisualRotation, Fade = 1, Blur;
+        public bool Knockback;
         public NetworkPose Copy() => (NetworkPose)MemberwiseClone();
         // Sequence/time advance even when the visual pose is unchanged.
         // Exact comparison keeps all real movement while stationary art sleeps.
@@ -62,7 +63,7 @@ namespace HorsingAround.Networking
             && VisualScaleX == p.VisualScaleX && VisualScaleY == p.VisualScaleY && FlipX == p.FlipX && FlipY == p.FlipY
             && Alpha == p.Alpha && Red == p.Red && Green == p.Green && Blue == p.Blue
             && RootScaleX == p.RootScaleX && RootScaleY == p.RootScaleY && VisualRotation == p.VisualRotation
-            && Fade == p.Fade && Blur == p.Blur;
+            && Fade == p.Fade && Blur == p.Blur && Knockback == p.Knockback;
         public bool IsFinite => !double.IsNaN(SampleTime) && !double.IsInfinity(SampleTime) && SampleTime >= 0
             && Finite(X) && Finite(Y) && Finite(Z) && Finite(VelocityX) && Finite(VelocityY)
             && Finite(Rotation) && Finite(VisualX) && Finite(VisualY) && Finite(VisualScaleX) && Finite(VisualScaleY)
@@ -91,6 +92,8 @@ namespace HorsingAround.Networking
         public bool GroundSprite;
         public bool Engaged;
         public int SortingOrder;
+        public int SortingLayer;
+        public float GroundOffsetX, GroundOffsetY;
         public NetworkEntityState Copy()
         {
             var result = (NetworkEntityState)MemberwiseClone();
@@ -139,4 +142,15 @@ namespace HorsingAround.Networking
     [Serializable] public sealed class NetworkStatusRequest
     { public uint Player, OwnershipVersion; public int Damage; public float Interval, Duration; public bool Poison; }
     [Serializable] public sealed class NetworkAttack { public float X, Y; public ulong Attack; }
+    [Serializable] public sealed class NetworkProjectileEnd
+    {
+        public bool Impact;
+        public NetworkTarget HitTarget;
+        public float X, Y;
+    }
+    [Serializable] public sealed class NetworkProjectileStart
+    {
+        public int Prefab;
+        public float X, Y, VelocityX, VelocityY, GroundHeight;
+    }
 }

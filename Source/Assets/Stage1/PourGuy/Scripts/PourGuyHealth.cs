@@ -17,6 +17,7 @@ public sealed class PourGuyHealth : MonoBehaviour, IItemDamageable, IHealthBarSo
     [SerializeField, Range(0, 3)] private float corpseBlurPixels = 2.5f;
 
     public int CurrentHealth { get; private set; }
+    public bool KnockbackOnDeath => knockbackOnDeath;
     public int NetworkMaxHealth => maxHealth;
     public void ApplyNetworkHealth(int health, int maximum)
     {

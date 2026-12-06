@@ -15,9 +15,12 @@ public sealed class ActorDepthSorting : MonoBehaviour
 
     private SortingGroup group;
     private int depthBucket, registration;
+    private Vector3 presentationOffset;
     private static readonly List<ActorDepthSorting> Actors = new List<ActorDepthSorting>();
     private static int nextRegistration, sortedFrame = -1;
-    public Vector3 GroundPoint => transform.TransformPoint(groundOffset);
+    public Vector3 GroundPoint => transform.TransformPoint(groundOffset) + presentationOffset;
+    public Vector2 LocalGroundOffset => groundOffset;
+    public void SetPresentationOffset(Vector3 value) { if (presentationOffset == value) return; presentationOffset = value; sortedFrame = -1; }
 
     public void SetGroundOffset(Vector2 value)
     {
@@ -55,7 +58,7 @@ public sealed class ActorDepthSorting : MonoBehaviour
         {
             if (!actor.sortingCamera) actor.sortingCamera = Camera.main;
             Vector3 up = actor.sortingCamera ? actor.sortingCamera.transform.up : Vector3.up;
-            Vector3 point = actor.transform.TransformPoint(actor.groundOffset);
+            Vector3 point = actor.GroundPoint;
             actor.depthBucket = Mathf.RoundToInt(Vector3.Dot(point, up) / Mathf.Max(.001f, actor.depthPrecision));
         }
         Actors.Sort(CompareDepth);

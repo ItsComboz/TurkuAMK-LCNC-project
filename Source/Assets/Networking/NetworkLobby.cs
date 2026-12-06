@@ -12,6 +12,8 @@ namespace HorsingAround.Networking
     {
         [SerializeField, Min(0)] private float deathReturnDelay = 1.15f;
         [SerializeField, Min(.1f)] private float presentationDiscoveryInterval = .5f;
+        [Tooltip("Briefly allow an in-flight revive snapshot to arrive before declaring a team defeat.")]
+        [SerializeField, Range(.05f, .5f)] private float teamDefeatConfirmationTime = .2f;
         public CoopLobbyState State { get; } = new CoopLobbyState();
         public bool LocalInLobby => State.IsPresent(manager.LocalPeer);
         public bool CanReady => manager.IsPeerValidated && !manager.IsLeaving && State.BothPresent && LocalInLobby && !returning && !SceneTransition.IsTransitioning;
@@ -25,6 +27,7 @@ namespace HorsingAround.Networking
         private readonly List<Behaviour> discovery = new();
         private readonly List<GameObject> stageRoots = new();
         private double nextPresentationDiscovery;
+        private double teamDownSince = -1;
         private static readonly Unity.Profiling.ProfilerMarker HideMarker = new("Coop.HideStage");
 
         internal void Initialize(NetworkManager value) { manager = value; SetLocal(true, false); }
@@ -32,6 +35,18 @@ namespace HorsingAround.Networking
         {
             if (!manager.IsPeerValidated) return;
             if (!announced) { announced = true; Announce(); }
+            // Only the host ends the shared run. The local down flag is current
+            // even before our next snapshot; the partner's flag is owner-authored.
+            // A teammate in the lobby is handled by the individual death path.
+            bool bothDown = manager.IsHost && manager.IsRunning && !manager.ApplyingOutcome
+                && !LocalInLobby && !State.IsPresent(manager.RemotePeer) && !SceneTransition.IsTransitioning
+                && manager.LocalPlayer && manager.LocalPlayer.GetComponent<CoopRevive>() is { IsDowned: true }
+                && manager.Entities.TryGetValue(new NetworkTarget(NetworkTargetKind.Player, (uint)manager.RemotePeer), out var partner)
+                && partner && partner.State.Downed && !partner.State.Recovering;
+            if (!bothDown) teamDownSince = -1;
+            else if (teamDownSince < 0) teamDownSince = Time.unscaledTimeAsDouble;
+            else if (Time.unscaledTimeAsDouble - teamDownSince >= teamDefeatConfirmationTime)
+                manager.CompleteStage(false);
             if (manager.IsHost && State.BothReady && !SceneTransition.IsTransitioning) manager.BeginRun();
         }
         public void ReadyUp() { if (CanReady && !State.IsReady(manager.LocalPeer)) SetLocal(true, true); }
@@ -56,6 +71,7 @@ namespace HorsingAround.Networking
             StageStarting = true;
             presentation.Clear(); nextPresentationDiscovery = 0;
             State.EnterStage(); returning = deathPending = false; announced = true;
+            teamDownSince = -1;
             ++revision; Announce(); manager.NotifyLobbyChanged();
         }
         private void RefreshPlayers()

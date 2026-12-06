@@ -152,12 +152,25 @@ namespace HorsingAround.Networking
                 var stageScene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath);
                 if (stageScene.isLoaded) UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, stageScene);
                 var visual = new GameObject("Visual"); visual.transform.SetParent(root.transform, false);
-                visual.AddComponent<SpriteRenderer>().sprite = manager.Catalog.Sprite(state.Pose.Sprite);
-                if (!state.GroundSprite) root.AddComponent<ActorDepthSorting>();
+                var image = visual.AddComponent<SpriteRenderer>(); image.sprite = manager.Catalog.Sprite(state.Pose.Sprite);
+                image.sortingLayerID = state.SortingLayer; image.sortingOrder = state.SortingOrder;
+                if (!state.GroundSprite)
+                {
+                    root.AddComponent<ActorDepthSorting>().SetGroundOffset(new Vector2(state.GroundOffsetX, state.GroundOffsetY));
+                    root.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerID = state.SortingLayer;
+                }
                 var proxy = root.AddComponent<NetworkEntity>(); manager.Entities.Add(state.Target, proxy); proxy.Initialize(state, manager.Catalog, false); return;
             }
             if (!prefab) { manager.Fail("Peer referenced an unknown entity prefab."); return; }
-            var instance = Instantiate(prefab, new Vector3(state.Pose.X, state.Pose.Y, state.Pose.Z), Quaternion.identity);
+            var instance = Instantiate(prefab, new Vector3(state.Pose.X, state.Pose.Y, state.Pose.Z), Quaternion.Euler(0, 0, state.Pose.Rotation));
+            var world = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath);
+            if (world.isLoaded) UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(instance, world);
+            if (state.Target.Kind == NetworkTargetKind.Projectile && !state.GroundSprite)
+            {
+                var depth = instance.GetComponent<ActorDepthSorting>() ?? instance.AddComponent<ActorDepthSorting>();
+                depth.SetGroundOffset(new Vector2(state.GroundOffsetX, state.GroundOffsetY));
+                instance.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerID = state.SortingLayer;
+            }
             var entity = instance.AddComponent<NetworkEntity>();
             manager.Entities.Add(state.Target, entity); entity.Initialize(state, manager.Catalog, false);
         }

@@ -58,12 +58,12 @@ namespace HorsingAround.Networking
             {
                 if (!victoryExit) foreach (var exit in FindObjectsByType<StageExit>(FindObjectsSortMode.None))
                     if (exit.gameObject.scene == gameObject.scene) { victoryExit = exit; break; }
-                if (victoryExit && victoryExit.CoversPeerMarker(transform.position)) visible = false;
+                if (victoryExit && victoryExit.CoversPeerMarker(entity.PresentationPosition)) visible = false;
             }
             canvas.enabled = visible;
             if (!visible) return;
             visibility.alpha = character.color.a;
-            Vector3 head = transform.TransformPoint(headAnchor);
+            Vector3 head = transform.TransformPoint(headAnchor) + entity.PresentationOffset;
             Vector3 point = camera.WorldToViewportPoint(head);
             canvas.enabled = point.z > 0 && point.x >= 0 && point.x <= 1 && point.y >= 0 && point.y <= 1;
             float scale = Mathf.Clamp(root.rect.height / 1080f, .65f, 1.6f);

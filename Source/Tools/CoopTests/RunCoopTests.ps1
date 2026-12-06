@@ -41,10 +41,14 @@ function Prepare-Clone([string] $Name) {
     $editor = Join-Path $path 'Assets/Editor'
     New-Item -ItemType Directory -Path $editor -Force | Out-Null
     Copy-Item -Path (Join-Path $PSScriptRoot 'Unity/*.cs') -Destination $editor
+    $runtime = Join-Path $path 'Assets/CoopValidation'
+    New-Item -ItemType Directory -Path $runtime -Force | Out-Null
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Runtime/CoopCombatPlayer.cs') -Destination $runtime
     return $path
 }
 function Start-Unity([string] $Project, [string] $Method, [string] $Log, [switch] $Quit, [string] $Pair, [switch] $HostLeaves) {
-    $arguments = @('-batchmode', '-projectPath', ('"' + $Project + '"'), '-executeMethod', $Method, '-logFile', ('"' + $Log + '"'))
+    $arguments = @('-batchmode', '-refreshImportMode', 'InProcess', '-standbyWorkerCount', '0', '-desiredWorkerCount', '1',
+        '-projectPath', ('"' + $Project + '"'), '-executeMethod', $Method, '-logFile', ('"' + $Log + '"'))
     if ($Quit) { $arguments += '-quit' }
     if ($Pair) { $arguments += @('-coopTestDirectory', ('"' + $Pair + '"')) }
     if ($HostLeaves) { $arguments += '-hostLeaves' }
@@ -81,6 +85,7 @@ Wait-Unity (Start-Unity $hostClone 'CoopTransportValidation.Run' $nativeLog) $na
 $audioLog = Join-Path $logs 'audio-mix.log'
 Wait-Unity (Start-Unity $hostClone 'AudioMixValidation.Run' $audioLog -Pair (Join-Path $logs 'AudioReview')) $audioLog 'AUDIO_MIX_PASS'
 foreach ($scenario in @(@{ Name = 'game'; Method = 'CoopGameValidation'; Marker = 'COOP_GAME_PASS' },
+    @{ Name = 'combat'; Method = 'CoopCombatValidation'; Marker = 'COOP_COMBAT_PASS' },
     @{ Name = 'audio'; Method = 'CoopAudioValidation'; Marker = 'COOP_AUDIO_PASS' },
     @{ Name = 'lobby'; Method = 'CoopLobbyValidation'; Marker = 'COOP_LOBBY_PASS' },
     @{ Name = 'session-exit'; Method = 'CoopSessionExitValidation'; Marker = 'COOP_EXIT_PASS' },

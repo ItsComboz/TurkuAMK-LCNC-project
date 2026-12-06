@@ -323,7 +323,8 @@ public class ItemSystem : MonoBehaviour
 
         direction.Normalize();
 
-        GameObject instance = Instantiate(weapon.Prefab, spawnPosition, Quaternion.identity);
+        float launchRotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        GameObject instance = Instantiate(weapon.Prefab, spawnPosition, Quaternion.Euler(0, 0, launchRotation));
         ItemProjectile projectile = instance.GetComponent<ItemProjectile>();
         if (projectile == null)
         {
@@ -332,6 +333,13 @@ public class ItemSystem : MonoBehaviour
             return false;
         }
 
+        // Sort at the elevated hammer's ground projection before registering
+        // the initial network state. The local offset also covers diagonal shots.
+        var depth = instance.GetComponent<ActorDepthSorting>() ?? instance.AddComponent<ActorDepthSorting>();
+        float launchHeight = spawnPosition.y - transform.position.y;
+        depth.SetGroundOffset(instance.transform.InverseTransformVector(Vector3.down * launchHeight));
+        var ownerGroup = GetComponent<UnityEngine.Rendering.SortingGroup>();
+        if (ownerGroup) instance.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerID = ownerGroup.sortingLayerID;
         projectile.Initialize(
             direction,
             attack.AttackDamage,
@@ -345,14 +353,6 @@ public class ItemSystem : MonoBehaviour
             poisonEffectDuration,
             poisonEffectParticles,
             this);
-        // Sort at the ground projection of the elevated hammer, like the
-        // enemy projectiles. InverseTransformVector also handles the shot's
-        // rotated/scaled root, so diagonal shots keep the same launch height.
-        var depth = instance.GetComponent<ActorDepthSorting>() ?? instance.AddComponent<ActorDepthSorting>();
-        float launchHeight = spawnPosition.y - transform.position.y;
-        depth.SetGroundOffset(instance.transform.InverseTransformVector(Vector3.down * launchHeight));
-        var ownerGroup = GetComponent<UnityEngine.Rendering.SortingGroup>();
-        if (ownerGroup) instance.GetComponent<UnityEngine.Rendering.SortingGroup>().sortingLayerID = ownerGroup.sortingLayerID;
         return true;
     }
 

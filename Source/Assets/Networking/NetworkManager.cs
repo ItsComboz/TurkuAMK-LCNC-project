@@ -246,8 +246,10 @@ namespace HorsingAround.Networking
                 case NetworkEventKind.PlayerState:
                 case NetworkEventKind.EnemyState:
                 case NetworkEventKind.EnemySpawn:
-                case NetworkEventKind.ProjectileSpawn:
                     ApplyBatch(message, reliable, motion); break;
+                case NetworkEventKind.ProjectileSpawn:
+                    if (!reliable || !ApplyProjectileStart(message)) ApplyBatch(message, reliable, motion);
+                    break;
                 case NetworkEventKind.BaselineAccepted:
                     if (IsHost) { Send(NetworkEventKind.WorldState, new NetworkTarget(NetworkTargetKind.Session), new NetworkHello { ContentHash = "running" }); Resume(); }
                     else if (message.Target.Kind == NetworkTargetKind.World) Send(NetworkEventKind.BaselineAccepted, message.Target, new NetworkHello());
@@ -289,7 +291,8 @@ namespace HorsingAround.Networking
                     {
                         Replicas.Remove(message.Target, ulong.MaxValue);
                         Entities.TryGetValue(message.Target, out var removed); Entities.Remove(message.Target);
-                        if (removed) Destroy(removed.gameObject);
+                        bool visualCleanup = removed && message.Target.Kind == NetworkTargetKind.Projectile && ReceiveProjectileEnd(removed, message.Payload);
+                        if (removed && !visualCleanup) Destroy(removed.gameObject);
                     }
                     break;
                 case NetworkEventKind.ResyncRequest: if (IsHost) World.SendBaseline(); break;
@@ -328,11 +331,44 @@ namespace HorsingAround.Networking
                         Payload = JsonUtility.ToJson(new NetworkStateBatch { Entities = new[] { accepted.Copy() } }) });
             }
         }
+        private bool ApplyProjectileStart(NetworkMessage message)
+        {
+            var start = JsonUtility.FromJson<NetworkProjectileStart>(message.Payload);
+            if (start == null || start.Prefab == 0) return false; // Generic animated transients retain their sampled state.
+            var prefab = Catalog.Prefab(start.Prefab);
+            var shot = prefab ? prefab.GetComponent<ItemProjectile>() : null;
+            var image = prefab ? NetworkEntity.FindVisual(prefab) : null;
+            var velocity = new Vector2(start.VelocityX, start.VelocityY);
+            if (!shot || !image || message.Target.Kind != NetworkTargetKind.Projectile || !float.IsFinite(start.GroundHeight)
+                || Mathf.Abs(start.GroundHeight) > 100 || !new NetworkPose { X = start.X, Y = start.Y, VelocityX = start.VelocityX, VelocityY = start.VelocityY }.IsFinite
+                || velocity.sqrMagnitude < .000001f) return true;
+            float angle = Mathf.Atan2(velocity.y, velocity.x) * Mathf.Rad2Deg;
+            var offset = Matrix4x4.TRS(Vector3.zero, Quaternion.Euler(0, 0, angle), prefab.transform.localScale).inverse.MultiplyVector(Vector3.down * start.GroundHeight);
+            var tint = image.transform == prefab.transform ? shot.ProjectileTint : image.color;
+            Entities.TryGetValue(new NetworkTarget(NetworkTargetKind.Player, (uint)message.Sender), out var shooter);
+            var group = shooter ? shooter.GetComponent<UnityEngine.Rendering.SortingGroup>() : null;
+            var state = new NetworkEntityState { Target = message.Target, Owner = message.Sender,
+                Prefab = Catalog.Prefabs[start.Prefab - 1].Id, SortingLayer = group ? group.sortingLayerID : image.sortingLayerID, SortingOrder = image.sortingOrder,
+                GroundOffsetX = offset.x, GroundOffsetY = offset.y,
+                Pose = new NetworkPose { X = start.X, Y = start.Y, Z = prefab.transform.position.z, VelocityX = velocity.x, VelocityY = velocity.y,
+                    Sequence = 1, Rotation = angle, Sprite = Catalog.SpriteId(image.sprite), Material = Catalog.MaterialId(image.sharedMaterial),
+                    RootScaleX = prefab.transform.localScale.x, RootScaleY = prefab.transform.localScale.y,
+                    VisualX = image.transform == prefab.transform ? 0 : image.transform.localPosition.x,
+                    VisualY = image.transform == prefab.transform ? 0 : image.transform.localPosition.y,
+                    VisualScaleX = image.transform == prefab.transform ? 1 : image.transform.localScale.x,
+                    VisualScaleY = image.transform == prefab.transform ? 1 : image.transform.localScale.y,
+                    VisualRotation = image.transform == prefab.transform ? 0 : image.transform.localEulerAngles.z,
+                    Red = tint.r, Green = tint.g, Blue = tint.b, Alpha = tint.a } };
+            if (Replicas.Spawn(message.Sender, state)) World.SpawnReplica(state);
+            return true;
+        }
         private void SendOwned(bool reliable)
         {
             using var profile = SendStateMarker.Auto();
             capturedStates.Clear();
-            foreach (var entity in Entities.Values) if (entity && entity.IsOwner) capturedStates.Add(entity.Capture());
+            // Straight shots are completely determined by their release packet.
+            // Their peer advances them locally until the reliable end event.
+            foreach (var entity in Entities.Values) if (entity && entity.IsOwner && !entity.HasAnalyticFlight) capturedStates.Add(entity.Capture());
             var states = capturedStates;
             foreach (var state in states) Replicas.Apply(LocalPeer, state, false);
             foreach (var state in states) World.Observe(state);
@@ -388,14 +424,23 @@ namespace HorsingAround.Networking
             var stageScene = SceneManager.GetSceneByPath(GameFlow.FirstStageScenePath);
             if (!value.transform.parent && stageScene.isLoaded && value.scene != stageScene)
                 SceneManager.MoveGameObjectToScene(value, stageScene);
-            var image = value.GetComponentInChildren<SpriteRenderer>();
+            var image = NetworkEntity.FindVisual(value);
             if (!image || Catalog.SpriteId(image.sprite) == 0) return;
             var entity = value.AddComponent<NetworkEntity>();
             var pose = new NetworkPose { X = value.transform.position.x, Y = value.transform.position.y };
+            var depth = value.GetComponent<ActorDepthSorting>();
+            var group = value.GetComponent<UnityEngine.Rendering.SortingGroup>();
+            var offset = depth ? depth.LocalGroundOffset : Vector2.zero;
             var state = new NetworkEntityState { Target = new NetworkTarget(NetworkTargetKind.Projectile, (uint)LocalPeer * 1000000 + ++runtimeId),
-                Owner = LocalPeer, Prefab = "__sprite", GroundSprite = groundSprite, SortingOrder = image.sortingOrder, Pose = pose };
+                Owner = LocalPeer, Prefab = value.GetComponent<ItemProjectile>() ? Catalog.PrefabId(value) ?? "__sprite" : "__sprite",
+                GroundSprite = groundSprite, SortingOrder = image.sortingOrder, Pose = pose,
+                SortingLayer = group ? group.sortingLayerID : image.sortingLayerID, GroundOffsetX = offset.x, GroundOffsetY = offset.y };
             Register(entity, state); state = entity.Capture(); Replicas.Apply(LocalPeer, state, false);
-            Send(NetworkEventKind.ProjectileSpawn, state.Target, new NetworkStateBatch { Entities = new[] { state } });
+            if (entity.HasAnalyticFlight)
+                Send(NetworkEventKind.ProjectileSpawn, state.Target, new NetworkProjectileStart { Prefab = Catalog.PrefabIndex(state.Prefab),
+                    X = state.Pose.X, Y = state.Pose.Y, VelocityX = state.Pose.VelocityX, VelocityY = state.Pose.VelocityY,
+                    GroundHeight = depth ? value.transform.position.y - depth.GroundPoint.y : 0 });
+            else Send(NetworkEventKind.ProjectileSpawn, state.Target, new NetworkStateBatch { Entities = new[] { state } });
         }
         public void NotifyMapBound()
         {
@@ -430,9 +475,39 @@ namespace HorsingAround.Networking
         {
             var entity = target.GetComponent<NetworkEntity>();
             if (!entity || entity.IsOwner) return false;
-            if (IsRunning && LocalPlayer) Send(NetworkEventKind.EnemyHitRequest, entity.State.Target, new NetworkHitRequest {
-                Attack = ++runtimeId, OwnershipVersion = entity.State.OwnershipVersion, Player = LocalPlayer.State.Target.Id, Damage = damage, OriginX = origin.x, OriginY = origin.y, Knockback = knockback });
+            if (IsRunning && !IsLeaving && LocalPlayer)
+            {
+                if (knockback && damage > 0) entity.AnticipateHit(origin, damage);
+                Send(NetworkEventKind.EnemyHitRequest, entity.State.Target, new NetworkHitRequest {
+                    Attack = ++runtimeId, OwnershipVersion = entity.State.OwnershipVersion, Player = LocalPlayer.State.Target.Id, Damage = damage, OriginX = origin.x, OriginY = origin.y, Knockback = knockback });
+            }
             return true;
+        }
+        public uint NotifyProjectileImpact(Component source, ParticleSystem prefab, Component hitTarget)
+        {
+            var entity = source.GetComponent<NetworkEntity>();
+            if (!IsRunning || !entity || !entity.IsOwner) return 0;
+            var target = hitTarget ? hitTarget.GetComponentInParent<NetworkEntity>() : null;
+            var p = source.transform.position;
+            // Piggyback contact on the existing ordered despawn. The prefab,
+            // effect, appearance and random seed are already known locally.
+            entity.ProjectileEnd = new NetworkProjectileEnd { Impact = true, HitTarget = target ? target.Target : default, X = p.x, Y = p.y };
+            return ItemProjectile.ImpactSeed(entity.NetworkId);
+        }
+        private bool ReceiveProjectileEnd(NetworkEntity projectile, string payload)
+        {
+            var cue = JsonUtility.FromJson<NetworkProjectileEnd>(payload);
+            if (cue == null || !float.IsFinite(cue.X) || !float.IsFinite(cue.Y)) return false;
+            var source = projectile.GetComponent<ItemProjectile>(); var particles = source ? source.ImpactEffect : null;
+            if (!particles) return false;
+            Entities.TryGetValue(cue.HitTarget, out var target);
+            var point = new Vector3(cue.X, cue.Y, projectile.State.Pose.Z);
+            Component surface = target ? target : ItemProjectile.FindImpactSurface(point, projectile);
+            if (projectile.ProjectileVisual) { projectile.ProjectileVisual.Finish(cue, surface); return true; }
+            if (!cue.Impact) return false;
+            ItemProjectile.PlayImpact(particles, point, surface, ItemProjectile.ImpactSeed(projectile.NetworkId), projectile.gameObject.scene);
+            projectile.gameObject.SetActive(false);
+            return false;
         }
         public void NotifyAttack(Component source, Vector2 direction)
         {
@@ -594,7 +669,9 @@ namespace HorsingAround.Networking
         public void NotifyDespawn(NetworkEntity entity)
         {
             if (disposing || !IsRunning) return;
-            Send(NetworkEventKind.Despawn, entity.State.Target, new NetworkHello());
+            if (entity.Target.Kind == NetworkTargetKind.Projectile)
+                Send(NetworkEventKind.Despawn, entity.Target, entity.ProjectileEnd ?? new NetworkProjectileEnd());
+            else Send(NetworkEventKind.Despawn, entity.State.Target, new NetworkHello());
             Replicas.Remove(entity.State.Target, ulong.MaxValue); Entities.Remove(entity.State.Target);
             lastMotion.Remove(entity.State.Target); durableSent.Remove(entity.State.Target);
         }

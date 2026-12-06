@@ -89,6 +89,11 @@ public sealed class CoopGameRunner:MonoBehaviour
         }
         Write(Path.Combine(directory,(host?"host":"guest")+"-victim.txt"),victim.State.Target.Id+","+victim.GetComponent<TrowelManiacHealth>().CurrentHealth);
         yield return WaitFile((host?"guest":"host")+"-victim.txt");
+        // Running confirms world synchronization; the deliberately locked stage
+        // intro can still be on screen on the slower peer.
+        end=Time.realtimeSinceStartup+15;
+        while((GameplayInputGate.IsBlocked||SceneTransition.IsTransitioning)&&Time.realtimeSinceStartup<end)yield return null;
+        Check(!GameplayInputGate.IsBlocked&&!SceneTransition.IsTransitioning,"Stage intro releases local controls before movement validation");
         // Keyboard input is applied only in this process, through the real controller.
         InputSystem.settings.backgroundBehavior=InputSettings.BackgroundBehavior.IgnoreFocus;
         InputSystem.settings.editorInputBehaviorInPlayMode=InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;

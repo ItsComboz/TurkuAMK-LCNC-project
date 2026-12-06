@@ -67,7 +67,7 @@ public sealed class CoopReviveRunner:MonoBehaviour
             catch(Exception e){Debug.LogError("COOP_REVIVE_FAIL: "+e);EditorApplication.Exit(1);yield break;}
             yield return step;
         }
-        InputSystem.RemoveDevice(keyboard);Debug.Log("COOP_REVIVE_PASS: "+Own+" interrupted hold, two-way revival, pixel prompts, expiry, unrescuable death and teammate lobby return");EditorApplication.Exit(0);
+        InputSystem.RemoveDevice(keyboard);Debug.Log("COOP_REVIVE_PASS: "+Own+" interrupted hold, two-way revival, expiry, unrescuable death, teammate lobby return and shared defeat");EditorApplication.Exit(0);
     }
     IEnumerator Test()
     {
@@ -203,6 +203,38 @@ public sealed class CoopReviveRunner:MonoBehaviour
             yield return new WaitForSecondsRealtime(.3f);
             Check(FindObjectsByType<RevivePromptView>().All(v=>v.Visibility==0),"No rescue prompt remains over the lobby");
             yield return Barrier("quit-finished-"+patientId);
+        }
+        // A live teammate preserves the rescue window; two downed players must
+        // instead receive one host-authored loss, including simultaneous downs.
+        for(int order=0;order<3;order++)
+        {
+            uint nextStage=manager.Stage+1;manager.Lobby.ReadyUp();
+            yield return Until(()=>manager.Stage==nextStage&&manager.IsRunning&&!SceneTransition.IsTransitioning,"defeat rematch starts");
+            foreach(var enemy in manager.Entities.Values.Where(e=>e&&e.Target.Kind==NetworkTargetKind.Enemy))
+                foreach(var behaviour in enemy.GetComponents<MonoBehaviour>())
+                    if(behaviour is EnemyNavigationAgent||behaviour is Stage1EnemyWorkPost||behaviour.GetType().Name.EndsWith("Movement")||behaviour.GetType().Name.EndsWith("Attack"))
+                    {behaviour.StopAllCoroutines();behaviour.enabled=false;}
+            yield return Until(()=>!GameplayInputGate.IsBlocked,"defeat fixture intro completes");
+            manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().ApplyNetworkHealth(100,100);
+            yield return Barrier("defeat-prepared-"+order);
+            uint first=order==1?2u:1u;
+            if(order<2)
+            {
+                if((uint)manager.LocalPeer==first)manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000,true);
+                yield return Until(()=>manager.Entities[new NetworkTarget(NetworkTargetKind.Player,first)].State.Downed,"first down converges");
+                yield return new WaitForSecondsRealtime(.25f);
+                Check(!manager.ApplyingOutcome&&!PlayerDeathSequence.IsPlaying&&!manager.Lobby.LocalInLobby,"One downed player can still be rescued");
+                yield return Barrier("defeat-first-down-"+order);
+            }
+            if(order==2||(uint)manager.LocalPeer!=first)manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000,true);
+            yield return Until(()=>manager.ApplyingOutcome&&PlayerDeathSequence.IsPlaying,"Both down triggers shared Game Over without waiting thirty seconds",2);
+            Check(!PlayerDeathSequence.IsWinning,"Both peers receive a loss, not a victory");
+            Check(manager.LocalPlayer.GetComponent<CoopRevive>().RemainingSeconds>20,"Game Over begins before the rescue timer expires");
+            yield return new WaitForSecondsRealtime(.3f);
+            Check(FindObjectsByType<RevivePromptView>().All(v=>v.Visibility==0),"Down and revive prompts disappear during Game Over");
+            yield return Until(()=>manager.Lobby.CanReady&&!SceneTransition.IsTransitioning,"Both return to a usable lobby after Game Over",8);
+            Check(!GameplayInputGate.IsBlocked&&!PlayerDeathSequence.IsPlaying,"Game Over releases local input and presentation locks");
+            yield return Barrier("defeat-finished-"+order);
         }
         if(!host)manager.Lobby.Leave();
         yield return Until(()=>!NetworkManager.Instance,"session closes");

@@ -77,5 +77,11 @@ namespace HorsingAround.Networking
             if (Prefabs != null) foreach (var entry in Prefabs) if (entry.Id == id) return entry.Prefab;
             return null;
         }
+        public int PrefabIndex(string id)
+        {
+            if (Prefabs != null) for (int i = 0; i < Prefabs.Length; i++) if (Prefabs[i].Id == id) return i + 1;
+            return 0;
+        }
+        public GameObject Prefab(int index) => index > 0 && Prefabs != null && index <= Prefabs.Length ? Prefabs[index - 1].Prefab : null;
     }
 }

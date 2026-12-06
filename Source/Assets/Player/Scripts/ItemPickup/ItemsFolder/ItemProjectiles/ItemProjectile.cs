@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D), typeof(SpriteRenderer))]
-public sealed class ItemProjectile : MonoBehaviour
+public sealed class ItemProjectile : MonoBehaviour, HorsingAround.Networking.INetworkMotionSource
 {
     private static Sprite defaultSprite;
 
@@ -32,6 +32,28 @@ public sealed class ItemProjectile : MonoBehaviour
     private float poisonEffectDuration;
     private ParticleSystem poisonEffectParticles;
     private ItemSystem owner;
+    public Vector2 NetworkVelocity => hasHit ? Vector2.zero : direction * speed;
+    public ParticleSystem ImpactEffect => enemyImpactEffect;
+    public Color ProjectileTint => projectileColor;
+    public float Lifetime => lifetime;
+    private static readonly Collider2D[] ImpactSurfaces = new Collider2D[32];
+    public static uint ImpactSeed(uint projectileId) { uint seed = unchecked(projectileId * 2654435761u); return seed == 0 ? 1 : seed; }
+    public static Component FindImpactSurface(Vector2 point, Component projectile)
+    {
+        var image = projectile.GetComponentInChildren<SpriteRenderer>();
+        float radius = image ? Mathf.Clamp(image.bounds.extents.magnitude, .15f, 3) : .5f;
+        var filter = new ContactFilter2D { useTriggers = false }; filter.SetLayerMask(Physics2D.AllLayers);
+        int count = Physics2D.OverlapCircle(point, radius, filter, ImpactSurfaces);
+        Collider2D nearest = null; float distance = float.PositiveInfinity;
+        for (int i = 0; i < count; i++)
+        {
+            var collider = ImpactSurfaces[i];
+            if (!collider || collider.GetComponentInParent<HorsingAround.Networking.NetworkEntity>()) continue;
+            float squared = (collider.ClosestPoint(point) - point).sqrMagnitude;
+            if (squared < distance) { nearest = collider; distance = squared; }
+        }
+        return nearest;
+    }
 
     private void Awake()
     {
@@ -240,14 +262,34 @@ public sealed class ItemProjectile : MonoBehaviour
             return;
         }
 
-        ParticleSystem effect = Instantiate(enemyImpactEffect, transform.position, Quaternion.identity);
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        uint seed = network ? network.NotifyProjectileImpact(this, enemyImpactEffect, hitTarget) : 0;
+        PlayImpact(enemyImpactEffect, transform.position, hitTarget, seed, gameObject.scene);
+    }
+
+    /// <summary>Identical cosmetic burst on the owner and peer; never runs a second damage query.</summary>
+    public static ParticleSystem PlayImpact(ParticleSystem prefab, Vector3 position, Component hitTarget, uint seed,
+        UnityEngine.SceneManagement.Scene scene)
+    {
+        ParticleSystem effect = Instantiate(prefab, position, Quaternion.identity);
+        if (scene.IsValid() && scene.isLoaded) UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(effect.gameObject, scene);
+        effect.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        if (seed != 0) { effect.useAutoRandomSeed = false; effect.randomSeed = seed; }
         var fireImpact = effect.GetComponent<FireballImpactEffect>();
         if (fireImpact) fireImpact.Initialize(hitTarget);
+        var targetGroup = hitTarget ? hitTarget.GetComponentInParent<UnityEngine.Rendering.SortingGroup>() : null;
+        var targetRenderer = hitTarget ? hitTarget.GetComponentInChildren<SpriteRenderer>() : null;
+        foreach (var renderer in effect.GetComponentsInChildren<ParticleSystemRenderer>())
+        {
+            if (targetGroup) { renderer.sortingLayerID = targetGroup.sortingLayerID; renderer.sortingOrder = targetGroup.sortingOrder + 1; }
+            else if (targetRenderer) { renderer.sortingLayerID = targetRenderer.sortingLayerID; renderer.sortingOrder = targetRenderer.sortingOrder + 1; }
+        }
         effect.Play(true);
 
         ParticleSystem.MainModule main = effect.main;
         float effectLifetime = Mathf.Max(0.1f, main.duration + main.startLifetime.constantMax + 0.1f);
         if (fireImpact) effectLifetime = Mathf.Max(effectLifetime, fireImpact.WispLifetime);
         Destroy(effect.gameObject, effectLifetime);
+        return effect;
     }
 }

@@ -24,6 +24,8 @@ public sealed class PourGuyMovement : MonoBehaviour
     public Transform Target { get; private set; }
     public bool IsDead { get; private set; }
     public bool IsKnockedBack => knockbackTimer > 0;
+    public float DefaultKnockbackSpeed => knockbackSpeed;
+    public float KnockbackDuration => knockbackDuration;
     public bool IsMoving { get; private set; }
     public bool IsRetreating { get; private set; }
     public Vector2 Velocity => body ? body.linearVelocity : Vector2.zero;

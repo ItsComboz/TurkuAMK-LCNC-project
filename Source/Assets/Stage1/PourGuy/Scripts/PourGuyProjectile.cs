@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Flying mortar follows a fixed arc; only its visual rotates, never the final ground puddle.</summary>
-public sealed class PourGuyProjectile : MonoBehaviour
+public sealed class PourGuyProjectile : MonoBehaviour, HorsingAround.Networking.INetworkMotionSource
 {
     [Header("Flight (configured by PourGuyAttack)")]
     [SerializeField, Min(.01f)] private float flightTime = .65f;
@@ -27,6 +27,7 @@ public sealed class PourGuyProjectile : MonoBehaviour
     private Material baseMaterial;
     private float elapsed;
     private bool initialized, landed;
+    public Vector2 NetworkVelocity => initialized && !landed ? (landingPosition - startPosition) / flightTime : Vector2.zero;
 
     public void Initialize(Vector2 destination, float duration, float height, float scale, int projectileDamage,
         float damageRadius, Sprite[] frames, Material spriteMaterial, float lifetime, float radius,

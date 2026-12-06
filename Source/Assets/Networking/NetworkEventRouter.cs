@@ -114,6 +114,8 @@ namespace HorsingAround.Networking
             Entities.Remove(target); tombstones[target] = revision;
         }
         private static bool Valid(NetworkEntityState state) => state != null && state.Pose != null && state.Pose.IsFinite
+            && float.IsFinite(state.GroundOffsetX) && float.IsFinite(state.GroundOffsetY)
+            && Math.Abs(state.GroundOffsetX) < 10000 && Math.Abs(state.GroundOffsetY) < 10000
             && (state.Target.Kind == NetworkTargetKind.Player || state.Target.Kind == NetworkTargetKind.Enemy || state.Target.Kind == NetworkTargetKind.Item || state.Target.Kind == NetworkTargetKind.Projectile)
             && (state.Target.Kind != NetworkTargetKind.Player || state.Target.Id == (uint)state.Owner)
             && (state.Target.Kind != NetworkTargetKind.Item || state.Owner == NetworkPeer.Player1)

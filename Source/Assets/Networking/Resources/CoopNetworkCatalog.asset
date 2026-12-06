@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5213e367bc1057ecb20be185302ce8a4, type: 3}
   m_Name: CoopNetworkCatalog
   m_EditorClassIdentifier: Assembly-CSharp::HorsingAround.Networking.NetworkCatalog
-  ContentHash: SrDhw95VTxIHiMvd5anlyGuAzIUQ6PlafkMR78BAyZ4=
+  ContentHash: n0WEDXFJPs58mA6N0b/qM+QRbNo+HGbvGhOE3OTtWfk=
   Sprites:
   - {fileID: 21300000, guid: 0148cbb09aa350dcb0b80065f489a76b, type: 3}
   - {fileID: 21300000, guid: 014a8c5bc8d95a41bd41de6534801a42, type: 3}

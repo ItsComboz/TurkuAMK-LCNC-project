@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [DisallowMultipleComponent, RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
-public sealed class SlabMihailConcreteSludge : MonoBehaviour
+public sealed class SlabMihailConcreteSludge : MonoBehaviour, HorsingAround.Networking.INetworkMotionSource
 {
     [SerializeField, Min(.1f)] private float lifetime = 3f;
     [SerializeField] private Color sludgeColor = Color.white;
@@ -24,6 +24,7 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour
     private readonly RaycastHit2D[] sweepHits = new RaycastHit2D[32];
     private bool fading;
     private float fadeElapsed;
+    public Vector2 NetworkVelocity => initialized ? direction * speed : Vector2.zero;
 
     private void Awake()
     {

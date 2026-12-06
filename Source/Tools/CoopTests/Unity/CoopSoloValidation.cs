@@ -92,7 +92,15 @@ public sealed class CoopSoloRunner : MonoBehaviour
         Check(boss.GetComponent<SlabMihailMovement>().enabled&&boss.GetComponent<SlabMihailAttack>().enabled,"boss simulation active");
         foreach(var nav in FindObjectsByType<EnemyNavigationAgent>())
             if(nav.GetComponent<IItemDamageable>()?.IsAlive==true)
-            { Check(nav.enabled,"live enemy navigation enabled"); Check(nav.GetComponent<Rigidbody2D>().bodyType==(nav.GetComponent<SlabMihailHealth>()?RigidbodyType2D.Kinematic:RigidbodyType2D.Dynamic),"live enemy physics restored"); }
+            {
+                Check(nav.enabled,"live enemy navigation enabled"); Check(nav.GetComponent<Rigidbody2D>().bodyType==(nav.GetComponent<SlabMihailHealth>()?RigidbodyType2D.Kinematic:RigidbodyType2D.Dynamic),"live enemy physics restored");
+                foreach(var image in nav.GetComponentsInChildren<SpriteRenderer>())
+                    if(image.sharedMaterial&&image.sharedMaterial.HasProperty("_DeathFade"))
+                    {
+                        var block=new MaterialPropertyBlock();image.GetPropertyBlock(block);
+                        Check(!block.HasFloat("_DeathFade")||block.GetFloat("_DeathFade")>.99f,"live enemy artwork stays opaque after solo continuation");
+                    }
+            }
         var victim=FindObjectsByType<TrowelManiacHealth>().First(); int before=victim.CurrentHealth; victim.TakeDamage(5);
         Check(victim.CurrentHealth<before,"solo damage applies locally");
         // Replica-dead bosses must still permit victory after a host departure.

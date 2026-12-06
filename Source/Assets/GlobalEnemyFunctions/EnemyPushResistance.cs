@@ -21,10 +21,14 @@ public class EnemyPushResistance : MonoBehaviour
     private PlayerMovement touchingPlayer;
     private Vector2 lastCollisionPosition;
     private bool hasCollisionPosition;
+    private TrowelManiacMovement trowel;
+    private PourGuyMovement pour;
+    private NailGunnerMovement nail;
 
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
+        trowel = GetComponent<TrowelManiacMovement>(); pour = GetComponent<PourGuyMovement>(); nail = GetComponent<NailGunnerMovement>();
         ClampSettings();
     }
 
@@ -32,6 +36,9 @@ public class EnemyPushResistance : MonoBehaviour
 
     private void FixedUpdate()
     {
+        // Resistance limits contact pushing, not an intentional combat impulse.
+        // A delayed remote contact must never cancel the owner's knockback.
+        if ((trowel && trowel.IsKnockedBack) || (pour && pour.IsKnockedBack) || (nail && nail.IsKnockedBack)) return;
         if (!touchingPlayer || !hasCollisionPosition) return;
 
         Vector2 awayFromPlayer = body.position - GetPlayerPosition(touchingPlayer);

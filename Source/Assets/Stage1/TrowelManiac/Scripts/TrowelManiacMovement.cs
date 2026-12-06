@@ -35,6 +35,7 @@ public sealed class TrowelManiacMovement : MonoBehaviour
     public Vector2 BodyCenter => bodyCollider ? bodyCollider.bounds.center : body.position;
     public Vector2 TargetCenter => target ? GetTargetPoint(target, BodyCenter) : BodyCenter;
     public float DefaultKnockbackSpeed => knockbackSpeed;
+    public float KnockbackDuration => knockbackDuration;
 
     private Rigidbody2D body;
     private CapsuleCollider2D bodyCollider;
