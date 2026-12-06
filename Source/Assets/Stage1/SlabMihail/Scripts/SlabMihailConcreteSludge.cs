@@ -21,7 +21,7 @@ public sealed class SlabMihailConcreteSludge : MonoBehaviour, HorsingAround.Netw
     private Sprite fallbackSprite;
     private SpriteRenderer spriteRenderer;
     private Collider2D trigger;
-    private readonly RaycastHit2D[] sweepHits = new RaycastHit2D[32];
+    private readonly System.Collections.Generic.List<RaycastHit2D> sweepHits = new(32);
     private bool fading;
     private float fadeElapsed;
     public Vector2 NetworkVelocity => initialized ? direction * speed : Vector2.zero;

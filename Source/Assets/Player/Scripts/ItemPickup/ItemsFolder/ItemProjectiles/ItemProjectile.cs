@@ -10,6 +10,9 @@ public sealed class ItemProjectile : MonoBehaviour, HorsingAround.Networking.INe
     [SerializeField] private Color projectileColor = new Color(1f, 0.75f, 0.2f, 1f);
     [Header("Hit forgiveness (artwork size stays unchanged)")]
     [SerializeField, Range(1, 1.5f)] private float hitboxScale = 1.15f;
+    [Header("Swept collision (world units, independent of rendering)")]
+    [SerializeField] private LayerMask collisionLayers = ~0;
+    [SerializeField, Min(0)] private float contactSkin = .001f;
     [Header("Impact")]
     [Tooltip("One-shot particle effect spawned when this projectile hits an enemy or solid object.")]
     [SerializeField] private ParticleSystem enemyImpactEffect;
@@ -32,6 +35,12 @@ public sealed class ItemProjectile : MonoBehaviour, HorsingAround.Networking.INe
     private float poisonEffectDuration;
     private ParticleSystem poisonEffectParticles;
     private ItemSystem owner;
+    private Collider2D projectileCollider;
+    private bool initialized;
+    private HorsingAround.Networking.NetworkEntity networkEntity;
+    private readonly List<RaycastHit2D> sweepHits = new List<RaycastHit2D>(32);
+    private readonly List<Collider2D> overlaps = new List<Collider2D>(16);
+    public int CollisionMask => collisionLayers.value & Physics2D.GetLayerCollisionMask(gameObject.layer);
     public Vector2 NetworkVelocity => hasHit ? Vector2.zero : direction * speed;
     public ParticleSystem ImpactEffect => enemyImpactEffect;
     public Color ProjectileTint => projectileColor;
@@ -61,7 +70,7 @@ public sealed class ItemProjectile : MonoBehaviour, HorsingAround.Networking.INe
         body.bodyType = RigidbodyType2D.Kinematic;
         body.gravityScale = 0f;
 
-        Collider2D projectileCollider = GetComponent<Collider2D>();
+        projectileCollider = GetComponent<Collider2D>();
         projectileCollider.isTrigger = true;
         float scale = Mathf.Clamp(hitboxScale, 1, 1.5f);
         if (projectileCollider is CapsuleCollider2D capsule) capsule.size *= scale;
@@ -131,16 +140,33 @@ public sealed class ItemProjectile : MonoBehaviour, HorsingAround.Networking.INe
         poisonEffectDuration = poisonDuration;
         poisonEffectParticles = poisonParticles;
         owner = projectileOwner;
+        initialized = true;
         HorsingAround.Networking.NetworkManager.Instance?.RegisterTransient(gameObject);
+        networkEntity = GetComponent<HorsingAround.Networking.NetworkEntity>();
         GetComponent<ProjectileFlightSound>()?.Begin(projectileOwner);
     }
 
     private void FixedUpdate()
     {
-        if (direction.sqrMagnitude > 0f)
+        if (!CanSimulate) return;
+        var filter = new ContactFilter2D { useTriggers = true }; filter.SetLayerMask(CollisionMask);
+        // Test the launch footprint too: a hammer can release partly inside a
+        // target or prop, before Unity has produced a trigger callback.
+        int count = projectileCollider.Overlap(filter, overlaps);
+        for (int i = 0; i < count; i++)
+            if (IsBlockingContact(overlaps[i])) { Impact(overlaps[i]); return; }
+        float distance = speed * Time.fixedDeltaTime;
+        count = projectileCollider.Cast(direction, filter, sweepHits, distance);
+        RaycastHit2D nearest = default; float nearestDistance = float.PositiveInfinity;
+        for (int i = 0; i < count; i++)
+            if (IsBlockingContact(sweepHits[i].collider) && sweepHits[i].distance < nearestDistance)
+            { nearest = sweepHits[i]; nearestDistance = nearest.distance; }
+        if (nearest.collider)
         {
-            body.MovePosition(body.position + direction * speed * Time.fixedDeltaTime);
+            body.position += direction * Mathf.Max(0, nearestDistance - contactSkin);
+            Impact(nearest.collider); return;
         }
+        body.MovePosition(body.position + direction * distance);
     }
 
     private void Update()
@@ -154,20 +180,42 @@ public sealed class ItemProjectile : MonoBehaviour, HorsingAround.Networking.INe
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (CanSimulate && IsBlockingContact(other)) Impact(other);
+    }
+
+    private bool CanSimulate => enabled && initialized && !hasHit && body.simulated && projectileCollider.enabled
+        && (!networkEntity || networkEntity.IsOwner);
+
+    // Shared by the authoritative sweep and the peer's cosmetic sweep. Boss
+    // hurt triggers count; pickups, other shots, players and corpses do not.
+    public bool IsBlockingContact(Collider2D other)
+    {
         // The Stage1 feet are an untagged child collider. A downward hammer
         // release overlaps those feet before leaving the player; ignore the
         // complete player hierarchy, not just its tagged root hurtbox.
-        if (hasHit || other.CompareTag("Player")
+        if (!other || !other.enabled || !other.gameObject.activeInHierarchy || other == projectileCollider
+            || other.transform.IsChildOf(transform) || other.CompareTag("Player")
             || (owner && other.transform.IsChildOf(owner.transform))
             || other.GetComponentInParent<PlayerHealthFunctionality>())
         {
-            return;
+            return false;
         }
+        if ((CollisionMask & (1 << other.gameObject.layer)) == 0 || Physics2D.GetIgnoreCollision(projectileCollider, other)) return false;
+        var entity = other.GetComponentInParent<HorsingAround.Networking.NetworkEntity>();
+        if (entity && entity.Target.Kind == HorsingAround.Networking.NetworkTargetKind.Projectile) return false;
+        if (other.GetComponentInParent<ItemProjectile>()) return false;
+        if (ItemDamageableUtility.TryGet(other, out var target, out _)) return target.IsAlive;
+        return !other.isTrigger;
+    }
 
+    private void Impact(Collider2D other)
+    {
+        if (!CanSimulate) return;
+        hasHit = true;
+        body.linearVelocity = Vector2.zero; projectileCollider.enabled = false;
         if (ItemDamageableUtility.TryGet(other, out IItemDamageable damageable, out Component damageableComponent)
             && damageable.IsAlive)
         {
-            hasHit = true;
             Vector2 impactPosition = transform.position;
             if (areaOfEffect)
             {
@@ -184,12 +232,8 @@ public sealed class ItemProjectile : MonoBehaviour, HorsingAround.Networking.INe
             return;
         }
 
-        if (!other.isTrigger)
-        {
-            hasHit = true;
-            PlayImpactEffect(other);
-            Destroy(gameObject);
-        }
+        PlayImpactEffect(other);
+        Destroy(gameObject);
     }
 
     private void ApplyAreaDamage(Vector2 impactPosition, IItemDamageable initialTarget, Component initialComponent)

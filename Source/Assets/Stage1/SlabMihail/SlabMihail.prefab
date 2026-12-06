@@ -1061,6 +1061,7 @@ MonoBehaviour:
   maxHealth: 1500
   coopHealthMultiplier: 1.5
   lifeStealMultiplier: 8
+  coopLifeStealMultiplier: 2
   regenerationEnabled: 1
   regenerationDelay: 6
   regenerationHealthPerSecond: 3

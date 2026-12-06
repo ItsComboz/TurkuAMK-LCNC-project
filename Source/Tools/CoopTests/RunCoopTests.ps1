@@ -44,6 +44,7 @@ function Prepare-Clone([string] $Name) {
     $runtime = Join-Path $path 'Assets/CoopValidation'
     New-Item -ItemType Directory -Path $runtime -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Runtime/CoopCombatPlayer.cs') -Destination $runtime
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Runtime/ProjectileCollisionPlayer.cs') -Destination $runtime
     return $path
 }
 function Start-Unity([string] $Project, [string] $Method, [string] $Log, [switch] $Quit, [string] $Pair, [switch] $HostLeaves) {
@@ -73,6 +74,8 @@ Wait-Unity (Start-Unity $hostClone 'HorsingAround.Networking.Editor.NetworkCatal
 Copy-Tree (Join-Path $hostClone 'Assets/Networking/Resources') (Join-Path $guestClone 'Assets/Networking/Resources')
 $presentationLog = Join-Path $logs 'presentation.log'
 Wait-Unity (Start-Unity $hostClone 'CoopPresentationValidation.Run' $presentationLog) $presentationLog 'COOP_PRESENTATION_PASS'
+$collisionLog = Join-Path $logs 'projectile-collision.log'
+Wait-Unity (Start-Unity $hostClone 'ProjectileCollisionValidation.Run' $collisionLog) $collisionLog 'PROJECTILE_COLLISION_PASS'
 $expansionLog = Join-Path $logs 'expansion.log'
 Wait-Unity (Start-Unity $hostClone 'CoopExpansionValidation.FinalChecks' $expansionLog -Quit) $expansionLog 'COOP_EXPANSION_STATIC_PASS'
 Copy-Tree (Join-Path $hostClone 'Assets/Networking/Resources') (Join-Path $guestClone 'Assets/Networking/Resources')

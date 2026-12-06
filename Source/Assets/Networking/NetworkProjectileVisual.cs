@@ -12,7 +12,7 @@ namespace HorsingAround.Networking
         [SerializeField, Min(0)] private float expiryGrace = .25f;
         [SerializeField, Min(0)] private float minimumVisibleTime = .05f;
         [SerializeField, Min(1)] private int minimumVisibleFrames = 2;
-        private readonly RaycastHit2D[] contacts = new RaycastHit2D[32];
+        private readonly System.Collections.Generic.List<RaycastHit2D> contacts = new(32);
         private NetworkEntity entity;
         private ItemProjectile source;
         private SpriteRenderer image;
@@ -93,8 +93,8 @@ namespace HorsingAround.Networking
         }
         private bool Contact(Vector2 step, out RaycastHit2D nearest)
         {
-            var filter = new ContactFilter2D { useTriggers = false };
-            filter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+            var filter = new ContactFilter2D { useTriggers = true };
+            filter.SetLayerMask(source.CollisionMask);
             float angle = transform.eulerAngles.z;
             Vector2 center = transform.TransformPoint(shape.offset);
             Vector2 scale = new Vector2(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.y));
@@ -110,10 +110,7 @@ namespace HorsingAround.Networking
             for (int i = 0; i < count; i++)
             {
                 var hit = contacts[i]; var collider = hit.collider;
-                if (!collider || collider.transform.IsChildOf(transform) || collider.GetComponentInParent<PlayerHealthFunctionality>()) continue;
-                var target = collider.GetComponentInParent<NetworkEntity>();
-                if (target && (target.Target.Kind == NetworkTargetKind.Projectile || target.Target.Kind == NetworkTargetKind.Player
-                    || (target.Target.Kind == NetworkTargetKind.Enemy && !target.State.Alive))) continue;
+                if (!source.IsBlockingContact(collider)) continue;
                 if (hit.distance < distance) { nearest = hit; distance = hit.distance; }
             }
             return nearest.collider;

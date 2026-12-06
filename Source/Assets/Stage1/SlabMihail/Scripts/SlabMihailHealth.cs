@@ -11,6 +11,8 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
     [Header("Life steal")]
     [Tooltip("Health recovered per point of actual player damage. 8 means 800%; blocked hits never heal. Only the boss authority applies recovery.")]
     [SerializeField, Min(0)] private float lifeStealMultiplier = 8;
+    [Tooltip("Extra recovery while both living players are in the stage. A lone survivor or single player keeps the base recovery.")]
+    [SerializeField, Min(1)] private float coopLifeStealMultiplier = 2;
     [Header("Slow recovery between hits (gameplay seconds)")]
     [SerializeField] private bool regenerationEnabled = true;
     [Tooltip("Every damaging hit, including fire and poison ticks, restarts this delay.")]
@@ -63,7 +65,14 @@ public sealed class SlabMihailHealth : MonoBehaviour, IItemDamageable
     {
         var entity = GetComponent<HorsingAround.Networking.NetworkEntity>();
         if ((entity && !entity.IsOwner) || !IsAlive || !(damage > 0) || float.IsInfinity(damage)) return;
-        float amount = damage * Mathf.Max(0, lifeStealMultiplier) + lifeStealRemainder;
+        float multiplier = Mathf.Max(0, lifeStealMultiplier);
+        var network = HorsingAround.Networking.NetworkManager.Instance;
+        if (network && network.LocalPlayer && network.LocalPlayer.State.Alive && !network.Lobby.LocalInLobby
+            && !network.Lobby.State.IsPresent(network.RemotePeer)
+            && network.Entities.TryGetValue(new HorsingAround.Networking.NetworkTarget(HorsingAround.Networking.NetworkTargetKind.Player, (uint)network.RemotePeer), out var partner)
+            && partner && partner.State.Alive)
+            multiplier *= Mathf.Max(1, coopLifeStealMultiplier);
+        float amount = damage * multiplier + lifeStealRemainder;
         int recovery = Mathf.Min(maxHealth - CurrentHealth, Mathf.FloorToInt(amount));
         CurrentHealth += recovery;
         lifeStealRemainder = CurrentHealth == maxHealth ? 0 : amount - Mathf.Floor(amount);
