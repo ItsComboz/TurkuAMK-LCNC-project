@@ -49,6 +49,8 @@ public sealed class StageHealthBar : MonoBehaviour
     [SerializeField] private Vector2 minimapIconSize = new Vector2(18, 18);
 
     public bool IsHidden => !root || !isActiveAndEnabled || visibility <= 0;
+    public RectTransform FrameRect => bar;
+    public RectTransform MinimapFrameRect => minimapRoot;
     public float FrameScreenHeight => bar && canvas ? bar.rect.height * canvas.scaleFactor : 0;
     public float RestingScreenPadding => bar && canvas ? bar.anchoredPosition.x * canvas.scaleFactor : 0;
 

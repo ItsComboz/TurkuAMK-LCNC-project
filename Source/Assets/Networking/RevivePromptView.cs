@@ -38,7 +38,8 @@ namespace HorsingAround.Networking
             var ringRoot=new GameObject("Hold E",typeof(RectTransform),typeof(CanvasRenderer),typeof(ReviveProgressRing)).GetComponent<RectTransform>(); ringRoot.SetParent(view.panel,false);
             ringRoot.anchorMin=ringRoot.anchorMax=new Vector2(0,.5f); ringRoot.anchoredPosition=new Vector2(38,0);ringRoot.sizeDelta=new Vector2(40,40);
             view.ring=ringRoot.GetComponent<ReviveProgressRing>();view.ring.raycastTarget=false;
-            var key=view.Text("Key",23,Vector2.zero,new Vector2(40,40));key.rectTransform.SetParent(ringRoot,false);
+            // The glyph's corners must fit inside the ring, including pixel-grid rounding.
+            var key=view.Text("Key",18,Vector2.zero,new Vector2(20,20));key.rectTransform.SetParent(ringRoot,false);
             key.rectTransform.anchorMin=key.rectTransform.anchorMax=new Vector2(.5f,.5f);key.rectTransform.pivot=new Vector2(.5f,.5f);key.rectTransform.anchoredPosition=Vector2.zero;key.Text="E";
             return view;
         }

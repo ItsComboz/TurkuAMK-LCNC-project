@@ -515,6 +515,8 @@ public sealed class MainMenuBackground : MonoBehaviour
         fittedLogo = logoImage ? logoImage.sprite : null;
         float scale = Mathf.Max(available.x / definition.width, available.y / definition.height);
         artwork.localScale = Vector3.one * Mathf.Max(0, scale);
+        // Wide screens crop sky rather than the horses and their lobby indicators.
+        artwork.anchoredPosition = new Vector2(0, Mathf.Max(0, definition.height * scale - available.y) * .5f);
         // Audio lives on a saved scene object, so rebuilding visuals never deletes
         // its component/settings or restarts the running loop.
         if (generatorAudio && generatorVisual)

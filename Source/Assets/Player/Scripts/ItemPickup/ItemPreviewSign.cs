@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -20,6 +21,7 @@ public sealed class ItemPreviewSign : MonoBehaviour
     [SerializeField, Min(0)] private float contentPadding = 14;
     [SerializeField, Min(0)] private float titleSpacing = 7;
     [SerializeField, Min(0)] private float screenPadding = 12;
+    [SerializeField, Min(1)] private float hudGap = 12;
     [Tooltip("Never shrink text below this many physical pixels, even in a small window.")]
     [SerializeField, Min(12)] private float minimumTextPixels = 14;
     [Header("Above world artwork, below health/volume and transitions")]
@@ -41,6 +43,15 @@ public sealed class ItemPreviewSign : MonoBehaviour
     private float visibility, fadeFrom, fadeTarget, fadeElapsed, fadeDuration;
     private bool requestedVisible, destroyWhenHidden;
     private double hideAt = -1;
+    private StageHealthBar healthHud;
+    private StageQuitButton quitHud;
+    private MasterVolumeControl volumeHud;
+    private PaperHelpMenu helpHud;
+    private SlabMihailHealthBar bossHud;
+    private double nextHudSearch;
+    private readonly List<Rect> hudBounds = new List<Rect>(6);
+    private readonly List<float> candidateX = new List<float>(16), candidateY = new List<float>(16);
+    private readonly Vector3[] hudCorners = new Vector3[4];
 
     public Vector2 PanelScreenSize => panelPixels;
     public bool IsVisible => visibility > 0;
@@ -152,8 +163,80 @@ public sealed class ItemPreviewSign : MonoBehaviour
         float halfWidth = panelPixels.x * .5f, halfHeight = panelPixels.y * .5f;
         screen.x = Mathf.Clamp(screen.x, halfWidth + margin, Mathf.Max(halfWidth + margin, camera.pixelWidth - halfWidth - margin));
         screen.y = Mathf.Clamp(screen.y, halfHeight + margin, Mathf.Max(halfHeight + margin, camera.pixelHeight - halfHeight - margin));
+        Vector2 position = AvoidHud(new Vector2(screen.x, screen.y), camera.pixelWidth, camera.pixelHeight);
         // Round once after camera follow, rather than snapping text and frame separately.
-        panel.anchoredPosition = new Vector2(Mathf.Round(screen.x), Mathf.Round(screen.y));
+        panel.anchoredPosition = new Vector2(Mathf.Round(position.x), Mathf.Round(position.y));
+    }
+
+    private Vector2 AvoidHud(Vector2 preferred, int width, int height)
+    {
+        // Discover infrequently; all placement buffers are reused while following the item.
+        if (Time.unscaledTimeAsDouble >= nextHudSearch)
+        {
+            nextHudSearch = Time.unscaledTimeAsDouble + .5;
+            if (!healthHud) healthHud = FindFirstObjectByType<StageHealthBar>();
+            if (!quitHud) quitHud = FindFirstObjectByType<StageQuitButton>();
+            if (!volumeHud) volumeHud = FindFirstObjectByType<MasterVolumeControl>();
+            if (!helpHud) helpHud = FindFirstObjectByType<PaperHelpMenu>();
+            if (!bossHud) bossHud = FindFirstObjectByType<SlabMihailHealthBar>();
+        }
+        hudBounds.Clear();
+        if (healthHud && !healthHud.IsHidden)
+        { AddHud(healthHud.FrameRect); AddHud(healthHud.MinimapFrameRect); }
+        if (quitHud && quitHud.isActiveAndEnabled) AddHud(quitHud.FrameRect);
+        if (volumeHud && volumeHud.isActiveAndEnabled && volumeHud.Slider) AddHud(volumeHud.Slider.transform.parent as RectTransform);
+        if (helpHud && helpHud.isActiveAndEnabled && helpHud.HelpButton) AddHud(helpHud.HelpButton.transform as RectTransform);
+        if (bossHud && bossHud.isActiveAndEnabled && bossHud.Visibility > 0) AddHud(bossHud.FrameRect);
+        if (ClearOfHud(preferred)) return preferred;
+
+        Vector2 half = panelPixels * .5f;
+        float minX = half.x + screenPadding, minY = half.y + screenPadding;
+        float maxX = Mathf.Max(minX, width - minX), maxY = Mathf.Max(minY, height - minY);
+        candidateX.Clear(); candidateY.Clear();
+        candidateX.Add(preferred.x); candidateY.Add(preferred.y);
+        candidateX.Add(minX); candidateX.Add(maxX); candidateY.Add(minY); candidateY.Add(maxY);
+        foreach (Rect occupied in hudBounds)
+        {
+            candidateX.Add(Mathf.Clamp(occupied.xMin - half.x - hudGap, minX, maxX));
+            candidateX.Add(Mathf.Clamp(occupied.xMax + half.x + hudGap, minX, maxX));
+            candidateY.Add(Mathf.Clamp(occupied.yMin - half.y - hudGap, minY, maxY));
+            candidateY.Add(Mathf.Clamp(occupied.yMax + half.y + hudGap, minY, maxY));
+        }
+        Vector2 best = preferred;
+        float distance = float.PositiveInfinity;
+        foreach (float x in candidateX)
+        foreach (float y in candidateY)
+        {
+            var candidate = new Vector2(x, y);
+            float squared = (candidate - preferred).sqrMagnitude;
+            if (squared >= distance || !ClearOfHud(candidate)) continue;
+            best = candidate; distance = squared;
+        }
+        return best;
+    }
+
+    private bool ClearOfHud(Vector2 center)
+    {
+        var bounds = new Rect(center - panelPixels * .5f, panelPixels);
+        foreach (Rect occupied in hudBounds) if (bounds.Overlaps(occupied)) return false;
+        return true;
+    }
+
+    private void AddHud(RectTransform rect)
+    {
+        if (!rect || !rect.gameObject.activeInHierarchy) return;
+        var canvas = rect.GetComponentInParent<Canvas>();
+        if (!canvas || !canvas.isActiveAndEnabled) return;
+        Camera camera = canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        rect.GetWorldCorners(hudCorners);
+        Vector2 min = new Vector2(float.PositiveInfinity, float.PositiveInfinity), max = -min;
+        foreach (Vector3 corner in hudCorners)
+        {
+            Vector2 point = RectTransformUtility.WorldToScreenPoint(camera, corner);
+            min = Vector2.Min(min, point); max = Vector2.Max(max, point);
+        }
+        if (max.x <= 0 || max.y <= 0 || min.x >= Screen.width || min.y >= Screen.height) return;
+        hudBounds.Add(Rect.MinMaxRect(min.x, min.y, max.x, max.y));
     }
 
     private void RefreshLayout(Camera camera)

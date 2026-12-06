@@ -8,11 +8,10 @@ using static UnityEngine.Object;
 public static class CoopVisualCapture
 {
     // Editor batch mode may retain its fixed Game View size; the separate
-    // native-player review captures the actual 1920 x 1080 presentation.
+    // native-player review captures its actual window size.
     public static void SetResolution(int width,int height) => Screen.SetResolution(width,height,FullScreenMode.Windowed);
-    public static void Save(string captures, string name)
+    public static void Save(string captures, string name, int width = 1920, int height = 1080)
     {
-        const int width = 1920, height = 1080;
         var camera = Camera.main; var target = new RenderTexture(width, height, 24);
         var oldTarget = camera.targetTexture; camera.targetTexture = target;
         // RectMask2D caches overlay-space culling. A temporary camera-space

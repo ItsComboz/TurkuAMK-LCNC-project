@@ -22,6 +22,8 @@ public sealed class StageQuitButton : MonoBehaviour
     private Material runtimeMaterial;
     private double enteredAt;
 
+    public RectTransform FrameRect => buttonRect;
+
     /// <summary>Resting control footprint, including its edge margin, in screen pixels.</summary>
     public Vector2 OccupiedScreenSize => buttonRect
         ? (buttonRect.rect.size+Vector2.one*Mathf.Abs(buttonRect.anchoredPosition.x))*GetComponent<Canvas>().rootCanvas.scaleFactor

@@ -27,6 +27,7 @@ public sealed class SlabMihailHealthBar : MonoBehaviour
     [SerializeField] private Color emptyColor = new Color(.075f,.035f,.025f,1);
 
     public float Visibility => visibility;
+    public RectTransform FrameRect => bar;
     public float DisplayedHealth => displayedHealth;
     private SlabMihailMovement movement;
     private SlabMihailHealth health;
