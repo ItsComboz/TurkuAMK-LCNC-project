@@ -1,0 +1,1151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeb76673cd8a55cd8f4cebed612b604e, type: 3}
+  m_Name: MapArtStyle
+  m_EditorClassIdentifier: Assembly-CSharp::MapArtStyleProfile
+  pixelsPerWorldUnit: 18.0
+  variants:
+  - source: {fileID: 3141885074528466778, guid: 12f454b14565751458f9e97787f793ae, type: 3}
+    unified: {fileID: 21300000, guid: c016b0a7a7a45e96ab7fdca923341666, type: 3}
+    worldScale: {x: 1.0, y: 1.0}
+    padding: 4
+    groundPoint: {x: 0.37, y: 0.89}
+    layers:
+    - name: Body and tracks
+      sprite: {fileID: 21300000, guid: bde465047cce5a9aa475a55d70c66955, type: 3}
+      groundPoint: {x: 0.37, y: 0.89}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Raised boom
+      sprite: {fileID: 21300000, guid: 7b48b0cd18f458c5a9a420c4004babfb, type: 3}
+      groundPoint: {x: 0.65, y: 0.68}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Grounded bucket
+      sprite: {fileID: 21300000, guid: 17af6acdcc6055949d853af361c61d05, type: 3}
+      groundPoint: {x: 0.785, y: 0.68}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: -6747604400404875964, guid: 147a7023a4d843d45b8ce6d3aae51415, type: 3}
+    unified: {fileID: 21300000, guid: 27782d79165159f9b593c3b1a028d984, type: 3}
+    worldScale: {x: 1.0, y: 1.0}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.7}
+    layers: []
+  - source: {fileID: -6747604400404875964, guid: 147a7023a4d843d45b8ce6d3aae51415, type: 3}
+    unified: {fileID: 21300000, guid: 5e6e810ed08e5420ad8c8e427e6b1ed7, type: 3}
+    worldScale: {x: 1.5, y: 1.5}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.7}
+    layers: []
+  - source: {fileID: -7625747067364018399, guid: 4472bdcf9caea8b419ccf1c8275705d3, type: 3}
+    unified: {fileID: 21300000, guid: e0a8495e82a85f06a30124a1f0919995, type: 3}
+    worldScale: {x: 3.0, y: 3.0}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.84}
+    layers:
+    - name: Rear vertical form
+      sprite: {fileID: 21300000, guid: d412993c7a20517baaf8acde61e2c4da, type: 3}
+      groundPoint: {x: 0.84, y: 0.4}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Front horizontal form
+      sprite: {fileID: 21300000, guid: b006e97e9ce45417a7736658b04cb016, type: 3}
+      groundPoint: {x: 0.5, y: 0.84}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: -7625747067364018399, guid: 4472bdcf9caea8b419ccf1c8275705d3, type: 3}
+    unified: {fileID: 21300000, guid: 682bec010a085577bf4e457fdeb5e2ff, type: 3}
+    worldScale: {x: 11.1111, y: 11.1111}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.84}
+    layers:
+    - name: Rear vertical form
+      sprite: {fileID: 21300000, guid: c2a2012917e45b81a7a6220d6a73d4a7, type: 3}
+      groundPoint: {x: 0.84, y: 0.4}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Front horizontal form
+      sprite: {fileID: 21300000, guid: 2c5de634e7a057ceb23c97302b1618e0, type: 3}
+      groundPoint: {x: 0.5, y: 0.84}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: 3826689799148405531, guid: 4aedced52ce184443aff9451985b2e75, type: 3}
+    unified: {fileID: 21300000, guid: 5c0faca543505475bb8f565e42a3fb14, type: 3}
+    worldScale: {x: 1.89, y: 2.13}
+    padding: 4
+    groundPoint: {x: 0.4, y: 0.96}
+    layers:
+    - name: Collapsed slab and rear structure
+      sprite: {fileID: 21300000, guid: 43803afb737d539a8a8685c8144ef6f7, type: 3}
+      groundPoint: {x: 0.4, y: 0.96}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Entry columns and overhead lintel
+      sprite: {fileID: 21300000, guid: 497b5e1f08ed5606ab57ff261854b68f, type: 3}
+      groundPoint: {x: 0.8, y: 0.95}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Wet ground and fallen slab
+      sprite: {fileID: 21300000, guid: dfae30aaff995cf687f033e914bfb855, type: 3}
+      groundPoint: {x: 0.35, y: 0.96}
+      groundOnly: 1
+      offset: {x: 0, y: 0}
+    - name: Soft rear ground shadow
+      sprite: {fileID: 21300000, guid: 40cfe35d596c56ca98825237cdd7a566, type: 3}
+      groundPoint: {x: 0.5, y: 0.95}
+      groundOnly: 1
+      offset: {x: -0.025, y: -0.04}
+      sortingOrderOffset: -1
+    - name: Dark doorway with soft threshold
+      sprite: {fileID: 21300000, guid: bc9770123cbb596cb5bcfb25115103fe, type: 3}
+      groundPoint: {x: 0.85, y: 0.95}
+      groundOnly: 1
+      offset: {x: 0, y: 0}
+  - source: {fileID: -8207355616786175961, guid: 739d6c12cfea35d47a4aa7d4e4b2bd6b, type: 3}
+    unified: {fileID: 21300000, guid: 6a18065685d1521abaa360486c277e17, type: 3}
+    worldScale: {x: 1.5, y: 1.5}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.72}
+    layers: []
+  - source: {fileID: -8207355616786175961, guid: 739d6c12cfea35d47a4aa7d4e4b2bd6b, type: 3}
+    unified: {fileID: 21300000, guid: da8210355f7c5a8b98b544eae110f8c2, type: 3}
+    worldScale: {x: 1.8, y: 1.8}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.72}
+    layers: []
+  - source: {fileID: -8207355616786175961, guid: 739d6c12cfea35d47a4aa7d4e4b2bd6b, type: 3}
+    unified: {fileID: 21300000, guid: 9de00ac5df0151eb844ef9e2e23f8925, type: 3}
+    worldScale: {x: 2.0, y: 2.0}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.72}
+    layers: []
+  - source: {fileID: 214535533815634473, guid: 7ebd7da26058b3a4aa9d22f67ead0040, type: 3}
+    unified: {fileID: 21300000, guid: 9afa33bee4dc5363b04d0937add251c3, type: 3}
+    worldScale: {x: 1.5, y: 1.5}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.72}
+    layers: []
+  - source: {fileID: 214535533815634473, guid: 7ebd7da26058b3a4aa9d22f67ead0040, type: 3}
+    unified: {fileID: 21300000, guid: bdf62474bcb45dd2b60c0eeeb41a4373, type: 3}
+    worldScale: {x: 1.8, y: 1.8}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.72}
+    layers: []
+  - source: {fileID: 214535533815634473, guid: 7ebd7da26058b3a4aa9d22f67ead0040, type: 3}
+    unified: {fileID: 21300000, guid: bc3db8e0751557e69a39cb645ce462bf, type: 3}
+    worldScale: {x: 2.0, y: 2.0}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.72}
+    layers: []
+  - source: {fileID: -6322530612553107113, guid: 7fd45ee1e73bf0f42bae99fb28bb52db, type: 3}
+    unified: {fileID: 21300000, guid: bda346a97cf55cd29e4af432b8fb7349, type: 3}
+    worldScale: {x: 0.1, y: 0.1}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.93}
+    layers: []
+    groundOnly: 1
+  - source: {fileID: 8247950071869875712, guid: 818cf9bd384597848b718492f0d9d788, type: 3}
+    unified: {fileID: 21300000, guid: 80c851d545b95412836962230c5fe305, type: 3}
+    worldScale: {x: 1.0, y: 1.0}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.67}
+    layers: []
+  - source: {fileID: 8247950071869875712, guid: 818cf9bd384597848b718492f0d9d788, type: 3}
+    unified: {fileID: 21300000, guid: 0271ea2d66af55509b69fb7e86517480, type: 3}
+    worldScale: {x: 1.8, y: 1.8}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.67}
+    layers: []
+  - source: {fileID: 8247950071869875712, guid: 818cf9bd384597848b718492f0d9d788, type: 3}
+    unified: {fileID: 21300000, guid: 46c05817875955b8be38b3f892100b47, type: 3}
+    worldScale: {x: 2.1, y: 2.1}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.67}
+    layers: []
+  - source: {fileID: 8247950071869875712, guid: 818cf9bd384597848b718492f0d9d788, type: 3}
+    unified: {fileID: 21300000, guid: 875b500e632655d3a4d24e9b37772239, type: 3}
+    worldScale: {x: 2.5, y: 2.5}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.67}
+    layers: []
+  - source: {fileID: 8247950071869875712, guid: 818cf9bd384597848b718492f0d9d788, type: 3}
+    unified: {fileID: 21300000, guid: 0362e9926e915409a145b6ba507f5b76, type: 3}
+    worldScale: {x: 2.7, y: 2.7}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.67}
+    layers: []
+  - source: {fileID: 8247950071869875712, guid: 818cf9bd384597848b718492f0d9d788, type: 3}
+    unified: {fileID: 21300000, guid: fc6800df3dec5148adff787f725655ca, type: 3}
+    worldScale: {x: 2.8, y: 2.5}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.67}
+    layers: []
+  - source: {fileID: 8247950071869875712, guid: 818cf9bd384597848b718492f0d9d788, type: 3}
+    unified: {fileID: 21300000, guid: 1df01ceac137540ebf3754917469a7ce, type: 3}
+    worldScale: {x: 3.0, y: 3.0}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.67}
+    layers: []
+  - source: {fileID: 6773346760598004468, guid: 8bf59adeba858db4fb5894bb7bc68c84, type: 3}
+    unified: {fileID: 21300000, guid: 24ccfd62a7da53b9a573056b305bc29d, type: 3}
+    worldScale: {x: 11.0, y: 11.0}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.62}
+    layers: []
+  - source: {fileID: 5659346504992246117, guid: 8c2f32e2d63e88b4c9e6c0a6a7be4645, type: 3}
+    unified: {fileID: 21300000, guid: e7795352569856599c52fb99f6908b58, type: 3}
+    worldScale: {x: 0.2, y: 0.2}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.76}
+    layers:
+    - name: Toolbox rear and interior
+      sprite: {fileID: 21300000, guid: 934c0fc3d9a35fe2b36b130512c16bd9, type: 3}
+      groundPoint: {x: 0.5, y: 0.76}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Toolbox front rim
+      sprite: {fileID: 21300000, guid: 64edd94fa5fc525a97742639a5a749d1, type: 3}
+      groundPoint: {x: 0.5, y: 0.76}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+      sortingOrderOffset: 2
+  - source: {fileID: -3255605617078488409, guid: 9f54269fcd4cf0544b9fc6c7f7b8f61a, type: 3}
+    unified: {fileID: 21300000, guid: 17bc28b01b075de8bddf8a6ef323be1e, type: 3}
+    worldScale: {x: 2.7, y: 2.7}
+    padding: 4
+    groundPoint: {x: 0.75, y: 0.76}
+    layers:
+    - name: Rear horizontal form
+      sprite: {fileID: 21300000, guid: 142b451ce7ef5733b2fe15b504fbfef0, type: 3}
+      groundPoint: {x: 0.4, y: 0.38}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Front vertical form
+      sprite: {fileID: 21300000, guid: 7159968f19c65694a29df2ef3654632f, type: 3}
+      groundPoint: {x: 0.86, y: 0.76}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: -3255605617078488409, guid: 9f54269fcd4cf0544b9fc6c7f7b8f61a, type: 3}
+    unified: {fileID: 21300000, guid: 6e7a7b43fb83507a955239a28443796b, type: 3}
+    worldScale: {x: 9.0, y: 9.0}
+    padding: 4
+    groundPoint: {x: 0.75, y: 0.76}
+    layers:
+    - name: Rear horizontal form
+      sprite: {fileID: 21300000, guid: 63d106dfa7a150de9a21836ea03c2208, type: 3}
+      groundPoint: {x: 0.4, y: 0.38}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Front vertical form
+      sprite: {fileID: 21300000, guid: ed5d8576ac775378aa5113ed285d0f7b, type: 3}
+      groundPoint: {x: 0.86, y: 0.76}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: -8357749288086715913, guid: a6fd076535d1ee94ea43c9cefa936a72, type: 3}
+    unified: {fileID: 21300000, guid: 29806a08625f556384d386f1c19e0c2f, type: 3}
+    worldScale: {x: 0.6, y: 0.6}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.9}
+    layers:
+    - name: Rear vertical concrete
+      sprite: {fileID: 21300000, guid: b21369e613775a1799436e07087d0c28, type: 3}
+      groundPoint: {x: 0.78, y: 0.64}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Front horizontal concrete
+      sprite: {fileID: 21300000, guid: dd94e66660f654968cb8ae9f36033743, type: 3}
+      groundPoint: {x: 0.5, y: 0.9}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: -8357749288086715913, guid: a6fd076535d1ee94ea43c9cefa936a72, type: 3}
+    unified: {fileID: 21300000, guid: 95b6bdae753054ebb6fe02f5f1ced752, type: 3}
+    worldScale: {x: 0.6, y: 0.9}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.9}
+    layers:
+    - name: Rear vertical concrete
+      sprite: {fileID: 21300000, guid: 5503e933d5a75327b3125d42f26c50a0, type: 3}
+      groundPoint: {x: 0.78, y: 0.64}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Front horizontal concrete
+      sprite: {fileID: 21300000, guid: 7ce20bf81d355342be274e31cc6de909, type: 3}
+      groundPoint: {x: 0.5, y: 0.9}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: -8357749288086715913, guid: a6fd076535d1ee94ea43c9cefa936a72, type: 3}
+    unified: {fileID: 21300000, guid: 38768eae80625ffabde1ee8fb9cd9d8e, type: 3}
+    worldScale: {x: 1.0, y: 1.0}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.9}
+    layers:
+    - name: Rear vertical concrete
+      sprite: {fileID: 21300000, guid: 471abad73718543f86adc2dd5263665e, type: 3}
+      groundPoint: {x: 0.78, y: 0.64}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Front horizontal concrete
+      sprite: {fileID: 21300000, guid: 36aa0976bc5253858bdb0e6715155501, type: 3}
+      groundPoint: {x: 0.5, y: 0.9}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: 2516197812495916215, guid: b56de69b57d9654479bcfcc287b6e3bd, type: 3}
+    unified: {fileID: 21300000, guid: c78b5afb71ef5b2bb1089448f4ca4e6c, type: 3}
+    worldScale: {x: 1.8, y: 1.8}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.72}
+    layers: []
+  - source: {fileID: 2516197812495916215, guid: b56de69b57d9654479bcfcc287b6e3bd, type: 3}
+    unified: {fileID: 21300000, guid: 5c182b6bcfbf5803beb1923a30112c3b, type: 3}
+    worldScale: {x: 2.0, y: 2.0}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.72}
+    layers: []
+  - source: {fileID: 4716372059142620356, guid: bf1325cc548e78543a9bd38840581f26, type: 3}
+    unified: {fileID: 21300000, guid: a7a3376c346751138c80485c47994843, type: 3}
+    worldScale: {x: 1.0, y: 1.0}
+    padding: 4
+    groundPoint: {x: 0.53, y: 0.625}
+    layers: []
+  - source: {fileID: 4716372059142620356, guid: bf1325cc548e78543a9bd38840581f26, type: 3}
+    unified: {fileID: 21300000, guid: b31e8e137abe58b380db146c866223b7, type: 3}
+    worldScale: {x: 1.2, y: 1.2}
+    padding: 4
+    groundPoint: {x: 0.53, y: 0.625}
+    layers: []
+  - source: {fileID: -7896818975443490839, guid: c60db626ad1a54f459841a224fc9cf99, type: 3}
+    unified: {fileID: 21300000, guid: 49885377854e59ea86b6c1eb6359f63f, type: 3}
+    worldScale: {x: 3.0, y: 3.0}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.7}
+    layers: []
+  - source: {fileID: -7896818975443490839, guid: c60db626ad1a54f459841a224fc9cf99, type: 3}
+    unified: {fileID: 21300000, guid: 14e1c3f4f1d05b449154511149a0e4e4, type: 3}
+    worldScale: {x: 3.3, y: 3.3}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.7}
+    layers: []
+  - source: {fileID: -7896818975443490839, guid: c60db626ad1a54f459841a224fc9cf99, type: 3}
+    unified: {fileID: 21300000, guid: 8af62aabcb575bea97dee46ea91f83ff, type: 3}
+    worldScale: {x: 11.0, y: 11.0}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.7}
+    layers: []
+  - source: {fileID: -4260676700197703687, guid: d2e56fd13b29c3541b26cc49528e0a22, type: 3}
+    unified: {fileID: 21300000, guid: d4fa6039be25546ea9ef9c7334e96d5a, type: 3}
+    worldScale: {x: 0.6, y: 0.6}
+    padding: 4
+    groundPoint: {x: 0.85, y: 0.93}
+    layers:
+    - name: Rear horizontal concrete
+      sprite: {fileID: 21300000, guid: fddfabae92fc550a9cfe421f8d4a5d8c, type: 3}
+      groundPoint: {x: 0.4, y: 0.48}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Front vertical concrete
+      sprite: {fileID: 21300000, guid: 56bf6b1b9b1e5c8cbef427f6a9e320a6, type: 3}
+      groundPoint: {x: 0.85, y: 0.93}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: -4260676700197703687, guid: d2e56fd13b29c3541b26cc49528e0a22, type: 3}
+    unified: {fileID: 21300000, guid: fe673f8bbe9254c98cbe12737c34d3bb, type: 3}
+    worldScale: {x: 1.0, y: 1.0}
+    padding: 4
+    groundPoint: {x: 0.85, y: 0.93}
+    layers:
+    - name: Rear horizontal concrete
+      sprite: {fileID: 21300000, guid: 186327980e0f56f998579c67672cbf48, type: 3}
+      groundPoint: {x: 0.4, y: 0.48}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: Front vertical concrete
+      sprite: {fileID: 21300000, guid: 525a3049e60d520db765b1b3b602d0ac, type: 3}
+      groundPoint: {x: 0.85, y: 0.93}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  - source: {fileID: -6751858892797490835, guid: d84df66fa4b07a64d9f13de425ba0874, type: 3}
+    unified: {fileID: 21300000, guid: ff61f8d7f6605d8e8a6612590245335e, type: 3}
+    worldScale: {x: 1.0, y: 1.0}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.58}
+    layers: []
+  - source: {fileID: 822231865153881279, guid: ed9c278e83738c34a915573bcfc948ef, type: 3}
+    unified: {fileID: 21300000, guid: 702cf0f99cf15c56ada55c23d8ce0739, type: 3}
+    worldScale: {x: 0.6, y: 0.6}
+    padding: 4
+    groundPoint: {x: 0.56, y: 0.6}
+    layers: []
+  - source: {fileID: 822231865153881279, guid: ed9c278e83738c34a915573bcfc948ef, type: 3}
+    unified: {fileID: 21300000, guid: 098d1507f1485e0a92f6edcd471203fd, type: 3}
+    worldScale: {x: 1.0, y: 1.0}
+    padding: 4
+    groundPoint: {x: 0.56, y: 0.6}
+    layers: []
+  - source: {fileID: -8207355616786175961, guid: 739d6c12cfea35d47a4aa7d4e4b2bd6b, type: 3}
+    unified: {fileID: 21300000, guid: 07466ea6a1bb581e816142b638f9007b, type: 3}
+    worldScale: {x: 2.566372, y: 2.566372}
+    padding: 4
+    groundPoint: {x: 0.52, y: 0.72}
+    layers: []
+  - source: {fileID: 8247950071869875712, guid: 818cf9bd384597848b718492f0d9d788, type: 3}
+    unified: {fileID: 21300000, guid: 0b6663d2ffd95b6ba3d1be5fa8c6bb7e, type: 3}
+    worldScale: {x: 2.416667, y: 2.416667}
+    padding: 4
+    groundPoint: {x: 0.5, y: 0.67}
+    layers: []
+  - source: {fileID: 2128893098667158125, guid: 497c7b2ebf14cd9419a90e520e4c76e9, type: 3}
+    unified: {fileID: 21300000, guid: cdd752bd32e3503e8e852c2f973216fa, type: 3}
+    worldScale: {x: 1, y: 1}
+    padding: 0
+    groundPoint: {x: 0.55, y: 0.915}
+    layers:
+    - name: South horizontal fence
+      sprite: {fileID: 21300000, guid: 507d2fd8b7055a71815451487f416c8f, type: 3}
+      groundPoint: {x: 0.55, y: 0.915}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+    - name: South corner side return
+      sprite: {fileID: 21300000, guid: 932e438cfbcf5e6293566c1afbdfd0e4, type: 3}
+      groundPoint: {x: 0.05, y: 0.59}
+      groundOnly: 0
+      offset: {x: 0, y: 0}
+  footprintSafetyMargin: 0.12
+  spatialRules:
+  - source: {fileID: 3287830630432312423, guid: 560246f6e05162e4981572e7b771221e, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 1
+    groundPoint: {x: 0.5, y: 0.69}
+    footprints:
+    - points:
+      - {x: 0.01, y: 0.625}
+      - {x: 0.99, y: 0.625}
+      - {x: 0.99, y: 0.695}
+      - {x: 0.01, y: 0.695}
+  - source: {fileID: -7756080760030328253, guid: 42f5af0fc89ce434b9e249ba4a9d1d55, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 1
+    groundPoint: {x: 0.5, y: 0.97}
+    footprints: []
+  - source: {fileID: 3826689799148405531, guid: 4aedced52ce184443aff9451985b2e75, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1.08, y: 1.42}
+    alignEastFence: 1
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.4, y: 0.96}
+    footprints:
+    - points:
+      - {x: 0.075, y: 0.4}
+      - {x: 0.975, y: 0.4}
+      - {x: 0.98, y: 0.95}
+      - {x: 0.55, y: 0.96}
+      - {x: 0.52, y: 0.93}
+      - {x: 0.43, y: 0.9}
+      - {x: 0.35, y: 0.91}
+      - {x: 0.22, y: 0.88}
+      - {x: 0.1, y: 0.82}
+      - {x: 0.075, y: 0.68}
+  - source: {fileID: 8247950071869875712, guid: 818cf9bd384597848b718492f0d9d788, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 1
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.5, y: 0.67}
+    footprints:
+    - points:
+      - {x: 0.025, y: 0.34}
+      - {x: 0.91, y: 0.34}
+      - {x: 0.99, y: 0.64}
+      - {x: 0.98, y: 0.96}
+      - {x: 0.025, y: 0.98}
+  - source: {fileID: 3141885074528466778, guid: 12f454b14565751458f9e97787f793ae, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.37, y: 0.89}
+    footprints:
+    - points:
+      - {x: 0.22, y: 0.58}
+      - {x: 0.525, y: 0.58}
+      - {x: 0.566, y: 0.64}
+      - {x: 0.58, y: 0.78}
+      - {x: 0.565, y: 0.87}
+      - {x: 0.53, y: 0.905}
+      - {x: 0.215, y: 0.905}
+      - {x: 0.185, y: 0.87}
+      - {x: 0.18, y: 0.7}
+    - points:
+      - {x: 0.75, y: 0.49}
+      - {x: 0.85, y: 0.49}
+      - {x: 0.865, y: 0.58}
+      - {x: 0.865, y: 0.65}
+      - {x: 0.84, y: 0.71}
+      - {x: 0.79, y: 0.745}
+      - {x: 0.7, y: 0.755}
+      - {x: 0.69, y: 0.715}
+      - {x: 0.69, y: 0.595}
+  - source: {fileID: -6747604400404875964, guid: 147a7023a4d843d45b8ce6d3aae51415, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.5, y: 0.7}
+    footprints:
+    - points:
+      - {x: 0.1, y: 0.4}
+      - {x: 0.88, y: 0.4}
+      - {x: 0.95, y: 0.83}
+      - {x: 0.9, y: 0.96}
+      - {x: 0.08, y: 0.96}
+      - {x: 0.06, y: 0.8}
+  - source: {fileID: 7457129137594933193, guid: 87e9607e8c0a6b64c93af186eb330e31, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 1
+    groundPoint: {x: 0.6, y: 0.8}
+    footprints:
+    - points:
+      - {x: 0.32, y: 0.66}
+      - {x: 0.64, y: 0.66}
+      - {x: 0.79, y: 0.7}
+      - {x: 0.79, y: 0.79}
+      - {x: 0.62, y: 0.81}
+      - {x: 0.32, y: 0.77}
+  - source: {fileID: -2118638396662729844, guid: 596cff3ddbcd79c4c918a34d77f50530, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 1
+    groundPoint: {x: 0.62, y: 0.84}
+    footprints:
+    - points:
+      - {x: 0.35, y: 0.72}
+      - {x: 0.71, y: 0.71}
+      - {x: 0.86, y: 0.76}
+      - {x: 0.86, y: 0.84}
+      - {x: 0.69, y: 0.85}
+      - {x: 0.35, y: 0.81}
+  - source: {fileID: 214535533815634473, guid: 7ebd7da26058b3a4aa9d22f67ead0040, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 1
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.52, y: 0.72}
+    footprints:
+    - points:
+      - {x: 0.12, y: 0.39}
+      - {x: 0.96, y: 0.28}
+      - {x: 0.98, y: 0.85}
+      - {x: 0.85, y: 0.98}
+      - {x: 0.04, y: 0.98}
+      - {x: 0.04, y: 0.55}
+  - source: {fileID: 2516197812495916215, guid: b56de69b57d9654479bcfcc287b6e3bd, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 1
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.52, y: 0.72}
+    footprints:
+    - points:
+      - {x: 0.12, y: 0.39}
+      - {x: 0.96, y: 0.28}
+      - {x: 0.98, y: 0.85}
+      - {x: 0.85, y: 0.98}
+      - {x: 0.04, y: 0.98}
+      - {x: 0.04, y: 0.55}
+  - source: {fileID: -6322530612553107113, guid: 7fd45ee1e73bf0f42bae99fb28bb52db, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.5, y: 0.93}
+    footprints: []
+  - source: {fileID: -8859151807868752092, guid: 364f727048a5b274db2d0d1e8117dff4, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 1
+    groundPoint: {x: 0.44, y: 0.305}
+    footprints: []
+  - source: {fileID: 2128893098667158125, guid: 497c7b2ebf14cd9419a90e520e4c76e9, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 1
+    groundPoint: {x: 0.55, y: 0.915}
+    footprints: []
+  - source: {fileID: -8207355616786175961, guid: 739d6c12cfea35d47a4aa7d4e4b2bd6b, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 1
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.52, y: 0.72}
+    footprints:
+    - points:
+      - {x: 0.12, y: 0.39}
+      - {x: 0.96, y: 0.28}
+      - {x: 0.98, y: 0.85}
+      - {x: 0.85, y: 0.98}
+      - {x: 0.04, y: 0.98}
+      - {x: 0.04, y: 0.55}
+  - source: {fileID: 822231865153881279, guid: ed9c278e83738c34a915573bcfc948ef, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.56, y: 0.6}
+    footprints:
+    - points:
+      - {x: 0.4, y: 0.1}
+      - {x: 0.72, y: 0.1}
+      - {x: 0.73, y: 0.99}
+      - {x: 0.39, y: 0.99}
+  - source: {fileID: -8357749288086715913, guid: a6fd076535d1ee94ea43c9cefa936a72, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.5, y: 0.9}
+    footprints:
+    - points:
+      - {x: 0.63, y: 0.18}
+      - {x: 0.91, y: 0.18}
+      - {x: 0.91, y: 0.9}
+      - {x: 0.055, y: 0.9}
+      - {x: 0.055, y: 0.75}
+      - {x: 0.63, y: 0.75}
+  - source: {fileID: -4260676700197703687, guid: d2e56fd13b29c3541b26cc49528e0a22, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.85, y: 0.93}
+    footprints:
+    - points:
+      - {x: 0.08, y: 0.32}
+      - {x: 0.97, y: 0.32}
+      - {x: 0.97, y: 0.93}
+      - {x: 0.71, y: 0.93}
+      - {x: 0.71, y: 0.48}
+      - {x: 0.08, y: 0.48}
+  - source: {fileID: -7896818975443490839, guid: c60db626ad1a54f459841a224fc9cf99, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.5, y: 0.7}
+    footprints:
+    - points:
+      - {x: 0.003968, y: 0.529412}
+      - {x: 0.02381, y: 0.494118}
+      - {x: 0.047619, y: 0.352941}
+      - {x: 0.047619, y: 0.105882}
+      - {x: 0.059524, y: 0.082353}
+      - {x: 0.075397, y: 0.082353}
+      - {x: 0.087302, y: 0.011765}
+      - {x: 0.111111, y: 0.011765}
+      - {x: 0.123016, y: 0.082353}
+      - {x: 0.218254, y: 0.082353}
+      - {x: 0.22619, y: 0.023529}
+      - {x: 0.257937, y: 0.035294}
+      - {x: 0.261905, y: 0.082353}
+      - {x: 0.492063, y: 0.082353}
+      - {x: 0.5, y: 0.047059}
+      - {x: 0.527778, y: 0.047059}
+      - {x: 0.535714, y: 0.082353}
+      - {x: 0.746032, y: 0.082353}
+      - {x: 0.753968, y: 0.035294}
+      - {x: 0.781746, y: 0.035294}
+      - {x: 0.789683, y: 0.082353}
+      - {x: 0.880952, y: 0.082353}
+      - {x: 0.888889, y: 0.011765}
+      - {x: 0.916667, y: 0.011765}
+      - {x: 0.924603, y: 0.082353}
+      - {x: 0.944444, y: 0.082353}
+      - {x: 0.952381, y: 0.105882}
+      - {x: 0.952381, y: 0.352941}
+      - {x: 0.972222, y: 0.447059}
+      - {x: 0.972222, y: 0.482353}
+      - {x: 0.996032, y: 0.529412}
+      - {x: 0.996032, y: 0.6}
+      - {x: 0.952381, y: 0.611765}
+      - {x: 0.952381, y: 0.8}
+      - {x: 0.924603, y: 0.847059}
+      - {x: 0.916667, y: 0.894118}
+      - {x: 0.884921, y: 0.894118}
+      - {x: 0.876984, y: 0.847059}
+      - {x: 0.809524, y: 0.847059}
+      - {x: 0.805556, y: 0.870588}
+      - {x: 0.81746, y: 0.894118}
+      - {x: 0.81746, y: 0.964706}
+      - {x: 0.809524, y: 0.988235}
+      - {x: 0.761905, y: 0.988235}
+      - {x: 0.757937, y: 0.847059}
+      - {x: 0.702381, y: 0.847059}
+      - {x: 0.694444, y: 0.894118}
+      - {x: 0.662698, y: 0.894118}
+      - {x: 0.654762, y: 0.847059}
+      - {x: 0.547619, y: 0.847059}
+      - {x: 0.539683, y: 0.988235}
+      - {x: 0.492063, y: 0.988235}
+      - {x: 0.484127, y: 0.847059}
+      - {x: 0.349206, y: 0.847059}
+      - {x: 0.34127, y: 0.894118}
+      - {x: 0.309524, y: 0.894118}
+      - {x: 0.301587, y: 0.847059}
+      - {x: 0.25, y: 0.847059}
+      - {x: 0.25, y: 0.964706}
+      - {x: 0.242063, y: 0.988235}
+      - {x: 0.194444, y: 0.988235}
+      - {x: 0.190476, y: 0.894118}
+      - {x: 0.202381, y: 0.870588}
+      - {x: 0.198413, y: 0.847059}
+      - {x: 0.123016, y: 0.847059}
+      - {x: 0.115079, y: 0.894118}
+      - {x: 0.083333, y: 0.894118}
+      - {x: 0.079365, y: 0.847059}
+      - {x: 0.051587, y: 0.811765}
+      - {x: 0.047619, y: 0.623529}
+      - {x: 0.003968, y: 0.611765}
+  - source: {fileID: 5659346504992246117, guid: 8c2f32e2d63e88b4c9e6c0a6a7be4645, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.5, y: 0.76}
+    footprints: []
+  - source: {fileID: -3255605617078488409, guid: 9f54269fcd4cf0544b9fc6c7f7b8f61a, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.75, y: 0.76}
+    footprints:
+    - points:
+      - {x: 0.003968, y: 0.269841}
+      - {x: 0.02381, y: 0.26455}
+      - {x: 0.031746, y: 0.253968}
+      - {x: 0.055556, y: 0.185185}
+      - {x: 0.06746, y: 0.169312}
+      - {x: 0.06746, y: 0.058201}
+      - {x: 0.075397, y: 0.047619}
+      - {x: 0.103175, y: 0.047619}
+      - {x: 0.107143, y: 0.015873}
+      - {x: 0.115079, y: 0.005291}
+      - {x: 0.146825, y: 0.005291}
+      - {x: 0.15873, y: 0.047619}
+      - {x: 0.261905, y: 0.047619}
+      - {x: 0.265873, y: 0.015873}
+      - {x: 0.27381, y: 0.005291}
+      - {x: 0.305556, y: 0.005291}
+      - {x: 0.309524, y: 0.037037}
+      - {x: 0.31746, y: 0.047619}
+      - {x: 0.511905, y: 0.047619}
+      - {x: 0.519841, y: 0.026455}
+      - {x: 0.555556, y: 0.026455}
+      - {x: 0.56746, y: 0.047619}
+      - {x: 0.781746, y: 0.047619}
+      - {x: 0.789683, y: 0.021164}
+      - {x: 0.821429, y: 0.021164}
+      - {x: 0.833333, y: 0.047619}
+      - {x: 0.916667, y: 0.047619}
+      - {x: 0.924603, y: 0.058201}
+      - {x: 0.924603, y: 0.174603}
+      - {x: 0.93254, y: 0.179894}
+      - {x: 0.93254, y: 0.195767}
+      - {x: 0.948413, y: 0.222222}
+      - {x: 0.956349, y: 0.253968}
+      - {x: 0.980159, y: 0.269841}
+      - {x: 0.97619, y: 0.322751}
+      - {x: 0.924603, y: 0.322751}
+      - {x: 0.924603, y: 0.349206}
+      - {x: 0.93254, y: 0.359788}
+      - {x: 0.928571, y: 0.444444}
+      - {x: 0.936508, y: 0.455026}
+      - {x: 0.93254, y: 0.571429}
+      - {x: 0.940476, y: 0.57672}
+      - {x: 0.948413, y: 0.613757}
+      - {x: 0.964286, y: 0.640212}
+      - {x: 0.964286, y: 0.656085}
+      - {x: 0.996032, y: 0.68254}
+      - {x: 0.996032, y: 0.730159}
+      - {x: 0.940476, y: 0.740741}
+      - {x: 0.940476, y: 0.899471}
+      - {x: 0.916667, y: 0.925926}
+      - {x: 0.884921, y: 0.931217}
+      - {x: 0.884921, y: 0.989418}
+      - {x: 0.821429, y: 0.994709}
+      - {x: 0.813492, y: 0.925926}
+      - {x: 0.698413, y: 0.925926}
+      - {x: 0.690476, y: 0.910053}
+      - {x: 0.678571, y: 0.904762}
+      - {x: 0.678571, y: 0.666667}
+      - {x: 0.662698, y: 0.687831}
+      - {x: 0.65873, y: 0.73545}
+      - {x: 0.611111, y: 0.73545}
+      - {x: 0.611111, y: 0.671958}
+      - {x: 0.634921, y: 0.666667}
+      - {x: 0.642857, y: 0.634921}
+      - {x: 0.654762, y: 0.624339}
+      - {x: 0.662698, y: 0.592593}
+      - {x: 0.670635, y: 0.587302}
+      - {x: 0.68254, y: 0.555556}
+      - {x: 0.674603, y: 0.502646}
+      - {x: 0.571429, y: 0.502646}
+      - {x: 0.56746, y: 0.560847}
+      - {x: 0.543651, y: 0.566138}
+      - {x: 0.511905, y: 0.555556}
+      - {x: 0.507937, y: 0.502646}
+      - {x: 0.369048, y: 0.502646}
+      - {x: 0.365079, y: 0.52381}
+      - {x: 0.357143, y: 0.529101}
+      - {x: 0.321429, y: 0.529101}
+      - {x: 0.313492, y: 0.52381}
+      - {x: 0.309524, y: 0.502646}
+      - {x: 0.265873, y: 0.502646}
+      - {x: 0.261905, y: 0.571429}
+      - {x: 0.198413, y: 0.571429}
+      - {x: 0.194444, y: 0.52381}
+      - {x: 0.206349, y: 0.513228}
+      - {x: 0.202381, y: 0.502646}
+      - {x: 0.162698, y: 0.502646}
+      - {x: 0.15873, y: 0.52381}
+      - {x: 0.150794, y: 0.529101}
+      - {x: 0.115079, y: 0.529101}
+      - {x: 0.107143, y: 0.52381}
+      - {x: 0.103175, y: 0.502646}
+      - {x: 0.083333, y: 0.502646}
+      - {x: 0.075397, y: 0.492063}
+      - {x: 0.075397, y: 0.481481}
+      - {x: 0.063492, y: 0.465608}
+      - {x: 0.06746, y: 0.280423}
+      - {x: 0.055556, y: 0.280423}
+      - {x: 0.051587, y: 0.322751}
+      - {x: 0.007937, y: 0.322751}
+  - source: {fileID: -7625747067364018399, guid: 4472bdcf9caea8b419ccf1c8275705d3, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.5, y: 0.84}
+    footprints:
+    - points:
+      - {x: 0.003968, y: 0.746341}
+      - {x: 0.02381, y: 0.741463}
+      - {x: 0.035714, y: 0.712195}
+      - {x: 0.043651, y: 0.707317}
+      - {x: 0.051587, y: 0.678049}
+      - {x: 0.059524, y: 0.673171}
+      - {x: 0.055556, y: 0.6}
+      - {x: 0.06746, y: 0.580488}
+      - {x: 0.087302, y: 0.580488}
+      - {x: 0.09127, y: 0.556098}
+      - {x: 0.099206, y: 0.546341}
+      - {x: 0.134921, y: 0.55122}
+      - {x: 0.138889, y: 0.590244}
+      - {x: 0.218254, y: 0.590244}
+      - {x: 0.222222, y: 0.560976}
+      - {x: 0.230159, y: 0.55122}
+      - {x: 0.253968, y: 0.55122}
+      - {x: 0.269841, y: 0.590244}
+      - {x: 0.464286, y: 0.590244}
+      - {x: 0.47619, y: 0.570732}
+      - {x: 0.503968, y: 0.570732}
+      - {x: 0.515873, y: 0.590244}
+      - {x: 0.698413, y: 0.590244}
+      - {x: 0.706349, y: 0.560976}
+      - {x: 0.702381, y: 0.507317}
+      - {x: 0.694444, y: 0.502439}
+      - {x: 0.678571, y: 0.517073}
+      - {x: 0.654762, y: 0.517073}
+      - {x: 0.646825, y: 0.512195}
+      - {x: 0.646825, y: 0.473171}
+      - {x: 0.670635, y: 0.463415}
+      - {x: 0.674603, y: 0.443902}
+      - {x: 0.68254, y: 0.439024}
+      - {x: 0.686508, y: 0.419512}
+      - {x: 0.702381, y: 0.395122}
+      - {x: 0.702381, y: 0.219512}
+      - {x: 0.686508, y: 0.219512}
+      - {x: 0.68254, y: 0.24878}
+      - {x: 0.650794, y: 0.24878}
+      - {x: 0.642857, y: 0.239024}
+      - {x: 0.642857, y: 0.214634}
+      - {x: 0.666667, y: 0.2}
+      - {x: 0.674603, y: 0.170732}
+      - {x: 0.698413, y: 0.136585}
+      - {x: 0.698413, y: 0.04878}
+      - {x: 0.722222, y: 0.034146}
+      - {x: 0.722222, y: 0.014634}
+      - {x: 0.730159, y: 0.004878}
+      - {x: 0.753968, y: 0.004878}
+      - {x: 0.761905, y: 0.014634}
+      - {x: 0.765873, y: 0.039024}
+      - {x: 0.865079, y: 0.039024}
+      - {x: 0.869048, y: 0.014634}
+      - {x: 0.876984, y: 0.004878}
+      - {x: 0.904762, y: 0.004878}
+      - {x: 0.90873, y: 0.034146}
+      - {x: 0.936508, y: 0.043902}
+      - {x: 0.936508, y: 0.131707}
+      - {x: 0.956349, y: 0.17561}
+      - {x: 0.964286, y: 0.180488}
+      - {x: 0.964286, y: 0.190244}
+      - {x: 0.988095, y: 0.204878}
+      - {x: 0.984127, y: 0.243902}
+      - {x: 0.952381, y: 0.243902}
+      - {x: 0.948413, y: 0.234146}
+      - {x: 0.940476, y: 0.239024}
+      - {x: 0.940476, y: 0.521951}
+      - {x: 0.952381, y: 0.531707}
+      - {x: 0.964286, y: 0.565854}
+      - {x: 0.996032, y: 0.590244}
+      - {x: 0.996032, y: 0.629268}
+      - {x: 0.936508, y: 0.634146}
+      - {x: 0.940476, y: 0.917073}
+      - {x: 0.928571, y: 0.926829}
+      - {x: 0.912698, y: 0.926829}
+      - {x: 0.904762, y: 0.946341}
+      - {x: 0.865079, y: 0.946341}
+      - {x: 0.865079, y: 0.936585}
+      - {x: 0.853175, y: 0.931707}
+      - {x: 0.849206, y: 0.941463}
+      - {x: 0.861111, y: 0.95122}
+      - {x: 0.861111, y: 0.990244}
+      - {x: 0.801587, y: 0.995122}
+      - {x: 0.793651, y: 0.980488}
+      - {x: 0.793651, y: 0.946341}
+      - {x: 0.801587, y: 0.941463}
+      - {x: 0.797619, y: 0.931707}
+      - {x: 0.75, y: 0.931707}
+      - {x: 0.742063, y: 0.95122}
+      - {x: 0.706349, y: 0.95122}
+      - {x: 0.698413, y: 0.931707}
+      - {x: 0.547619, y: 0.931707}
+      - {x: 0.539683, y: 0.990244}
+      - {x: 0.488095, y: 0.990244}
+      - {x: 0.480159, y: 0.931707}
+      - {x: 0.321429, y: 0.931707}
+      - {x: 0.313492, y: 0.95122}
+      - {x: 0.281746, y: 0.95122}
+      - {x: 0.27381, y: 0.931707}
+      - {x: 0.230159, y: 0.931707}
+      - {x: 0.22619, y: 0.995122}
+      - {x: 0.170635, y: 0.995122}
+      - {x: 0.170635, y: 0.931707}
+      - {x: 0.138889, y: 0.931707}
+      - {x: 0.134921, y: 0.946341}
+      - {x: 0.095238, y: 0.946341}
+      - {x: 0.09127, y: 0.926829}
+      - {x: 0.075397, y: 0.926829}
+      - {x: 0.059524, y: 0.907317}
+      - {x: 0.059524, y: 0.780488}
+      - {x: 0.051587, y: 0.77561}
+      - {x: 0.047619, y: 0.785366}
+      - {x: 0.007937, y: 0.785366}
+  - source: {fileID: 4716372059142620356, guid: bf1325cc548e78543a9bd38840581f26, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.53, y: 0.625}
+    footprints:
+    - points:
+      - {x: 0.18, y: 0.4}
+      - {x: 0.89, y: 0.4}
+      - {x: 0.92, y: 0.8}
+      - {x: 0.89, y: 0.84}
+      - {x: 0.16, y: 0.84}
+      - {x: 0.145, y: 0.78}
+    - points:
+      - {x: 0.6, y: 0.755}
+      - {x: 0.78, y: 0.755}
+      - {x: 0.78, y: 0.965}
+      - {x: 0.6, y: 0.965}
+    - points:
+      - {x: 0.77, y: 0.7}
+      - {x: 0.87, y: 0.7}
+      - {x: 0.87, y: 0.9}
+      - {x: 0.77, y: 0.9}
+  - source: {fileID: -6751858892797490835, guid: d84df66fa4b07a64d9f13de425ba0874, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.5, y: 0.58}
+    footprints:
+    - points:
+      - {x: 0.005, y: 0.42}
+      - {x: 0.99, y: 0.42}
+      - {x: 0.99, y: 0.7}
+      - {x: 0.005, y: 0.7}
+  - source: {fileID: 6773346760598004468, guid: 8bf59adeba858db4fb5894bb7bc68c84, type: 3}
+    rotationDegrees: 0
+    scaleMultiplier: {x: 1, y: 1}
+    alignEastFence: 0
+    movableEntryObstacle: 0
+    depthSortUnchanged: 0
+    groundPoint: {x: 0.52, y: 0.62}
+    footprints:
+    - points:
+      - {x: 0.01, y: 0.694444}
+      - {x: 0.09, y: 0.674603}
+      - {x: 0.11, y: 0.650794}
+      - {x: 0.14, y: 0.638889}
+      - {x: 0.14, y: 0.626984}
+      - {x: 0.18, y: 0.607143}
+      - {x: 0.18, y: 0.539683}
+      - {x: 0.16, y: 0.535714}
+      - {x: 0.16, y: 0.480159}
+      - {x: 0.03, y: 0.47619}
+      - {x: 0.03, y: 0.436508}
+      - {x: 0.09, y: 0.428571}
+      - {x: 0.09, y: 0.420635}
+      - {x: 0.14, y: 0.396825}
+      - {x: 0.14, y: 0.384921}
+      - {x: 0.18, y: 0.365079}
+      - {x: 0.18, y: 0.285714}
+      - {x: 0.16, y: 0.281746}
+      - {x: 0.15, y: 0.238095}
+      - {x: 0.13, y: 0.246032}
+      - {x: 0.04, y: 0.246032}
+      - {x: 0.02, y: 0.238095}
+      - {x: 0.02, y: 0.206349}
+      - {x: 0.08, y: 0.198413}
+      - {x: 0.11, y: 0.170635}
+      - {x: 0.14, y: 0.162698}
+      - {x: 0.16, y: 0.138889}
+      - {x: 0.18, y: 0.134921}
+      - {x: 0.17, y: 0.051587}
+      - {x: 0.21, y: 0.035714}
+      - {x: 0.26, y: 0.031746}
+      - {x: 0.26, y: 0.015873}
+      - {x: 0.28, y: 0.003968}
+      - {x: 0.35, y: 0.003968}
+      - {x: 0.37, y: 0.011905}
+      - {x: 0.38, y: 0.035714}
+      - {x: 0.6, y: 0.035714}
+      - {x: 0.61, y: 0.011905}
+      - {x: 0.63, y: 0.003968}
+      - {x: 0.71, y: 0.003968}
+      - {x: 0.71, y: 0.011905}
+      - {x: 0.73, y: 0.015873}
+      - {x: 0.73, y: 0.031746}
+      - {x: 0.81, y: 0.047619}
+      - {x: 0.82, y: 0.142857}
+      - {x: 0.84, y: 0.146825}
+      - {x: 0.9, y: 0.190476}
+      - {x: 0.97, y: 0.206349}
+      - {x: 0.97, y: 0.238095}
+      - {x: 0.95, y: 0.246032}
+      - {x: 0.87, y: 0.246032}
+      - {x: 0.86, y: 0.238095}
+      - {x: 0.84, y: 0.242063}
+      - {x: 0.84, y: 0.281746}
+      - {x: 0.82, y: 0.285714}
+      - {x: 0.82, y: 0.365079}
+      - {x: 0.86, y: 0.384921}
+      - {x: 0.87, y: 0.400794}
+      - {x: 0.89, y: 0.404762}
+      - {x: 0.89, y: 0.416667}
+      - {x: 0.97, y: 0.43254}
+      - {x: 0.96, y: 0.47619}
+      - {x: 0.84, y: 0.47619}
+      - {x: 0.83, y: 0.607143}
+      - {x: 0.89, y: 0.654762}
+      - {x: 0.91, y: 0.65873}
+      - {x: 0.91, y: 0.670635}
+      - {x: 0.95, y: 0.686508}
+      - {x: 0.99, y: 0.690476}
+      - {x: 0.98, y: 0.734127}
+      - {x: 0.88, y: 0.734127}
+      - {x: 0.87, y: 0.72619}
+      - {x: 0.85, y: 0.730159}
+      - {x: 0.84, y: 0.936508}
+      - {x: 0.77, y: 0.952381}
+      - {x: 0.74, y: 0.968254}
+      - {x: 0.64, y: 0.968254}
+      - {x: 0.61, y: 0.956349}
+      - {x: 0.6, y: 0.988095}
+      - {x: 0.58, y: 0.996032}
+      - {x: 0.42, y: 0.996032}
+      - {x: 0.4, y: 0.952381}
+      - {x: 0.37, y: 0.968254}
+      - {x: 0.25, y: 0.964286}
+      - {x: 0.23, y: 0.948413}
+      - {x: 0.16, y: 0.936508}
+      - {x: 0.16, y: 0.730159}
+      - {x: 0.14, y: 0.72619}
+      - {x: 0.13, y: 0.734127}
+      - {x: 0.03, y: 0.734127}
+      - {x: 0.01, y: 0.72619}
+  gateSource: {fileID: -8859151807868752092, guid: 364f727048a5b274db2d0d1e8117dff4, type: 3}
+  gateSprite: {fileID: 21300000, guid: 61b2be0189f055ae9090e82794431d97, type: 3}
+  gateBlockerPrefab: {fileID: 8306877366155511990, guid: 72ea520f915bc9e4c85846cf50eee865, type: 3}
+  gateBlockerWidth: 5.8
+  gateBlockerFrontOffset: 0.65
+  eastFenceSprite: {fileID: -7756080760030328253, guid: 42f5af0fc89ce434b9e249ba4a9d1d55, type: 3}
+  usePlayerGroundCollider: 1
+  playerFootprintSize: {x: 1.08, y: 0.54}
+  playerFootprintOffset: {x: 0, y: 0.144}
+  groundEffectSortingOrder: 2
+  gateGroundPoint: {x: 0.44, y: 0.335}
+  blockerGroundPoint: {x: 0.5, y: 0.94}
+  buildingFenceAnchor: {x: 0.945, y: 0.94}
+  buildingFenceRearAnchor: {x: 0.945, y: 0.26}
+  buildingUpperFenceAnchor: {x: 0.945, y: 0.20}
+  buildingLowerFenceAnchor: {x: 0.945, y: 0.78}
+  entryClearanceMin: {x: 0.76, y: 0.96}
+  entryClearanceMax: {x: 0.92, y: 1.12}
+  entryObstacleParkingPoint: {x: 0.57, y: 1.08}
+  entryObstacleSpacing: 0.14
+  exitApproachPoint: {x: 0.765, y: 1.06}
+  exitInsidePoint: {x: 0.765, y: 0.66}
+  horizontalFenceSource: {fileID: 3287830630432312423, guid: 560246f6e05162e4981572e7b771221e, type: 3}
+  northFenceSortingOrder: 500
+  accessRoadBlendMaterial: {fileID: 2100000, guid: 872dbacf06955dca99aca12a0ca4e7b7, type: 2}
+  accessRoadWidth: 6.5
+  accessRoadLength: 60
+  accessRoadBlendWidth: 0.8
+  accessRoadCenterOffsetY: 0
+  cornerRailTrimWidth: 0.019
+  cornerRailTrimBand: {x: 0.125, y: 0.22}
+  northLowerClampTrimStart: 0.25

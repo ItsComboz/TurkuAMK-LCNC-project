@@ -1,0 +1,6145 @@
+{
+  "frameCount": 137,
+  "actionFrameCounts": {
+    "Default": 8,
+    "Walk": 32,
+    "Attack": 40,
+    "Death": 56,
+    "Projectile": 1
+  },
+  "frameSize": [
+    128,
+    128
+  ],
+  "referenceBodyHeight": 111,
+  "baselineY": 120,
+  "outlinePixels": 2,
+  "outlineColor": [
+    33,
+    27,
+    26
+  ],
+  "outlineMetric": "exact inward 8-neighbour pixel rings; resampled silhouette preserved",
+  "resampling": "coverage-filtered proportional scale; binary alpha; nearest-neighbour review zoom",
+  "alphaThreshold": 128,
+  "palette": [
+    [
+      33,
+      27,
+      26
+    ],
+    [
+      35,
+      24,
+      22
+    ],
+    [
+      37,
+      13,
+      5
+    ],
+    [
+      39,
+      32,
+      29
+    ],
+    [
+      41,
+      24,
+      19
+    ],
+    [
+      43,
+      33,
+      32
+    ],
+    [
+      52,
+      34,
+      28
+    ],
+    [
+      53,
+      21,
+      8
+    ],
+    [
+      56,
+      27,
+      14
+    ],
+    [
+      58,
+      40,
+      35
+    ],
+    [
+      61,
+      34,
+      22
+    ],
+    [
+      61,
+      44,
+      39
+    ],
+    [
+      63,
+      52,
+      52
+    ],
+    [
+      74,
+      51,
+      45
+    ],
+    [
+      79,
+      32,
+      12
+    ],
+    [
+      80,
+      61,
+      57
+    ],
+    [
+      82,
+      43,
+      24
+    ],
+    [
+      83,
+      53,
+      40
+    ],
+    [
+      87,
+      74,
+      73
+    ],
+    [
+      92,
+      67,
+      62
+    ],
+    [
+      93,
+      62,
+      51
+    ],
+    [
+      97,
+      51,
+      27
+    ],
+    [
+      101,
+      73,
+      68
+    ],
+    [
+      111,
+      71,
+      52
+    ],
+    [
+      111,
+      79,
+      76
+    ],
+    [
+      113,
+      54,
+      25
+    ],
+    [
+      114,
+      98,
+      94
+    ],
+    [
+      115,
+      78,
+      64
+    ],
+    [
+      118,
+      87,
+      77
+    ],
+    [
+      119,
+      81,
+      76
+    ],
+    [
+      128,
+      83,
+      72
+    ],
+    [
+      129,
+      101,
+      90
+    ],
+    [
+      131,
+      57,
+      21
+    ],
+    [
+      133,
+      88,
+      73
+    ],
+    [
+      134,
+      70,
+      38
+    ],
+    [
+      137,
+      78,
+      39
+    ],
+    [
+      137,
+      92,
+      79
+    ],
+    [
+      138,
+      101,
+      86
+    ],
+    [
+      147,
+      93,
+      74
+    ],
+    [
+      151,
+      69,
+      29
+    ],
+    [
+      153,
+      81,
+      45
+    ],
+    [
+      153,
+      104,
+      94
+    ],
+    [
+      155,
+      120,
+      105
+    ],
+    [
+      158,
+      103,
+      69
+    ],
+    [
+      160,
+      112,
+      98
+    ],
+    [
+      163,
+      93,
+      59
+    ],
+    [
+      164,
+      88,
+      45
+    ],
+    [
+      167,
+      136,
+      123
+    ],
+    [
+      168,
+      75,
+      28
+    ],
+    [
+      175,
+      163,
+      162
+    ],
+    [
+      177,
+      95,
+      54
+    ],
+    [
+      184,
+      93,
+      42
+    ],
+    [
+      186,
+      97,
+      55
+    ],
+    [
+      186,
+      103,
+      61
+    ],
+    [
+      188,
+      133,
+      108
+    ],
+    [
+      188,
+      148,
+      135
+    ],
+    [
+      190,
+      104,
+      46
+    ],
+    [
+      190,
+      111,
+      67
+    ],
+    [
+      194,
+      125,
+      56
+    ],
+    [
+      195,
+      144,
+      112
+    ],
+    [
+      206,
+      112,
+      60
+    ],
+    [
+      208,
+      169,
+      152
+    ],
+    [
+      212,
+      161,
+      125
+    ],
+    [
+      217,
+      125,
+      62
+    ],
+    [
+      218,
+      76,
+      13
+    ],
+    [
+      219,
+      98,
+      22
+    ],
+    [
+      220,
+      187,
+      171
+    ],
+    [
+      221,
+      146,
+      100
+    ],
+    [
+      227,
+      181,
+      152
+    ],
+    [
+      233,
+      143,
+      47
+    ],
+    [
+      238,
+      112,
+      26
+    ],
+    [
+      240,
+      200,
+      150
+    ],
+    [
+      243,
+      215,
+      168
+    ],
+    [
+      243,
+      232,
+      219
+    ],
+    [
+      244,
+      187,
+      142
+    ],
+    [
+      246,
+      95,
+      4
+    ],
+    [
+      247,
+      123,
+      36
+    ],
+    [
+      247,
+      164,
+      23
+    ],
+    [
+      248,
+      170,
+      110
+    ],
+    [
+      249,
+      105,
+      2
+    ],
+    [
+      249,
+      146,
+      91
+    ],
+    [
+      251,
+      159,
+      98
+    ],
+    [
+      252,
+      185,
+      18
+    ],
+    [
+      253,
+      112,
+      4
+    ],
+    [
+      254,
+      111,
+      0
+    ]
+  ],
+  "paletteMethod": "shared Default and steel-projectile median-cut; CIELAB nearest color; no dithering",
+  "exposureGainLimit": 0.15,
+  "perFrameResidualLimit": 0.035,
+  "sourceDirectory": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\Source\\Assets\\Stage1\\NailGunner\\SourceSpriteFrames",
+  "outputDirectory": "C:\\Users\\lehti\\TurkuAMK-LCNC-project\\Source\\Assets\\Stage1\\NailGunner\\SpriteFrames",
+  "readmeSha256": "bafc8ba090c98e328db1f336ce7f1ee13c9d1637d6f8ce0a5fd512f0a280738c",
+  "sourceFilesUnchanged": true,
+  "unifier": "Tools/NailGunnerUnifier.py",
+  "importSettings": {
+    "maxTextureSize": 128,
+    "pixelsPerUnit": 128,
+    "filter": "Point",
+    "compression": "None",
+    "mipmaps": false
+  },
+  "frames": [
+    {
+      "path": "Attack/East/Fifth.png",
+      "sourceSha256": "73b07bbc34ce62c648d78c46971b52ee6424015e11628286e956e970a1bd3ee0",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        33,
+        4,
+        114,
+        124
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.925,
+      "translation": [
+        35,
+        10
+      ],
+      "headAnchorX": 63.675,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.10975,
+      "meanPaletteDeltaE": 4.8436,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        35,
+        10,
+        110,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4820,
+      "outlinePixels": 2,
+      "outlinePixelCount": 972,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "efbd5ae51d5fff6ef794d10914cd68a11392b1755aba9e2c6e7a8ac69c488084"
+    },
+    {
+      "path": "Attack/East/First.png",
+      "sourceSha256": "39698704bf0ec62e674e071384ead919613a637193167715a3ee6f61c30a72ce",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        34,
+        4,
+        104,
+        125
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.925,
+      "translation": [
+        36,
+        9
+      ],
+      "headAnchorX": 64.675,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.19025,
+      "meanPaletteDeltaE": 4.8132,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        36,
+        9,
+        101,
+        121
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 4575,
+      "outlinePixels": 2,
+      "outlinePixelCount": 971,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "0550b594df34fd86470a3531941b78b44c69f00eb146041d3009dc83cfcb1cb9"
+    },
+    {
+      "path": "Attack/East/Fourth.png",
+      "sourceSha256": "a50ddf1731c928cdd4cdf650d218f286ab0961dffed6808901d294ee942f3036",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        33,
+        4,
+        110,
+        124
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.925,
+      "translation": [
+        35,
+        10
+      ],
+      "headAnchorX": 63.675,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.127426,
+      "meanPaletteDeltaE": 4.8001,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        35,
+        10,
+        106,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4745,
+      "outlinePixels": 2,
+      "outlinePixelCount": 947,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "75ba9e2cdcac47b42e5d3412ea11b47434f4cf2b3dcce62098f4cd55681a3ada"
+    },
+    {
+      "path": "Attack/East/Second.png",
+      "sourceSha256": "bde32ae3976d4a0a911bc6b2e649e3ad8d7d837dd378edc057ab237db4fbb793",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        33,
+        4,
+        107,
+        124
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.925,
+      "translation": [
+        35,
+        10
+      ],
+      "headAnchorX": 63.675,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.166046,
+      "meanPaletteDeltaE": 4.8239,
+      "p95PaletteDeltaE": 11.3505,
+      "bounds": [
+        35,
+        10,
+        103,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4676,
+      "outlinePixels": 2,
+      "outlinePixelCount": 954,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "1b961959ec665a1a15dc4d7d91f7a1a4f26e528fb644f61bc6c736d770addebc"
+    },
+    {
+      "path": "Attack/East/Third.png",
+      "sourceSha256": "bde32ae3976d4a0a911bc6b2e649e3ad8d7d837dd378edc057ab237db4fbb793",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        33,
+        4,
+        107,
+        124
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.925,
+      "translation": [
+        35,
+        10
+      ],
+      "headAnchorX": 63.675,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.166046,
+      "meanPaletteDeltaE": 4.8239,
+      "p95PaletteDeltaE": 11.3505,
+      "bounds": [
+        35,
+        10,
+        103,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4676,
+      "outlinePixels": 2,
+      "outlinePixelCount": 954,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "1b961959ec665a1a15dc4d7d91f7a1a4f26e528fb644f61bc6c736d770addebc"
+    },
+    {
+      "path": "Attack/North/Fifth.png",
+      "sourceSha256": "f1196a396a17482c6ae764cc56add9eb3469182ec7d328fcf5b24c26e57d0f76",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        39,
+        1,
+        99,
+        124
+      ],
+      "sequenceGain": 1.10085,
+      "scale": 0.90983607,
+      "translation": [
+        41,
+        9
+      ],
+      "headAnchorX": 63.7459,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.10085,
+      "meanPaletteDeltaE": 4.0142,
+      "p95PaletteDeltaE": 7.9237,
+      "bounds": [
+        41,
+        9,
+        96,
+        121
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 3931,
+      "outlinePixels": 2,
+      "outlinePixelCount": 936,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "e3615f8f65e3805f89b8bab26896a918cea4afede35ed48f0b993a86f684dbde"
+    },
+    {
+      "path": "Attack/North/First.png",
+      "sourceSha256": "27807d83064d87ada46ea77e7e8c91915f6b1600f8eb50e525da918c474bd4a4",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        35,
+        2,
+        94,
+        124
+      ],
+      "sequenceGain": 1.10085,
+      "scale": 0.90983607,
+      "translation": [
+        37,
+        10
+      ],
+      "headAnchorX": 63.3852,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.088946,
+      "meanPaletteDeltaE": 4.1116,
+      "p95PaletteDeltaE": 8.3451,
+      "bounds": [
+        37,
+        10,
+        91,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4211,
+      "outlinePixels": 2,
+      "outlinePixelCount": 934,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "c86e9ea49706fa07bf1bedbda6122cf5d1ebe1f806e869d6c68841ef58de480e"
+    },
+    {
+      "path": "Attack/North/Fourth.png",
+      "sourceSha256": "2e09e6901bd7d6f009b21d691e8c3521b4f36fb5e4e658331d85852b342b979b",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        40,
+        2,
+        99,
+        124
+      ],
+      "sequenceGain": 1.10085,
+      "scale": 0.90983607,
+      "translation": [
+        42,
+        10
+      ],
+      "headAnchorX": 64.7459,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.111481,
+      "meanPaletteDeltaE": 4.0517,
+      "p95PaletteDeltaE": 8.092,
+      "bounds": [
+        42,
+        10,
+        96,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4004,
+      "outlinePixels": 2,
+      "outlinePixelCount": 919,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "442cf9b16bb33661aa783ea1a3b67d8cc39866cf7e7c30d1b89dd69046c5cb5d"
+    },
+    {
+      "path": "Attack/North/Second.png",
+      "sourceSha256": "dabcc7abd52d9df28b07407ec6e9174cce37c3a075a6b63745185ca09f786c3d",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        36,
+        2,
+        95,
+        124
+      ],
+      "sequenceGain": 1.10085,
+      "scale": 0.90983607,
+      "translation": [
+        38,
+        10
+      ],
+      "headAnchorX": 63.4754,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.073158,
+      "meanPaletteDeltaE": 4.242,
+      "p95PaletteDeltaE": 8.9625,
+      "bounds": [
+        38,
+        10,
+        92,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4130,
+      "outlinePixels": 2,
+      "outlinePixelCount": 927,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "7c8a321e149870a441cf494fdca6e26094f0899b26da44f23726b61463ccf7b7"
+    },
+    {
+      "path": "Attack/North/Third.png",
+      "sourceSha256": "30c7565b4c3bbcfd3db04de5e98fd8d32db1181be4349b6241dc7bc9048c060f",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        38,
+        2,
+        96,
+        124
+      ],
+      "sequenceGain": 1.10085,
+      "scale": 0.90983607,
+      "translation": [
+        40,
+        10
+      ],
+      "headAnchorX": 64.5656,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.10113,
+      "meanPaletteDeltaE": 4.1296,
+      "p95PaletteDeltaE": 8.6444,
+      "bounds": [
+        40,
+        10,
+        93,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4041,
+      "outlinePixels": 2,
+      "outlinePixelCount": 936,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "4b45349d48aeaeab42e366c5dc2c3c72d400b590bf65bce0a370e095ae5ea4cc"
+    },
+    {
+      "path": "Attack/NorthEast/Fifth.png",
+      "sourceSha256": "a2cfd4bb6314f8c8fd9f6cd44683359a372f16b6bc0acb71161f9b2e266d8a0c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        38,
+        7,
+        102,
+        124
+      ],
+      "sequenceGain": 1.069138,
+      "scale": 0.94871795,
+      "translation": [
+        43,
+        10
+      ],
+      "headAnchorX": 63.8718,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.081795,
+      "meanPaletteDeltaE": 4.7193,
+      "p95PaletteDeltaE": 9.6831,
+      "bounds": [
+        43,
+        10,
+        104,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4034,
+      "outlinePixels": 2,
+      "outlinePixelCount": 923,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "8fecd46bcdbe3551cdfb752a49a70312b66eae9311d00f21cb6c8ee5115b1171"
+    },
+    {
+      "path": "Attack/NorthEast/First.png",
+      "sourceSha256": "32a19f93b493eb72aeff0919c3c0f14dada5f71ed83042ff7ddc0710ef645e28",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        38,
+        7,
+        102,
+        124
+      ],
+      "sequenceGain": 1.069138,
+      "scale": 0.94871795,
+      "translation": [
+        42,
+        10
+      ],
+      "headAnchorX": 64.7692,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.069138,
+      "meanPaletteDeltaE": 4.7323,
+      "p95PaletteDeltaE": 9.6863,
+      "bounds": [
+        42,
+        10,
+        103,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3991,
+      "outlinePixels": 2,
+      "outlinePixelCount": 910,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "f50412841c61ba160eccc8dacca712672b61459dfa0590bdc2b2e5d2fd891055"
+    },
+    {
+      "path": "Attack/NorthEast/Fourth.png",
+      "sourceSha256": "aee66a361e2eed394c3d5e8e88f7da033c90519e1d044e3035216b962e5da7af",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        38,
+        7,
+        103,
+        124
+      ],
+      "sequenceGain": 1.069138,
+      "scale": 0.94871795,
+      "translation": [
+        43,
+        10
+      ],
+      "headAnchorX": 63.8718,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.078142,
+      "meanPaletteDeltaE": 4.724,
+      "p95PaletteDeltaE": 9.8343,
+      "bounds": [
+        43,
+        10,
+        105,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4043,
+      "outlinePixels": 2,
+      "outlinePixelCount": 920,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "c9cf70712ba374d5def0c159c31a4c6476de9c9f09c4edb23ba1c2562e1c8b47"
+    },
+    {
+      "path": "Attack/NorthEast/Second.png",
+      "sourceSha256": "4d6b3db57358362ab958b816d05470deb10b95cf301a5ee7d2a2f7178e229617",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        38,
+        7,
+        104,
+        124
+      ],
+      "sequenceGain": 1.069138,
+      "scale": 0.94871795,
+      "translation": [
+        43,
+        10
+      ],
+      "headAnchorX": 64.8205,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.052513,
+      "meanPaletteDeltaE": 4.6781,
+      "p95PaletteDeltaE": 9.6211,
+      "bounds": [
+        43,
+        10,
+        106,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4061,
+      "outlinePixels": 2,
+      "outlinePixelCount": 930,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "b4d80b6b4288d816724344b1451d91f0195d77aaf643854ca558affbf6a73450"
+    },
+    {
+      "path": "Attack/NorthEast/Third.png",
+      "sourceSha256": "4b28a8b2267a8706c496adffd93617c8de729d0805e5c39bfa8814d0ae916ca3",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        36,
+        7,
+        102,
+        124
+      ],
+      "sequenceGain": 1.069138,
+      "scale": 0.94871795,
+      "translation": [
+        42,
+        10
+      ],
+      "headAnchorX": 62.8718,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.057197,
+      "meanPaletteDeltaE": 4.6829,
+      "p95PaletteDeltaE": 9.4546,
+      "bounds": [
+        42,
+        10,
+        105,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4143,
+      "outlinePixels": 2,
+      "outlinePixelCount": 928,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "ad4776f56e0e6e0ec72fddb949d7feb8932cd695814f1d1c7488888b223e4550"
+    },
+    {
+      "path": "Attack/NorthWest/Fifth.png",
+      "sourceSha256": "1506c921a3aef7beed4513d4666a7126c12a61492088115022c3c20478c58f18",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        24,
+        3,
+        94,
+        123
+      ],
+      "sequenceGain": 1.025068,
+      "scale": 0.925,
+      "translation": [
+        26,
+        10
+      ],
+      "headAnchorX": 63.0,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.00833,
+      "meanPaletteDeltaE": 4.6006,
+      "p95PaletteDeltaE": 10.1956,
+      "bounds": [
+        26,
+        10,
+        91,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4310,
+      "outlinePixels": 2,
+      "outlinePixelCount": 899,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "ad7bcdb73ecbf547800dfa919749ec50600ef33848ea0765cb4356df1e6889e7"
+    },
+    {
+      "path": "Attack/NorthWest/First.png",
+      "sourceSha256": "72dd865a81e3efb7f0039643b369874a381e515f6f73dc74d7824c825415f5fc",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        29,
+        3,
+        93,
+        123
+      ],
+      "sequenceGain": 1.025068,
+      "scale": 0.925,
+      "translation": [
+        29,
+        10
+      ],
+      "headAnchorX": 63.225,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.018783,
+      "meanPaletteDeltaE": 4.5986,
+      "p95PaletteDeltaE": 9.8787,
+      "bounds": [
+        29,
+        10,
+        88,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4173,
+      "outlinePixels": 2,
+      "outlinePixelCount": 899,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "ac3c02e05365fd31146c0fe240cf83b6dc775f612174e4b0d1c6184309c3a9ca"
+    },
+    {
+      "path": "Attack/NorthWest/Fourth.png",
+      "sourceSha256": "11628b5e05cdeac8eed8d196fdee5bd89974ad429c45753f4130436bc5e9841b",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        23,
+        3,
+        94,
+        123
+      ],
+      "sequenceGain": 1.025068,
+      "scale": 0.925,
+      "translation": [
+        25,
+        10
+      ],
+      "headAnchorX": 62.925,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.039596,
+      "meanPaletteDeltaE": 4.5648,
+      "p95PaletteDeltaE": 9.9905,
+      "bounds": [
+        25,
+        10,
+        91,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4326,
+      "outlinePixels": 2,
+      "outlinePixelCount": 905,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "101582ff123f2ad8ab7f9f7d48a6847a7e0ac227d6f2c7667f04e7ede5d976cf"
+    },
+    {
+      "path": "Attack/NorthWest/Second.png",
+      "sourceSha256": "3b9142c0dc105fc8fd4dfaec293e6b781ed021c805bd577dd69f56a5c89725a6",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        29,
+        3,
+        94,
+        123
+      ],
+      "sequenceGain": 1.025068,
+      "scale": 0.925,
+      "translation": [
+        29,
+        10
+      ],
+      "headAnchorX": 64.15,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.025858,
+      "meanPaletteDeltaE": 4.6291,
+      "p95PaletteDeltaE": 9.9364,
+      "bounds": [
+        29,
+        10,
+        89,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4317,
+      "outlinePixels": 2,
+      "outlinePixelCount": 884,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "9d4e1523eb0868985aa5cb15df2be68b9e1277c68557bd057e1ccd4ded9e312a"
+    },
+    {
+      "path": "Attack/NorthWest/Third.png",
+      "sourceSha256": "5fe6c57b7dbb8171ac9e22b953392dc91d111220675ae84d906aed18a3cce751",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        27,
+        3,
+        93,
+        123
+      ],
+      "sequenceGain": 1.025068,
+      "scale": 0.925,
+      "translation": [
+        27,
+        10
+      ],
+      "headAnchorX": 63.075,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.025068,
+      "meanPaletteDeltaE": 4.6597,
+      "p95PaletteDeltaE": 9.9224,
+      "bounds": [
+        27,
+        10,
+        88,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4304,
+      "outlinePixels": 2,
+      "outlinePixelCount": 913,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "6ce30175cba43b329f749aae851e3e5eb04d67558b4e5838047b8183f0e1a027"
+    },
+    {
+      "path": "Attack/South/Fifth.png",
+      "sourceSha256": "0896b6738ac6f7c612db60e1b5d05659e854c610cec98307d95a80c38206ed6c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        35,
+        5,
+        93,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.95689655,
+      "translation": [
+        36,
+        10
+      ],
+      "headAnchorX": 63.75,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.19025,
+      "meanPaletteDeltaE": 4.4075,
+      "p95PaletteDeltaE": 9.4054,
+      "bounds": [
+        36,
+        10,
+        92,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4184,
+      "outlinePixels": 2,
+      "outlinePixelCount": 918,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "70ee4e716c64fc51c0d2dfae7a417ed970c128e4ae15f6ff60a803813afea374"
+    },
+    {
+      "path": "Attack/South/First.png",
+      "sourceSha256": "70b95c8840c5ddcca8e5f2ee2f8670b51891f24a3a3b997e25e36720481a0ad2",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        35,
+        5,
+        95,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.95689655,
+      "translation": [
+        36,
+        10
+      ],
+      "headAnchorX": 64.7069,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.19025,
+      "meanPaletteDeltaE": 4.4935,
+      "p95PaletteDeltaE": 9.8398,
+      "bounds": [
+        36,
+        10,
+        93,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4317,
+      "outlinePixels": 2,
+      "outlinePixelCount": 922,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "087aaeb01eefe42c7b5ffa8c667b35cacc24ec9d77696818df28926fa20bef40"
+    },
+    {
+      "path": "Attack/South/Fourth.png",
+      "sourceSha256": "f24850b36f91e13c193b5e9fe4fe6e70b7f9f3c0529eadce2f56d9e5e6142498",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        36,
+        5,
+        94,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.95689655,
+      "translation": [
+        37,
+        10
+      ],
+      "headAnchorX": 64.75,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.19025,
+      "meanPaletteDeltaE": 4.4064,
+      "p95PaletteDeltaE": 9.5846,
+      "bounds": [
+        37,
+        10,
+        93,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4208,
+      "outlinePixels": 2,
+      "outlinePixelCount": 924,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "5d53e5e449061702b8614d50262b373fb4ed806620680c605038a0d35bdb547a"
+    },
+    {
+      "path": "Attack/South/Second.png",
+      "sourceSha256": "a4056bfb38474ac5230c67f34eac0a0811bf3fec8e3d7f11d97f11cdc2cf97f2",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        34,
+        5,
+        93,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.95689655,
+      "translation": [
+        35,
+        10
+      ],
+      "headAnchorX": 63.7069,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.19025,
+      "meanPaletteDeltaE": 4.4151,
+      "p95PaletteDeltaE": 9.5289,
+      "bounds": [
+        35,
+        10,
+        91,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4192,
+      "outlinePixels": 2,
+      "outlinePixelCount": 899,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "d04294869635e9801458ee6841a7750e17acce5fd8e06e8716caf920d6288e95"
+    },
+    {
+      "path": "Attack/South/Third.png",
+      "sourceSha256": "35d14f0eeeff6bea46cdd620b72701420ed44b0928d79136888c63b78f02716a",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        36,
+        5,
+        94,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.95689655,
+      "translation": [
+        37,
+        10
+      ],
+      "headAnchorX": 63.7931,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.19025,
+      "meanPaletteDeltaE": 4.3926,
+      "p95PaletteDeltaE": 9.7916,
+      "bounds": [
+        37,
+        10,
+        93,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4147,
+      "outlinePixels": 2,
+      "outlinePixelCount": 909,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "3c72c3ba8a8336e8f309bfcc958b62c3e1843345d46d5aaea9d03626ccd18e9d"
+    },
+    {
+      "path": "Attack/SouthEast/Fifth.png",
+      "sourceSha256": "44025361a29c27115210b52a81bddfea1860a96c68e49966af3d0b86ad8e510e",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        33,
+        10,
+        105,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.0,
+      "translation": [
+        32,
+        10
+      ],
+      "headAnchorX": 63.0,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.19025,
+      "meanPaletteDeltaE": 4.9559,
+      "p95PaletteDeltaE": 9.8696,
+      "bounds": [
+        32,
+        10,
+        104,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4530,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1027,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "db727eda26aa3b1046cf4ed603bf79c9d4929846b7e7bc779450d364be721a81"
+    },
+    {
+      "path": "Attack/SouthEast/First.png",
+      "sourceSha256": "b2bb1f05d5f8572fcd3bf469654dfea5cb6f1dc23bd55628eb15f13633bc13e2",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        36,
+        9,
+        98,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.0,
+      "translation": [
+        34,
+        9
+      ],
+      "headAnchorX": 63.0,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.1854,
+      "meanPaletteDeltaE": 5.0175,
+      "p95PaletteDeltaE": 10.6687,
+      "bounds": [
+        34,
+        9,
+        96,
+        121
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 4410,
+      "outlinePixels": 2,
+      "outlinePixelCount": 961,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "ecf279580e0eb8de86772abfc56ee7cc2b6980d94f18f4a2825fb6e09d4974fa"
+    },
+    {
+      "path": "Attack/SouthEast/Fourth.png",
+      "sourceSha256": "78b64fadf03ce43278b74a8ef66db1354688f0bbc65b49c4d902a5e62a962218",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        10,
+        105,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.0,
+      "translation": [
+        32,
+        10
+      ],
+      "headAnchorX": 62.5,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.1428,
+      "meanPaletteDeltaE": 4.9288,
+      "p95PaletteDeltaE": 10.1836,
+      "bounds": [
+        32,
+        10,
+        105,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4634,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1033,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "d9afa4151ca7d4f977fb3a0b7dfbe939e21aced5ec4fe0ccaaee0b0ae0b22cc6"
+    },
+    {
+      "path": "Attack/SouthEast/Second.png",
+      "sourceSha256": "1d1763c94ab55bbd190e6209c4798bf166ef2f668cf01809d01da9e379ef7398",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        37,
+        10,
+        99,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.0,
+      "translation": [
+        36,
+        10
+      ],
+      "headAnchorX": 65.0,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.19025,
+      "meanPaletteDeltaE": 4.9706,
+      "p95PaletteDeltaE": 10.0734,
+      "bounds": [
+        36,
+        10,
+        98,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4489,
+      "outlinePixels": 2,
+      "outlinePixelCount": 991,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "e53e25a79c8794716eaf32ad801d69a3686f77650dc50404e6fa87754a8356d5"
+    },
+    {
+      "path": "Attack/SouthEast/Third.png",
+      "sourceSha256": "c01978d061b942d61dcc557700d518dbf5e89393bfa45a773a441972c88a2322",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        38,
+        9,
+        101,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.0,
+      "translation": [
+        36,
+        9
+      ],
+      "headAnchorX": 63.0,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.179349,
+      "meanPaletteDeltaE": 4.9647,
+      "p95PaletteDeltaE": 10.4621,
+      "bounds": [
+        36,
+        9,
+        99,
+        121
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 4446,
+      "outlinePixels": 2,
+      "outlinePixelCount": 962,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "b76d2ffdb376421c4a4402681e13ea2eadf5c5871e2a9355996921dcbec37904"
+    },
+    {
+      "path": "Attack/SouthWest/Fifth.png",
+      "sourceSha256": "e27e44983acbef6fa8c537593aaf063c3c397df631856c5ed28331532804cbc2",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        30,
+        7,
+        90,
+        123
+      ],
+      "sequenceGain": 0.985713,
+      "scale": 0.95689655,
+      "translation": [
+        32,
+        10
+      ],
+      "headAnchorX": 63.5776,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.96991,
+      "meanPaletteDeltaE": 5.0114,
+      "p95PaletteDeltaE": 10.332,
+      "bounds": [
+        32,
+        10,
+        89,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3853,
+      "outlinePixels": 2,
+      "outlinePixelCount": 809,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "6d7d3e5d10d3893ed1da3d3131cfd597dc90949a3477e1a87b16fe51afc2175c"
+    },
+    {
+      "path": "Attack/SouthWest/First.png",
+      "sourceSha256": "100bea22b8891807ebf3f62d4b82f85e92bc2a50226c51c703008f86ffdcf8b8",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        7,
+        91,
+        123
+      ],
+      "sequenceGain": 0.985713,
+      "scale": 0.95689655,
+      "translation": [
+        34,
+        10
+      ],
+      "headAnchorX": 63.6638,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.020213,
+      "meanPaletteDeltaE": 4.833,
+      "p95PaletteDeltaE": 9.8567,
+      "bounds": [
+        34,
+        10,
+        90,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3933,
+      "outlinePixels": 2,
+      "outlinePixelCount": 811,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "eccb31fe50448b378a6fb6e587c34e94332aa2af290f421aab7e0fe0d0c71037"
+    },
+    {
+      "path": "Attack/SouthWest/Fourth.png",
+      "sourceSha256": "f68f0a2eb2f428072bd58f554f5337af742d494119087dec95681ed20a2af7e4",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        30,
+        7,
+        89,
+        123
+      ],
+      "sequenceGain": 0.985713,
+      "scale": 0.95689655,
+      "translation": [
+        32,
+        10
+      ],
+      "headAnchorX": 63.5776,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.977691,
+      "meanPaletteDeltaE": 5.0137,
+      "p95PaletteDeltaE": 9.9423,
+      "bounds": [
+        32,
+        10,
+        88,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3840,
+      "outlinePixels": 2,
+      "outlinePixelCount": 814,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "0d8274b0fa35890af0d8fc00c0caab900fc9759d10766759ac79bdb1b9c82f99"
+    },
+    {
+      "path": "Attack/SouthWest/Second.png",
+      "sourceSha256": "eb63f3c3ffc34c295f4f061b6f986d1252fbf829989a8a9e432a23e07e3af628",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        31,
+        7,
+        90,
+        123
+      ],
+      "sequenceGain": 0.985713,
+      "scale": 0.95689655,
+      "translation": [
+        33,
+        10
+      ],
+      "headAnchorX": 63.6207,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.020213,
+      "meanPaletteDeltaE": 4.8904,
+      "p95PaletteDeltaE": 9.8797,
+      "bounds": [
+        33,
+        10,
+        89,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3835,
+      "outlinePixels": 2,
+      "outlinePixelCount": 802,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "ea627de1b7421ba472e38c70127059f0fc3148bcd9dd4427d8d1b60fffcf89a7"
+    },
+    {
+      "path": "Attack/SouthWest/Third.png",
+      "sourceSha256": "b140f64d458db24512fe76dec5c5bf3fe11f36176a8e27dd9d3fcf9948c82d27",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        30,
+        7,
+        90,
+        123
+      ],
+      "sequenceGain": 0.985713,
+      "scale": 0.95689655,
+      "translation": [
+        32,
+        10
+      ],
+      "headAnchorX": 63.5776,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.985713,
+      "meanPaletteDeltaE": 4.9579,
+      "p95PaletteDeltaE": 10.0095,
+      "bounds": [
+        32,
+        10,
+        89,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3879,
+      "outlinePixels": 2,
+      "outlinePixelCount": 809,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "deb7466ab244a6882c48a40e08cac80b4d12a0fa8acad915ae5e3b40f949b3f2"
+    },
+    {
+      "path": "Attack/West/Fifth.png",
+      "sourceSha256": "d9ef5a3b5f91e18ff68dbb32b291174635e2df6b5d6d3a4dc79d9e086e6916b1",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        21,
+        3,
+        95,
+        124
+      ],
+      "sequenceGain": 1.08046,
+      "scale": 0.91735537,
+      "translation": [
+        20,
+        10
+      ],
+      "headAnchorX": 63.1157,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.08046,
+      "meanPaletteDeltaE": 4.5534,
+      "p95PaletteDeltaE": 10.3162,
+      "bounds": [
+        20,
+        10,
+        88,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4348,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1053,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "895e264c1e97c9d91940f7480a21f27277b3d8d670de07ba3a17f61b9516e8c7"
+    },
+    {
+      "path": "Attack/West/First.png",
+      "sourceSha256": "264a8c4c5c0fd597a80f51c3d346830c46d058921459c93ea6f1316c2fd9ca6f",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        27,
+        3,
+        95,
+        124
+      ],
+      "sequenceGain": 1.08046,
+      "scale": 0.91735537,
+      "translation": [
+        26,
+        10
+      ],
+      "headAnchorX": 63.6116,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.066388,
+      "meanPaletteDeltaE": 4.6036,
+      "p95PaletteDeltaE": 10.2304,
+      "bounds": [
+        26,
+        10,
+        88,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4183,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1017,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "09f85f31c490afc7be23571cb71239a335fa5849df798532c6df42b467376fb6"
+    },
+    {
+      "path": "Attack/West/Fourth.png",
+      "sourceSha256": "2e53e80d6f7010ebdd191b2b5d0e5e4742521c2e5cd195802467052772eef9fa",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        21,
+        3,
+        95,
+        124
+      ],
+      "sequenceGain": 1.08046,
+      "scale": 0.91735537,
+      "translation": [
+        20,
+        10
+      ],
+      "headAnchorX": 63.1157,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.073677,
+      "meanPaletteDeltaE": 4.5665,
+      "p95PaletteDeltaE": 9.9326,
+      "bounds": [
+        20,
+        10,
+        88,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4367,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1085,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "92656087339c1a493bb217c20156d5492ca396133fb2a9b88397bf8184ef697a"
+    },
+    {
+      "path": "Attack/West/Second.png",
+      "sourceSha256": "ef534e0ddc9e6aa9fcd73dc25f610c7e09b8647b9b2b65c527dfbafc728340b8",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        25,
+        3,
+        94,
+        124
+      ],
+      "sequenceGain": 1.08046,
+      "scale": 0.91735537,
+      "translation": [
+        24,
+        10
+      ],
+      "headAnchorX": 62.5289,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.085373,
+      "meanPaletteDeltaE": 4.5435,
+      "p95PaletteDeltaE": 10.0419,
+      "bounds": [
+        24,
+        10,
+        87,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4242,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1049,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "1593e23ccd85ea5a2b1c69ff9c5542dca24e69236e1f73c65c5e1d3c520f0052"
+    },
+    {
+      "path": "Attack/West/Third.png",
+      "sourceSha256": "4b7af737cbb9f055203264fe124b7a44dcf0bc72621cbc6b3774c6afed95a6d4",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        23,
+        3,
+        95,
+        124
+      ],
+      "sequenceGain": 1.08046,
+      "scale": 0.91735537,
+      "translation": [
+        22,
+        10
+      ],
+      "headAnchorX": 63.281,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.097305,
+      "meanPaletteDeltaE": 4.5003,
+      "p95PaletteDeltaE": 9.8635,
+      "bounds": [
+        22,
+        10,
+        88,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4302,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1057,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "7f41b67c44322969914852335f9b8b7995875ca58b74e38e028acb25fa528ca1"
+    },
+    {
+      "path": "Death/East/Fifth.png",
+      "sourceSha256": "4401324f3ad34ff822a3cab39e9d8c5c40f151ca1f93b26a09dc03524dcd13b7",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        6,
+        30,
+        117,
+        122
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        -2.09090909,
+        -2.10909091
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        6,
+        9,
+        122,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 5.2021,
+      "p95PaletteDeltaE": 11.2301,
+      "bounds": [
+        4,
+        28,
+        116,
+        121
+      ],
+      "contentHeight": 93,
+      "opaquePixels": 4917,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1081,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "1bf9cee123b5648be6dc2bf3412fc4e4a293f7a46651a1e3d168fcc8c33d5a04"
+    },
+    {
+      "path": "Death/East/First.png",
+      "sourceSha256": "b3f42977c42634880bad3f6922ff4a677c780933680e8da555201ee7dde6d43d",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        41,
+        9,
+        98,
+        119
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        -2.09090909,
+        -2.10909091
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        6,
+        9,
+        122,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 5.2921,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        39,
+        7,
+        97,
+        118
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4504,
+      "outlinePixels": 2,
+      "outlinePixelCount": 978,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "cc85c1e91c92773539e3b98a6e7b37eb89e8dcd6f43fa8abe47e0a0f57ac4881"
+    },
+    {
+      "path": "Death/East/Fourth.png",
+      "sourceSha256": "dc84bbf834046d6b2050dfa1969c08db941a750bc4ddfeadcd6567cd6ac0ddcd",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        24,
+        21,
+        101,
+        118
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        -2.09090909,
+        -2.10909091
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        6,
+        9,
+        122,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 5.3274,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        22,
+        19,
+        100,
+        117
+      ],
+      "contentHeight": 98,
+      "opaquePixels": 4574,
+      "outlinePixels": 2,
+      "outlinePixelCount": 978,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "7e06dbd720f6c5b8cc08e5c5aa3f973c2a560438c027d229584821ff85f3b900"
+    },
+    {
+      "path": "Death/East/Second.png",
+      "sourceSha256": "8f32c7a6bd86ca2da9a576c82cfaff4ad15f491041380e36ab5cd85003f65873",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        11,
+        99,
+        119
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        -2.09090909,
+        -2.10909091
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        6,
+        9,
+        122,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 5.2107,
+      "p95PaletteDeltaE": 11.2099,
+      "bounds": [
+        30,
+        9,
+        98,
+        118
+      ],
+      "contentHeight": 109,
+      "opaquePixels": 4476,
+      "outlinePixels": 2,
+      "outlinePixelCount": 987,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "3e226bf1f27d87918cd8df943787a076e0dcf36824dca23296bd4435a2fff5aa"
+    },
+    {
+      "path": "Death/East/Seventh.png",
+      "sourceSha256": "7cea84b51ac6aa04b8d16096261b746b140c89d2cd762c6af90c7f9cc327b7e2",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        6,
+        53,
+        122,
+        122
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        -2.09090909,
+        -2.10909091
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        6,
+        9,
+        122,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 5.4182,
+      "p95PaletteDeltaE": 11.4353,
+      "bounds": [
+        4,
+        51,
+        121,
+        121
+      ],
+      "contentHeight": 70,
+      "opaquePixels": 4564,
+      "outlinePixels": 2,
+      "outlinePixelCount": 835,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "7a4a6fbbb9f4886e02300fa8cea3d56ce22a1a2c9b5829a43bbc742d9643f0eb"
+    },
+    {
+      "path": "Death/East/Sixth.png",
+      "sourceSha256": "6dc3438df81c99036460f4b4ca2bd7928cd80bef6833a55ff601c2642760ef31",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        9,
+        44,
+        121,
+        122
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        -2.09090909,
+        -2.10909091
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        6,
+        9,
+        122,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 5.2778,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        7,
+        42,
+        120,
+        121
+      ],
+      "contentHeight": 79,
+      "opaquePixels": 4607,
+      "outlinePixels": 2,
+      "outlinePixelCount": 894,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "3a854f442dbe0189d048447f9dea185b0cc56c9ba0e58e6a8892b591611ae750"
+    },
+    {
+      "path": "Death/East/Third.png",
+      "sourceSha256": "61cd64943bf2ecaa2a6ef2edd220310a3f21b21acf2f108c608b7919c6f84f3d",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        24,
+        14,
+        98,
+        119
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        -2.09090909,
+        -2.10909091
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        6,
+        9,
+        122,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 5.1917,
+      "p95PaletteDeltaE": 11.1846,
+      "bounds": [
+        22,
+        12,
+        97,
+        118
+      ],
+      "contentHeight": 106,
+      "opaquePixels": 4538,
+      "outlinePixels": 2,
+      "outlinePixelCount": 954,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "98c23f8e21dd6a3c9425c397cb35d41586d090c756eff44574b91bda78769c78"
+    },
+    {
+      "path": "Death/North/Fifth.png",
+      "sourceSha256": "c79391f9027696843d4ef587d9fa2e764a5d24d54ce5cc911eaaf5c89398a5d6",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        18,
+        46,
+        98,
+        122
+      ],
+      "sequenceGain": 1.074898,
+      "scale": 1.0,
+      "sourceOrigin": [
+        0.5,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        11,
+        108,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.074898,
+      "meanPaletteDeltaE": 4.8268,
+      "p95PaletteDeltaE": 10.3482,
+      "bounds": [
+        18,
+        45,
+        99,
+        121
+      ],
+      "contentHeight": 76,
+      "opaquePixels": 3839,
+      "outlinePixels": 2,
+      "outlinePixelCount": 758,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "9c225cdb4c430d2e63a6b1f41f1f2418a73ee7282d72ad2970b14f09270db4b4"
+    },
+    {
+      "path": "Death/North/First.png",
+      "sourceSha256": "69b74a07e18556bc8a23ec3d53efa8e562f4b0f6ccaaa40518ca2d8a27491175",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        11,
+        95,
+        122
+      ],
+      "sequenceGain": 1.074898,
+      "scale": 1.0,
+      "sourceOrigin": [
+        0.5,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        11,
+        108,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.074898,
+      "meanPaletteDeltaE": 4.4668,
+      "p95PaletteDeltaE": 9.7955,
+      "bounds": [
+        32,
+        10,
+        96,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4784,
+      "outlinePixels": 2,
+      "outlinePixelCount": 940,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "36defa4ac04c24187ae65919defa7ef750f42b22a468bfd697b6220786a20fcc"
+    },
+    {
+      "path": "Death/North/Fourth.png",
+      "sourceSha256": "f222f5c2baa6238409eea158c18356e019f1a67a97f2bff47d922e7322b45759",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        14,
+        32,
+        101,
+        122
+      ],
+      "sequenceGain": 1.074898,
+      "scale": 1.0,
+      "sourceOrigin": [
+        0.5,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        11,
+        108,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.074898,
+      "meanPaletteDeltaE": 4.8361,
+      "p95PaletteDeltaE": 10.4327,
+      "bounds": [
+        14,
+        31,
+        102,
+        121
+      ],
+      "contentHeight": 90,
+      "opaquePixels": 4503,
+      "outlinePixels": 2,
+      "outlinePixelCount": 947,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "45e23c39f57a442054b8e574ad4f09bde2c92da1283c1e73173e271a9029d3f2"
+    },
+    {
+      "path": "Death/North/Second.png",
+      "sourceSha256": "2d38505f0ec365e9679db58e8b286338663eadb22695de0ed3bb924fc2c1c18c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        17,
+        108,
+        122
+      ],
+      "sequenceGain": 1.074898,
+      "scale": 1.0,
+      "sourceOrigin": [
+        0.5,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        11,
+        108,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.074898,
+      "meanPaletteDeltaE": 4.666,
+      "p95PaletteDeltaE": 9.8474,
+      "bounds": [
+        32,
+        16,
+        109,
+        121
+      ],
+      "contentHeight": 105,
+      "opaquePixels": 4928,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1104,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "5d233d6c75fbf9719d7ca40304a559e2e6d6683e4a93a916d465102aaac5d454"
+    },
+    {
+      "path": "Death/North/Seventh.png",
+      "sourceSha256": "615c45a9685a03955da230e1bd5d3e42d56e1f6a3d8d96bc16568a09b119aba0",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        23,
+        77,
+        106,
+        122
+      ],
+      "sequenceGain": 1.074898,
+      "scale": 1.0,
+      "sourceOrigin": [
+        0.5,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        11,
+        108,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.074898,
+      "meanPaletteDeltaE": 4.6847,
+      "p95PaletteDeltaE": 9.7869,
+      "bounds": [
+        23,
+        76,
+        107,
+        121
+      ],
+      "contentHeight": 45,
+      "opaquePixels": 2236,
+      "outlinePixels": 2,
+      "outlinePixelCount": 529,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "61ccb4d90e994c992ca12cd6522dcab5367f802e902df11c70426c2c32b7f00d"
+    },
+    {
+      "path": "Death/North/Sixth.png",
+      "sourceSha256": "71ac6662cb2bf4cde044c08cfbc77e6afc0fc6498f3ab1aa4585787b4050ed7d",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        19,
+        61,
+        98,
+        122
+      ],
+      "sequenceGain": 1.074898,
+      "scale": 1.0,
+      "sourceOrigin": [
+        0.5,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        11,
+        108,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.074898,
+      "meanPaletteDeltaE": 4.774,
+      "p95PaletteDeltaE": 10.238,
+      "bounds": [
+        19,
+        60,
+        99,
+        121
+      ],
+      "contentHeight": 61,
+      "opaquePixels": 3019,
+      "outlinePixels": 2,
+      "outlinePixelCount": 595,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "48ee7cfc0bb99050e7002c92d445a856c677ad8dd8c3bd6500f60d8ac3826171"
+    },
+    {
+      "path": "Death/North/Third.png",
+      "sourceSha256": "7a58586033b8851df81b5994e6e35fb82d9426cf81974498278af2a7945f5671",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        22,
+        21,
+        103,
+        122
+      ],
+      "sequenceGain": 1.074898,
+      "scale": 1.0,
+      "sourceOrigin": [
+        0.5,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        11,
+        108,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.074898,
+      "meanPaletteDeltaE": 4.6161,
+      "p95PaletteDeltaE": 9.9319,
+      "bounds": [
+        22,
+        20,
+        104,
+        121
+      ],
+      "contentHeight": 101,
+      "opaquePixels": 4772,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1039,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "4713ec1d7124e4b4136886295bf253cd8b2e0df92975fed20ae4c2ef430f2b10"
+    },
+    {
+      "path": "Death/NorthEast/Fifth.png",
+      "sourceSha256": "41459b72df32fdf7f99b4aa2ce104d98eccd1f863accbb50ca3f67ed3d68991c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        19,
+        36,
+        105,
+        110
+      ],
+      "sequenceGain": 1.047014,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        3.11764706,
+        -8.5
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        13,
+        112,
+        119
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.047014,
+      "meanPaletteDeltaE": 5.0017,
+      "p95PaletteDeltaE": 10.8377,
+      "bounds": [
+        24,
+        31,
+        117,
+        111
+      ],
+      "contentHeight": 80,
+      "opaquePixels": 4158,
+      "outlinePixels": 2,
+      "outlinePixelCount": 913,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "f035da555cedb33c42114ba1568d9bdee57a4565196d05f6152397b3aa4e652b"
+    },
+    {
+      "path": "Death/NorthEast/First.png",
+      "sourceSha256": "ad62d84229dcd40f1f11867fd6cc3392607464bf931493810723b05a42d9f9e0",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        36,
+        13,
+        97,
+        115
+      ],
+      "sequenceGain": 1.047014,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        3.11764706,
+        -8.5
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        13,
+        112,
+        119
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.047014,
+      "meanPaletteDeltaE": 4.9044,
+      "p95PaletteDeltaE": 10.8184,
+      "bounds": [
+        42,
+        6,
+        109,
+        117
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4490,
+      "outlinePixels": 2,
+      "outlinePixelCount": 958,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "d356ec42204bb36bfe316e4d98be2438ca12e813f4781ca2ba8565b43a0bc8f7"
+    },
+    {
+      "path": "Death/NorthEast/Fourth.png",
+      "sourceSha256": "89693b42b492442650a86277b0881e07b73ff4c7edd8806508862c44df0cbf14",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        25,
+        37,
+        107,
+        119
+      ],
+      "sequenceGain": 1.047014,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        3.11764706,
+        -8.5
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        13,
+        112,
+        119
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.047014,
+      "meanPaletteDeltaE": 4.8383,
+      "p95PaletteDeltaE": 10.2451,
+      "bounds": [
+        30,
+        32,
+        119,
+        121
+      ],
+      "contentHeight": 89,
+      "opaquePixels": 4342,
+      "outlinePixels": 2,
+      "outlinePixelCount": 825,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "8c39ae6b24f497d701a00768aa68a005715b75777b8abe332c335683e62c2718"
+    },
+    {
+      "path": "Death/NorthEast/Second.png",
+      "sourceSha256": "df9da37eae22d2af070e6cadca6746f1e18fe1064292dcd1a698d6a8ab5cdd70",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        30,
+        15,
+        95,
+        117
+      ],
+      "sequenceGain": 1.047014,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        3.11764706,
+        -8.5
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        13,
+        112,
+        119
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.047014,
+      "meanPaletteDeltaE": 4.8313,
+      "p95PaletteDeltaE": 10.6894,
+      "bounds": [
+        36,
+        8,
+        107,
+        119
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4767,
+      "outlinePixels": 2,
+      "outlinePixelCount": 928,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "2d3bbd01b269b003562be16b279aa6b95dabdf59dfda2d9cc96ebc77964469cf"
+    },
+    {
+      "path": "Death/NorthEast/Seventh.png",
+      "sourceSha256": "a5e90ac92f1b3d9715b445f52c9fd86dfd662bacaa74b60292ee3f7f8ed5f88f",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        9,
+        48,
+        108,
+        110
+      ],
+      "sequenceGain": 1.047014,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        3.11764706,
+        -8.5
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        13,
+        112,
+        119
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.047014,
+      "meanPaletteDeltaE": 5.048,
+      "p95PaletteDeltaE": 10.8145,
+      "bounds": [
+        13,
+        44,
+        121,
+        111
+      ],
+      "contentHeight": 67,
+      "opaquePixels": 3788,
+      "outlinePixels": 2,
+      "outlinePixelCount": 781,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "46d85e20bc35543b1b05911847fe51cedf20c932a9d2ca540a0dbb228d3b98ac"
+    },
+    {
+      "path": "Death/NorthEast/Sixth.png",
+      "sourceSha256": "9648e7aa44b075e683cad608f9bbf2e3f27b9845a25d2236b1153f72ac98e331",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        17,
+        42,
+        112,
+        108
+      ],
+      "sequenceGain": 1.047014,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        3.11764706,
+        -8.5
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        13,
+        112,
+        119
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.047014,
+      "meanPaletteDeltaE": 4.9447,
+      "p95PaletteDeltaE": 10.9321,
+      "bounds": [
+        22,
+        37,
+        125,
+        109
+      ],
+      "contentHeight": 72,
+      "opaquePixels": 3761,
+      "outlinePixels": 2,
+      "outlinePixelCount": 821,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "60bb8cbc2ca71337a84af68feabb50411c6c335602da45bb5759a55b26888fb6"
+    },
+    {
+      "path": "Death/NorthEast/Third.png",
+      "sourceSha256": "761d49576823b3e7b7c8a2db366a6cfa1af278e571efbf6ae00561e5f5c828ac",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        28,
+        23,
+        97,
+        115
+      ],
+      "sequenceGain": 1.047014,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        3.11764706,
+        -8.5
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        13,
+        112,
+        119
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.047014,
+      "meanPaletteDeltaE": 4.8877,
+      "p95PaletteDeltaE": 10.5324,
+      "bounds": [
+        34,
+        16,
+        109,
+        117
+      ],
+      "contentHeight": 101,
+      "opaquePixels": 4604,
+      "outlinePixels": 2,
+      "outlinePixelCount": 926,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "d44d96eb2f2503d94bc38f33611fe7077cf9b46766ecd8fd39b1b1aa305289c1"
+    },
+    {
+      "path": "Death/NorthWest/Fifth.png",
+      "sourceSha256": "072a0040cbea5fb4e770fc29187cbf6a0496def9526bfb02cf1fca46a0499cc6",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        13,
+        51,
+        100,
+        122
+      ],
+      "sequenceGain": 0.943766,
+      "scale": 0.99107143,
+      "sourceOrigin": [
+        -2.90178571,
+        0.08928571
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        10,
+        117,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.943766,
+      "meanPaletteDeltaE": 4.7401,
+      "p95PaletteDeltaE": 10.3493,
+      "bounds": [
+        10,
+        51,
+        96,
+        121
+      ],
+      "contentHeight": 70,
+      "opaquePixels": 3544,
+      "outlinePixels": 2,
+      "outlinePixelCount": 736,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "9e277967a40e53bcd9283bc0f8d33f5d41b26952da26c76a52cf7420054e6304"
+    },
+    {
+      "path": "Death/NorthWest/First.png",
+      "sourceSha256": "fc2ed49d7339db4b9d86a53a7226b32c5f426c72a61244c364c7a2d843db5d97",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        10,
+        88,
+        122
+      ],
+      "sequenceGain": 0.943766,
+      "scale": 0.99107143,
+      "sourceOrigin": [
+        -2.90178571,
+        0.08928571
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        10,
+        117,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.943766,
+      "meanPaletteDeltaE": 4.5875,
+      "p95PaletteDeltaE": 10.5909,
+      "bounds": [
+        29,
+        10,
+        84,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4073,
+      "outlinePixels": 2,
+      "outlinePixelCount": 821,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "c8fc63cadff932a1a3df4c4e7ae5bac7486a11a42cf43246af98b814f8f9e648"
+    },
+    {
+      "path": "Death/NorthWest/Fourth.png",
+      "sourceSha256": "e1621b78c97fda123167d90786f06f8026be609c1e484ae5ebafcc68610eb541",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        19,
+        38,
+        97,
+        122
+      ],
+      "sequenceGain": 0.943766,
+      "scale": 0.99107143,
+      "sourceOrigin": [
+        -2.90178571,
+        0.08928571
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        10,
+        117,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.943766,
+      "meanPaletteDeltaE": 4.6759,
+      "p95PaletteDeltaE": 10.3993,
+      "bounds": [
+        16,
+        38,
+        93,
+        121
+      ],
+      "contentHeight": 83,
+      "opaquePixels": 3715,
+      "outlinePixels": 2,
+      "outlinePixelCount": 813,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "d3fd91dc7af41cd200b996448a742d8331df4146100066c20aa0c727a4f78f29"
+    },
+    {
+      "path": "Death/NorthWest/Second.png",
+      "sourceSha256": "4dd463ee7590d7feeff99ece8b691a1115e306818706bacbee2496d8f9e2ea8c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        30,
+        15,
+        97,
+        122
+      ],
+      "sequenceGain": 0.943766,
+      "scale": 0.99107143,
+      "sourceOrigin": [
+        -2.90178571,
+        0.08928571
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        10,
+        117,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.943766,
+      "meanPaletteDeltaE": 4.6367,
+      "p95PaletteDeltaE": 10.2248,
+      "bounds": [
+        27,
+        15,
+        93,
+        121
+      ],
+      "contentHeight": 106,
+      "opaquePixels": 4112,
+      "outlinePixels": 2,
+      "outlinePixelCount": 898,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "75867c9c5c9e496651b272fcb614bbb30612ba835b07711145852628204b6da2"
+    },
+    {
+      "path": "Death/NorthWest/Seventh.png",
+      "sourceSha256": "8e0776a2205393d8c2a3b56eb14f0425c80c6ca841fc33f5113c627c11032c4a",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        8,
+        68,
+        117,
+        122
+      ],
+      "sequenceGain": 0.943766,
+      "scale": 0.99107143,
+      "sourceOrigin": [
+        -2.90178571,
+        0.08928571
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        10,
+        117,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.943766,
+      "meanPaletteDeltaE": 4.6513,
+      "p95PaletteDeltaE": 10.8719,
+      "bounds": [
+        5,
+        67,
+        113,
+        121
+      ],
+      "contentHeight": 54,
+      "opaquePixels": 3422,
+      "outlinePixels": 2,
+      "outlinePixelCount": 753,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "61486e461cf108fa06abbd834e3dc7dc6c62fae8385b8282062d8dd05f6e01aa"
+    },
+    {
+      "path": "Death/NorthWest/Sixth.png",
+      "sourceSha256": "68eaafab839ac27d8cd44e1244869ef4128d096f7fdb37469d3da1e4d651eef4",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        17,
+        59,
+        112,
+        122
+      ],
+      "sequenceGain": 0.943766,
+      "scale": 0.99107143,
+      "sourceOrigin": [
+        -2.90178571,
+        0.08928571
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        10,
+        117,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.943766,
+      "meanPaletteDeltaE": 4.6619,
+      "p95PaletteDeltaE": 10.8251,
+      "bounds": [
+        14,
+        58,
+        108,
+        121
+      ],
+      "contentHeight": 63,
+      "opaquePixels": 3268,
+      "outlinePixels": 2,
+      "outlinePixelCount": 766,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "ff89fd6ce635acdf52e16a825a8ebedfcc6492b42d47349b5f3ddd87291ae78a"
+    },
+    {
+      "path": "Death/NorthWest/Third.png",
+      "sourceSha256": "c81d538e0b99f93c98708751389d3ad92b9c35be87791094fa472aca4fab03c3",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        23,
+        21,
+        93,
+        122
+      ],
+      "sequenceGain": 0.943766,
+      "scale": 0.99107143,
+      "sourceOrigin": [
+        -2.90178571,
+        0.08928571
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        10,
+        117,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.943766,
+      "meanPaletteDeltaE": 4.6619,
+      "p95PaletteDeltaE": 10.3516,
+      "bounds": [
+        20,
+        21,
+        89,
+        121
+      ],
+      "contentHeight": 100,
+      "opaquePixels": 3847,
+      "outlinePixels": 2,
+      "outlinePixelCount": 895,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "5fd91b48d94514581402799befef86a187aec703c7ed284d7f48b839ba8389e2"
+    },
+    {
+      "path": "Death/South/Fifth.png",
+      "sourceSha256": "2215fd7ddfc2deed1d079e20f116e03b88600806e3fc7f308bc91978e1849fe5",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        24,
+        35,
+        105,
+        121
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        0.93636364,
+        -1.1
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        9,
+        115,
+        121
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.814,
+      "p95PaletteDeltaE": 10.6584,
+      "bounds": [
+        25,
+        34,
+        107,
+        121
+      ],
+      "contentHeight": 87,
+      "opaquePixels": 4753,
+      "outlinePixels": 2,
+      "outlinePixelCount": 860,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "47b04ba7460db8e9c2d3bd9d719fb56671f36b6ecd7fd8c339e87c55fd482e34"
+    },
+    {
+      "path": "Death/South/First.png",
+      "sourceSha256": "fdbeb75f15c90809abb8d2914c171ef58be502d58d9bbcd3f240faebf3d6240c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        38,
+        9,
+        99,
+        119
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        0.93636364,
+        -1.1
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        9,
+        115,
+        121
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.8871,
+      "p95PaletteDeltaE": 10.8528,
+      "bounds": [
+        39,
+        8,
+        101,
+        119
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4803,
+      "outlinePixels": 2,
+      "outlinePixelCount": 937,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "a5b4db56ab365545012bb792fb16c989af276ed5f53921d69f83973d6e19441d"
+    },
+    {
+      "path": "Death/South/Fourth.png",
+      "sourceSha256": "3b25cda771535d70b3572b2924582529104841e0976840bc1b689ac309ce777c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        27,
+        35,
+        92,
+        118
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        0.93636364,
+        -1.1
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        9,
+        115,
+        121
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.9957,
+      "p95PaletteDeltaE": 11.2774,
+      "bounds": [
+        28,
+        34,
+        94,
+        118
+      ],
+      "contentHeight": 84,
+      "opaquePixels": 4151,
+      "outlinePixels": 2,
+      "outlinePixelCount": 664,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "c36552d88c72f655e5429b1e7579ab1e8b8aacf5e58a3424b8140ecd88519fbf"
+    },
+    {
+      "path": "Death/South/Second.png",
+      "sourceSha256": "1fe5d11591fab4371ab28421b71df67500f1c4c8977ed50b9f0bb00e24cd8a9d",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        31,
+        17,
+        94,
+        119
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        0.93636364,
+        -1.1
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        9,
+        115,
+        121
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.8907,
+      "p95PaletteDeltaE": 10.9472,
+      "bounds": [
+        32,
+        16,
+        96,
+        119
+      ],
+      "contentHeight": 103,
+      "opaquePixels": 4651,
+      "outlinePixels": 2,
+      "outlinePixelCount": 877,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "82e4a7b60a29624da300c43e571592d5fb381c93af1d9814a3c53e8f7ed682f9"
+    },
+    {
+      "path": "Death/South/Seventh.png",
+      "sourceSha256": "3d8580f6f0933dbf4aad7e8c9c138755c31902b78dc017e03be6700da3d22a3f",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        8,
+        62,
+        115,
+        118
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        0.93636364,
+        -1.1
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        9,
+        115,
+        121
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.981,
+      "p95PaletteDeltaE": 11.097,
+      "bounds": [
+        9,
+        61,
+        117,
+        118
+      ],
+      "contentHeight": 57,
+      "opaquePixels": 3811,
+      "outlinePixels": 2,
+      "outlinePixelCount": 711,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "102e147bf6b31793f0fffbb4f9b725519d34ff5b2cb629baba703ab51f6db3ed"
+    },
+    {
+      "path": "Death/South/Sixth.png",
+      "sourceSha256": "19b060445e44cda68498831ad95a191e326d8a9783ce92de39fc052f3d5fcf5f",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        14,
+        46,
+        113,
+        119
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        0.93636364,
+        -1.1
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        9,
+        115,
+        121
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 5.1257,
+      "p95PaletteDeltaE": 11.1918,
+      "bounds": [
+        15,
+        45,
+        115,
+        119
+      ],
+      "contentHeight": 74,
+      "opaquePixels": 4477,
+      "outlinePixels": 2,
+      "outlinePixelCount": 829,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "bb31b318302c8f99a38bddd520d9dbd3257b69994ff6f441adc604ab7c78fd11"
+    },
+    {
+      "path": "Death/South/Third.png",
+      "sourceSha256": "67fcbac752c2c55224296cdb036ddc78376b17227edcb08ca318998d37774677",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        28,
+        22,
+        91,
+        118
+      ],
+      "sequenceGain": 1.15,
+      "scale": 1.00909091,
+      "sourceOrigin": [
+        0.93636364,
+        -1.1
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        9,
+        115,
+        121
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 5.0144,
+      "p95PaletteDeltaE": 11.0453,
+      "bounds": [
+        29,
+        21,
+        92,
+        118
+      ],
+      "contentHeight": 97,
+      "opaquePixels": 4584,
+      "outlinePixels": 2,
+      "outlinePixelCount": 804,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "558693e4745ef36ae081842f51af7953a72300e5d71fa245b5e57098e09cbc2e"
+    },
+    {
+      "path": "Death/SouthEast/Fifth.png",
+      "sourceSha256": "3eaabb9467fd4243d9321285632d6f732251b5e607e9c2c56b01716fbd1c78c1",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        22,
+        62,
+        109,
+        126
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.93277311,
+      "sourceOrigin": [
+        15.86554622,
+        2.53781513
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        6,
+        117,
+        127
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.917,
+      "p95PaletteDeltaE": 11.5028,
+      "bounds": [
+        36,
+        60,
+        118,
+        120
+      ],
+      "contentHeight": 60,
+      "opaquePixels": 2989,
+      "outlinePixels": 2,
+      "outlinePixelCount": 609,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "d5ced9c57810efea9cd557cd97b0d230d0a0d5699381157879315301c83baca8"
+    },
+    {
+      "path": "Death/SouthEast/First.png",
+      "sourceSha256": "e89a65589e8e645cfd66725b87781dc01dc2a11d2e9ae0926e86663634000c9a",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        21,
+        6,
+        95,
+        125
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.93277311,
+      "sourceOrigin": [
+        15.86554622,
+        2.53781513
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        6,
+        117,
+        127
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.7148,
+      "p95PaletteDeltaE": 11.2334,
+      "bounds": [
+        35,
+        8,
+        105,
+        119
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4240,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1026,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "dc9b8395cab8a2d6ddcec55f413c8a29dc1c798cb9048449849aae1718087756"
+    },
+    {
+      "path": "Death/SouthEast/Fourth.png",
+      "sourceSha256": "781377956e553bd10936075718b45e92be405669396cb206c89be3bfd91677ab",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        24,
+        44,
+        104,
+        126
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.93277311,
+      "sourceOrigin": [
+        15.86554622,
+        2.53781513
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        6,
+        117,
+        127
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.9438,
+      "p95PaletteDeltaE": 11.5013,
+      "bounds": [
+        38,
+        44,
+        113,
+        120
+      ],
+      "contentHeight": 76,
+      "opaquePixels": 3388,
+      "outlinePixels": 2,
+      "outlinePixelCount": 656,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "d411918f3355f98e341a28491f1ac99217b8f7d7131e7d3c0bf8ca5beace79ff"
+    },
+    {
+      "path": "Death/SouthEast/Second.png",
+      "sourceSha256": "66b68121aa594086d10594268e3cb41ff9b842e9bd96154a6ecd3d71ebfaca65",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        23,
+        15,
+        94,
+        126
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.93277311,
+      "sourceOrigin": [
+        15.86554622,
+        2.53781513
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        6,
+        117,
+        127
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.8525,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        37,
+        16,
+        104,
+        120
+      ],
+      "contentHeight": 104,
+      "opaquePixels": 3859,
+      "outlinePixels": 2,
+      "outlinePixelCount": 831,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "bf835fe4bd255aace605e8b013397a940c3fe10cd08782087a12a79f51c8e598"
+    },
+    {
+      "path": "Death/SouthEast/Seventh.png",
+      "sourceSha256": "d6f9ec5d6901dfac02bf612212c79a205aa02d3a6151f3fd3a94c20138d9958b",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        9,
+        83,
+        117,
+        127
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.93277311,
+      "sourceOrigin": [
+        15.86554622,
+        2.53781513
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        6,
+        117,
+        127
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.8543,
+      "p95PaletteDeltaE": 11.755,
+      "bounds": [
+        24,
+        80,
+        125,
+        121
+      ],
+      "contentHeight": 41,
+      "opaquePixels": 2831,
+      "outlinePixels": 2,
+      "outlinePixelCount": 626,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "b73502bdee906fe2241a220f7294d19dc8161a1ee48fad8a005b214ca47edd35"
+    },
+    {
+      "path": "Death/SouthEast/Sixth.png",
+      "sourceSha256": "5014c1ed8fc12cf8182ea81d4a832721f1e8df16eaa6325adc24d9d7fe9e0186",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        17,
+        73,
+        114,
+        126
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.93277311,
+      "sourceOrigin": [
+        15.86554622,
+        2.53781513
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        6,
+        117,
+        127
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.8899,
+      "p95PaletteDeltaE": 11.9797,
+      "bounds": [
+        32,
+        71,
+        122,
+        120
+      ],
+      "contentHeight": 49,
+      "opaquePixels": 2894,
+      "outlinePixels": 2,
+      "outlinePixelCount": 601,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "f90d9592ca2b6782794ed6138c3189e10ab21f2269b1668e8dadf5526127c5f8"
+    },
+    {
+      "path": "Death/SouthEast/Third.png",
+      "sourceSha256": "acbe798fc9814a59c95d881f613791a6df1b2736c90a75dc301b4f0abe91df6a",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        21,
+        24,
+        95,
+        126
+      ],
+      "sequenceGain": 1.15,
+      "scale": 0.93277311,
+      "sourceOrigin": [
+        15.86554622,
+        2.53781513
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        9,
+        6,
+        117,
+        127
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.15,
+      "meanPaletteDeltaE": 4.9125,
+      "p95PaletteDeltaE": 11.4273,
+      "bounds": [
+        35,
+        25,
+        105,
+        120
+      ],
+      "contentHeight": 95,
+      "opaquePixels": 3745,
+      "outlinePixels": 2,
+      "outlinePixelCount": 783,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "ab65e6fe9671f69ca5b825b210988bbe9b367fa2fcff29c6a667ca7329921fcf"
+    },
+    {
+      "path": "Death/SouthWest/Fifth.png",
+      "sourceSha256": "1249bad3dabeff6a30712167c6a737ac4bb80e382a67bd208db8d8d766f25cc3",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        12,
+        47,
+        116,
+        122
+      ],
+      "sequenceGain": 1.051183,
+      "scale": 1.0,
+      "sourceOrigin": [
+        -5.0,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        11,
+        116,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.051183,
+      "meanPaletteDeltaE": 4.772,
+      "p95PaletteDeltaE": 10.7287,
+      "bounds": [
+        7,
+        46,
+        111,
+        121
+      ],
+      "contentHeight": 75,
+      "opaquePixels": 3053,
+      "outlinePixels": 2,
+      "outlinePixelCount": 889,
+      "silhouettePreserved": true,
+      "opaqueComponents": 3,
+      "outputSha256": "bf963ccf2cc3c7159d072327e07fd29a4a378162eb5848759307ef7fa21edc36"
+    },
+    {
+      "path": "Death/SouthWest/First.png",
+      "sourceSha256": "88af90a9c2fbb48646239f8fa55404cfd12ae317f5dee70f74ebce927940148c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        30,
+        11,
+        96,
+        122
+      ],
+      "sequenceGain": 1.051183,
+      "scale": 1.0,
+      "sourceOrigin": [
+        -5.0,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        11,
+        116,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.051183,
+      "meanPaletteDeltaE": 4.7687,
+      "p95PaletteDeltaE": 10.1342,
+      "bounds": [
+        25,
+        10,
+        91,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3894,
+      "outlinePixels": 2,
+      "outlinePixelCount": 914,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "82dccc3ce5945e3178c847d119f3e4b4c710e344862c5931a634e7059fc5b283"
+    },
+    {
+      "path": "Death/SouthWest/Fourth.png",
+      "sourceSha256": "a566346e1bacc3e5e7b7a3907eeaf268708dd36e9d346ba13cfb43201d948c8c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        13,
+        37,
+        115,
+        122
+      ],
+      "sequenceGain": 1.051183,
+      "scale": 1.0,
+      "sourceOrigin": [
+        -5.0,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        11,
+        116,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.051183,
+      "meanPaletteDeltaE": 4.5405,
+      "p95PaletteDeltaE": 10.5257,
+      "bounds": [
+        8,
+        36,
+        110,
+        121
+      ],
+      "contentHeight": 85,
+      "opaquePixels": 3468,
+      "outlinePixels": 2,
+      "outlinePixelCount": 920,
+      "silhouettePreserved": true,
+      "opaqueComponents": 3,
+      "outputSha256": "4832577770f4b68a548efa352a4fce6143fa5d2363b622ecf9cbd2f83ce128d2"
+    },
+    {
+      "path": "Death/SouthWest/Second.png",
+      "sourceSha256": "16e94ab3f2a370bf4c7c62ba2482227056d83941c05245a10e19add99cdcb834",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        23,
+        16,
+        104,
+        122
+      ],
+      "sequenceGain": 1.051183,
+      "scale": 1.0,
+      "sourceOrigin": [
+        -5.0,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        11,
+        116,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.051183,
+      "meanPaletteDeltaE": 4.6883,
+      "p95PaletteDeltaE": 9.8269,
+      "bounds": [
+        18,
+        15,
+        99,
+        121
+      ],
+      "contentHeight": 106,
+      "opaquePixels": 3962,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1099,
+      "silhouettePreserved": true,
+      "opaqueComponents": 3,
+      "outputSha256": "4d523cca9be22e2e104b523d3135e33e847a09aafdee4d932f5f1c5e67d6969b"
+    },
+    {
+      "path": "Death/SouthWest/Seventh.png",
+      "sourceSha256": "63daad46984abcdacf1d7ee9ec789c202a320c247ebecdb1c714de5be8e70181",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        18,
+        76,
+        114,
+        122
+      ],
+      "sequenceGain": 1.051183,
+      "scale": 1.0,
+      "sourceOrigin": [
+        -5.0,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        11,
+        116,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.051183,
+      "meanPaletteDeltaE": 4.8975,
+      "p95PaletteDeltaE": 11.6285,
+      "bounds": [
+        13,
+        75,
+        109,
+        121
+      ],
+      "contentHeight": 46,
+      "opaquePixels": 2170,
+      "outlinePixels": 2,
+      "outlinePixelCount": 644,
+      "silhouettePreserved": true,
+      "opaqueComponents": 3,
+      "outputSha256": "da28450910e1b4a8dcfc7324889d3bd2caeaf6aea15817e0121d1645ee6e389a"
+    },
+    {
+      "path": "Death/SouthWest/Sixth.png",
+      "sourceSha256": "2a5abd42566970dd384f3f00eaafab16cc63d19791fc7ab0358e1e830f064e09",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        17,
+        63,
+        113,
+        121
+      ],
+      "sequenceGain": 1.051183,
+      "scale": 1.0,
+      "sourceOrigin": [
+        -5.0,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        11,
+        116,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.051183,
+      "meanPaletteDeltaE": 5.0043,
+      "p95PaletteDeltaE": 11.0788,
+      "bounds": [
+        12,
+        62,
+        108,
+        120
+      ],
+      "contentHeight": 58,
+      "opaquePixels": 2510,
+      "outlinePixels": 2,
+      "outlinePixelCount": 704,
+      "silhouettePreserved": true,
+      "opaqueComponents": 3,
+      "outputSha256": "ca75a3e57248ea2f25646961a34de981b90ebd22073bc8f9fa4cc51a56391d8f"
+    },
+    {
+      "path": "Death/SouthWest/Third.png",
+      "sourceSha256": "0ed92a4ce54f033166b262b433cc607485d03765fb88a8f1c822380d70c63948",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        8,
+        24,
+        109,
+        121
+      ],
+      "sequenceGain": 1.051183,
+      "scale": 1.0,
+      "sourceOrigin": [
+        -5.0,
+        -1.0
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        8,
+        11,
+        116,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 1.051183,
+      "meanPaletteDeltaE": 4.6032,
+      "p95PaletteDeltaE": 9.7901,
+      "bounds": [
+        3,
+        23,
+        104,
+        120
+      ],
+      "contentHeight": 97,
+      "opaquePixels": 3736,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1041,
+      "silhouettePreserved": true,
+      "opaqueComponents": 3,
+      "outputSha256": "33e59971e587b7a6b3d93cd8d46662649c205e4db62131b6a98c531c9f359022"
+    },
+    {
+      "path": "Death/West/Fifth.png",
+      "sourceSha256": "abe273b8627b5a320927b827b4545ccb1317d9d3cea268f8527d33ac6e50afdb",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        38,
+        44,
+        104,
+        117
+      ],
+      "sequenceGain": 0.994082,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        -12.23529412,
+        -11.76470588
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        14,
+        115,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.994082,
+      "meanPaletteDeltaE": 5.0624,
+      "p95PaletteDeltaE": 11.0147,
+      "bounds": [
+        29,
+        36,
+        101,
+        116
+      ],
+      "contentHeight": 80,
+      "opaquePixels": 3458,
+      "outlinePixels": 2,
+      "outlinePixelCount": 738,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "926d79c650b9ae47d556a22790696cc7bb654b1ff6cd2e780d175b0f8e0f7917"
+    },
+    {
+      "path": "Death/West/First.png",
+      "sourceSha256": "3c8cc5db8aa4fa711083a84bcc4322f45f60a7b2812cd1fa1e5b6e6fda1f2402",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        34,
+        14,
+        91,
+        116
+      ],
+      "sequenceGain": 0.994082,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        -12.23529412,
+        -11.76470588
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        14,
+        115,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.994082,
+      "meanPaletteDeltaE": 4.9039,
+      "p95PaletteDeltaE": 11.465,
+      "bounds": [
+        25,
+        3,
+        87,
+        115
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 4123,
+      "outlinePixels": 2,
+      "outlinePixelCount": 992,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "ef6fbccb871a676c2dc2028e24059a16f5c7e4b27a6c4ddcbaa7c80a2c24cd5b"
+    },
+    {
+      "path": "Death/West/Fourth.png",
+      "sourceSha256": "b7f0fd032a475f4e58c113c5e3b20e30688d5768fb9269c5ae919f276a88e1fd",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        31,
+        35,
+        89,
+        117
+      ],
+      "sequenceGain": 0.994082,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        -12.23529412,
+        -11.76470588
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        14,
+        115,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.994082,
+      "meanPaletteDeltaE": 5.0808,
+      "p95PaletteDeltaE": 12.3724,
+      "bounds": [
+        21,
+        26,
+        85,
+        116
+      ],
+      "contentHeight": 90,
+      "opaquePixels": 3748,
+      "outlinePixels": 2,
+      "outlinePixelCount": 779,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "b8fd6a177f8e2028d4ac4a31e9c61c4ea3a0e0f046d7be1ff99bd18cc9f760b9"
+    },
+    {
+      "path": "Death/West/Second.png",
+      "sourceSha256": "07c1dc992ed67215dcda44b2427d7c8957fa0a7f878822768524a41e202b0faa",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        31,
+        17,
+        95,
+        116
+      ],
+      "sequenceGain": 0.994082,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        -12.23529412,
+        -11.76470588
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        14,
+        115,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.994082,
+      "meanPaletteDeltaE": 4.9661,
+      "p95PaletteDeltaE": 11.1135,
+      "bounds": [
+        21,
+        7,
+        91,
+        115
+      ],
+      "contentHeight": 108,
+      "opaquePixels": 4106,
+      "outlinePixels": 2,
+      "outlinePixelCount": 903,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "103eff5635ade70b6e77979ea4a11cd6c24f228d74ba94d0371c93d3e050f1e5"
+    },
+    {
+      "path": "Death/West/Seventh.png",
+      "sourceSha256": "7fbc3359c3e163e9da6837aca5207be0bbd3182b3c763a67fc48201060b53e46",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        14,
+        83,
+        115,
+        122
+      ],
+      "sequenceGain": 0.994082,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        -12.23529412,
+        -11.76470588
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        14,
+        115,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.994082,
+      "meanPaletteDeltaE": 5.0488,
+      "p95PaletteDeltaE": 12.1959,
+      "bounds": [
+        3,
+        78,
+        113,
+        121
+      ],
+      "contentHeight": 43,
+      "opaquePixels": 3142,
+      "outlinePixels": 2,
+      "outlinePixelCount": 624,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "deb18a2c2180713939d64c8abbde54f4bc2ae9f1cd983154cc4d30476d716b8e"
+    },
+    {
+      "path": "Death/West/Sixth.png",
+      "sourceSha256": "8fe170444181e39fa822a065e3ba7b47163c2dbd04efcceacd9039bb86db3008",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        31,
+        64,
+        108,
+        119
+      ],
+      "sequenceGain": 0.994082,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        -12.23529412,
+        -11.76470588
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        14,
+        115,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.994082,
+      "meanPaletteDeltaE": 5.0253,
+      "p95PaletteDeltaE": 11.5008,
+      "bounds": [
+        21,
+        58,
+        105,
+        118
+      ],
+      "contentHeight": 60,
+      "opaquePixels": 3315,
+      "outlinePixels": 2,
+      "outlinePixelCount": 724,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "0f709f78b5662527f814880926536fdb326a9614ffd7bc32e8d78ed0d8ff227d"
+    },
+    {
+      "path": "Death/West/Third.png",
+      "sourceSha256": "f34dce44752f8dfa25d3a3661a3d6f503462fb80200cf8f7612331e28439ea9c",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        24,
+        25,
+        91,
+        116
+      ],
+      "sequenceGain": 0.994082,
+      "scale": 1.08823529,
+      "sourceOrigin": [
+        -12.23529412,
+        -11.76470588
+      ],
+      "transformPolicy": "one proportional affine transform for the complete death sequence",
+      "sequenceUnion": [
+        14,
+        14,
+        115,
+        122
+      ],
+      "referenceBodyHeight": 111,
+      "fitScaleReduction": 1.0,
+      "exposureGain": 0.994082,
+      "meanPaletteDeltaE": 5.0068,
+      "p95PaletteDeltaE": 11.4099,
+      "bounds": [
+        14,
+        15,
+        87,
+        115
+      ],
+      "contentHeight": 100,
+      "opaquePixels": 3765,
+      "outlinePixels": 2,
+      "outlinePixelCount": 813,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "c454915bca4c971bf17bdb8fe1064ce69c54e5a0ede3ebf0ab195016f97f2b59"
+    },
+    {
+      "path": "Default/East.png",
+      "sourceSha256": "127a09911d41ab60ce2c00f1920370962429424886b32bc23fe1c5b42ffb7a49",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        33,
+        3,
+        96,
+        126
+      ],
+      "sequenceGain": 1.126694,
+      "scale": 0.90243902,
+      "translation": [
+        40,
+        10
+      ],
+      "headAnchorX": 63.4634,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.126694,
+      "meanPaletteDeltaE": 5.0713,
+      "p95PaletteDeltaE": 12.3911,
+      "bounds": [
+        40,
+        10,
+        97,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4078,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1014,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "752f0fdbef933aed3ece86598b41953744cd2fbb6a912d69a62abda67afec857"
+    },
+    {
+      "path": "Default/North.png",
+      "sourceSha256": "b0270a0e9262df017a0f5d6e5821ad201729875517d1ac6ba03f72b568d08ba2",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        33,
+        2,
+        94,
+        124
+      ],
+      "sequenceGain": 0.99558,
+      "scale": 0.90983607,
+      "translation": [
+        35,
+        10
+      ],
+      "headAnchorX": 63.2049,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.99558,
+      "meanPaletteDeltaE": 4.2063,
+      "p95PaletteDeltaE": 9.8327,
+      "bounds": [
+        35,
+        10,
+        91,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4180,
+      "outlinePixels": 2,
+      "outlinePixelCount": 944,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "9d0574abe1973acfe25aea53f1e77a57d78b3e50ab3c4811d47599cb86a34bde"
+    },
+    {
+      "path": "Default/NorthEast.png",
+      "sourceSha256": "d7ba392a1b5b18d4423d15798df6c4b1a78db2814d4aa737f0e5ab51d5114572",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        36,
+        4,
+        98,
+        125
+      ],
+      "sequenceGain": 1.054403,
+      "scale": 0.91735537,
+      "translation": [
+        41,
+        10
+      ],
+      "headAnchorX": 63.9339,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.054403,
+      "meanPaletteDeltaE": 4.5909,
+      "p95PaletteDeltaE": 11.2241,
+      "bounds": [
+        41,
+        10,
+        98,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3832,
+      "outlinePixels": 2,
+      "outlinePixelCount": 959,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "0e3baa9ce602cfb25aa887cb06912de4f93cc4426fc2dba2ff8372cb1913fc9c"
+    },
+    {
+      "path": "Default/NorthWest.png",
+      "sourceSha256": "7c72f99627abd56d32a0a4c7cf87bd3ab75ce341b04d576f4c3a0a044b9e8257",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        27,
+        4,
+        89,
+        125
+      ],
+      "sequenceGain": 1.004459,
+      "scale": 0.91735537,
+      "translation": [
+        30,
+        10
+      ],
+      "headAnchorX": 63.9421,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.004459,
+      "meanPaletteDeltaE": 4.3452,
+      "p95PaletteDeltaE": 10.3561,
+      "bounds": [
+        30,
+        10,
+        87,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4020,
+      "outlinePixels": 2,
+      "outlinePixelCount": 974,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "d3bc089d3252a0c62fead408676dffb14b35ecc6390b6f0ac3b97917e3ec1771"
+    },
+    {
+      "path": "Default/South.png",
+      "sourceSha256": "0b895e1038f650fa64ddcba439dd8d6df41eccfa4d49757b6e3aeaa7462e4946",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        31,
+        2,
+        94,
+        123
+      ],
+      "sequenceGain": 0.9389,
+      "scale": 0.91735537,
+      "translation": [
+        34,
+        10
+      ],
+      "headAnchorX": 63.3554,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.9389,
+      "meanPaletteDeltaE": 4.8487,
+      "p95PaletteDeltaE": 11.1349,
+      "bounds": [
+        34,
+        10,
+        92,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4334,
+      "outlinePixels": 2,
+      "outlinePixelCount": 940,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "80f581799398dc57374418033181a634a6c917885f306cd67c9d57b3c661c638"
+    },
+    {
+      "path": "Default/SouthEast.png",
+      "sourceSha256": "3be5130c634b61ab34e7afb18302d27c7ddaf76eee97d5820365605f86f1e451",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        34,
+        3,
+        96,
+        125
+      ],
+      "sequenceGain": 1.116588,
+      "scale": 0.90983607,
+      "translation": [
+        38,
+        10
+      ],
+      "headAnchorX": 63.4754,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.116588,
+      "meanPaletteDeltaE": 5.0365,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        38,
+        10,
+        94,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3930,
+      "outlinePixels": 2,
+      "outlinePixelCount": 943,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "f06789116e17f91130c3eb648cc58510d97505ad739dc79e95ca70252a83d387"
+    },
+    {
+      "path": "Default/SouthWest.png",
+      "sourceSha256": "eec442a8e708a352981adefce47b65f1f21e1f4fc38a901f136364289157e41b",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        31,
+        3,
+        91,
+        125
+      ],
+      "sequenceGain": 0.970235,
+      "scale": 0.90983607,
+      "translation": [
+        33,
+        10
+      ],
+      "headAnchorX": 63.9344,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.970235,
+      "meanPaletteDeltaE": 4.6762,
+      "p95PaletteDeltaE": 11.1332,
+      "bounds": [
+        33,
+        10,
+        88,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3858,
+      "outlinePixels": 2,
+      "outlinePixelCount": 907,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "337be8e409f72ddced0a11c7a7ad67cd4cf62d2e86c6c3b1497e487552a65ea5"
+    },
+    {
+      "path": "Default/West.png",
+      "sourceSha256": "a1f694730416c82521b29b9e379e37d20f30af093af5404a1755087a14268a5d",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        31,
+        3,
+        94,
+        127
+      ],
+      "sequenceGain": 0.980817,
+      "scale": 0.89516129,
+      "translation": [
+        32,
+        10
+      ],
+      "headAnchorX": 63.3306,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.980817,
+      "meanPaletteDeltaE": 4.7986,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        32,
+        10,
+        88,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3983,
+      "outlinePixels": 2,
+      "outlinePixelCount": 990,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "10299bc26db38387a2758ce680e89942887205909ba6d30f9892dacb0e1c2309"
+    },
+    {
+      "path": "Projectile/Projectile.png",
+      "sourceSha256": "d020d6f5f4c5c259431551d4639b8e51c22821a8a52f55cb113e37bfcf1f8e89",
+      "sourceSize": [
+        302,
+        125
+      ],
+      "sourceBounds": [
+        3,
+        3,
+        300,
+        122
+      ],
+      "scale": 0.37710438,
+      "translation": [
+        8,
+        41
+      ],
+      "transformPolicy": "proportional 112px nail length; centered pivot; tip faces right",
+      "exposureGain": 1,
+      "meanPaletteDeltaE": 5.5625,
+      "p95PaletteDeltaE": 10.7307,
+      "bounds": [
+        8,
+        41,
+        120,
+        86
+      ],
+      "contentHeight": 45,
+      "opaquePixels": 2824,
+      "outlinePixels": 2,
+      "outlinePixelCount": 620,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "b847faa3a83ecda9dda17689b9a75e9f3d67c8f672e158321ee306743c4f235f"
+    },
+    {
+      "path": "Walk/East/LeftFirst.png",
+      "sourceSha256": "d39d6e648e19f6c590f034bb718bb411c80b66bf53a8d2d936126eeaf92d7cc5",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        37,
+        7,
+        101,
+        121
+      ],
+      "sequenceGain": 1.107895,
+      "scale": 0.97797357,
+      "translation": [
+        36,
+        10
+      ],
+      "headAnchorX": 63.3833,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.095338,
+      "meanPaletteDeltaE": 4.9982,
+      "p95PaletteDeltaE": 12.2224,
+      "bounds": [
+        36,
+        10,
+        99,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4495,
+      "outlinePixels": 2,
+      "outlinePixelCount": 951,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "f0d0f863b2351b1752446cf2ae5060dfdb35677c9f8316c0b2d92beb319f2f8b"
+    },
+    {
+      "path": "Walk/East/LeftSecond.png",
+      "sourceSha256": "09de2d625a012e081463ee9d01908562413817a24e6b22c612cd153d2ab3fba4",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        24,
+        7,
+        101,
+        120
+      ],
+      "sequenceGain": 1.107895,
+      "scale": 0.97797357,
+      "translation": [
+        22,
+        10
+      ],
+      "headAnchorX": 64.0529,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.146672,
+      "meanPaletteDeltaE": 4.972,
+      "p95PaletteDeltaE": 12.4092,
+      "bounds": [
+        22,
+        10,
+        97,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4678,
+      "outlinePixels": 2,
+      "outlinePixelCount": 1032,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "b34022b7f583a19d2673c770ea24cd236b954f4f969f54ca6ed94c2644d112a0"
+    },
+    {
+      "path": "Walk/East/RightFirst.png",
+      "sourceSha256": "1eacdaf4e56e50d4a4dcbdfe954ce542c69140741d0b7ad985c7b6d0c8080e51",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        37,
+        7,
+        99,
+        120
+      ],
+      "sequenceGain": 1.107895,
+      "scale": 0.97797357,
+      "translation": [
+        36,
+        10
+      ],
+      "headAnchorX": 63.3833,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.120743,
+      "meanPaletteDeltaE": 5.095,
+      "p95PaletteDeltaE": 12.7243,
+      "bounds": [
+        36,
+        10,
+        97,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4266,
+      "outlinePixels": 2,
+      "outlinePixelCount": 842,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "91999771728ecf361f7822026084e4d5ec3a962921e4e09e912eb2257345bf80"
+    },
+    {
+      "path": "Walk/East/RightSecond.png",
+      "sourceSha256": "18d3fe15c3e54edcc82f59be7f2b6779eeb6f6ce3b897d32ce8fcd851ed965a4",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        35,
+        7,
+        100,
+        121
+      ],
+      "sequenceGain": 1.107895,
+      "scale": 0.97797357,
+      "translation": [
+        34,
+        10
+      ],
+      "headAnchorX": 63.3392,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.069119,
+      "meanPaletteDeltaE": 5.0426,
+      "p95PaletteDeltaE": 11.7474,
+      "bounds": [
+        34,
+        10,
+        98,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4699,
+      "outlinePixels": 2,
+      "outlinePixelCount": 886,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "ae15e1cf220b830468831c5e954cde836e02df362ae3954a42e03c1ab637a465"
+    },
+    {
+      "path": "Walk/North/LeftFirst.png",
+      "sourceSha256": "e0a76b1ae1fd687de0307978694cfd054a3e50e5bc1a6540a4680339823ee2b3",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        40,
+        6,
+        92,
+        126
+      ],
+      "sequenceGain": 1.033765,
+      "scale": 0.925,
+      "translation": [
+        41,
+        10
+      ],
+      "headAnchorX": 63.2,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.039538,
+      "meanPaletteDeltaE": 4.2375,
+      "p95PaletteDeltaE": 9.5204,
+      "bounds": [
+        41,
+        10,
+        89,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3490,
+      "outlinePixels": 2,
+      "outlinePixelCount": 714,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "be1c5decdac61d46773f32e588c9f682c50e8933e0b9f61fa36c529b48e9d3b9"
+    },
+    {
+      "path": "Walk/North/LeftSecond.png",
+      "sourceSha256": "cf7195ca7aa854e84656ae0e637f04de6800d1aa20ab52cfcfdbb3d4df6b685a",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        38,
+        6,
+        90,
+        126
+      ],
+      "sequenceGain": 1.033765,
+      "scale": 0.925,
+      "translation": [
+        39,
+        10
+      ],
+      "headAnchorX": 63.05,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.028055,
+      "meanPaletteDeltaE": 4.2566,
+      "p95PaletteDeltaE": 9.2025,
+      "bounds": [
+        39,
+        10,
+        87,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3535,
+      "outlinePixels": 2,
+      "outlinePixelCount": 667,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "3bd5100e6abbb9a88cac7ea93be95e2a8296eeee65698fccd14b9c266af5cf02"
+    },
+    {
+      "path": "Walk/North/RightFirst.png",
+      "sourceSha256": "11711e6cf9d51fb0969043e9383118df0e5e6ee61eeda023da20f0fa07a4f56e",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        39,
+        6,
+        88,
+        126
+      ],
+      "sequenceGain": 1.033765,
+      "scale": 0.925,
+      "translation": [
+        40,
+        10
+      ],
+      "headAnchorX": 63.125,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.069947,
+      "meanPaletteDeltaE": 4.0887,
+      "p95PaletteDeltaE": 9.09,
+      "bounds": [
+        40,
+        10,
+        85,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3370,
+      "outlinePixels": 2,
+      "outlinePixelCount": 697,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "c9989479c2c300917a2a06c96a54a49fb2e9a2b5bada021df068a5239cf73a0c"
+    },
+    {
+      "path": "Walk/North/RightSecond.png",
+      "sourceSha256": "a7aafdb1e99b140ab79efb484be1613d64a227b35294ee167ffb3d45ec8cfaa4",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        40,
+        6,
+        92,
+        124
+      ],
+      "sequenceGain": 1.033765,
+      "scale": 0.925,
+      "translation": [
+        41,
+        12
+      ],
+      "headAnchorX": 64.125,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.019013,
+      "meanPaletteDeltaE": 4.1848,
+      "p95PaletteDeltaE": 9.2347,
+      "bounds": [
+        41,
+        12,
+        89,
+        121
+      ],
+      "contentHeight": 109,
+      "opaquePixels": 3286,
+      "outlinePixels": 2,
+      "outlinePixelCount": 675,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "46a1affdac433357de4c9ff8857d2a744342d7e087e2cb0c234cfa144249a2ee"
+    },
+    {
+      "path": "Walk/NorthEast/LeftFirst.png",
+      "sourceSha256": "d8134136c27f71875e68af4afef72f13b967cffe5da33553230b14a4d13c1599",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        45,
+        10,
+        98,
+        118
+      ],
+      "sequenceGain": 1.095205,
+      "scale": 1.03738318,
+      "translation": [
+        41,
+        9
+      ],
+      "headAnchorX": 63.8224,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.096323,
+      "meanPaletteDeltaE": 4.6868,
+      "p95PaletteDeltaE": 10.7847,
+      "bounds": [
+        41,
+        9,
+        96,
+        121
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 3859,
+      "outlinePixels": 2,
+      "outlinePixelCount": 757,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "3251ae28ce0f741327e03dfc62270a7fb4157a94082223e89761fb978f7b94aa"
+    },
+    {
+      "path": "Walk/NorthEast/LeftSecond.png",
+      "sourceSha256": "646e0ac2a891d5e11933c6f3f102c9789f020b043f8c8ec0324ee48fc77e4a50",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        37,
+        9,
+        93,
+        116
+      ],
+      "sequenceGain": 1.095205,
+      "scale": 1.03738318,
+      "translation": [
+        33,
+        10
+      ],
+      "headAnchorX": 62.0467,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.112538,
+      "meanPaletteDeltaE": 4.9226,
+      "p95PaletteDeltaE": 11.3991,
+      "bounds": [
+        33,
+        10,
+        91,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3829,
+      "outlinePixels": 2,
+      "outlinePixelCount": 848,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "178d430803f9dba6b9ebb326e07f07f8a83a6e052ea3ee8cf806b1a8b10c845b"
+    },
+    {
+      "path": "Walk/NorthEast/RightFirst.png",
+      "sourceSha256": "93e0d1f2c6aca4a179be37f0f6a2ca2cbcccf3537ebd6c2d95acd41a8b1c0c31",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        44,
+        9,
+        95,
+        113
+      ],
+      "sequenceGain": 1.095205,
+      "scale": 1.03738318,
+      "translation": [
+        40,
+        13
+      ],
+      "headAnchorX": 63.8598,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.073839,
+      "meanPaletteDeltaE": 4.8841,
+      "p95PaletteDeltaE": 12.1506,
+      "bounds": [
+        40,
+        13,
+        93,
+        121
+      ],
+      "contentHeight": 108,
+      "opaquePixels": 3654,
+      "outlinePixels": 2,
+      "outlinePixelCount": 725,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "30794cadb51539a6ed17f35ecb1c555e6ed42566b5ca943e6ecb3c5fa510713e"
+    },
+    {
+      "path": "Walk/NorthEast/RightSecond.png",
+      "sourceSha256": "807793b4fe72c9825a030e3e9f46cdc072b3c3a15e6e3dbc3136de4612aedf53",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        39,
+        9,
+        96,
+        116
+      ],
+      "sequenceGain": 1.095205,
+      "scale": 1.03738318,
+      "translation": [
+        35,
+        10
+      ],
+      "headAnchorX": 63.0093,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.094088,
+      "meanPaletteDeltaE": 4.6405,
+      "p95PaletteDeltaE": 10.7783,
+      "bounds": [
+        35,
+        10,
+        94,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4016,
+      "outlinePixels": 2,
+      "outlinePixelCount": 886,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "dd52e3ea1bf388441785799679fae886fa998b273bca65dfd04785a3e56b13b9"
+    },
+    {
+      "path": "Walk/NorthWest/LeftFirst.png",
+      "sourceSha256": "f8704a8bf0f5a6f52616e3652b72b8b789e2a91dfc35e9d10165acb8f11873a7",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        34,
+        8,
+        88,
+        119
+      ],
+      "sequenceGain": 0.967119,
+      "scale": 0.98666667,
+      "translation": [
+        33,
+        11
+      ],
+      "headAnchorX": 64.5733,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.989019,
+      "meanPaletteDeltaE": 4.2937,
+      "p95PaletteDeltaE": 9.4263,
+      "bounds": [
+        33,
+        11,
+        86,
+        121
+      ],
+      "contentHeight": 110,
+      "opaquePixels": 3613,
+      "outlinePixels": 2,
+      "outlinePixelCount": 744,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "eee3a0f69326d0abfb2510f391feca3048f0ab6eb2c0a6856f43762cf200c111"
+    },
+    {
+      "path": "Walk/NorthWest/LeftSecond.png",
+      "sourceSha256": "f0b7de467fa3d5812d551b5cc8dae6057b0f1d79b117fff3f2364b24f3a55567",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        31,
+        7,
+        94,
+        121
+      ],
+      "sequenceGain": 0.967119,
+      "scale": 0.98666667,
+      "translation": [
+        33,
+        9
+      ],
+      "headAnchorX": 62.6,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.946168,
+      "meanPaletteDeltaE": 4.6985,
+      "p95PaletteDeltaE": 9.6918,
+      "bounds": [
+        33,
+        9,
+        95,
+        121
+      ],
+      "contentHeight": 112,
+      "opaquePixels": 3817,
+      "outlinePixels": 2,
+      "outlinePixelCount": 962,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "4ef5b1e16dca629b5ffdfd96b2d2aa66f9f593eda141cc1b4e90fb662e7f7b60"
+    },
+    {
+      "path": "Walk/NorthWest/RightFirst.png",
+      "sourceSha256": "9ce7ea9f96e3f62d06c3951fcc43ef814b420830f634c5774414950848ff9452",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        8,
+        85,
+        121
+      ],
+      "sequenceGain": 0.967119,
+      "scale": 0.98666667,
+      "translation": [
+        35,
+        10
+      ],
+      "headAnchorX": 62.6267,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.93327,
+      "meanPaletteDeltaE": 4.6809,
+      "p95PaletteDeltaE": 9.8517,
+      "bounds": [
+        35,
+        10,
+        87,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3697,
+      "outlinePixels": 2,
+      "outlinePixelCount": 766,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "2fba9102459345a565df3672e8208533f255da54cd2e36ffd049f2e352c83f14"
+    },
+    {
+      "path": "Walk/NorthWest/RightSecond.png",
+      "sourceSha256": "923f42aff0d979cfe41e1d73e02beb93aa01d2613ef6172cbacb0f2c59ea7dbf",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        37,
+        9,
+        91,
+        121
+      ],
+      "sequenceGain": 0.967119,
+      "scale": 0.98666667,
+      "translation": [
+        34,
+        10
+      ],
+      "headAnchorX": 64.5867,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.000968,
+      "meanPaletteDeltaE": 4.2551,
+      "p95PaletteDeltaE": 9.2983,
+      "bounds": [
+        34,
+        10,
+        87,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3549,
+      "outlinePixels": 2,
+      "outlinePixelCount": 736,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "e869d28ba246a96f3b75d325b52580cccd8f4b1595ad35e60635d7888d8a12b7"
+    },
+    {
+      "path": "Walk/South/LeftFirst.png",
+      "sourceSha256": "a651b0ea15679740ec7059c558b1d82253b86278b2e7e64548bec47133fc270d",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        29,
+        5,
+        96,
+        125
+      ],
+      "sequenceGain": 0.965184,
+      "scale": 0.925,
+      "translation": [
+        32,
+        10
+      ],
+      "headAnchorX": 63.45,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.965896,
+      "meanPaletteDeltaE": 5.273,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        32,
+        10,
+        94,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4347,
+      "outlinePixels": 2,
+      "outlinePixelCount": 883,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "525f4190a4e64f5b1e5baf974703b9a5712aa22291b6b997a26b0e94512b17f4"
+    },
+    {
+      "path": "Walk/South/LeftSecond.png",
+      "sourceSha256": "cc678d4a673997dbe5aca6f3d383aec4db3eedda391f0b2d66fb3c4eba9c8f14",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        29,
+        5,
+        96,
+        125
+      ],
+      "sequenceGain": 0.965184,
+      "scale": 0.925,
+      "translation": [
+        32,
+        10
+      ],
+      "headAnchorX": 63.45,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.945857,
+      "meanPaletteDeltaE": 5.2262,
+      "p95PaletteDeltaE": 11.3417,
+      "bounds": [
+        32,
+        10,
+        94,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4343,
+      "outlinePixels": 2,
+      "outlinePixelCount": 875,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "2b1889ca0c74561a71f5539c744c96db6142e72d304285abd7314f0f0bbb6c1c"
+    },
+    {
+      "path": "Walk/South/RightFirst.png",
+      "sourceSha256": "63b1b23dcf44bddcca271437385211aec17347ff8d5fd1c491cb8825f3595e87",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        29,
+        5,
+        95,
+        125
+      ],
+      "sequenceGain": 0.965184,
+      "scale": 0.925,
+      "translation": [
+        32,
+        10
+      ],
+      "headAnchorX": 63.45,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.964472,
+      "meanPaletteDeltaE": 5.2525,
+      "p95PaletteDeltaE": 11.3613,
+      "bounds": [
+        32,
+        10,
+        93,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4312,
+      "outlinePixels": 2,
+      "outlinePixelCount": 865,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "94d46d2b874508c1822fe6cc6eb5df48116f03f400604c72742ffec927636f9e"
+    },
+    {
+      "path": "Walk/South/RightSecond.png",
+      "sourceSha256": "096f9f7d5d7a70ccb168cf6ba43252910b6013de544f2a20428a403a1dfc2f29",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        28,
+        5,
+        97,
+        125
+      ],
+      "sequenceGain": 0.965184,
+      "scale": 0.925,
+      "translation": [
+        31,
+        10
+      ],
+      "headAnchorX": 63.375,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.995769,
+      "meanPaletteDeltaE": 5.2592,
+      "p95PaletteDeltaE": 11.182,
+      "bounds": [
+        31,
+        10,
+        95,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4299,
+      "outlinePixels": 2,
+      "outlinePixelCount": 780,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "95eb6d7f71aad30f00fc32faa5fa8916e869deafec44e9167b5aa28c5587a3e1"
+    },
+    {
+      "path": "Walk/SouthEast/LeftFirst.png",
+      "sourceSha256": "b27dce5e0e04309a29218f61f1e9822bf08c40629d39bca5e118c234036b20aa",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        35,
+        6,
+        93,
+        122
+      ],
+      "sequenceGain": 1.117448,
+      "scale": 0.94871795,
+      "translation": [
+        36,
+        11
+      ],
+      "headAnchorX": 62.5641,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.109408,
+      "meanPaletteDeltaE": 5.2655,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        36,
+        11,
+        91,
+        121
+      ],
+      "contentHeight": 110,
+      "opaquePixels": 3939,
+      "outlinePixels": 2,
+      "outlinePixelCount": 770,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "e344a33ad084d25399c6eb8655dc53f9c0b65082c482706a6d6f601eb2f7d681"
+    },
+    {
+      "path": "Walk/SouthEast/LeftSecond.png",
+      "sourceSha256": "368273cf7fa2b461c9ecccf5c93e1c649c080114829d847033f6c9645e87a381",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        5,
+        96,
+        122
+      ],
+      "sequenceGain": 1.117448,
+      "scale": 0.94871795,
+      "translation": [
+        33,
+        10
+      ],
+      "headAnchorX": 63.359,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.156559,
+      "meanPaletteDeltaE": 5.203,
+      "p95PaletteDeltaE": 11.0883,
+      "bounds": [
+        33,
+        10,
+        94,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4392,
+      "outlinePixels": 2,
+      "outlinePixelCount": 920,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "5d31adf907658b4f4c74b1e30aa84e898ccee185501fe43bfecf156726ec2bdd"
+    },
+    {
+      "path": "Walk/SouthEast/RightFirst.png",
+      "sourceSha256": "f2e1d637faf7aee72b5a7648d9f08b512677be210cb4096710b924cfede30ebf",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        35,
+        5,
+        95,
+        122
+      ],
+      "sequenceGain": 1.117448,
+      "scale": 0.94871795,
+      "translation": [
+        36,
+        10
+      ],
+      "headAnchorX": 64.4615,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.125606,
+      "meanPaletteDeltaE": 5.3067,
+      "p95PaletteDeltaE": 11.4082,
+      "bounds": [
+        36,
+        10,
+        93,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4320,
+      "outlinePixels": 2,
+      "outlinePixelCount": 840,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "3c4911b38a0079da0ed01fd64c7530757efa708b51aafd897c243b7041025aa2"
+    },
+    {
+      "path": "Walk/SouthEast/RightSecond.png",
+      "sourceSha256": "d83e76a7d976602e92a9891081f43b602474d03a4b4d57a3ba7a0f184569cbb4",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        35,
+        5,
+        93,
+        122
+      ],
+      "sequenceGain": 1.117448,
+      "scale": 0.94871795,
+      "translation": [
+        36,
+        10
+      ],
+      "headAnchorX": 63.5128,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.085423,
+      "meanPaletteDeltaE": 5.339,
+      "p95PaletteDeltaE": 12.1133,
+      "bounds": [
+        36,
+        10,
+        91,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 3795,
+      "outlinePixels": 2,
+      "outlinePixelCount": 738,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "569f8448863d05e801ee807b690e7b83fe49c5c8beae9bd72bf54b2174a352fe"
+    },
+    {
+      "path": "Walk/SouthWest/LeftFirst.png",
+      "sourceSha256": "e9e321f8949e943701e34f3c7c16a0ffc5c5fdc825cc144c57a337c8279a8ff7",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        7,
+        92,
+        122
+      ],
+      "sequenceGain": 1.010383,
+      "scale": 0.9955157,
+      "translation": [
+        33,
+        7
+      ],
+      "headAnchorX": 62.8655,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.004317,
+      "meanPaletteDeltaE": 4.5831,
+      "p95PaletteDeltaE": 10.5256,
+      "bounds": [
+        33,
+        7,
+        93,
+        121
+      ],
+      "contentHeight": 114,
+      "opaquePixels": 4131,
+      "outlinePixels": 2,
+      "outlinePixelCount": 854,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "a5a20643a192fab4dd562efd4abb2b3dda3474c1f8a26b4bb8309cbaa11fe93e"
+    },
+    {
+      "path": "Walk/SouthWest/LeftSecond.png",
+      "sourceSha256": "2c73bc165f3a467d8731ca561a7d4e144b2d4fa3a15bb8cdf743fa12b97949fe",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        29,
+        10,
+        91,
+        122
+      ],
+      "sequenceGain": 1.010383,
+      "scale": 0.9955157,
+      "translation": [
+        30,
+        10
+      ],
+      "headAnchorX": 62.852,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 0.993218,
+      "meanPaletteDeltaE": 4.5894,
+      "p95PaletteDeltaE": 10.2447,
+      "bounds": [
+        30,
+        10,
+        92,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4141,
+      "outlinePixels": 2,
+      "outlinePixelCount": 869,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "54893f5e240f8a283f62b65170a8d5a29de42504abfe79bca7116844896e324e"
+    },
+    {
+      "path": "Walk/SouthWest/RightFirst.png",
+      "sourceSha256": "02834d3e3ec45f7f2d354e6a6948ec5bb4dc6c17fe047ea3d42411dbb4a1f0e6",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        35,
+        11,
+        98,
+        122
+      ],
+      "sequenceGain": 1.010383,
+      "scale": 0.9955157,
+      "translation": [
+        36,
+        10
+      ],
+      "headAnchorX": 63.8744,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.016523,
+      "meanPaletteDeltaE": 4.4498,
+      "p95PaletteDeltaE": 10.3555,
+      "bounds": [
+        36,
+        10,
+        99,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4336,
+      "outlinePixels": 2,
+      "outlinePixelCount": 937,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "775546b09d5ad5452f899bc8abc906d19075a9cd06d623c8565c902c7b0941cb"
+    },
+    {
+      "path": "Walk/SouthWest/RightSecond.png",
+      "sourceSha256": "10a29106a1c16bc122db5da8ac1ab0f9c9f42282daf6a4b9effc6f29460ff580",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        32,
+        11,
+        96,
+        122
+      ],
+      "sequenceGain": 1.010383,
+      "scale": 0.9955157,
+      "translation": [
+        33,
+        10
+      ],
+      "headAnchorX": 63.861,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.017109,
+      "meanPaletteDeltaE": 4.4675,
+      "p95PaletteDeltaE": 10.197,
+      "bounds": [
+        33,
+        10,
+        97,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4331,
+      "outlinePixels": 2,
+      "outlinePixelCount": 900,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "9650c6444c675877f68fe7924fb73472503c4c33549fc0b819a5a46fa968ff78"
+    },
+    {
+      "path": "Walk/West/LeftFirst.png",
+      "sourceSha256": "e8b05667cb3eed6e78a7c973a2e8d02fe1f6029eeff811f606b245535a1eea52",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        36,
+        6,
+        102,
+        122
+      ],
+      "sequenceGain": 1.134338,
+      "scale": 0.95689655,
+      "translation": [
+        37,
+        10
+      ],
+      "headAnchorX": 64.75,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.099648,
+      "meanPaletteDeltaE": 4.7045,
+      "p95PaletteDeltaE": 11.0013,
+      "bounds": [
+        37,
+        10,
+        100,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4269,
+      "outlinePixels": 2,
+      "outlinePixelCount": 944,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "03f1aef3a518a7df0e0a5e12d54d2f583f7ba114add6cbdf02d0d3be4d14feee"
+    },
+    {
+      "path": "Walk/West/LeftSecond.png",
+      "sourceSha256": "e70f9735d29505fb7500863ccafc29fd2a993b5e1df8422a17d2fad51deb62fb",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        33,
+        6,
+        93,
+        122
+      ],
+      "sequenceGain": 1.134338,
+      "scale": 0.95689655,
+      "translation": [
+        35,
+        10
+      ],
+      "headAnchorX": 62.75,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.169146,
+      "meanPaletteDeltaE": 4.6275,
+      "p95PaletteDeltaE": 10.9642,
+      "bounds": [
+        35,
+        10,
+        92,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4000,
+      "outlinePixels": 2,
+      "outlinePixelCount": 914,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "90565b1a3936f51ab6be456536874e03caba9e296ce0bb290af6565bf226c18e"
+    },
+    {
+      "path": "Walk/West/RightFirst.png",
+      "sourceSha256": "f4b47ef668f92cb56fc15fd50c7a36d96ca3a7239f4166e1d864819abb41a3ea",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        33,
+        6,
+        97,
+        121
+      ],
+      "sequenceGain": 1.134338,
+      "scale": 0.95689655,
+      "translation": [
+        36,
+        11
+      ],
+      "headAnchorX": 62.7931,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.14219,
+      "meanPaletteDeltaE": 4.5838,
+      "p95PaletteDeltaE": 10.5173,
+      "bounds": [
+        36,
+        11,
+        97,
+        121
+      ],
+      "contentHeight": 110,
+      "opaquePixels": 4122,
+      "outlinePixels": 2,
+      "outlinePixelCount": 961,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "598abe838b628b6a1dcc54655f250a5d5d81cf1351ff14de4c96ef17190c1cb7"
+    },
+    {
+      "path": "Walk/West/RightSecond.png",
+      "sourceSha256": "3441ac620a785365049e67b92e8c72be33ba89c05d8c98dd7589d512f67e6003",
+      "sourceSize": [
+        128,
+        128
+      ],
+      "sourceBounds": [
+        36,
+        6,
+        100,
+        122
+      ],
+      "sequenceGain": 1.134338,
+      "scale": 0.95689655,
+      "translation": [
+        36,
+        10
+      ],
+      "headAnchorX": 64.2284,
+      "baselineY": 120,
+      "transformPolicy": "proportional scale; head anchor and ground baseline",
+      "exposureGain": 1.126593,
+      "meanPaletteDeltaE": 4.7429,
+      "p95PaletteDeltaE": 10.9572,
+      "bounds": [
+        36,
+        10,
+        97,
+        121
+      ],
+      "contentHeight": 111,
+      "opaquePixels": 4163,
+      "outlinePixels": 2,
+      "outlinePixelCount": 933,
+      "silhouettePreserved": true,
+      "opaqueComponents": 1,
+      "outputSha256": "d3a5c91c19d54aa495a6c3bbb4028139e3ce7ddfa1da5b4f93a2159ac413564e"
+    }
+  ]
+}

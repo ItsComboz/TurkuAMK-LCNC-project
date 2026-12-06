@@ -1,0 +1,35 @@
+File: FireballFlight.mp3
+Title: Fireball Whoosh 4
+Creator / artist: floraphonic
+Source URL: https://pixabay.com/sound-effects/film-special-effects-fireball-whoosh-4-179128/
+Download URL: https://cdn.pixabay.com/download/audio/2023/11/30/audio_72474c49b7.mp3?filename=floraphonic-fireball-whoosh-4-179128.mp3
+License: Pixabay Content License
+License summary: https://pixabay.com/service/license-summary/
+Full license: https://pixabay.com/service/terms/#license
+Retrieved: 2026-12-05
+
+SHA-256: b07fbf1bc6359fa66d80017170b258f867e5d36b6395bd487284fc165dd6f558
+
+File: NailFlight.mp3
+Title: Whoosh Whistle
+Creator / artist: SoundReality
+Source URL: https://pixabay.com/sound-effects/film-special-effects-whoosh-whistle-243134/
+Download URL: https://cdn.pixabay.com/download/audio/2024/09/21/audio_14e18f4422.mp3?filename=soundreality-whoosh-whistle-243134.mp3
+License: Pixabay Content License
+License summary: https://pixabay.com/service/license-summary/
+Full license: https://pixabay.com/service/terms/#license
+Retrieved: 2026-12-05
+
+SHA-256: 6c758d87b98cd436684c0e2b88cd6a4b32ed334ecd57875a75607e7c35152f70
+
+File: MudFlight.mp3
+Title: Whoosh Effect
+Creator / artist: DRAGON-STUDIO
+Source URL: https://pixabay.com/sound-effects/film-special-effects-whoosh-effect-382717/
+Download URL: https://cdn.pixabay.com/download/audio/2025/07/30/audio_9b5f822de1.mp3?filename=dragon-studio-whoosh-effect-382717.mp3
+License: Pixabay Content License
+License summary: https://pixabay.com/service/license-summary/
+Full license: https://pixabay.com/service/terms/#license
+Retrieved: 2026-12-05
+
+SHA-256: f71ad48a87a65d0a48c7257366660b272ea448be58951b2cc9fde695e9ab9ab4

@@ -1,0 +1,909 @@
+{
+  "frameSize": 160,
+  "bodyHeight": 145,
+  "baseline": 153,
+  "pixelsPerUnit": 160,
+  "widthScale": 1.24,
+  "palette": [
+    [
+      39,
+      33,
+      32
+    ],
+    [
+      41,
+      33,
+      32
+    ],
+    [
+      49,
+      33,
+      32
+    ],
+    [
+      52,
+      33,
+      32
+    ],
+    [
+      56,
+      33,
+      32
+    ],
+    [
+      57,
+      33,
+      32
+    ],
+    [
+      62,
+      33,
+      32
+    ],
+    [
+      63,
+      41,
+      32
+    ],
+    [
+      65,
+      35,
+      32
+    ],
+    [
+      71,
+      33,
+      32
+    ],
+    [
+      72,
+      36,
+      32
+    ],
+    [
+      72,
+      41,
+      32
+    ],
+    [
+      74,
+      48,
+      36
+    ],
+    [
+      76,
+      53,
+      40
+    ],
+    [
+      77,
+      41,
+      32
+    ],
+    [
+      79,
+      44,
+      34
+    ],
+    [
+      80,
+      49,
+      36
+    ],
+    [
+      82,
+      52,
+      38
+    ],
+    [
+      83,
+      54,
+      40
+    ],
+    [
+      87,
+      56,
+      42
+    ],
+    [
+      88,
+      55,
+      38
+    ],
+    [
+      88,
+      56,
+      41
+    ],
+    [
+      89,
+      53,
+      40
+    ],
+    [
+      90,
+      50,
+      33
+    ],
+    [
+      90,
+      57,
+      42
+    ],
+    [
+      91,
+      33,
+      32
+    ],
+    [
+      91,
+      44,
+      32
+    ],
+    [
+      91,
+      58,
+      43
+    ],
+    [
+      91,
+      59,
+      44
+    ],
+    [
+      93,
+      60,
+      41
+    ],
+    [
+      95,
+      60,
+      44
+    ],
+    [
+      96,
+      61,
+      45
+    ],
+    [
+      97,
+      62,
+      46
+    ],
+    [
+      97,
+      64,
+      48
+    ],
+    [
+      101,
+      64,
+      46
+    ],
+    [
+      102,
+      65,
+      49
+    ],
+    [
+      103,
+      56,
+      38
+    ],
+    [
+      105,
+      67,
+      49
+    ],
+    [
+      106,
+      72,
+      53
+    ],
+    [
+      113,
+      77,
+      57
+    ],
+    [
+      114,
+      74,
+      53
+    ],
+    [
+      115,
+      84,
+      65
+    ],
+    [
+      117,
+      68,
+      43
+    ],
+    [
+      120,
+      33,
+      32
+    ],
+    [
+      124,
+      55,
+      32
+    ],
+    [
+      125,
+      80,
+      50
+    ],
+    [
+      126,
+      84,
+      64
+    ],
+    [
+      130,
+      94,
+      74
+    ],
+    [
+      131,
+      38,
+      32
+    ],
+    [
+      131,
+      89,
+      62
+    ],
+    [
+      138,
+      88,
+      57
+    ],
+    [
+      140,
+      94,
+      70
+    ],
+    [
+      142,
+      97,
+      70
+    ],
+    [
+      142,
+      101,
+      78
+    ],
+    [
+      142,
+      108,
+      87
+    ],
+    [
+      145,
+      102,
+      78
+    ],
+    [
+      149,
+      108,
+      85
+    ],
+    [
+      151,
+      116,
+      93
+    ],
+    [
+      153,
+      112,
+      89
+    ],
+    [
+      158,
+      109,
+      69
+    ],
+    [
+      161,
+      41,
+      32
+    ],
+    [
+      161,
+      83,
+      32
+    ],
+    [
+      162,
+      118,
+      83
+    ],
+    [
+      163,
+      102,
+      53
+    ],
+    [
+      164,
+      126,
+      91
+    ],
+    [
+      169,
+      142,
+      119
+    ],
+    [
+      177,
+      56,
+      32
+    ],
+    [
+      182,
+      44,
+      32
+    ],
+    [
+      192,
+      86,
+      50
+    ],
+    [
+      196,
+      56,
+      32
+    ],
+    [
+      198,
+      166,
+      133
+    ],
+    [
+      206,
+      57,
+      32
+    ],
+    [
+      206,
+      113,
+      32
+    ],
+    [
+      209,
+      130,
+      32
+    ],
+    [
+      210,
+      148,
+      88
+    ],
+    [
+      219,
+      65,
+      32
+    ],
+    [
+      219,
+      96,
+      56
+    ],
+    [
+      220,
+      59,
+      32
+    ],
+    [
+      225,
+      146,
+      32
+    ],
+    [
+      228,
+      168,
+      61
+    ],
+    [
+      230,
+      186,
+      127
+    ],
+    [
+      231,
+      73,
+      32
+    ],
+    [
+      234,
+      68,
+      32
+    ],
+    [
+      238,
+      116,
+      69
+    ],
+    [
+      240,
+      75,
+      32
+    ],
+    [
+      240,
+      132,
+      62
+    ],
+    [
+      242,
+      81,
+      32
+    ],
+    [
+      242,
+      168,
+      32
+    ],
+    [
+      243,
+      74,
+      32
+    ],
+    [
+      243,
+      167,
+      100
+    ],
+    [
+      244,
+      77,
+      32
+    ],
+    [
+      245,
+      185,
+      32
+    ],
+    [
+      246,
+      147,
+      51
+    ],
+    [
+      247,
+      150,
+      88
+    ],
+    [
+      248,
+      76,
+      32
+    ],
+    [
+      248,
+      81,
+      32
+    ],
+    [
+      248,
+      88,
+      32
+    ],
+    [
+      248,
+      198,
+      66
+    ],
+    [
+      249,
+      77,
+      32
+    ],
+    [
+      249,
+      79,
+      32
+    ],
+    [
+      250,
+      162,
+      51
+    ],
+    [
+      250,
+      162,
+      92
+    ],
+    [
+      250,
+      175,
+      32
+    ],
+    [
+      250,
+      207,
+      55
+    ],
+    [
+      250,
+      226,
+      115
+    ],
+    [
+      251,
+      172,
+      100
+    ],
+    [
+      252,
+      81,
+      32
+    ],
+    [
+      252,
+      82,
+      32
+    ],
+    [
+      253,
+      85,
+      32
+    ],
+    [
+      253,
+      86,
+      32
+    ],
+    [
+      253,
+      186,
+      32
+    ],
+    [
+      253,
+      189,
+      40
+    ],
+    [
+      254,
+      91,
+      32
+    ],
+    [
+      254,
+      198,
+      32
+    ]
+  ],
+  "referenceHashes": {
+    "Assets\\Stage1\\PourGuy\\SpriteFrames\\Default\\East.png": "66ab38654dbb446f70c045ded03f57f2cda1d1d9643f4908613077e650eda3b3",
+    "Assets\\Stage1\\PourGuy\\SpriteFrames\\Default\\North.png": "29975856c953036e42314e563002a1b1d5c4c09b4e875fc958cb5286de09e616",
+    "Assets\\Stage1\\PourGuy\\SpriteFrames\\Default\\NorthEast.png": "4bb63799c652711f21038b493d22399550aec8a807fbd0cc8840be66eab1a80a",
+    "Assets\\Stage1\\PourGuy\\SpriteFrames\\Default\\South.png": "c234a6d396aadc6949fdbbf5746bc2f850efc33f6e74fa788acbb61f6b8013e1",
+    "Assets\\Stage1\\PourGuy\\SpriteFrames\\Default\\SouthEast.png": "aeec2f65263f09de904ffe495921d5e75c015d3267423fcca1c9d2b1d540f377",
+    "Assets\\Stage1\\TrowelManiac\\SpriteFrames\\Default\\East.png": "ff47dcd91d032e6c26a77a31a1d9fb14bfc00e35a3e2dd784cd618f0c07dcd61",
+    "Assets\\Stage1\\TrowelManiac\\SpriteFrames\\Default\\North.png": "af2a3684410d142684d90038b94a364cc5dae19cd609fb070f6a93f32816fdd8",
+    "Assets\\Stage1\\TrowelManiac\\SpriteFrames\\Default\\NorthEast.png": "16d384a2329b1319ea8f821bdbf7f3aaeb3939d7a8cedc7319b029018162c95b",
+    "Assets\\Stage1\\TrowelManiac\\SpriteFrames\\Default\\NorthWest.png": "cce2c4177b43e0a76158235615effd4a3cfcdc23f6137eb4b45a97ab2bf630ac",
+    "Assets\\Stage1\\TrowelManiac\\SpriteFrames\\Default\\South.png": "8991efc657c0d5f2fc68ac986378474660b48681a904a4c946ed2e58ad6d4659",
+    "Assets\\Stage1\\TrowelManiac\\SpriteFrames\\Default\\SouthEast.png": "ae6146cac13b76dfcf8569613ec15287766415d4f88a3a8edfc4ba12d85380ca",
+    "Assets\\Stage1\\TrowelManiac\\SpriteFrames\\Default\\SouthWest.png": "22855f485f9ebcfda570cde55437179b0c1392bf4bf27bae4cc45deec7bf7a12",
+    "Assets\\Stage1\\TrowelManiac\\SpriteFrames\\Default\\West.png": "d30028a2bc9ba6db0f86f8e71818aa4a68020a0d6b0db1932af5ab78322aa000"
+  },
+  "policy": "One fixed broader build; source data unchanged; no internal hole filling or per-limb warping",
+  "frames": [
+    {
+      "direction": "North",
+      "sourceSha256": "5ea81913e8cfa2222bc576d386817e090a89eb49ebce7a2e36f6b3b27156cdb9",
+      "outputSha256": "349b3969b537e91393f3db837bf0e76f4999910be1d8bbfe31e7992e2f0b0207",
+      "outputGuid": "ed03ac2cef0252f1ac243ac15a3ee198",
+      "bounds": [
+        22,
+        7,
+        133,
+        154
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.6118143459915611,
+      "scaleX": 0.7586497890295358,
+      "widthScale": 1.24,
+      "exposureGain": 1.0459197655528618,
+      "sourceBounds": [
+        53,
+        4,
+        197,
+        241
+      ],
+      "sourceBootCenter": 128.5,
+      "mortarPixels": 7121,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 223,
+      "weaponMaxCorrection": 2.0801822377728736,
+      "weaponHeadSpan": 33.5,
+      "weaponHeadDepth": 16.0,
+      "weaponPinLength": 11.868,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.0,
+      "protectedBodyPixels": 10638
+    },
+    {
+      "direction": "NorthEast",
+      "sourceSha256": "c50fbbd7b07b15caf8007078e8351b2904b4fe82f1f802eb2b694d96994859c6",
+      "outputSha256": "eec6461aa3a6733b0095eefa3c0a6548f432c6f04d5b3b3bb6427b887dd6d51b",
+      "outputGuid": "c6ddfd59b26e553bb808ca1134d4cd51",
+      "bounds": [
+        22,
+        7,
+        133,
+        154
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.614406779661017,
+      "scaleX": 0.761864406779661,
+      "widthScale": 1.24,
+      "exposureGain": 0.9911440085629559,
+      "sourceBounds": [
+        56,
+        5,
+        196,
+        241
+      ],
+      "sourceBootCenter": 128.0,
+      "mortarPixels": 6208,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 758,
+      "weaponMaxCorrection": 5.0,
+      "weaponHeadSpan": 31.825,
+      "weaponHeadDepth": 12.196107332142459,
+      "weaponPinLength": 11.223,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 0.9166269306394824,
+      "protectedBodyPixels": 10291
+    },
+    {
+      "direction": "East",
+      "sourceSha256": "f26fe76471f7a531338f82a3c481da0e43e72bd8231246cd278e31f6b072a9b5",
+      "outputSha256": "6ab98bafc9a261f8eb044e92fd413d06f3ef80d9c2bfc8e1df83ebab27099d91",
+      "outputGuid": "18366c7474485ee69969f68d3e280739",
+      "bounds": [
+        41,
+        7,
+        126,
+        154
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.5991735537190083,
+      "scaleX": 0.7429752066115702,
+      "widthScale": 1.24,
+      "exposureGain": 1.0018368942003333,
+      "sourceBounds": [
+        77,
+        5,
+        189,
+        247
+      ],
+      "sourceBootCenter": 128.0,
+      "mortarPixels": 6279,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 301,
+      "weaponMaxCorrection": 4.027127488005331,
+      "weaponHeadSpan": 26.130000000000003,
+      "weaponHeadDepth": 8.562945117586315,
+      "weaponPinLength": 9.03,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 0.9997914586376021,
+      "protectedBodyPixels": 9045
+    },
+    {
+      "direction": "SouthEast",
+      "sourceSha256": "1823d26a02af153190f5ba6b1c78051956be982bb759aca4cfb3153d0aa7858e",
+      "outputSha256": "f07288a453a92279136aee0b2f9d56f6de226cbdfee4f090804fd9feef9128e1",
+      "outputGuid": "fb2e1db7bd8657469e4f18272cd1e263",
+      "bounds": [
+        27,
+        7,
+        139,
+        154
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.5918367346938775,
+      "scaleX": 0.7338775510204082,
+      "widthScale": 1.24,
+      "exposureGain": 0.9831143605387161,
+      "sourceBounds": [
+        57,
+        5,
+        205,
+        250
+      ],
+      "sourceBootCenter": 128.0,
+      "mortarPixels": 7717,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 643,
+      "weaponMaxCorrection": 4.860775986580038,
+      "weaponHeadSpan": 33.5,
+      "weaponHeadDepth": 15.716540127522999,
+      "weaponPinLength": 12.9,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 0.9332211095685002,
+      "protectedBodyPixels": 10428
+    },
+    {
+      "direction": "South",
+      "sourceSha256": "3fab2354bdc8c490ff5115260e33d3cf9df6a53b05d8619b65f55abb131610c6",
+      "outputSha256": "e91c4fb9ac7b2ee3321a9d9a2a37bf149aa13f12742cf5c3bb26758a2cf11609",
+      "outputGuid": "401a4adaee4e52a184a7c7b27203ef10",
+      "bounds": [
+        25,
+        7,
+        139,
+        154
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.6223175965665236,
+      "scaleX": 0.7716738197424893,
+      "widthScale": 1.24,
+      "exposureGain": 0.9678049254106412,
+      "sourceBounds": [
+        58,
+        5,
+        201,
+        238
+      ],
+      "sourceBootCenter": 128.5,
+      "mortarPixels": 7846,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 744,
+      "weaponMaxCorrection": 5.0,
+      "weaponHeadSpan": 33.5,
+      "weaponHeadDepth": 15.784889511634189,
+      "weaponPinLength": 12.9,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 0.9256211552044291,
+      "protectedBodyPixels": 11539
+    },
+    {
+      "direction": "SouthWest",
+      "sourceSha256": "03baa1466de90cf0f5da15239b8a5ada7915aa1cd47a6d778dd092c0f2a4cd15",
+      "outputSha256": "9469b95e3f821f3ba072f1bbf2142be740c66e9ce6c0cb7560a3e32942a710dd",
+      "outputGuid": "857bb131dd025226a8aae0ba136e58a9",
+      "bounds": [
+        30,
+        7,
+        136,
+        154
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.5894308943089431,
+      "scaleX": 0.7308943089430895,
+      "widthScale": 1.24,
+      "exposureGain": 1.0047910753177203,
+      "sourceBounds": [
+        62,
+        5,
+        200,
+        251
+      ],
+      "sourceBootCenter": 128.5,
+      "mortarPixels": 7763,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 725,
+      "weaponMaxCorrection": 5.0,
+      "weaponHeadSpan": 32.16,
+      "weaponHeadDepth": 15.876930098349098,
+      "weaponPinLength": 12.642,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 0.9267413264931842,
+      "protectedBodyPixels": 10076
+    },
+    {
+      "direction": "West",
+      "sourceSha256": "6f1ac4f916e7984d3429e92e7c5c764458d2b532d6fec4865aeed90dca8cf26c",
+      "outputSha256": "937d79d92f9e59244a2a05f75d0ce84af5223a8ee6fc5d88711c13f0ad43732b",
+      "outputGuid": "fc0d89d5c41d5f24a14deb7cb024490f",
+      "bounds": [
+        32,
+        7,
+        121,
+        154
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.5967078189300411,
+      "scaleX": 0.7399176954732509,
+      "widthScale": 1.24,
+      "exposureGain": 0.9981698294589717,
+      "sourceBounds": [
+        65,
+        4,
+        183,
+        247
+      ],
+      "sourceBootCenter": 128.5,
+      "mortarPixels": 6281,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 391,
+      "weaponMaxCorrection": 5.000000000000001,
+      "weaponHeadSpan": 28.474999999999998,
+      "weaponHeadDepth": 14.4,
+      "weaponPinLength": 10.965,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 0.9021497201561207,
+      "protectedBodyPixels": 8216
+    },
+    {
+      "direction": "NorthWest",
+      "sourceSha256": "fc1963c8f2e58a2a4fb57462a569c43423e040ee82e36d907c1cff8d84006ab9",
+      "outputSha256": "eae2deeae2597bde0b6542422376c945ae3d20b0c41a03e8eaad6f17a1df35ae",
+      "outputGuid": "a0801624cd515bbd80a423eaf3825197",
+      "bounds": [
+        19,
+        7,
+        132,
+        154
+      ],
+      "outlinePixels": 2,
+      "outlineColor": [
+        33,
+        27,
+        26
+      ],
+      "scale": 0.6170212765957447,
+      "scaleX": 0.7651063829787234,
+      "widthScale": 1.24,
+      "exposureGain": 1.0306717084691457,
+      "sourceBounds": [
+        50,
+        5,
+        194,
+        240
+      ],
+      "sourceBootCenter": 128.0,
+      "mortarPixels": 7260,
+      "weaponCalibration": "local-perspective",
+      "weaponControls": 215,
+      "weaponMaxCorrection": 3.3037526288155967,
+      "weaponHeadSpan": 33.5,
+      "weaponHeadDepth": 15.2,
+      "weaponPinLength": 11.868,
+      "weaponPinDiameter": 5.8,
+      "weaponShaftRatio": 1.0,
+      "protectedBodyPixels": 10371
+    }
+  ]
+}

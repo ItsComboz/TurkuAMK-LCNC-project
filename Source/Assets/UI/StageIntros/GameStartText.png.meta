@@ -1,0 +1,1731 @@
+fileFormatVersion: 2
+guid: 8c69527565aad1c42be34f000b110919
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1662349610574385592
+    second: GameStartText_0
+  - first:
+      213: -8809066363276362922
+    second: GameStartText_1
+  - first:
+      213: 3200279280467032519
+    second: GameStartText_2
+  - first:
+      213: -5908973426854035480
+    second: GameStartText_3
+  - first:
+      213: 8414907261746368251
+    second: GameStartText_4
+  - first:
+      213: 5012563424868837126
+    second: GameStartText_5
+  - first:
+      213: -8492403781074497805
+    second: GameStartText_6
+  - first:
+      213: 2892370633482242915
+    second: GameStartText_7
+  - first:
+      213: 8912534855258099125
+    second: GameStartText_8
+  - first:
+      213: 4709386422764871717
+    second: GameStartText_9
+  - first:
+      213: -2624625814135147107
+    second: GameStartText_10
+  - first:
+      213: 2737844390174357256
+    second: GameStartText_11
+  - first:
+      213: -4006604552752028023
+    second: GameStartText_12
+  - first:
+      213: 2261885053564616231
+    second: GameStartText_13
+  - first:
+      213: -1287978618945380265
+    second: GameStartText_14
+  - first:
+      213: -8141002453594883983
+    second: GameStartText_15
+  - first:
+      213: 8670699988511220279
+    second: GameStartText_16
+  - first:
+      213: 1150473824266966058
+    second: GameStartText_17
+  - first:
+      213: -4195845242496915905
+    second: GameStartText_18
+  - first:
+      213: -4724017090804356671
+    second: GameStartText_19
+  - first:
+      213: 1304898992019872749
+    second: GameStartText_20
+  - first:
+      213: 127880846221259957
+    second: GameStartText_21
+  - first:
+      213: -5074316216690951202
+    second: GameStartText_22
+  - first:
+      213: 6266208384876478725
+    second: GameStartText_23
+  - first:
+      213: -7690019508592575294
+    second: GameStartText_24
+  - first:
+      213: -5155055943365236382
+    second: GameStartText_25
+  - first:
+      213: -5398553718239664419
+    second: GameStartText_26
+  - first:
+      213: -5771344817856865076
+    second: GameStartText_27
+  - first:
+      213: 7077136364587051487
+    second: GameStartText_28
+  - first:
+      213: 8829013120954427796
+    second: GameStartText_29
+  - first:
+      213: 7592442119653717341
+    second: GameStartText_30
+  - first:
+      213: -3254168021327961509
+    second: GameStartText_31
+  - first:
+      213: -4182089968423858172
+    second: GameStartText_32
+  - first:
+      213: 28891195508324044
+    second: GameStartText_33
+  - first:
+      213: 8682273177733230960
+    second: GameStartText_34
+  - first:
+      213: -4013371548852091963
+    second: GameStartText_35
+  - first:
+      213: -5218064729521006841
+    second: GameStartText_36
+  - first:
+      213: 1158682770176851204
+    second: GameStartText_37
+  - first:
+      213: -5957197911335158538
+    second: GameStartText_38
+  - first:
+      213: 9210163466381307626
+    second: GameStartText_39
+  - first:
+      213: -544088912207025346
+    second: GameStartText_40
+  - first:
+      213: -6508481708718569219
+    second: GameStartText_41
+  - first:
+      213: 1841611917671943647
+    second: GameStartText_42
+  - first:
+      213: -8432276703699469803
+    second: GameStartText_43
+  - first:
+      213: -1896863491697198085
+    second: GameStartText_44
+  - first:
+      213: 8034480797812109982
+    second: GameStartText_45
+  - first:
+      213: 2792604637660066365
+    second: GameStartText_46
+  - first:
+      213: -437607262916388827
+    second: GameStartText_47
+  - first:
+      213: -8849206745557392108
+    second: GameStartText_48
+  - first:
+      213: 4177937446518707629
+    second: GameStartText_49
+  - first:
+      213: 6224524201871074110
+    second: GameStartText_50
+  - first:
+      213: -2575967857610860587
+    second: GameStartText_51
+  - first:
+      213: -97852255490375210
+    second: GameStartText_52
+  - first:
+      213: 7900922479174737609
+    second: GameStartText_53
+  - first:
+      213: 214384478300099705
+    second: GameStartText_54
+  - first:
+      213: 4189228595021553873
+    second: GameStartText_55
+  - first:
+      213: -3522185915068585190
+    second: GameStartText_56
+  - first:
+      213: 2440834408607278906
+    second: GameStartText_57
+  - first:
+      213: 2284824385937087292
+    second: GameStartText_58
+  - first:
+      213: -3924681062014521938
+    second: GameStartText_59
+  - first:
+      213: -7432470679199877084
+    second: GameStartText_60
+  - first:
+      213: -2404182758118314810
+    second: GameStartText_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GameStartText_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 1642
+        height: 692
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84e643136d52ee8e0800000000000000
+      internalID: -1662349610574385592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_1
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 706
+        width: 83
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65bf116a0d8efb580800000000000000
+      internalID: -8809066363276362922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_2
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 686
+        width: 60
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9b74ebc0da96c20800000000000000
+      internalID: 3200279280467032519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_3
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 632
+        width: 99
+        height: 212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef7421b9fb1ffda0800000000000000
+      internalID: -5908973426854035480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_4
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 732
+        width: 180
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfe4f3a0291c7c470800000000000000
+      internalID: 8414907261746368251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_5
+      rect:
+        serializedVersion: 2
+        x: 1244
+        y: 650
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6072c6190e3309540800000000000000
+      internalID: 5012563424868837126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_6
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 645
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fecedb71cbe42a80800000000000000
+      internalID: -8492403781074497805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_7
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 638
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36b0b7744c3c32820800000000000000
+      internalID: 2892370633482242915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_8
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 615
+        width: 34
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bd42ffea3fafab70800000000000000
+      internalID: 8912534855258099125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_9
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 620
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 520a2f6000a1b5140800000000000000
+      internalID: 4709386422764871717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_10
+      rect:
+        serializedVersion: 2
+        x: 1255
+        y: 626
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9577285ab4739bd0800000000000000
+      internalID: -2624625814135147107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_11
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 183
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80773a697f6cef520800000000000000
+      internalID: 2737844390174357256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_12
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 163
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 986a0cd136ea568c0800000000000000
+      internalID: -4006604552752028023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_13
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 161
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72efb74e874d36f10800000000000000
+      internalID: 2261885053564616231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_14
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 169
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7506673254e202ee0800000000000000
+      internalID: -1287978618945380265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_15
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 161
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178b4edb669550f80800000000000000
+      internalID: -8141002453594883983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_16
+      rect:
+        serializedVersion: 2
+        x: 1427
+        y: 163
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 732e13143b3845870800000000000000
+      internalID: 8670699988511220279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_17
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 127
+        width: 66
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2451d209dd47ff00800000000000000
+      internalID: 1150473824266966058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_18
+      rect:
+        serializedVersion: 2
+        x: 610
+        y: 134
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3665748bfc55c5c0800000000000000
+      internalID: -4195845242496915905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_19
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 143
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c96bbd1c7be07eb0800000000000000
+      internalID: -4724017090804356671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_20
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 151
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb1c1738beeb1210800000000000000
+      internalID: 1304898992019872749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_21
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 147
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b4389cb3f256c100800000000000000
+      internalID: 127880846221259957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_22
+      rect:
+        serializedVersion: 2
+        x: 1307
+        y: 150
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edbb12a29486499b0800000000000000
+      internalID: -5074316216690951202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_23
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 127
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5010325835b06f650800000000000000
+      internalID: 6266208384876478725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_24
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 153
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ccf38a1000974590800000000000000
+      internalID: -7690019508592575294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_25
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 153
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269e272aeef8578b0800000000000000
+      internalID: -5155055943365236382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_26
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 129
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6e57bfefb7415b0800000000000000
+      internalID: -5398553718239664419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_27
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 129
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccc995f477018efa0800000000000000
+      internalID: -5771344817856865076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_28
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 129
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd9e53ef60a073260800000000000000
+      internalID: 7077136364587051487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_29
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 131
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49960c7c7a4f68a70800000000000000
+      internalID: 8829013120954427796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_30
+      rect:
+        serializedVersion: 2
+        x: 969
+        y: 123
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d557caf91e5cd5960800000000000000
+      internalID: 7592442119653717341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_31
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 137
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b52af490d6fd6d2d0800000000000000
+      internalID: -3254168021327961509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_32
+      rect:
+        serializedVersion: 2
+        x: 1146
+        y: 117
+        width: 9
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4001f55d45b36f5c0800000000000000
+      internalID: -4182089968423858172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_33
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 131
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6f865a364a66000800000000000000
+      internalID: 28891195508324044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_34
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 103
+        width: 9
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 071f0b95471ad7870800000000000000
+      internalID: 8682273177733230960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_35
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 115
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c3030f07d3ad48c0800000000000000
+      internalID: -4013371548852091963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_36
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 113
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707d7e566c5b597b0800000000000000
+      internalID: -5218064729521006841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_37
+      rect:
+        serializedVersion: 2
+        x: 1034
+        y: 103
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40db1cb27d7741010800000000000000
+      internalID: 1158682770176851204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_38
+      rect:
+        serializedVersion: 2
+        x: 1435
+        y: 104
+        width: 9
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc3b2eef08c35da0800000000000000
+      internalID: -5957197911335158538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_39
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 121
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee20f800e211df70800000000000000
+      internalID: 9210163466381307626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_40
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 98
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3bebad54020378f0800000000000000
+      internalID: -544088912207025346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_41
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 86
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df8c3bc8e5a3da5a0800000000000000
+      internalID: -6508481708718569219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_42
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 96
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdd46f62848be8910800000000000000
+      internalID: 1841611917671943647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_43
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 82
+        width: 27
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51af03c93098afa80800000000000000
+      internalID: -8432276703699469803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_44
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 108
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfb3bfd44bcfca5e0800000000000000
+      internalID: -1896863491697198085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_45
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 101
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92b94497b5308f60800000000000000
+      internalID: 8034480797812109982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_46
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 84
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3236d14f1351c620800000000000000
+      internalID: 2792604637660066365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_47
+      rect:
+        serializedVersion: 2
+        x: 1317
+        y: 104
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 528dcbe438e4de9f0800000000000000
+      internalID: -437607262916388827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_48
+      rect:
+        serializedVersion: 2
+        x: 1323
+        y: 96
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415af0b995d413580800000000000000
+      internalID: -8849206745557392108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_49
+      rect:
+        serializedVersion: 2
+        x: 1461
+        y: 96
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da5dc81d8f30bf930800000000000000
+      internalID: 4177937446518707629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_50
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 71
+        width: 45
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e33e85c58c3f16650800000000000000
+      internalID: 6224524201871074110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_51
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 90
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d7d74ea1e2504cd0800000000000000
+      internalID: -2575967857610860587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_52
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 96
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1860f54eb54aef0800000000000000
+      internalID: -97852255490375210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_53
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 82
+        width: 17
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cedb194227b5ad60800000000000000
+      internalID: 7900922479174737609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_54
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 88
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9745f621c85a9f200800000000000000
+      internalID: 214384478300099705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_55
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 96
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d02b213631232a30800000000000000
+      internalID: 4189228595021553873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_56
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 81
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1be373529eae1fc0800000000000000
+      internalID: -3522185915068585190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_57
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 82
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37669866f59fd120800000000000000
+      internalID: 2440834408607278906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_58
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 72
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b1ee96ca355bf10800000000000000
+      internalID: 2284824385937087292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_59
+      rect:
+        serializedVersion: 2
+        x: 1509
+        y: 81
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eadebe13e5bb889c0800000000000000
+      internalID: -3924681062014521938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_60
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 68
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428f8c2db4f8ad890800000000000000
+      internalID: -7432470679199877084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStartText_61
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 65
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc2d37f480a2aed0800000000000000
+      internalID: -2404182758118314810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GameStartText_0: -1662349610574385592
+      GameStartText_1: -8809066363276362922
+      GameStartText_10: -2624625814135147107
+      GameStartText_11: 2737844390174357256
+      GameStartText_12: -4006604552752028023
+      GameStartText_13: 2261885053564616231
+      GameStartText_14: -1287978618945380265
+      GameStartText_15: -8141002453594883983
+      GameStartText_16: 8670699988511220279
+      GameStartText_17: 1150473824266966058
+      GameStartText_18: -4195845242496915905
+      GameStartText_19: -4724017090804356671
+      GameStartText_2: 3200279280467032519
+      GameStartText_20: 1304898992019872749
+      GameStartText_21: 127880846221259957
+      GameStartText_22: -5074316216690951202
+      GameStartText_23: 6266208384876478725
+      GameStartText_24: -7690019508592575294
+      GameStartText_25: -5155055943365236382
+      GameStartText_26: -5398553718239664419
+      GameStartText_27: -5771344817856865076
+      GameStartText_28: 7077136364587051487
+      GameStartText_29: 8829013120954427796
+      GameStartText_3: -5908973426854035480
+      GameStartText_30: 7592442119653717341
+      GameStartText_31: -3254168021327961509
+      GameStartText_32: -4182089968423858172
+      GameStartText_33: 28891195508324044
+      GameStartText_34: 8682273177733230960
+      GameStartText_35: -4013371548852091963
+      GameStartText_36: -5218064729521006841
+      GameStartText_37: 1158682770176851204
+      GameStartText_38: -5957197911335158538
+      GameStartText_39: 9210163466381307626
+      GameStartText_4: 8414907261746368251
+      GameStartText_40: -544088912207025346
+      GameStartText_41: -6508481708718569219
+      GameStartText_42: 1841611917671943647
+      GameStartText_43: -8432276703699469803
+      GameStartText_44: -1896863491697198085
+      GameStartText_45: 8034480797812109982
+      GameStartText_46: 2792604637660066365
+      GameStartText_47: -437607262916388827
+      GameStartText_48: -8849206745557392108
+      GameStartText_49: 4177937446518707629
+      GameStartText_5: 5012563424868837126
+      GameStartText_50: 6224524201871074110
+      GameStartText_51: -2575967857610860587
+      GameStartText_52: -97852255490375210
+      GameStartText_53: 7900922479174737609
+      GameStartText_54: 214384478300099705
+      GameStartText_55: 4189228595021553873
+      GameStartText_56: -3522185915068585190
+      GameStartText_57: 2440834408607278906
+      GameStartText_58: 2284824385937087292
+      GameStartText_59: -3924681062014521938
+      GameStartText_6: -8492403781074497805
+      GameStartText_60: -7432470679199877084
+      GameStartText_61: -2404182758118314810
+      GameStartText_7: 2892370633482242915
+      GameStartText_8: 8912534855258099125
+      GameStartText_9: 4709386422764871717
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
