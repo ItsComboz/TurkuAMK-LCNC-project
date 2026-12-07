@@ -1,0 +1,26 @@
+LCNC Horsing Around - Laurila
+
+AI modeletita joita käytin:
+ChatGPT - Kuva/sprite generointi
+ChatGPT Codex - Unity projektin ohjelmointi
+Github Copilot - Unity projektin ohjelmointi
+
+ChatGPT kuva generoinnilla sai nopeasti aika hyviä sprittejä ulos mappia varten, mutta niiden konsistenssi oli ajoittain kyseenalaista. Mikäli pyysi hieman muokattua versiota jostakin saattoi saada joko täysin samanlaisen tai kokonaan erilaisen tuloksen takaisin. Esimerkiksi eri kuvakulma tuntui olevan ajoittain mahdotonta saavuttaa. ChatGPT ei usein osannut tehdä pieniä hienosäätöjä tai ainakin joutui hyvin tarkkaan selittämään mitä tältä haluttiin. 
+
+AI modelien käyttö ohjelmoinnissa
+
+Pros:
+- Luo toimintoja ja ominaisuuksia minuuteissa johon menisi tunteja tehdä käsin (Olettaen että osaa tehdä)
+- Pienten hienosäätöjen tekeminen oli helppoa
+- Copilot ja Codex osaavat lukea koko Unity projektia kerralla ja päätellä todella monimutkaisiakin konteksteja 
+- Copilot/Codex osa ottaa isonkin tieto massan ja luoda mitä pyydät, myös kysyy ajoittain tarkentavia kysymyksiä toiminnoista ja tekee muutoksia sen perusteella
+- Mikäli toimintoja testatessa löysi Bugin. Simppelillä ongelman kuvailulla Copilot/Codex osasi tulkita, löytää ja korjata sen toivotuilla määritelmillä
+
+Cons: 
+- Copilot/Codex in tekemä koodi ei ole ajoittain ihmis luku ystävällistä. Koodin tulkitseminen ja mahdollinen manuaalinen korjaus vie aikaa. 
+- Promptatessa AI työkaluille toimintoja joita haluaa sen tekevän on oltava erittäin tarkka mitä pyytää jotta lopputulos on toivottu
+- Copilot/Codex helposti rikkoi ajoittain jo olemassa olevia ominaisuuksia kun yritti lisätä asioita. Tästä johtuen esim. pelaajan movementin jouduin korjaamaan ainakin 3 kertaa. 
+- AI työkalut eivät voi luoda mitään "kokonaan uutta" vaan kopioivat ja yhdistävät jo olemassa olevia ohjelmisto pätkiä. Tämä voi tuottaa suuria haasteita jos yrittää tehdä jotain todella uniikkia
+
+
+AI on hyvä ja tehokas työkalu videopelien ohjelmoinnissa, sillä on omat rajoitteensa ja haasteensa joiden ympärillä joutuu työskentelemään. 

@@ -88,6 +88,7 @@ MonoBehaviour:
   windupDuration: 0.28
   recoveryDuration: 0.16
   hitboxPrefab: {fileID: 774623642914296536, guid: f60474ecd748857419ef193c0f5b3384, type: 3}
+  meleeHitboxScale: 1.2
   hitboxDistance: 1
   hitboxLifetime: 0.12
   attackCooldown: 1

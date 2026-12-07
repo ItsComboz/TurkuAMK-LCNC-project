@@ -13,6 +13,7 @@ public sealed class WebRtcTransport : IDisposable
     private RTCDataChannel channel, stateChannel;
     public const string EventsLabel = "ha.events.v1", StateLabel = "ha.state.v1";
     private const ulong MaximumBufferedBytes = 262144;
+    private const double MinimumGatherSeconds = .5, CandidateQuietSeconds = .35, CandidateTimeoutSeconds = 15;
     private CancellationTokenSource lifetime;
     private bool busy;
     private double connectingSince;
@@ -21,6 +22,8 @@ public sealed class WebRtcTransport : IDisposable
     private static int backgroundUsers;
     private static bool previousBackground;
     private bool keepsBackgroundActive;
+    private double lastCandidateAt;
+    private bool hasPublicCandidate;
 
 
     public PeerRole Role { get; private set; }
@@ -49,8 +52,22 @@ public sealed class WebRtcTransport : IDisposable
         SessionId = sessionId;
         lifetime = new CancellationTokenSource();
         closedRaised = false;
-        connection = new RTCPeerConnection();
+        var configuration = new RTCConfiguration
+        {
+            iceServers = new[]
+            {
+                new RTCIceServer { urls = new[] { "stun:stun.cloudflare.com:3478" } }
+            }
+        };
+        connection = new RTCPeerConnection(ref configuration);
         var current = connection;
+        connection.OnIceCandidate = candidate =>
+        {
+            if (connection != current || candidate == null) return;
+            lastCandidateAt = Time.realtimeSinceStartupAsDouble;
+            if (candidate.Type == RTCIceCandidateType.Srflx || candidate.Type == RTCIceCandidateType.Relay)
+                hasPublicCandidate = true;
+        };
         connection.OnDataChannel = incoming => { if (connection == current) AttachChannel(incoming); else incoming.Dispose(); };
         connection.OnConnectionStateChange = state =>
         {
@@ -113,7 +130,7 @@ public sealed class WebRtcTransport : IDisposable
             await Wait(local, token);
             if (local.IsError) throw new InvalidOperationException(local.Error.message);
             await GatherCandidates(token);
-            LocalSignature = P2PInvitation.Encode("A", SessionId, connection.LocalDescription.sdp);
+            LocalSignature = P2PInvitation.Encode("A", SessionId, connection.LocalDescription.sdp, signature.version >= 2);
             SetStatus("Send your answer to Player 1 so they can seal the agreement.");
             return LocalSignature;
         }
@@ -188,12 +205,24 @@ public sealed class WebRtcTransport : IDisposable
 
     private async Task GatherCandidates(CancellationToken token)
     {
-        double deadline = Time.realtimeSinceStartupAsDouble + 15;
+        double started = Time.realtimeSinceStartupAsDouble;
+        double deadline = started + CandidateTimeoutSeconds;
         while (true)
         {
             token.ThrowIfCancellationRequested();
             if (connection.GatheringState == RTCIceGatheringState.Complete) break;
-            if (Time.realtimeSinceStartupAsDouble > deadline) throw new TimeoutException("Could not finish the signature. Check your network and try again.");
+            // A working STUN address plus a short quiet period is enough for
+            // the copy/paste SDP. Don't wait for unused interfaces to time out.
+            // Host-only results still wait for STUN, preserving Internet paths.
+            double now = Time.realtimeSinceStartupAsDouble;
+            if (hasPublicCandidate && now - started >= MinimumGatherSeconds && now - lastCandidateAt >= CandidateQuietSeconds) break;
+            // Public STUN can be blocked while a direct LAN path still works.
+            // Keep the gathered host candidates instead of rejecting that path.
+            if (Time.realtimeSinceStartupAsDouble > deadline)
+            {
+                if (connection.LocalDescription.sdp.Contains("a=candidate:")) break;
+                throw new TimeoutException("Could not finish the signature. Check your network and try again.");
+            }
             await Task.Yield();
         }
         token.ThrowIfCancellationRequested();
@@ -225,7 +254,7 @@ public sealed class WebRtcTransport : IDisposable
         lifetime?.Dispose();
         lifetime = null;
         if (channel != null) { channel.OnOpen = null; channel.OnClose = null; channel.OnMessage = null; channel.Dispose(); }
-        if (connection != null) { connection.OnDataChannel = null; connection.OnConnectionStateChange = null; connection.Dispose(); }
+        if (connection != null) { connection.OnIceCandidate = null; connection.OnDataChannel = null; connection.OnConnectionStateChange = null; connection.Dispose(); }
         if (stateChannel != null) { stateChannel.OnOpen = null; stateChannel.OnClose = null; stateChannel.OnMessage = null; stateChannel.Dispose(); }
         stateChannel = null;
         channel = null;
@@ -233,6 +262,8 @@ public sealed class WebRtcTransport : IDisposable
         busy = false;
         connectingSince = 0;
         disconnectedSince = 0;
+        lastCandidateAt = double.NegativeInfinity;
+        hasPublicCandidate = false;
         Role = PeerRole.None;
         SessionId = LocalSignature = null;
         Status = "Awaiting signatures.";

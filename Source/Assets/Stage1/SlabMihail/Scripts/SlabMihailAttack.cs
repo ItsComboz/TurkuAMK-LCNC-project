@@ -28,13 +28,14 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [SerializeField, Range(0, 1)] private float sludgeLeadStrength = .65f;
     [SerializeField, Min(0)] private float sludgeMaximumLeadDistance = 3;
     [Header("Basic hammer strike")]
-    [SerializeField, Min(.05f)] private float meleeWindup = .26f;
+    [Tooltip("Committed close-strike warning in seconds. Enrage accelerates recovery/cooldown, never this escape window.")]
+    [SerializeField, Min(.05f)] private float meleeWindup = .75f;
     [SerializeField, Min(.02f)] private float meleeContactDuration = .18f;
     [SerializeField, Min(.05f)] private float meleeRecovery = .32f;
     [SerializeField, Min(0)] private int meleeDamage = 35;
     [Tooltip("Close hammer strikes deal at least this fraction of the victim's maximum health; also applies to the lunge finisher. Health items cannot replace dodging.")]
     [SerializeField, Range(0, 1)] private float meleeMaxHealthFraction = .3f;
-    [SerializeField, Min(.1f)] private float meleeRange = 3.25f;
+    [SerializeField, Min(.1f)] private float meleeRange = 3.32f;
     [SerializeField, Range(30, 180)] private float meleeArcDegrees = 140;
     [SerializeField, Min(.1f)] private float meleeCooldown = 1;
     [SerializeField, Min(.1f)] private float closeAttackRange = 3.25f;
@@ -57,10 +58,12 @@ public sealed class SlabMihailAttack : MonoBehaviour
     [Header("Lunge")]
     [SerializeField, Min(.05f)] private float lungeWindup = .45f;
     [SerializeField, Min(.1f)] private float lungeSpeed = 8.5f;
-    [SerializeField, Min(.05f)] private float lungeDuration = 1.35f;
+    [Tooltip("Maximum sprint time at lungeSpeed; not compressed by enrage into a faster sprint.")]
+    [SerializeField, Min(.05f)] private float lungeDuration = .85f;
     [SerializeField, Range(0, 360)] private float lungeSteeringDegrees = 110;
     [SerializeField, Min(.1f)] private float lungeStoppingDistance = 2.1f;
-    [SerializeField, Min(.05f)] private float lungeStrikeWindup = .22f;
+    [Tooltip("Committed finisher warning after stopping. Remains readable while enraged.")]
+    [SerializeField, Min(.05f)] private float lungeStrikeWindup = .34f;
     [SerializeField, Min(0)] private int lungeStrikeDamage = 20;
 
     [Header("Jump slam")]
@@ -201,7 +204,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
             case Pattern.Lunge: yield return LungeAttack(); break;
             case Pattern.Slam: yield return SlamAttack(); break;
             case Pattern.Sludge: yield return SludgeAttack(); break;
-            case Pattern.Melee: yield return BasicStrike(movement.Target, false, ScaledDuration(meleeWindup), meleeDamage); break;
+            case Pattern.Melee: yield return BasicStrike(movement.Target, false, meleeWindup, meleeDamage); break;
         }
 
         if (visual) visual.EndBasicAttack();
@@ -220,7 +223,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
         movement.BeginSlamWindup();
         GetComponent<SlabMihailAnimator>()?.Face(direction);
         float windup = ScaledDuration(lungeWindup);
-        float duration = ScaledDuration(lungeDuration);
+        float duration = lungeDuration;
         yield return new WaitForSeconds(windup);
         direction=DirectionTo(target);
         if(!movement.IsEngaged || direction.sqrMagnitude<.0001f){movement.CancelAttackMovement();yield break;}
@@ -244,7 +247,7 @@ public sealed class SlabMihailAttack : MonoBehaviour
         }
         if (!CanContinue()) yield break;
         movement.CancelAttackMovement();
-        yield return BasicStrike(target, false, ScaledDuration(lungeStrikeWindup), lungeStrikeDamage);
+        yield return BasicStrike(target, false, lungeStrikeWindup, lungeStrikeDamage);
     }
 
     private IEnumerator SlamAttack()

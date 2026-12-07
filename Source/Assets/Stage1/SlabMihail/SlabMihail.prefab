@@ -290,12 +290,12 @@ MonoBehaviour:
   retreatUltimateWeight: 1.75
   sludgeLeadStrength: 0.65
   sludgeMaximumLeadDistance: 3
-  meleeWindup: 0.26
+  meleeWindup: 0.75
   meleeContactDuration: 0.18
   meleeRecovery: 0.32
   meleeDamage: 35
   meleeMaxHealthFraction: 0.3
-  meleeRange: 3.25
+  meleeRange: 3.32
   meleeArcDegrees: 140
   meleeCooldown: 1
   closeAttackRange: 3.25
@@ -322,10 +322,10 @@ MonoBehaviour:
   targetLockFraction: 0.75
   lungeWindup: 0.45
   lungeSpeed: 8.5
-  lungeDuration: 1.35
+  lungeDuration: 0.85
   lungeSteeringDegrees: 110
   lungeStoppingDistance: 2.1
-  lungeStrikeWindup: 0.22
+  lungeStrikeWindup: 0.34
   lungeStrikeDamage: 20
   slamWindup: 0.9
   slamRadius: 2.1

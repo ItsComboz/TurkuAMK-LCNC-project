@@ -11,6 +11,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField, Min(.01f)] private float windupDuration = .28f;
     [SerializeField, Min(.01f)] private float recoveryDuration = .16f;
     [SerializeField] private GameObject hitboxPrefab;
+    [SerializeField, Min(.1f), Tooltip("Scales only the ordinary melee contact shape; projectile size and artwork stay unchanged.")]
+    private float meleeHitboxScale = 1.2f;
     [SerializeField, Min(0f)] private float hitboxDistance = 1f;
     [SerializeField, Min(0.01f)] private float hitboxLifetime = 0.2f;
     [SerializeField, Min(0f)] private float attackCooldown = 0.5f;
@@ -230,6 +232,7 @@ public class PlayerAttack : MonoBehaviour
             ? Vector2.Lerp(hammer, forwardReach, spriteAnimator.MeleeSweepBlend) : forwardReach;
         var rotation = Quaternion.Euler(0, 0, Mathf.Atan2(AttackDirection.y, AttackDirection.x) * Mathf.Rad2Deg);
         activeHitbox = Instantiate(hitboxPrefab, hitPoint, rotation);
+        activeHitbox.transform.localScale *= meleeHitboxScale;
         Collider2D hitboxCollider = activeHitbox.GetComponent<Collider2D>();
         if (hitboxCollider == null)
         {

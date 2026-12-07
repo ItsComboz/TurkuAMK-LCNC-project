@@ -76,6 +76,8 @@ $presentationLog = Join-Path $logs 'presentation.log'
 Wait-Unity (Start-Unity $hostClone 'CoopPresentationValidation.Run' $presentationLog) $presentationLog 'COOP_PRESENTATION_PASS'
 $collisionLog = Join-Path $logs 'projectile-collision.log'
 Wait-Unity (Start-Unity $hostClone 'ProjectileCollisionValidation.Run' $collisionLog) $collisionLog 'PROJECTILE_COLLISION_PASS'
+$fairnessLog = Join-Path $logs 'combat-fairness.log'
+Wait-Unity (Start-Unity $hostClone 'CombatFairnessValidation.Run' $fairnessLog) $fairnessLog 'COMBAT_FAIRNESS_PASS'
 $expansionLog = Join-Path $logs 'expansion.log'
 Wait-Unity (Start-Unity $hostClone 'CoopExpansionValidation.FinalChecks' $expansionLog -Quit) $expansionLog 'COOP_EXPANSION_STATIC_PASS'
 Copy-Tree (Join-Path $hostClone 'Assets/Networking/Resources') (Join-Path $guestClone 'Assets/Networking/Resources')
