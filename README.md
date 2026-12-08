@@ -46,19 +46,16 @@ Fortunately, you are armed with a massive sledgehammer!
     <td align="center" width="140"><a href="https://git-scm.com/"><img src="./Icons/Tools/git.svg" width="48" height="48" /><br />Git</a></td>
     <td align="center" width="140"><a href="https://github.com/"><img src="./Icons/Tools/github.svg" width="48" height="48" /><br />GitHub</a></td>
     <td align="center" width="140"><a href="https://code.visualstudio.com/"><img src="./Icons/Tools/vscode.svg" width="48" height="48" /><br />VS Code</a></td>
-    <td align="center" width="140"><a href="https://unity.com/"><img src="./Icons/Tools/unity.svg" width="48" height="48" /><br />Unity</a></td>
   </tr>
   <tr>
+    <td align="center"><a href="https://unity.com/"><img src="./Icons/Tools/unity.svg" width="48" height="48" /><br />Unity</a></td>
     <td align="center"><a href="https://www.microsoft.com/en-us/microsoft-teams/group-chat-software"><img src="./Icons/Tools/microsoftteams.svg" width="48" height="48" /><br />Microsoft Teams</a></td>
     <td align="center"><a href="https://www.canva.com/en_gb/"><img src="./Icons/Tools/canva.svg" width="48" height="48" /><br />Canva</a></td>
-    <td align="center"><a href="https://www.python.org/"><img src="./Icons/Tools/python.svg" width="48" height="48" /><br />Python</a></td>
-    <td align="center"><a href="https://learn.microsoft.com/en-us/powershell/"><img src="./Icons/Tools/powershell.svg" width="48" height="48" /><br />PowerShell</a></td>
   </tr>
   <tr>
     <td align="center"><a href="https://openai.com/chatgpt/overview/"><img src="./Icons/Tools/openai.svg" width="48" height="48" /><br />ChatGPT</a></td>
     <td align="center"><a href="https://openai.com/codex/"><img src="./Icons/Tools/openai.svg" width="48" height="48" /><br />Codex</a></td>
     <td align="center"><a href="https://github.com/features/copilot"><img src="./Icons/Tools/copilot.svg" width="48" height="48" /><br />GitHub Copilot</a></td>
-    <td align="center"><a href="https://gemini.google/about/?hl=en"><img src="./Icons/Tools/gemini.svg" width="48" height="48" /><br />Gemini</a></td>
   </tr>
 </table>
 
