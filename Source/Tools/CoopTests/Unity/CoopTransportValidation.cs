@@ -27,8 +27,15 @@ public sealed class CoopTransportRunner : MonoBehaviour
     static void Check(bool success,string detail) { if (!success) throw new Exception(detail); Debug.Log("COOP_TRANSPORT_CHECK: "+detail); }
     IEnumerator Start()
     {
-        var work=Test();
-        while(true) { object item; try { if(!work.MoveNext())break; item=work.Current; } catch(Exception e) { Debug.LogError("COOP_TRANSPORT_FAIL: "+e); a?.Dispose(); b?.Dispose(); EditorApplication.Exit(1); yield break; } yield return item; }
+        var stack = new System.Collections.Generic.Stack<IEnumerator>(); stack.Push(Test());
+        while(stack.Count > 0) {
+            object item;
+            try {
+                var test = stack.Peek(); if(!test.MoveNext()) { stack.Pop(); continue; }
+                item=test.Current; if(item is IEnumerator nested) { stack.Push(nested); continue; }
+            } catch(Exception e) { Debug.LogError("COOP_TRANSPORT_FAIL: "+e); a?.Dispose(); b?.Dispose(); EditorApplication.Exit(1); yield break; }
+            yield return item;
+        }
         Debug.Log("COOP_TRANSPORT_PASS: native SDP/ICE pair, both DataChannels, reliable events and lossy state lanes, session identity, teardown."); EditorApplication.Exit(0);
     }
     IEnumerator Test()
@@ -90,7 +97,7 @@ public sealed class CoopTransportRunner : MonoBehaviour
     {
         a = new WebRtcTransport();
         const BindingFlags hidden = BindingFlags.Instance | BindingFlags.NonPublic;
-        typeof(WebRtcTransport).GetMethod("NewConnection", hidden).Invoke(a, new object[] { P2PSession.PeerRole.Player1, Guid.NewGuid().ToString("N") });
+        typeof(WebRtcTransport).GetMethod("NewConnection", hidden).Invoke(a, new object[] { P2PSession.PeerRole.Player1, Guid.NewGuid().ToString("N"), null });
         var peer=(Unity.WebRTC.RTCPeerConnection)typeof(WebRtcTransport).GetField("connection", hidden).GetValue(a);
         var configuration=peer.GetConfiguration();
         configuration.iceServers=new[]{new Unity.WebRTC.RTCIceServer{urls=new[]{"stun:192.0.2.1:3478"}}};
@@ -110,6 +117,6 @@ public sealed class CoopTransportRunner : MonoBehaviour
     {
         var peer=(Unity.WebRTC.RTCPeerConnection)typeof(WebRtcTransport).GetField("connection",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(transport);
         var urls=peer.GetConfiguration().iceServers.SelectMany(server=>server.urls).ToArray();
-        Check(urls.Length==1&&urls[0]=="stun:stun.cloudflare.com:3478","Native peer uses only Cloudflare STUN");
+        Check(urls.Length==0,"Native peer has no default ICE servers");
     }
 }

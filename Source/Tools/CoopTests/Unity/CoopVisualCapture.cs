@@ -23,6 +23,9 @@ public static class CoopVisualCapture
         foreach (var canvas in canvases)
             if(canvas.TryGetComponent<CanvasScaler>(out var scaler))scaler.SendMessage("Handle",SendMessageOptions.DontRequireReceiver);
         Canvas.ForceUpdateCanvases();
+        foreach (var dialog in FindObjectsByType<P2PContractDialog>())
+            if (dialog.IsOpen) dialog.SendMessage("LateUpdate", SendMessageOptions.DontRequireReceiver);
+        Canvas.ForceUpdateCanvases();
         var guide=FindFirstObjectByType<PaperHelpMenu>();
         if(PaperHelpMenu.IsOpen&&guide)
         {
@@ -54,6 +57,10 @@ public static class CoopVisualCapture
         foreach (var canvas in canvases) canvas.enabled = false;
         camera.Render(); var commands = new CommandBuffer(); commands.SetRenderTarget(target); commands.SetViewport(new Rect(0, 0, width, height));
         commands.SetViewProjectionMatrices(camera.worldToCameraMatrix, camera.projectionMatrix);
+        // A manual draw outside the camera pass needs explicit projection and
+        // viewport parameters for TMP's SDF pixel scale at the capture size.
+        commands.SetGlobalMatrix("glstate_matrix_projection", camera.projectionMatrix);
+        commands.SetGlobalVector("_ScreenParams", new Vector4(width, height, 1f + 1f / width, 1f + 1f / height));
         commands.SetGlobalFloat("unity_GUIZTestMode", (float)CompareFunction.Always);
         foreach (var draw in draws) commands.DrawMesh(draw.mesh, draw.matrix, draw.material);
         Graphics.ExecuteCommandBuffer(commands); commands.Release();

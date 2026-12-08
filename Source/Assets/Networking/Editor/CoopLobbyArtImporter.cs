@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
 namespace HorsingAround.Networking.Editor
@@ -12,6 +14,7 @@ namespace HorsingAround.Networking.Editor
         [MenuItem("Tools/Horsing Around/Prepare Co-op Lobby Artwork")]
         public static void Prepare()
         {
+            var factories = new SpriteDataProviderFactories(); factories.Init();
             foreach (string file in new[] { "Assets/Player/Indicators/P1.png", "Assets/Player/Indicators/P2.png",
                 "Assets/MainMenu/P2PSetupAssets/LobbyTitle.png", "Assets/MainMenu/P2PSetupAssets/LobbyWaitTitle.png",
                 "Assets/MainMenu/P2PSetupAssets/ReadyUpButton.png", "Assets/MainMenu/P2PSetupAssets/LeaveLobbyButton.png" })
@@ -29,10 +32,20 @@ namespace HorsingAround.Networking.Editor
                 ImageConversion.LoadImage(texture, File.ReadAllBytes(file));
                 Rect bounds = MainArtworkBounds(texture);
                 UnityEngine.Object.DestroyImmediate(texture);
-                string spriteName = Path.GetFileNameWithoutExtension(file) + "_0";
-#pragma warning disable CS0618
-                importer.spritesheet = new[] { new SpriteMetaData { name = spriteName, rect = bounds, alignment = (int)SpriteAlignment.Center, pivot = Vector2.one * .5f } };
-#pragma warning restore CS0618
+                var provider = factories.GetSpriteEditorDataProviderFromObject(importer);
+                if (provider == null) throw new InvalidOperationException("Sprite data provider missing: " + file);
+                provider.InitSpriteEditorDataProvider();
+                // Keep the existing name AND GUID: replacing SpriteMetaData
+                // minted fresh local IDs and invalidated serialized catalogs.
+                var primary = provider.GetSpriteRects().OrderByDescending(r => r.rect.width * r.rect.height).FirstOrDefault();
+                if (primary == null) primary = new SpriteRect { name = Path.GetFileNameWithoutExtension(file) + "_0", spriteID = GUID.Generate() };
+                primary.rect = bounds; primary.alignment = SpriteAlignment.Center; primary.pivot = Vector2.one * .5f;
+                provider.SetSpriteRects(new[] { primary });
+                var names = provider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+                if (names != null)
+                    names.SetNameFileIdPairs(names.GetNameFileIdPairs().Where(p => p.name != primary.name)
+                        .Concat(new[] { new SpriteNameFileIdPair(primary.name, primary.spriteID) }).ToArray());
+                provider.Apply();
                 importer.spritePixelsPerUnit = 128;
                 importer.SaveAndReimport();
             }

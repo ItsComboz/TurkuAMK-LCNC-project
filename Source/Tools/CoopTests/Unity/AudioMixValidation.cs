@@ -71,10 +71,13 @@ public sealed class AudioMixRunner:MonoBehaviour
         var settings=GameAudio.Settings;Check(settings&&settings.channels.Length==10,"Ten mix buses configured");
         foreach(var channel in settings.channels)Check(channel.group&&settings.mixer.GetFloat(channel.Parameter,out float level),"Exposed bus "+channel.bus);
         Check(stage.MusicSource.outputAudioMixerGroup==settings.Find(GameAudioBus.Music).group,"Stage music routed through Music bus");
-        float nominal=stage.MusicSource.volume;settings.mixer.GetFloat("MusicGain",out float before);GameAudio.FocusPlayer(.15f);
-        yield return new WaitForSecondsRealtime(.08f);settings.mixer.GetFloat("MusicGain",out float ducked);
-        Check(ducked<before-2.5f&&Mathf.Abs(stage.MusicSource.volume-nominal)<.001f,"Player focus ducks the mix, preserving source fade levels");
-        yield return new WaitForSecondsRealtime(.6f);settings.mixer.GetFloat("MusicGain",out float recovered);
+        float baseMusic=settings.Find(GameAudioBus.Music).gainDb;
+        yield return Until(()=>settings.mixer.GetFloat("MusicGain",out float gain)&&Mathf.Abs(gain-baseMusic)<.05f,"Music bus settles before the focus test");
+        float nominal=stage.MusicSource.volume;settings.mixer.GetFloat("MusicGain",out float before);GameAudio.FocusPlayer(.4f);
+        yield return Until(()=>settings.mixer.GetFloat("MusicGain",out float gain)&&Mathf.Abs(gain-before-settings.musicDuckDb)<.05f,"Configured focus attenuation reached",2);
+        settings.mixer.GetFloat("MusicGain",out float ducked);
+        Check(ducked<before&&Mathf.Abs(ducked-before-settings.musicDuckDb)<.05f&&Mathf.Abs(stage.MusicSource.volume-nominal)<.001f,"Player focus uses the configured mix attenuation, preserving source fade levels");
+        yield return new WaitForSecondsRealtime(.9f);settings.mixer.GetFloat("MusicGain",out float recovered);
         Check(Mathf.Abs(recovered-before)<.05f,"Music mix recovers smoothly");
         var fire=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Player/Audio/Projectiles/FireballFlight.mp3");
         for(int i=0;i<100;i++)GameAudio.Play(fire,GameAudioBus.WorldProjectile,stage.gameObject.scene,Camera.main.transform.position,.1f,.15f);

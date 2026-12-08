@@ -65,7 +65,7 @@ public sealed class CoopPerformancePlayer : MonoBehaviour
         yield return SceneManager.LoadSceneAsync(GameFlow.MainMenuScenePath);
         var peer = FindAnyObjectByType<P2PSession>();
         if (host) {
-            var offer = peer.CreateOffer(); while (!offer.IsCompleted) yield return null; Write("offer", offer.GetAwaiter().GetResult());
+            var offer = CoopIceTestConfiguration.CreateOffer(peer); while (!offer.IsCompleted) yield return null; Write("offer", offer.GetAwaiter().GetResult());
             yield return Until(() => File.Exists(PathFor("answer")), "answer");
             var answer = peer.AcceptAnswer(File.ReadAllText(PathFor("answer"))); while (!answer.IsCompleted) yield return null; answer.GetAwaiter().GetResult();
         } else {
@@ -73,6 +73,7 @@ public sealed class CoopPerformancePlayer : MonoBehaviour
             var answer = peer.AcceptOffer(File.ReadAllText(PathFor("offer"))); while (!answer.IsCompleted) yield return null; Write("answer", answer.GetAwaiter().GetResult());
         }
         yield return Until(() => NetworkManager.Instance && NetworkManager.Instance.IsPeerValidated, "connection"); manager = NetworkManager.Instance;
+        if (host) yield return CoopIceTestConfiguration.VerifyHostPath();
         yield return Until(() => !SceneTransition.IsTransitioning && manager.Lobby.CanReady, "lobby settled");
         Write(own + "-connected"); yield return Until(() => File.Exists(PathFor(host ? "guest-connected" : "host-connected")), "connected");
         if (host) typeof(NetworkManager).GetMethod("StartStage", BindingFlags.NonPublic|BindingFlags.Instance).Invoke(manager, new object[] {

@@ -3,7 +3,7 @@ param(
     [string]$UnityPath,
     [string]$BuildProjectPath = (Join-Path $env:LOCALAPPDATA 'HorsingAround/BuildProject'),
     [ValidatePattern('^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$')]
-    [string]$Version = '1.0.0-beta.1',
+    [string]$Version = '1.0.0-beta.2',
     [ValidateSet('All', 'windows-x64', 'linux-x64', 'macos-universal', 'macos-x64', 'macos-arm64')]
     [string[]]$Targets = @('All')
 )

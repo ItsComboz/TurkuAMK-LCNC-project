@@ -1,6 +1,8 @@
 param(
     [string] $UnityPath,
-    [string] $WorkRoot = (Join-Path $env:TEMP 'HorsingAround-CoopValidation')
+    [string] $WorkRoot = (Join-Path $env:TEMP 'HorsingAround-CoopValidation'),
+    [string] $HostProjectPath,
+    [string] $GuestProjectPath
 )
 
 # Runs outside the working Unity project. No player build or UI changes.
@@ -20,7 +22,8 @@ New-Item -ItemType Directory -Path $logs -Force | Out-Null
 function Copy-Tree([string] $From, [string] $To) {
     $resolvedSource = [IO.Path]::GetFullPath($From)
     $resolvedTarget = [IO.Path]::GetFullPath($To)
-    if (!$resolvedTarget.StartsWith($WorkRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -or
+    $allowedRoots = @($WorkRoot, $HostProjectPath, $GuestProjectPath) | Where-Object { $_ } | ForEach-Object { [IO.Path]::GetFullPath($_).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar }
+    if (!@($allowedRoots | Where-Object { $resolvedTarget.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) }).Count -or
         $resolvedTarget.Equals($resolvedSource, [StringComparison]::OrdinalIgnoreCase)) {
         throw "Copy target is outside the isolated validation workspace: $resolvedTarget"
     }
@@ -29,8 +32,9 @@ function Copy-Tree([string] $From, [string] $To) {
     & robocopy $resolvedSource $resolvedTarget /MIR /XJ /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -gt 7) { throw "Copy failed: $From" }
 }
-function Prepare-Clone([string] $Name) {
-    $path = Join-Path $WorkRoot $Name
+function Prepare-Clone([string] $Name, [string] $ExistingPath) {
+    $path = if ($ExistingPath) { [IO.Path]::GetFullPath($ExistingPath) } else { Join-Path $WorkRoot $Name }
+    if ($path.StartsWith($projectRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase) -or $path -eq $projectRoot) { throw 'Validation project must be outside Source' }
     $marker = Join-Path $path '.horsing-around-build-workspace'
     if ((Test-Path -LiteralPath $path) -and !(Test-Path -LiteralPath $marker)) { throw "Not an owned test clone: $path" }
     New-Item -ItemType Directory -Path $path -Force | Out-Null
@@ -45,6 +49,7 @@ function Prepare-Clone([string] $Name) {
     New-Item -ItemType Directory -Path $runtime -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Runtime/CoopCombatPlayer.cs') -Destination $runtime
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Runtime/ProjectileCollisionPlayer.cs') -Destination $runtime
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Runtime/CoopIceTestConfiguration.cs') -Destination $runtime
     return $path
 }
 function Start-Unity([string] $Project, [string] $Method, [string] $Log, [switch] $Quit, [string] $Pair, [switch] $HostLeaves) {
@@ -67,8 +72,10 @@ function Wait-Unity($Process, [string] $Log, [string] $Marker) {
 
 & dotnet run --project (Join-Path $PSScriptRoot 'CoopTests.proj') "--property:BaseIntermediateOutputPath=$WorkRoot/obj/" "--property:OutputPath=$WorkRoot/bin/"
 if ($LASTEXITCODE -ne 0) { throw 'Protocol convergence tests failed' }
-$hostClone = Prepare-Clone 'LCNC-MergeVerification-CoopHost'
-$guestClone = Prepare-Clone 'LCNC-MergeVerification-CoopGuest'
+$hostClone = Prepare-Clone 'LCNC-MergeVerification-CoopHost' $HostProjectPath
+$guestClone = Prepare-Clone 'LCNC-MergeVerification-CoopGuest' $GuestProjectPath
+$artLog = Join-Path $logs 'art-import.log'
+Wait-Unity (Start-Unity $hostClone 'CoopArtImportValidation.Run' $artLog -Quit) $artLog 'COOP_ART_IMPORT_PASS'
 $catalogLog = Join-Path $logs 'catalog.log'
 Wait-Unity (Start-Unity $hostClone 'HorsingAround.Networking.Editor.NetworkCatalogBuilder.Rebuild' $catalogLog -Quit) $catalogLog 'COOP_CATALOG_READY'
 Copy-Tree (Join-Path $hostClone 'Assets/Networking/Resources') (Join-Path $guestClone 'Assets/Networking/Resources')

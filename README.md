@@ -17,13 +17,13 @@ Horsing Around is a 2D top-down action roguelike game that supports two-player c
 
 ## Getting Started
 
-Version **1.0.0-beta.1**. Choose your platform and extract the ZIP before launching the game.
+Version **1.0.0-beta.2**. Choose your platform and extract the ZIP before launching the game.
 
 | Operating system | Architecture | Download | Launch |
 | --- | --- | --- | --- |
-| Windows | x64 (Intel / AMD) | [Download ZIP](https://github.com/ItsComboz/TurkuAMK-LCNC-project/raw/refs/heads/main/Install/HorsingAround-v1.0.0-beta.1-windows-x64.zip) | `HorsingAround.exe` |
-| Linux | x64 (Intel / AMD) | [Download ZIP](https://github.com/ItsComboz/TurkuAMK-LCNC-project/raw/refs/heads/main/Install/HorsingAround-v1.0.0-beta.1-linux-x64.zip) | `./HorsingAround.x86_64` |
-| macOS | Universal: Intel x64 + Apple Silicon ARM64 | [Download ZIP](https://github.com/ItsComboz/TurkuAMK-LCNC-project/raw/refs/heads/main/Install/HorsingAround-v1.0.0-beta.1-macos-universal.zip) | `HorsingAround.app` |
+| Windows | x64 (Intel / AMD) | [Download ZIP](https://github.com/ItsComboz/TurkuAMK-LCNC-project/raw/refs/heads/main/Install/HorsingAround-v1.0.0-beta.2-windows-x64.zip) | `HorsingAround.exe` |
+| Linux | x64 (Intel / AMD) | [Download ZIP](https://github.com/ItsComboz/TurkuAMK-LCNC-project/raw/refs/heads/main/Install/HorsingAround-v1.0.0-beta.2-linux-x64.zip) | `./HorsingAround.x86_64` |
+| macOS | Universal: Intel x64 + Apple Silicon ARM64 | [Download ZIP](https://github.com/ItsComboz/TurkuAMK-LCNC-project/raw/refs/heads/main/Install/HorsingAround-v1.0.0-beta.2-macos-universal.zip) | `HorsingAround.app` |
 
 ## The Game's Premise
 

@@ -22,6 +22,9 @@ public sealed class P2PContractDialog : MonoBehaviour
     [SerializeField] private AudioClip paperSwoosh;
     [SerializeField, Range(0, 1)] private float swooshVolume = .4f;
     [SerializeField, Min(0)] private float swooshStartTime = .95f;
+    [SerializeField, Min(.01f)] private float turnDialogDuration = .18f;
+    [SerializeField, Range(1, 1.1f)] private float iceButtonHoverScale = 1.02f;
+    [SerializeField, Range(.75f, 1)] private float icePaperScale = .9f;
 
     private static readonly Color Ink = new Color32(67, 45, 30, 255);
     private static readonly Color Muted = new Color32(118, 88, 62, 255);
@@ -45,10 +48,23 @@ public sealed class P2PContractDialog : MonoBehaviour
     private float flightProgress;
     private double copiedUntil;
     private string hostDraft = "", guestDraft = "";
+    private RectTransform turnOverlay, turnPaper;
+    private CanvasGroup turnOpacity;
+    private TMP_InputField turnField;
+    private TextMeshProUGUI turnError;
+    private Button turnButton;
+    private TextMeshProUGUI requirementsText;
+    private bool turnButtonFitted;
+    private Coroutine turnAnimation;
+    private float turnProgress;
+    private bool turnClosing;
+    private GameObject turnPreviousSelection;
 
     public bool IsOpen { get; private set; }
     public TMP_InputField PeerSignatureField => remoteField;
     public string LocalSignature => peer ? peer.LocalSignature : null;
+    public bool IsTurnInputOpen => turnOverlay;
+    public TMP_InputField TurnServersField => turnField;
 
     private void OnEnable()
     {
@@ -176,7 +192,12 @@ public sealed class P2PContractDialog : MonoBehaviour
             : "Player 1 signs first. Paste their offer below and add your countersignature. Send the answer back so they can seal the agreement.",
             90, 319, 600, 96, 24);
         Text("Requirements heading", "Before you sign", 90, 420, 600, 35, 25, true);
-        Text("Requirements", "Make sure both devices are connected to the same Wi-Fi / local area network.", 90, 457, 600, 66, 24);
+        requirementsText = Text("Requirements", "Make sure both devices are connected to the same Wi-Fi / local area network.", 90, 457, 600, 66, 24);
+        if (host)
+        {
+            turnButton = PaperButton("Or paste ICE Servers JSON", 90, 496, 330, 30, OpenTurnServers, false, out _, 21);
+            turnButton.GetComponent<MainMenuButtonHover>().SetHoverScale(iceButtonHoverScale);
+        }
         Line(90, 539, 600);
 
         Text("First signature heading", host ? "01  YOUR SIGNATURE  /  PLAYER 1" : "01  THEIR OFFER  /  PLAYER 1", 90, 564, 600, 27, 15, true, Muted, codeFont);
@@ -217,9 +238,9 @@ public sealed class P2PContractDialog : MonoBehaviour
         return asset;
     }
 
-    private TMP_InputField Field(string name, float x, float y, float width, float height, string placeholder, bool readOnly)
+    private TMP_InputField Field(string name, float x, float y, float width, float height, string placeholder, bool readOnly, RectTransform parent = null)
     {
-        var root = Place(name, paper, x, y, width, height);
+        var root = Place(name, parent ? parent : paper, x, y, width, height);
         var shade = root.gameObject.AddComponent<Image>();
         shade.color = new Color(.48f, .34f, .2f, .055f);
         var outline = root.gameObject.AddComponent<Outline>();
@@ -252,9 +273,9 @@ public sealed class P2PContractDialog : MonoBehaviour
     }
 
     private Button PaperButton(string label, float x, float y, float width, float height, UnityEngine.Events.UnityAction clicked,
-        bool primary, out TextMeshProUGUI caption)
+        bool primary, out TextMeshProUGUI caption, float fontSize = 23, RectTransform parent = null)
     {
-        var root = Place(label + " button", paper, x, y, width, height);
+        var root = Place(label + " button", parent ? parent : paper, x, y, width, height);
         var button = root.gameObject.AddComponent<Button>();
         var visual = Rect("Ink and paper", root);
         Stretch(visual);
@@ -271,7 +292,7 @@ public sealed class P2PContractDialog : MonoBehaviour
         colors.disabledColor = new Color(.8f, .78f, .73f, .45f);
         colors.fadeDuration = .08f;
         button.colors = colors;
-        caption = MakeText("Caption", visual, label, label == "X" ? 22 : 23, primary,
+        caption = MakeText("Caption", visual, label, label == "X" ? 22 : fontSize, primary,
             primary ? new Color32(248, 236, 214, 255) : Ink, bodyFont);
         Stretch(caption.rectTransform);
         caption.alignment = TextAlignmentOptions.Center;
@@ -281,9 +302,9 @@ public sealed class P2PContractDialog : MonoBehaviour
     }
 
     private TextMeshProUGUI Text(string name, string value, float x, float y, float width, float height, float size,
-        bool bold = false, Color? color = null, TMP_FontAsset font = null)
+        bool bold = false, Color? color = null, TMP_FontAsset font = null, RectTransform parent = null)
     {
-        var rect = Place(name, paper, x, y, width, height);
+        var rect = Place(name, parent ? parent : paper, x, y, width, height);
         return MakeText(name, rect, value, size, bold, color ?? Ink, font ?? bodyFont, false);
     }
 
@@ -347,6 +368,104 @@ public sealed class P2PContractDialog : MonoBehaviour
         finally { if (request == revision && IsOpen) { busy = false; UpdateControls(); } }
     }
 
+    public void OpenTurnServers()
+    {
+        if (!IsOpen || !host || closing || turnOverlay || peer.IsConnected) return;
+        turnClosing = false;
+        turnPreviousSelection = EventSystem.current ? EventSystem.current.currentSelectedGameObject : null;
+        if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+        paperOpacity.interactable = false;
+        turnOverlay = Rect("TURN servers overlay", modal); Stretch(turnOverlay);
+        var shade = turnOverlay.gameObject.AddComponent<Image>(); shade.color = new Color(.09f, .065f, .04f, .25f);
+        turnOpacity = turnOverlay.gameObject.AddComponent<CanvasGroup>(); turnOpacity.alpha = 0;
+        turnPaper = Rect("TURN servers paper", turnOverlay); turnPaper.sizeDelta = PaperSize;
+        var image = turnPaper.gameObject.AddComponent<Image>(); image.sprite = paperSprite; image.preserveAspect = true;
+        Text("TURN office", "HORSING AROUND  /  FIELD OFFICE", 160, 94, 460, 26, 16, true, Muted, codeFont, turnPaper);
+        Text("TURN heading", "ICE servers", 90, 145, 600, 70, 47, true, null, null, turnPaper);
+        Text("TURN instructions", "Paste your provider's ICE Servers JSON. Player 2 receives the connection addresses through the offer.",
+            90, 232, 600, 80, 24, false, null, null, turnPaper);
+        Text("TURN format", "Accepts an array or an object containing iceServers.", 90, 326, 600, 48, 21, false, Muted, null, turnPaper);
+        turnField = Field("TURN servers JSON", 90, 392, 600, 538,
+            "[{\n  \"urls\": [\"turn:turn.example.com:3478\"],\n  \"username\": \"...\",\n  \"credential\": \"...\"\n}]", false, turnPaper);
+        turnField.characterLimit = HorsingAround.Networking.IceServerConfiguration.MaximumJsonCharacters;
+        turnField.textComponent.fontSize = 18;
+        ((TextMeshProUGUI)turnField.placeholder).fontSize = 20;
+        turnField.SetTextWithoutNotify(peer.IceServersJson);
+        turnField.onValueChanged.AddListener(_ => turnError.text = "");
+        PaperButton("Paste JSON", 90, 948, 180, 48, PasteTurnServers, false, out _, 23, turnPaper);
+        PaperButton("Apply ICE servers", 299, 948, 391, 48, () => ApplyTurnServers(false), true, out _, 23, turnPaper);
+        turnError = Text("TURN validation", "", 90, 1010, 600, 56, 22, false, new Color32(145, 59, 36, 255), null, turnPaper);
+        PaperButton("X", 660, 88, 40, 36, CloseTurnServers, false, out _, 22, turnPaper);
+        turnProgress = 0;
+        MenuButtonClickSound.PlayMotion(paperSwoosh, swooshVolume, .3f, swooshStartTime);
+        turnAnimation = StartCoroutine(AnimateTurnServers(true));
+        UpdateControls();
+    }
+
+    public void PasteTurnServers()
+    {
+        if (!turnField) return;
+        string json = GUIUtility.systemCopyBuffer;
+        if (json.Length > HorsingAround.Networking.IceServerConfiguration.MaximumJsonCharacters)
+        { turnError.text = "That ICE servers list is too long."; return; }
+        turnField.text = json; turnField.ActivateInputField(); turnField.caretPosition = 0;
+    }
+
+    public void ApplyTurnServers(bool useDefault = false)
+    {
+        if (!turnField || !host || closing || turnClosing) return;
+        if (!useDefault && string.IsNullOrWhiteSpace(turnField.text)) { turnError.text = "Paste your provider's ICE servers JSON first."; return; }
+        try
+        {
+            // Validate before invalidating the current offer or cancelling work.
+            if (!useDefault) HorsingAround.Networking.IceServerConfiguration.Parse(turnField.text);
+            revision++; busy = false;
+            peer.ConfigureIceServers(useDefault ? "" : turnField.text);
+            hostDraft = ""; remoteField.SetTextWithoutNotify("");
+            copiedUntil = 0; copyLabel.text = "Copy signature";
+            DismissTurnServers(); GenerateOffer();
+        }
+        catch (FormatException error) { turnError.text = error.Message; }
+    }
+
+    public void CloseTurnServers()
+    {
+        if (!turnOverlay || turnClosing) return;
+        if (peer.HasCustomIceServers) ApplyTurnServers(true);
+        else DismissTurnServers();
+    }
+
+    private void DismissTurnServers()
+    {
+        turnClosing = true;
+        if (turnAnimation != null) StopCoroutine(turnAnimation);
+        turnAnimation = StartCoroutine(AnimateTurnServers(false));
+    }
+
+    private IEnumerator AnimateTurnServers(bool show)
+    {
+        turnOpacity.interactable = false;
+        float from = turnProgress, target = show ? 1 : 0;
+        for (float elapsed = 0; elapsed < turnDialogDuration; elapsed += Time.unscaledDeltaTime)
+        {
+            turnProgress = Mathf.Lerp(from, target, Mathf.Clamp01(elapsed / turnDialogDuration));
+            FitPaper(); yield return null;
+        }
+        turnProgress = target; FitPaper(); turnAnimation = null;
+        if (show) { turnOpacity.interactable = true; turnField.ActivateInputField(); }
+        else
+        {
+            if (EventSystem.current) EventSystem.current.SetSelectedGameObject(null);
+            turnOverlay.gameObject.SetActive(false); Destroy(turnOverlay.gameObject);
+            turnOverlay = turnPaper = null; turnField = null; turnError = null; turnOpacity = null;
+            paperOpacity.interactable = !closing && flightProgress >= 1;
+            if (EventSystem.current && turnPreviousSelection) EventSystem.current.SetSelectedGameObject(turnPreviousSelection);
+            turnPreviousSelection = null; UpdateControls();
+        }
+    }
+
+    public void CloseTopLayer() { if (turnOverlay) CloseTurnServers(); else Close(); }
+
     public async void SubmitSignature()
     {
         if (busy || peer.IsBusy || closing) return;
@@ -406,6 +525,7 @@ public sealed class P2PContractDialog : MonoBehaviour
         if (!IsOpen || !actionButton) return;
         bool working = busy || peer.IsBusy;
         bool hasSignature = !string.IsNullOrEmpty(peer.LocalSignature);
+        if (turnButton) turnButton.interactable = !closing && !peer.IsConnected && !turnOverlay;
         copyButton.interactable = hasSignature && !working;
         remoteField.interactable = !working && !peer.IsConnected && (host || !hasSignature);
         pasteButton.interactable = remoteField.interactable;
@@ -463,6 +583,30 @@ public sealed class P2PContractDialog : MonoBehaviour
         paperOpacity.alpha = Mathf.SmoothStep(0, 1, t * 3);
         dim.color = new Color(.09f, .065f, .04f, .26f * Mathf.SmoothStep(0, 1, t * 2));
         softenedBackdrop.color = new Color(1, 1, 1, Mathf.SmoothStep(0, 1, t * 2));
+        if (turnButton && requirementsText && !turnButtonFitted)
+        {
+            // Continue the existing instruction on its final line; preserve
+            // both papers' original text, wrapping and signature positions.
+            requirementsText.ForceMeshUpdate();
+            var info = requirementsText.textInfo;
+            if (info.characterCount > 0 && info.lineCount > 0)
+            {
+                var line = info.lineInfo[info.lineCount - 1];
+                var last = info.characterInfo[line.lastVisibleCharacterIndex];
+                var buttonRect = (RectTransform)turnButton.transform;
+                buttonRect.anchoredPosition = requirementsText.rectTransform.anchoredPosition
+                    + new Vector2(last.xAdvance + 10, (line.ascender + line.descender) * .5f + buttonRect.sizeDelta.y * .5f);
+                turnButtonFitted = true;
+            }
+        }
+        if (turnPaper)
+        {
+            float popup = Mathf.SmoothStep(0, 1, turnProgress);
+            turnOpacity.alpha = popup;
+            turnPaper.localScale = Vector3.one * fit * icePaperScale * Mathf.Lerp(.96f, 1, popup);
+            turnPaper.anchoredPosition = new Vector2(0, 32 * (1 - popup));
+            turnPaper.localRotation = Quaternion.Euler(0, 0, -.65f);
+        }
     }
 
     public void Close()
@@ -517,6 +661,10 @@ public sealed class P2PContractDialog : MonoBehaviour
         softenedFrame = null;
         blurMaterial = null;
         localField = remoteField = null;
+        turnOverlay = turnPaper = null; turnField = null; turnError = null; turnOpacity = null;
+        turnAnimation = null; turnButton = null; turnPreviousSelection = null;
+        requirementsText = null;
+        turnButtonFitted = false;
     }
 
     private void OnDisable()

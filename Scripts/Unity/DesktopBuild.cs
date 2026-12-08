@@ -14,7 +14,7 @@ namespace HorsingAround.Editor
     {
         private const string ProductName = "Horsing Around";
         private const string IconPath = "Assets/Settings/HorsingAroundIcon.png";
-        private const string DefaultVersion = "1.0.0-beta.1";
+        private const string DefaultVersion = "1.0.0-beta.2";
         private static bool buildingFromCommand;
         public int callbackOrder => 1000;
         private sealed class DesktopTarget
@@ -68,7 +68,7 @@ namespace HorsingAround.Editor
             string version=Argument("-horsingAroundVersion") ?? PlayerSettings.bundleVersion;
             if(string.IsNullOrEmpty(version)||version=="1.0")version=DefaultVersion;
             if(!Regex.IsMatch(version,@"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?$"))
-                throw new BuildFailedException("Use a release version such as 1.0.0-beta.1, without a leading v.");
+                throw new BuildFailedException("Use a release version such as 1.0.0-beta.2, without a leading v.");
             return version;
         }
         private static void BuildDesktop(DesktopTarget target)
@@ -78,6 +78,13 @@ namespace HorsingAround.Editor
             if(EditorUserBuildSettings.activeBuildTarget!=target.target)
                 throw new BuildFailedException("Select "+target.target+" first, or use Scripts/Build-Distribution.ps1 -Targets "+target.id);
             string version=ReleaseVersion();ConfigureBranding(version);
+            if(target.target==BuildTarget.StandaloneWindows64)
+            {
+                // Keep the 2D renderer on the API validated by the native co-op
+                // stress runs, including integrated GPUs and WebRTC effects.
+                PlayerSettings.SetUseDefaultGraphicsAPIs(target.target,false);
+                PlayerSettings.SetGraphicsAPIs(target.target,new[]{UnityEngine.Rendering.GraphicsDeviceType.Direct3D11});
+            }
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Standalone,ScriptingImplementation.Mono2x);
             string platform=BuildPipeline.GetBuildTargetName(target.target);
             EditorUserBuildSettings.SetPlatformSettings(platform,"Architecture",target.architecture);
@@ -119,6 +126,7 @@ namespace HorsingAround.Editor
                 {
                     result=summary.result.ToString(),productName=ProductName,version=version,target=target.id,
                     operatingSystem=target.os,architecture=target.architecture,backend="Mono",
+                    graphicsApis=PlayerSettings.GetGraphicsAPIs(target.target).Select(api=>api.ToString()).ToArray(),
                     executable=executable,archive=archive,unityVersion=Application.unityVersion,
                     gameplayContentHash=AssetDatabase.LoadAssetAtPath<HorsingAround.Networking.NetworkCatalog>("Assets/Networking/Resources/CoopNetworkCatalog.asset").ContentHash,
                     scenes=EditorBuildSettings.scenes.Where(scene=>scene.enabled).Select(scene=>scene.path).ToArray(),
@@ -218,7 +226,7 @@ namespace HorsingAround.Editor
         [Serializable] private sealed class BuildManifest
         {
             public string result,productName,version,target,operatingSystem,architecture,backend,executable,archive,unityVersion,gameplayContentHash;
-            public string[] scenes;public int[] iconSizes;public int playerSubtarget,errors,warnings;public ulong bytes;public double seconds;
+            public string[] scenes,graphicsApis;public int[] iconSizes;public int playerSubtarget,errors,warnings;public ulong bytes;public double seconds;
         }
     }
 }

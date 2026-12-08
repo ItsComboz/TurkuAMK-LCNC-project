@@ -132,7 +132,9 @@ public static class CoopExpansionValidation
             if(new SerializedObject(root.GetComponent<SlabMihailHealth>()).FindProperty("lifeStealMultiplier").floatValue!=8)
                 throw new Exception("Tested boss lifesteal balance missing");
             if(data.FindProperty("slamDamage").intValue!=100)throw new Exception("Ultimate damage changed");
-            if(data.FindProperty("sludgeSizeMultiplier").floatValue!=1.2f||data.FindProperty("meleeWindup").floatValue>=.42f||data.FindProperty("meleeRange").floatValue<=2.75f)throw new Exception("Balance missing from actual prefab");
+            // The newer fairness tuning deliberately gives slowed players time
+            // to retreat; the executable scenarios verify both dodge and damage.
+            if(data.FindProperty("sludgeSizeMultiplier").floatValue!=1.2f||Mathf.Abs(data.FindProperty("meleeWindup").floatValue-.75f)>.0001f||Mathf.Abs(data.FindProperty("meleeRange").floatValue-3.32f)>.0001f)throw new Exception("Balance missing from actual prefab");
             var context=typeof(SlabMihailAttack).GetMethod("ContextWeights",BindingFlags.Instance|BindingFlags.NonPublic);
             var nextUlt=typeof(SlabMihailAttack).GetField("nextUltimateTime",BindingFlags.Instance|BindingFlags.NonPublic);
             nextUlt.SetValue(attack,200f);
@@ -191,7 +193,8 @@ public static class CoopExpansionValidation
     public static void Ready()
     {
         if (!Application.dataPath.Contains("LCNC-MergeVerification-")) throw new Exception("Owned clone only");
-        CoopLobbyArtImporter.Prepare(); NetworkCatalogBuilder.Rebuild();
+        // Validation must not reslice the artwork or mutate its local IDs.
+        NetworkCatalogBuilder.Rebuild();
         var catalog=Resources.Load<NetworkCatalog>("CoopNetworkCatalog");
         if(!catalog.ReadyButton || AssetDatabase.GetAssetPath(catalog.ReadyButton)!="Assets/MainMenu/P2PSetupAssets/ReadyUpButton.png")throw new Exception("Updated ready artwork missing");
         var root=new GameObject("Ready validation");root.SetActive(false);

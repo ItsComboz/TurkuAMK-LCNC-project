@@ -29,7 +29,7 @@ public sealed class P2PSetupMenu : MonoBehaviour
     public void Back()
     {
         var dialog = GetComponent<P2PContractDialog>();
-        if (dialog && dialog.IsOpen) { dialog.Close(); return; }
+        if (dialog && dialog.IsOpen) { dialog.CloseTopLayer(); return; }
         Switch(false);
     }
 

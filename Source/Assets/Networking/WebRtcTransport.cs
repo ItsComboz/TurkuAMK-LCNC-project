@@ -24,6 +24,21 @@ public sealed class WebRtcTransport : IDisposable
     private bool keepsBackgroundActive;
     private double lastCandidateAt;
     private bool hasPublicCandidate;
+    private bool hasRelayCandidate;
+    private readonly RTCIceServer[] configuredIceServers;
+    private readonly bool requiresRelayCandidate;
+
+    public WebRtcTransport(RTCIceServer[] iceServers = null)
+    {
+        if (iceServers == null || iceServers.Length == 0) return;
+        configuredIceServers = new RTCIceServer[iceServers.Length];
+        for (int i = 0; i < iceServers.Length; i++)
+        {
+            configuredIceServers[i] = iceServers[i];
+            configuredIceServers[i].urls = (string[])iceServers[i].urls.Clone();
+        }
+        requiresRelayCandidate = IceServerConfiguration.HasTurn(configuredIceServers);
+    }
 
 
     public PeerRole Role { get; private set; }
@@ -39,7 +54,7 @@ public sealed class WebRtcTransport : IDisposable
     public event Action Closed;
     public event Action Changed;
 
-    private void NewConnection(PeerRole role, string sessionId)
+    private void NewConnection(PeerRole role, string sessionId, RTCIceServer[] peerDiscovery = null)
     {
         Disconnect();
         if (backgroundUsers++ == 0)
@@ -54,10 +69,7 @@ public sealed class WebRtcTransport : IDisposable
         closedRaised = false;
         var configuration = new RTCConfiguration
         {
-            iceServers = new[]
-            {
-                new RTCIceServer { urls = new[] { "stun:stun.cloudflare.com:3478" } }
-            }
+            iceServers = configuredIceServers ?? peerDiscovery ?? Array.Empty<RTCIceServer>()
         };
         connection = new RTCPeerConnection(ref configuration);
         var current = connection;
@@ -67,6 +79,7 @@ public sealed class WebRtcTransport : IDisposable
             lastCandidateAt = Time.realtimeSinceStartupAsDouble;
             if (candidate.Type == RTCIceCandidateType.Srflx || candidate.Type == RTCIceCandidateType.Relay)
                 hasPublicCandidate = true;
+            if (candidate.Type == RTCIceCandidateType.Relay) hasRelayCandidate = true;
         };
         connection.OnDataChannel = incoming => { if (connection == current) AttachChannel(incoming); else incoming.Dispose(); };
         connection.OnConnectionStateChange = state =>
@@ -102,7 +115,7 @@ public sealed class WebRtcTransport : IDisposable
             await Wait(local, token);
             if (local.IsError) throw new InvalidOperationException(local.Error.message);
             await GatherCandidates(token);
-            LocalSignature = P2PInvitation.Encode("O", SessionId, connection.LocalDescription.sdp);
+            LocalSignature = P2PInvitation.Encode("O", SessionId, IceServerConfiguration.AddOfferDiscovery(connection.LocalDescription.sdp, configuredIceServers));
             SetStatus("Send your signature to Player 2, then wait for their answer.");
             return LocalSignature;
         }
@@ -112,7 +125,8 @@ public sealed class WebRtcTransport : IDisposable
     public async Task<string> AcceptOffer(string serializedOffer)
     {
         var signature = P2PInvitation.Decode(serializedOffer, "O");
-        NewConnection(PeerRole.Player2, signature.sessionId);
+        var discovery = IceServerConfiguration.ReadOfferDiscovery(ref signature.sdp);
+        NewConnection(PeerRole.Player2, signature.sessionId, discovery);
         busy = true;
         SetStatus("Adding Player 2's countersignature...");
         var token = lifetime.Token;
@@ -215,7 +229,8 @@ public sealed class WebRtcTransport : IDisposable
             // the copy/paste SDP. Don't wait for unused interfaces to time out.
             // Host-only results still wait for STUN, preserving Internet paths.
             double now = Time.realtimeSinceStartupAsDouble;
-            if (hasPublicCandidate && now - started >= MinimumGatherSeconds && now - lastCandidateAt >= CandidateQuietSeconds) break;
+            bool usable = requiresRelayCandidate ? hasRelayCandidate : hasPublicCandidate;
+            if (usable && now - started >= MinimumGatherSeconds && now - lastCandidateAt >= CandidateQuietSeconds) break;
             // Public STUN can be blocked while a direct LAN path still works.
             // Keep the gathered host candidates instead of rejecting that path.
             if (Time.realtimeSinceStartupAsDouble > deadline)
@@ -226,6 +241,8 @@ public sealed class WebRtcTransport : IDisposable
             await Task.Yield();
         }
         token.ThrowIfCancellationRequested();
+        if (requiresRelayCandidate && !connection.LocalDescription.sdp.Contains(" typ relay"))
+            throw new FormatException("TURN could not provide a relay. Check the URLs and refresh expired credentials, then try again.");
         if (!connection.LocalDescription.sdp.Contains("a=candidate:"))
             throw new InvalidOperationException("No local network address was found. Connect to Wi-Fi and try again.");
     }
@@ -264,6 +281,7 @@ public sealed class WebRtcTransport : IDisposable
         disconnectedSince = 0;
         lastCandidateAt = double.NegativeInfinity;
         hasPublicCandidate = false;
+        hasRelayCandidate = false;
         Role = PeerRole.None;
         SessionId = LocalSignature = null;
         Status = "Awaiting signatures.";

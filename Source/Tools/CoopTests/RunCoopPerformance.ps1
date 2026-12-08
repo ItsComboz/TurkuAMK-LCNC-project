@@ -6,7 +6,11 @@ param(
     [switch] $BossStress,
     [switch] $AsyncGpu,
     [ValidateRange(640, 3840)][int] $Width = 1280,
-    [ValidateRange(360, 2160)][int] $Height = 720
+    [ValidateRange(360, 2160)][int] $Height = 720,
+    [string] $IceServersPath,
+    [switch] $ForceRelay,
+    [switch] $RequireStun,
+    [ValidateSet('Default', 'Direct3D11')][string] $GraphicsApi = 'Default'
 )
 
 # Two native peers, live AI, fixed world seed, then host returns to the lobby.
@@ -44,6 +48,7 @@ if (!$BenchmarkPlayer) {
     New-Item -ItemType Directory -Path $editor,$runtime -Force | Out-Null
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Unity/CoopPerformanceBuild.cs') -Destination $editor -Force
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Runtime/CoopPerformancePlayer.cs') -Destination $runtime -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Runtime/CoopIceTestConfiguration.cs') -Destination $runtime -Force
     $output = Join-Path $WorkRoot 'Player'
     New-Item -ItemType Directory -Path $output -Force | Out-Null
     New-Item -ItemType File -Path (Join-Path $output '.coop-benchmark') -Force | Out-Null
@@ -65,6 +70,10 @@ try {
         if (!$Uncapped) { $arguments += '-coopBenchmark60' }
         if ($BossStress) { $arguments += '-coopBenchmarkBoss' }
         if ($AsyncGpu) { $arguments += '-coopBenchmarkAsyncGpu' }
+        if ($IceServersPath) { $arguments += @('-coopIceServersJson', ('"'+[IO.Path]::GetFullPath($IceServersPath)+'"')) }
+        if ($ForceRelay) { $arguments += '-coopForceRelay' }
+        if ($RequireStun) { $arguments += '-coopRequireStun' }
+        if ($GraphicsApi -eq 'Direct3D11') { $arguments += '-force-d3d11' }
         $process = Start-Process $BenchmarkPlayer -ArgumentList $arguments -WindowStyle Hidden -PassThru
         $processes += [pscustomobject]@{ Process=$process; Log=$log }
     }

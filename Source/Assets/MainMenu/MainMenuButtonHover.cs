@@ -15,6 +15,8 @@ public sealed class MainMenuButtonHover : MonoBehaviour, IPointerEnterHandler, I
     private float currentScale = 1;
     private Texture2D pointerCursor;
 
+    public void SetHoverScale(float scale) => hoverScale = Mathf.Clamp(scale, 1, 1.2f);
+
     public void Configure(RectTransform artwork)
     {
         visual = artwork;

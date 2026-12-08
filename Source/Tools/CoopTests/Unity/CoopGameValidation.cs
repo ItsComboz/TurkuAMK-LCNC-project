@@ -53,7 +53,7 @@ public sealed class CoopGameRunner:MonoBehaviour
         var facade=new GameObject("Signalling facade").AddComponent<P2PSession>();
         if(host)
         {
-            var offer=facade.CreateOffer();while(!offer.IsCompleted)yield return null;Write(Path.Combine(directory,"offer.txt"),offer.GetAwaiter().GetResult());
+            var offer=CoopIceTestConfiguration.CreateOffer(facade);while(!offer.IsCompleted)yield return null;Write(Path.Combine(directory,"offer.txt"),offer.GetAwaiter().GetResult());
             yield return WaitFile("answer.txt");var answer=facade.AcceptAnswer(File.ReadAllText(Path.Combine(directory,"answer.txt")));while(!answer.IsCompleted)yield return null;answer.GetAwaiter().GetResult();
         }
         else
@@ -61,6 +61,7 @@ public sealed class CoopGameRunner:MonoBehaviour
             yield return WaitFile("offer.txt");var answer=facade.AcceptOffer(File.ReadAllText(Path.Combine(directory,"offer.txt")));while(!answer.IsCompleted)yield return null;Write(Path.Combine(directory,"answer.txt"),answer.GetAwaiter().GetResult());
         }
         float end=Time.realtimeSinceStartup+40;while(!facade.IsConnected&&Time.realtimeSinceStartup<end)yield return null;Check(facade.IsConnected,"Real cross-process WebRTC connection open");
+        if(host) yield return CoopIceTestConfiguration.VerifyHostPath();
         manager=NetworkManager.StartCoop(facade);
         end=Time.realtimeSinceStartup+70;while(manager&&!manager.IsRunning&&Time.realtimeSinceStartup<end)yield return null;
         Check(manager&&manager.IsRunning,"Stage barrier reaches Running");Check(manager.LocalPlayer.IsOwner,"Original avatar stays locally owned");
@@ -194,10 +195,22 @@ public sealed class CoopGameRunner:MonoBehaviour
         Check(!manager.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Projectile,puddleId)),"Effect despawn converges");
         Check(Mathf.Abs(manager.LocalPlayer.GetComponent<MovementSlowdown>().SpeedMultiplier-1)<.001f,"Despawn clears slowdown without a stuck debuff");
         uint victimId=victim.NetworkId;
+        Write(Path.Combine(directory,(host?"host":"guest")+"-death-ready.txt"),"ready");
+        yield return WaitFile((host?"guest":"host")+"-death-ready.txt");
+        double deathStarted=Time.realtimeSinceStartupAsDouble; int deathMessages=0;
+        var deathTrace=manager.Events.Subscribe(victim.Target,m=>{
+            if(m.Event==NetworkEventKind.Despawn||m.Event==NetworkEventKind.EnemyHitRequest) {
+                deathMessages++; Debug.Log("COOP_DEATH_EVENT: peer="+(host?"host":"guest")+" kind="+m.Event+" elapsed="+(Time.realtimeSinceStartupAsDouble-deathStarted));
+            }
+        });
+        Debug.Log("COOP_DEATH_BEGIN: peer="+(host?"host":"guest")+" hp="+victim.GetComponent<TrowelManiacHealth>().CurrentHealth+" alive="+victim.State.Alive);
         if(!host)victim.GetComponent<TrowelManiacHealth>().TakeItemDamage(victim.GetComponent<TrowelManiacHealth>().CurrentHealth,victim.transform.position,false);
         end=Time.realtimeSinceStartup+8;
         while(manager.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Enemy,victimId))&&Time.realtimeSinceStartup<end)yield return null;
-        Check(!manager.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Enemy,victimId)),"Lethal remote hit finishes the owner's death animation and despawns both corpses");
+        bool corpseRemains=manager.Entities.TryGetValue(new NetworkTarget(NetworkTargetKind.Enemy,victimId),out var remainingCorpse);
+        if(corpseRemains)Debug.Log("COOP_DEATH_DIAG: elapsed="+(Time.realtimeSinceStartupAsDouble-deathStarted)+" hp="+(remainingCorpse?remainingCorpse.GetComponent<TrowelManiacHealth>().CurrentHealth:-1)+" canonical="+manager.Replicas.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Enemy,victimId))+" events="+deathMessages);
+        deathTrace.Dispose();
+        Check(!corpseRemains,"Lethal remote hit finishes the owner's death animation and despawns both corpses");
         var playerTwo=manager.Entities[new NetworkTarget(NetworkTargetKind.Player,2)];
         var playerTwoHealth=playerTwo.GetComponent<PlayerHealthFunctionality>();
         float hpBefore=playerTwo.GetComponent<PlayerHealthFunctionality>().CurrentHealth;

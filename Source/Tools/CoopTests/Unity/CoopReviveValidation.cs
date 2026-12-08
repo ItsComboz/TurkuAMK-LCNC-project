@@ -116,10 +116,11 @@ public sealed class CoopReviveRunner:MonoBehaviour
             if(entity.TryGetComponent<Rigidbody2D>(out var body))body.linearVelocity=Vector2.zero;
         }
         manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().ApplyNetworkHealth(100,100);
+        yield return Until(()=>!SceneTransition.IsTransitioning&&!GameplayInputGate.IsBlocked,"Stage intro releases controls before testing Help");
         var guide=FindFirstObjectByType<PaperHelpMenu>();Check(guide,"Persistent Help available in co-op");guide.Open();
         yield return new WaitForSecondsRealtime(.8f);
         Check(PaperHelpMenu.IsOpen&&!guide.OwnsPause&&Time.timeScale==1&&GameplayInputGate.IsBlocked,"Help blocks only local controls, co-op simulation continues");
-        guide.Close();yield return new WaitForSecondsRealtime(.4f);Check(!GameplayInputGate.IsBlocked&&Time.timeScale==1,"Co-op Help releases controls");
+        guide.Close();yield return Until(()=>!PaperHelpMenu.IsOpen,"Co-op Help exit finishes",3);Check(!GameplayInputGate.IsBlocked&&Time.timeScale==1,"Co-op Help releases controls");
         yield return new WaitForSecondsRealtime(1.7f);yield return Barrier("prepared");
         if(host)two.GetComponent<PlayerHealthFunctionality>().TakeDamage(1000,true);
         yield return Until(()=>two.State.Downed,"P2 down converges");yield return new WaitForSecondsRealtime(1);

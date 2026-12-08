@@ -67,7 +67,13 @@ public sealed class CoopLobbyRunner : MonoBehaviour
         Check(done(), detail);
     }
     private IEnumerator FileReady(string name) => Until(() => File.Exists(Path.Combine(directory, name + ".txt")), "Barrier " + name, 240);
-    private Button Button(string name) => Menu.GetComponentsInChildren<Button>().Single(b => b.name == name);
+    private Button Button(string name)
+    {
+        var buttons = Menu.GetComponentsInChildren<Button>();
+        var button = buttons.SingleOrDefault(b => b.name == name);
+        if (!button) throw new Exception("Missing " + name + "; lobby=" + Menu.IsLobbyVisible + "; status=" + (manager ? manager.Status : "single-player") + "; buttons=" + string.Join(",", Menu.GetComponentsInChildren<Button>(true).Select(b => b.name)));
+        return button;
+    }
     private void Click(string name)
     {
         var button = Button(name); Canvas.ForceUpdateCanvases();

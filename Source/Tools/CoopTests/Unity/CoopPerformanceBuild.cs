@@ -8,7 +8,8 @@ public static class CoopPerformanceBuild
 {
     public static void Build()
     {
-        if (!Application.dataPath.Contains("LCNC-MergeVerification-")) throw new Exception("Isolated validation only");
+        string project = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        if (!File.Exists(Path.Combine(project, ".horsing-around-build-workspace"))) throw new Exception("Owned isolated validation project only");
         var args = Environment.GetCommandLineArgs();
         string destination = Path.GetFullPath(args[Array.IndexOf(args, "-coopTestDirectory")+1]);
         string temp = Path.GetFullPath(Path.GetTempPath());

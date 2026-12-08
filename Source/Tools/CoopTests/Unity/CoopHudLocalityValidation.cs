@@ -64,7 +64,8 @@ public sealed class CoopHudLocalityRunner : MonoBehaviour
     {
         DontDestroyOnLoad(gameObject); AudioListener.volume = 0;
         host = SessionState.GetBool("HudLocalityHost", false);
-        var args = Environment.GetCommandLineArgs(); directory = args[Array.IndexOf(args, "-coopTestDirectory") + 1];
+        var args = Environment.GetCommandLineArgs(); int location = Array.IndexOf(args, "-coopTestDirectory");
+        directory = location >= 0 ? args[location + 1] : Path.Combine(Path.GetDirectoryName(Application.dataPath), "ValidationCaptures");
         captures = Path.Combine(directory, "Captures"); Directory.CreateDirectory(captures);
         bool single = SessionState.GetBool("HudLocalitySingle", false); SessionState.SetBool("HudLocalitySingle", false);
         var stack = new Stack<IEnumerator>(); stack.Push(single ? TestSinglePlayer() : Test());
@@ -107,8 +108,9 @@ public sealed class CoopHudLocalityRunner : MonoBehaviour
         Check(pickup.TryCollect(player.GetComponent<ItemSystem>()), "Real item collected");
         yield return null;
         Check(sign && sign.IsVisible, "Collected item card remains alive for its fade-out");
-        yield return new WaitForSecondsRealtime(.4f);
-        Check(!sign, "Collected item card is disposed after fade-out");
+        // The collected card follows the one-second pickup presentation before
+        // fading. It must remain visible during that presentation, then clean up.
+        yield return Until(() => !sign, "Collected item card is disposed after pickup and fade-out", 2);
         yield return SceneManager.LoadSceneAsync(GameFlow.MainMenuScenePath);
         yield return Until(() => FindObjectsByType<ItemPreviewSign>().Length == 0 && !FindObjectsByType<Canvas>().Any(c => c.name == "Item info (overlay)"), "Single-player overlay cleanup", 2);
     }

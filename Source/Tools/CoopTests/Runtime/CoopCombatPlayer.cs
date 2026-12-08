@@ -19,6 +19,7 @@ public sealed class CoopCombatPlayer : MonoBehaviour
     readonly List<float> proxyErrors = new(), visualErrors = new();
     Vector2 arena; bool measuringProxy; DateTime motionStart;
     bool captureThis, capturedFlight, capturedImpact, checkedGround; string captureName;
+    RenderTexture effectReviewTarget;
     string Own => host ? "host" : "guest";
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Boot()
@@ -69,6 +70,14 @@ public sealed class CoopCombatPlayer : MonoBehaviour
     {
         AudioListener.volume = 0;
         if (!tracking) return;
+        // A hidden batch Game View does not necessarily render particle systems.
+        // Render the actual arena so visibility/culling matches the real player.
+        var reviewCamera = Camera.main;
+        if (reviewCamera && effectReviewTarget)
+        {
+            var oldTarget = reviewCamera.targetTexture;
+            reviewCamera.targetTexture = effectReviewTarget; reviewCamera.Render(); reviewCamera.targetTexture = oldTarget;
+        }
         foreach (var e in FindObjectsByType<NetworkEntity>())
             if (e.Target.Kind == NetworkTargetKind.Projectile && e.NetworkId == shotId)
             {
@@ -116,7 +125,7 @@ public sealed class CoopCombatPlayer : MonoBehaviour
         var session = FindFirstObjectByType<P2PSession>();
         if (host)
         {
-            var offer = session.CreateOffer(); while (!offer.IsCompleted) yield return null; Write("offer", offer.GetAwaiter().GetResult());
+            var offer = CoopIceTestConfiguration.CreateOffer(session); while (!offer.IsCompleted) yield return null; Write("offer", offer.GetAwaiter().GetResult());
             yield return Until(() => File.Exists(FileFor("answer")), "Answer received");
             var accept = session.AcceptAnswer(File.ReadAllText(FileFor("answer"))); while (!accept.IsCompleted) yield return null; accept.GetAwaiter().GetResult();
         }
@@ -126,6 +135,7 @@ public sealed class CoopCombatPlayer : MonoBehaviour
             var answer = session.AcceptOffer(File.ReadAllText(FileFor("offer"))); while (!answer.IsCompleted) yield return null; Write("answer", answer.GetAwaiter().GetResult());
         }
         yield return Until(() => NetworkManager.Instance && NetworkManager.Instance.Lobby.CanReady, "Connected lobby");
+        if (host) yield return CoopIceTestConfiguration.VerifyHostPath();
         manager = NetworkManager.Instance; manager.Lobby.ReadyUp();
         yield return Until(() => manager.IsRunning && manager.LocalPlayer && !SceneTransition.IsTransitioning && !GameplayInputGate.IsBlocked, "Stage intro complete");
         Application.logMessageReceived += (_, _, type) => { if (type == LogType.Exception) exceptions++; };
@@ -153,6 +163,7 @@ public sealed class CoopCombatPlayer : MonoBehaviour
         manager.LocalPlayer.GetComponent<PlayerHealthFunctionality>().ApplyNetworkHealth(10000, 10000);
         foreach (var follow in FindObjectsByType<CameraFollow>()) follow.enabled = false;
         Camera.main.transform.position = (Vector3)arena + new Vector3(0, 0, -10); Camera.main.orthographicSize = 8;
+        effectReviewTarget = new RenderTexture(1280, 720, 24); effectReviewTarget.Create();
         PlacePlayer(arena + Vector2.down * 6);
         var transport = (WebRtcTransport)typeof(NetworkManager).GetField("transport", Hidden).GetValue(manager);
         transport.Message += bytes => {
@@ -181,13 +192,17 @@ public sealed class CoopCombatPlayer : MonoBehaviour
                 PlacePlayer((Vector2)start + Vector2.down * .4f);
                 Check(items.TryFireProjectile(direction, index, start), "Release " + label);
                 var shot = manager.Entities.Values.Where(e => e && e.IsOwner && e.HasAnalyticFlight).OrderByDescending(e => e.NetworkId).First();
+                Check(shot.GetComponent<Rigidbody2D>().simulated && shot.GetComponent<Collider2D>().enabled && shot.GetComponent<ItemProjectile>().enabled, "Owner projectile collision simulation is active");
                 Write("shot-" + label, shot.NetworkId + "," + manager.LocalPlayer.GetComponent<PlayerAttack>().AttackDamage);
             }
             yield return Until(() => File.Exists(FileFor("shot-" + label)), "Shot ID available");
             var data = File.ReadAllText(FileFor("shot-" + label)).Split(','); shotId = uint.Parse(data[0]); int damage = int.Parse(data[1]);
             visibleFrames = particleFrames = 0; bursts.Clear(); tracking = true; checkedGround = false;
             captureThis = direction == Vector2.right; capturedFlight = capturedImpact = false; captureName = label + "-" + Own;
-            yield return Until(() => particleFrames > 0 && !manager.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Projectile, shotId)), "Visible local impact " + label, 4);
+            double impactDeadline = Time.realtimeSinceStartupAsDouble + 4;
+            while ((particleFrames == 0 || manager.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Projectile, shotId))) && Time.realtimeSinceStartupAsDouble < impactDeadline) yield return null;
+            Check(particleFrames > 0 && !manager.Entities.ContainsKey(new NetworkTarget(NetworkTargetKind.Projectile, shotId)),
+                "Visible local impact " + label + "; frames=" + visibleFrames + "; effectFrames=" + particleFrames + "; targetHP=" + victim.GetComponent<TrowelManiacHealth>().CurrentHealth + "; expectedHP=" + (before - damage));
             if ((uint)manager.LocalPeer != shooter) Check(visibleFrames >= 2, "Peer shot is visible for at least two frames: " + label);
             yield return Until(() => victim.GetComponent<TrowelManiacHealth>().CurrentHealth <= before - damage, "Authoritative hit received " + label, 2);
             yield return new WaitForSecondsRealtime(.1f);
@@ -241,5 +256,9 @@ public sealed class CoopCombatPlayer : MonoBehaviour
         File.WriteAllBytes(Path.Combine(folder, name + ".png"), image.EncodeToPNG());
         RenderTexture.active = active; camera.targetTexture = previous;
         target.Release(); Destroy(target); Destroy(image);
+    }
+    void OnDestroy()
+    {
+        if (effectReviewTarget) { effectReviewTarget.Release(); Destroy(effectReviewTarget); }
     }
 }

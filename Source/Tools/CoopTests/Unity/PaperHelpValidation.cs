@@ -60,12 +60,16 @@ public sealed class PaperHelpRunner:MonoBehaviour
         CoopVisualCapture.SetResolution(1920,1080);
         yield return SceneManager.LoadSceneAsync(GameFlow.MainMenuScenePath);yield return new WaitForSecondsRealtime(1.7f);
         help=FindFirstObjectByType<PaperHelpMenu>();Check(help&&help.HelpButton,"Help resource bootstraps in MainMenu");
+        yield return Until(()=>!SceneTransition.IsTransitioning&&help.HelpButton.interactable,"MainMenu entrance has released Help input");
         var icon=Get<RectTransform>(help,"icon");Check(icon.anchorMin==Vector2.zero&&icon.anchoredPosition.x>0&&icon.anchoredPosition.y>0,"Icon anchored bottom left, inset from edges");
         // Change only the slider's presentation; the test must not save a new
         // master volume into the user's shared Unity PlayerPrefs namespace.
         var volume=FindFirstObjectByType<MasterVolumeControl>();float savedVolume=volume.Slider.value;
         volume.Slider.SetValueWithoutNotify(.35f);yield return null;CoopVisualCapture.Save(captures,"volume-partial.png");volume.Slider.SetValueWithoutNotify(savedVolume);
-        CoopVisualCapture.Save(captures,"menu.png");help.HelpButton.onClick.Invoke();yield return FullyOpen();
+        CoopVisualCapture.Save(captures,"menu.png");
+        yield return null;
+        yield return Until(()=>!SceneTransition.IsTransitioning&&help.HelpButton.interactable,"Help input settled after capture");
+        help.HelpButton.onClick.Invoke();Check(PaperHelpMenu.IsOpen,"Help button opens the paper");yield return FullyOpen();
         Check(PaperHelpMenu.IsOpen&&!help.OwnsPause&&Time.timeScale==1,"Menu paper does not pause scene logic");
         SupplyBackdrop("menu.png");CoopVisualCapture.Save(captures,"help-menu.png");CheckPaper();
         Key(new KeyboardState(UnityEngine.InputSystem.Key.Escape));yield return null;Key(new KeyboardState());
