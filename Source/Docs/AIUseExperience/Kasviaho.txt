@@ -1,0 +1,25 @@
+Omat kokemukset tekoälyn käytöstä peliprojektissa
+
+Käytin projektissa pääasiassa ChatGPT:tä apuna Unityn C#-ohjelmoinnissa sekä pelin grafiikan luomisessa. Oma vastuualueeni oli erityisesti vihollisten toiminnallisuuksien kehittäminen, kuten liikkuminen, hyökkääminen ja knockback.
+
+Missä tekoäly oli hyödyllinen?
+
+Tekoäly auttoi paljon ohjelmoinnin aloittamisessa. Sain sen avulla tehtyä vihollisille liikkumis- ja hyökkäysjärjestelmät. ChatGPT myös selitti koodin toimintaa, mikä auttoi ymmärtämään C#:n käyttöä paremmin. Tekoälystä oli hyötyä myös virheiden selvittämisessä, esimerkiksi kun koodista puuttui sulkeva aaltosulku.
+
+Missä tekoäly oli huono?
+
+Yksi ongelma oli se, että ChatGPT ehdotti jatkuvasti kokonaisten skriptien korvaamista uusilla, vaikka vanhoihin olisi riittänyt tehdä pieniä muutoksia. Tämä teki ohjelmoinnista välillä sekavaa. Lisäksi tekoäly ehdotti vihollisten hyökkäysjärjestelmään PlayerHealth-skriptiä, jota projektissamme ei vielä ollut ja jonka tekeminen kuului toiselle ryhmän jäsenelle.
+
+Myös grafiikan generoinnissa oli ongelmia. Tekoälyllä oli vaikeuksia tehdä yhtenäisiä animaatioita, joissa hahmon jalat ja kädet liikkuivat oikein eri ruutujen välillä. Myöskään kuvien koko ja läpinäkyvyys eivät aina vastanneet vaatimuksia.
+
+Miten ongelmat ratkaistiin?
+
+Ohjelmoinnissa pyysin tekoälyä tekemään jatkossa vain tarvittavat muutokset olemassa oleviin skripteihin. Puuttuvan PlayerHealth-järjestelmän ongelma ratkaistiin väliaikaisesti niin, että vihollisen hyökkäys tulosti vahingon määrän Unityn konsoliin, mutta ei vielä vähentänyt pelaajan terveyttä.
+
+Yleiset kokemukset
+
+Mielestäni tekoäly on hyödyllinen apuväline pelinkehityksessä, varsinkin silloin, kun ohjelmoinnista ei ole vielä paljon kokemusta. Se nopeuttaa työskentelyä ja auttaa ongelmatilanteissa. Tekoälyn vastauksiin ei kuitenkaan kannata luottaa sokeasti, koska se voi ehdottaa tarpeettomia muutoksia tai tuottaa virheellistä koodia.
+
+Käyttämäni tekoälymalli: OpenAI:n ChatGPT..
+
+Täs ois tää

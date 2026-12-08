@@ -1,0 +1,9 @@
+Käytin tässä projektissa vain ChatGPT:n Plus-versiota ja sen sisältämiä GPT-malleja. Siitä oli apua erityisesti grafiikan tekemisessä, Unityn ongelmien selvittämisessä, koodin muokkaamisessa ja dokumentoinnissa.
+
+Parhaiten tekoäly toimi silloin, kun sille antoi selkeän ja rajatun tehtävän sekä nykyisen koodin tai kuvan ongelmasta. Se osasi selittää virheilmoituksia ymmärrettävästi ja antaa vaiheittaiset ohjeet, joiden avulla pääsi eteenpäin. Grafiikan tekemisessä sillä sai myös nopeasti kokeiltua erilaisia ideoita.
+
+Huono puoli oli, ettei tekoäly aina hahmottanut koko projektia tai tiennyt, mitä muut tiimiläiset olivat muuttaneet. Välillä se ehdotti korjauksia liian vähillä tiedoilla, jolloin muutokset eivät ratkaisseet varsinaista ongelmaa ja tuli ylimääräistä säätämistä. Näitä tilanteita ratkottiin antamalla sille ajantasaiset koodit ja virheilmoitukset, testaamalla muutokset Unityssä ja kertomalla, mikä toimi ja mikä ei. Myös tiimiltä piti välillä tarkistaa, oliko jokin muutos edes tarpeellinen.
+
+Esimerkiksi taisteluäänien kanssa kokeilin tekoälyn avulla eri ratkaisuja. Sain heilahdusäänen kuulumaan, mutta osumaääni ei kuulut kun sen piti. Siinä huomasi, ettei tekoäly aina pysty päättelemään ongelman syytä pelkkien koodipätkien perusteella
+
+Kokonaisuutena tekoälystä jäi hyödyllinen mutta ei ongelmaton kokemus. Se auttoi oppimaan ja pääsemään eteenpäin, mutta vastauksia ei voinut ottaa suoraan oikeina. Parhaiten se toimi apurina, kun itse testasi tulokset ja piti huolen siitä, että ehdotukset sopivat meidän peliin
