@@ -1,71 +1,113 @@
-# Building Horsing Around with AI
+# Viewpoint: Using AI in Game Development
 
-*A team perspective from Lehtinen (jortsupetterson), Laurila (ItsComboz), Kasviaho (Bonesi), Rönhovde (SebSeb), and Virtanen (PaniikkiB).*
+During a two-month Low-Code/No-Code course at Turku University of Applied Sciences, we developed Horsing Around, a game in which wild horses armed with sledgehammers fight construction workers. Throughout the project, we made extensive use of ChatGPT, Codex, and GitHub Copilot, from initial ideation to the release of the game.
 
-Our boss, Slab Mihail, carries a hammer made from concrete and reinforcing bars. Across generated animation frames, the handle would change length, the concrete head would change shape, or the bars would point in unexpected directions. Producing another picture was easy. Getting a sequence that looked like one character holding the same weapon took considerably more work.
+The project highlighted both AI's ability to solve complex problems and its astonishing inability to perform seemingly simple tasks. While programming an entire multiplayer system proved relatively straightforward, getting a walking character to alternate its footsteps could turn out to be nearly impossible.
 
-That problem captures much of our experience building **Horsing Around**, a Unity game developed for a Low-Code/No-Code course at Turku University of Applied Sciences. One or two wild horses fight their way through a construction site to clear an escape route. We used AI for graphics, animation, programming, debugging, audio searches, integration, and testing. It helped us attempt a substantial project, while repeatedly exposing the gap between a convincing individual result and a game whose parts work together.
+## From Idea to Implementation
 
-We also used different tools. Lehtinen worked with GPT through ChatGPT and with Codex. Laurila used ChatGPT, Codex, and GitHub Copilot. Kasviaho used ChatGPT, Rönhovde used ChatGPT Plus and its GPT models, and Virtanen used GitHub Copilot. These experiences come from one shared project, with different tasks and working methods. They do not form a controlled comparison between products.
+Image generation is an excellent tool for exploring ideas. In fact, our entire game originated from an absurd AI-generated image that became the starting point for our game's concept.
 
-## Getting a first version into the game
+Creating concepts for different characters, environments, objects, and user interface elements was quick. We could experiment with various visual styles and ideas without having to draw every alternative by hand. This significantly lowered the barrier to exploring ideas that we might otherwise have lacked the time or skills to pursue.
 
-AI was useful when we could describe a bounded behaviour and immediately try it. A moving enemy, a camera that followed the player, or an adjustable attack cooldown gave us something concrete to work with. Kasviaho found that explanations alongside generated C# helped him understand enemy movement, attacks, and knockback. Rönhovde valued understandable explanations of Unity errors and instructions he could follow step by step.
+However, problems began to emerge when we no longer wanted AI to come up with something new, but instead wanted it to implement exactly what we had envisioned.
 
-The map-generation log shows both the speed and the limitations of that first version. A detailed request produced a framework for ground tiles, borders, special areas, and enemy spawning. It initially selected only the first tile in a list rather than choosing randomly. A small follow-up correction fixed that behaviour. In another exchange, the assistant noticed an apparent mix-up between two map corners and asked for clarification. It could sometimes catch a mistake in our instructions as well as make its own.
+## When Creativity Becomes a Problem
 
-The item system followed a less direct path. Early pickups could be collected without applying their effects correctly. Later, projectile upgrades replaced ordinary attacks when they were supposed to supplement them, and damage effects needed additional fixes. The log records a progression of working pieces and corrections as their interactions became more complicated. Generating the framework was only part of the task.
+Generating a visually impressive image and producing usable game assets are two very different tasks.
 
-## Understanding the surrounding project
+A game character needs to look consistent regardless of the direction it is facing, walking, or attacking. Its clothing, proportions, colours, and equipment must remain consistent from one animation frame to the next.
 
-Access to existing files made coding agents especially useful. Laurila described Codex and Copilot as capable of following substantial project context, and Lehtinen used Codex to integrate systems, resolve merge conflicts, and build tools for repeated processing. The repository history records Laurila's map, item, and player-controller work, Kasviaho's enemy and boss work, Virtanen's ranged-enemy development, Rönhovde's animation work, and Lehtinen's extensive integration and finishing work. Those parts had to fit together after development on separate branches.
+Image generation models were surprisingly terrible at this.
 
-Context was also a recurring failure point. Kasviaho's assistant proposed a player-health dependency that did not yet exist and belonged to another team member's work. It also repeatedly suggested replacing whole scripts where smaller edits would have been sufficient. Rönhovde found that advice based on incomplete code could miss changes elsewhere in the project. Laurila reported having to repair player movement at least three times after other changes broke it.
+For example, our game's first boss, Slab Mihail, wields a hammer made of concrete and rebar. When generating animations, the length of the hammer's handle would vary, the concrete head would change shape, and the rebars would point in seemingly random directions.
 
-There was a useful tension here. The health-system log describes an assistant updating the enemy attack code without being explicitly asked, correctly connecting two related features. Elsewhere, unrequested changes created confusion or regressions. We wanted the tools to recognise dependencies, but we still needed control over the scope of a change.
+Another example was how a character's head or legs could grow and shrink between animation frames, making the character appear to pulsate.
 
-Our working instructions became more specific about which files to inspect, which implementation was current, and which behaviours had to survive a merge. We also asked for important tuning values to remain accessible in Unity's Inspector. This made later adjustments easier without requiring another round of code generation.
+Attack animations proved particularly difficult. For instance, when a character has its back to the camera and strikes forward, the hammer should naturally be partially or completely obscured by the character's body. Instead, the image generation model repeatedly drew the hammer behind the character's back, making the entire attack motion nonsensical.
 
-## Keeping a character consistent
+Providing more precise instructions did not always help either. AI could accurately explain in words what the animation should look like, yet still generate an image containing exactly the same mistakes.
 
-Image generation was productive for exploring the game's construction-site setting and producing candidate assets. It became much less dependable when each image had to match the previous one.
+Ultimately, the most effective approach was often to generate a large number of images and select the usable animation frames from among them. Sometimes, the desired result was achieved more by chance than through effective prompting.
 
-Several team members described the same problems: changing proportions, inconsistent style, unexpected camera angles, and difficulty making a small edit without changing something else. Virtanen found that style and size could shift between requests despite instructions to preserve them. Laurila sometimes received essentially the same image again, or a substantially different image, when asking for a variation.
+## AI Fixing Its Own Mistakes
 
-Animation made those inconsistencies conspicuous. A head that changed size between frames appeared to pulse. Legs changed thickness, parts of characters became transparent, and weapons stopped looking like the same object. Lehtinen's Slab Mihail log describes repeated difficulty getting alternating footsteps and missing attack poses. Some death sequences were easier to generate than walking or attacking, so even within animation the results varied by task.
+Interestingly, where image generation models struggled to maintain visual consistency, the coding agent Codex proved considerably more capable.
 
-More detailed prompting did not reliably solve this. We often generated alternatives, selected usable frames, and cropped or arranged them in Canva. Lehtinen then used Codex to develop Python tools for aligning frames and correcting colours, scale, outlines, and weapon proportions. A coding agent could help repair generated artwork and fill some missing animation steps using existing material.
+We used it to develop Python tools that could programmatically standardise proportions, colour palettes, outlines, and character positioning across animation frames. Codex was also able to use existing animation frames as references and independently generate missing intermediate frames using an image generation model.
 
-That repair process still needed visual review. Some corrections removed necessary parts of a character or distorted its legs. A consistent-looking processing rule could produce a visibly worse result. Sometimes the right decision was to undo it and keep an earlier version.
+Naturally, not all automated corrections were successful. Sometimes, image processing removed essential parts of a character or distorted its proportions even further.
 
-## What the player could see
+The advantage of this approach, however, was that once a tool worked correctly, it could process multiple inconsistent images without requiring each one to be corrected individually.
 
-Some of the most frustrating work involved relationships that were obvious in the game view. Fence sections needed to meet their posts correctly. A character needed to appear behind a raised object while remaining blocked by the part resting on the ground. A building's collision area needed to match its footprint, rather than its entire picture.
+When working with AI, it is therefore sometimes worth considering whether asking it to build a tool for performing a task makes more sense than repeatedly asking it to perform the same task.
 
-These details required repeated corrections. Characters appeared to stand on wooden forms, their legs disappeared at the wrong edge, and fence sections overlapped incorrectly. Lehtinen supplied annotated screenshots and assembled visual references in Canva to show the intended arrangement. A seemingly simple adjustment could still take several attempts.
+## Programming Was AI's Strongest Area
 
-Audio had a similar need for checking the actual result. Rönhovde described getting a swing sound working while the impact sound still failed to play as intended. Later work on the game's overall sound involved repeated listening and adjustment. Plausible code and assigned audio files were not sufficient evidence that the player would hear the right thing at the right moment.
+Our experiences with AI in programming were generally much more positive. Initial implementations of player movement, enemy attacks, procedural map generation, and various gameplay mechanics could be produced quickly.
 
-## Checking both sides of co-op
+AI was also useful for learning programming. It could explain how code worked, interpret error messages, and provide step-by-step instructions for using Unity.
 
-The two-player mode showed how far a coding agent could help us go, and how much verification remained necessary. Codex helped develop the WebRTC networking layer, lobby flow, replicated entities, and tests. An impressive initial implementation was followed by fixes for death and revival, transitions, remote combat, and projectile behaviour. The [initial co-op commit](https://github.com/ItsComboz/TurkuAMK-LCNC-project/commit/a15c429) and [later combat fixes](https://github.com/ItsComboz/TurkuAMK-LCNC-project/commit/2b340ed) make that progression visible.
+Coding agents such as Codex and GitHub Copilot proved particularly effective because they could explore the existing project and make changes directly to its source code.
 
-A connection being established did not tell us whether Player 2 had a good experience. Enemy movement could feel rougher on the second peer. Projectiles and impacts needed checking in both directions. Returning one player to the lobby introduced situations that ordinary two-player combat did not exercise. These problems emerged through playing and reporting specific failures, including cases where earlier work had already been described as finished.
+With their help, we could implement substantial systems in a relatively short amount of time, whereas programming them manually would have taken considerably longer.
 
-AI also helped produce the tests and measurement tools used to investigate those failures. During the beta.2 review, testing included two separate native game processes, frame-time percentiles, and checks that forced TURN traffic actually used a relay in both directions. Active-play measurements on the test computer were close to 60 FPS at 1080p. Those results describe that workload and hardware; the local TURN tests do not establish reliability across every external provider or home network.
+One of the most impressive examples was our game's WebRTC-based two-player co-op mode. With the help of Codex, we implemented a custom networking layer responsible for synchronising players, enemies, projectiles, animations, and gameplay events between two computers.
 
-This was one of the more useful changes in how we worked: asking the agent to provide evidence that we could inspect, alongside its implementation. Reviewing frame times, received events, and the game view gave us firmer grounds for accepting a change.
+Although the implementation later required several fixes and refinements, the scope and functionality of the initial implementation were impressive.
 
-## Learning to own the result
+## New Features, Old Problems
 
-Our reflections are broadly positive about AI's usefulness, but they describe different kinds of value. Kasviaho benefited from explanations that supported learning. Laurila valued how quickly substantial functionality could be produced, while finding some generated code difficult to read and maintain. Virtanen's experience was positive overall, but he wanted to write and learn more of the code himself in future projects. These are compatible reactions to tools that can deliver an answer faster than a developer can fully understand it.
+The efficiency of coding agents also had a downside. Introducing a new feature could inadvertently break something that had previously worked.
 
-For our team, AI made many experiments practical and helped automate repetitive work. It also created work through incorrect assumptions, unnecessary rewrites, inconsistent artwork, and premature claims of completion. Clearer instructions helped, especially for code, but they could not replace playing the game, judging the artwork, and understanding how the systems interacted.
+For example, player movement had to be fixed several times as a result of changes made while developing other features. AI would also occasionally rewrite an entire script when the desired change would only have required modifying a few lines of code.
 
-The most useful outputs were often ones we could keep checking and adjusting ourselves: a script with sensible Inspector settings, a repeatable asset-processing tool, or a test for a failure we had actually encountered. That is how we would judge the tools in another project: by the useful, understandable work that survives integration and testing, and by how much control we retain over the result.
+In a group project, another challenge was that AI was naturally unaware of how responsibilities had been divided within the team or what other team members were working on. It could suggest, implement, or modify functionality that fell within another team member's area of responsibility, potentially interfering with their work.
 
----
+AI-generated code was not always particularly readable either. Quickly implementing a working feature is valuable, but if no one understands how it works later on, the initial time savings can ultimately become a disadvantage.
 
-### Basis for this viewpoint
+## The Difficulty of Spatial Reasoning
 
-This article was drafted with AI assistance for team review. It draws on our [AI-use logs](./AIUseLog/), the individual reflections by [Kasviaho](./AIUseExperience/Kasviaho.txt), [Laurila](./AIUseExperience/Laurila.txt), [Lehtinen](./AIUseExperience/Lehtinen.txt), [Rönhovde](./AIUseExperience/Rönhovde.txt), and [Virtanen](./AIUseExperience/Virtanen.txt), and the repository's commit history. Lehtinen's development conversation provides additional context. Commit authorship helps trace changes; it does not measure individual effort or establish how much of a change was generated by AI.
+AI's poor spatial reasoning became apparent beyond image generation as well.
+
+Positioning fences, buildings, and other objects on the construction site, along with defining their collision boundaries and rendering order, sometimes proved surprisingly laborious.
+
+To a human, it is fairly obvious that a character should be able to walk behind a tall object and be visually obscured by it, without being able to walk through the object itself.
+
+To AI, this was not quite so obvious...
+
+Correcting such issues could require numerous attempts. Despite screenshots, detailed written instructions, and even manually created visual examples, the results did not always match what we wanted.
+
+It was peculiar to see how the same coding agent that could implement a complex networking protocol could struggle for a considerable amount of time to correctly connect two sections of a fence.
+
+## Optimisation and Testing
+
+One of the most useful applications of AI was investigating and optimising the game's performance.
+
+The two-player mode in particular initially suffered from performance issues. With the help of Codex, we were able to analyse performance, identify bottlenecks, and implement optimisations accordingly. On our test computer, active gameplay reached close to 60 frames per second at Full HD resolution.
+
+We also used AI to build automated regression tests to verify that new changes did not break previously established behaviour. This made AI-assisted development more controlled and reliable.
+
+The importance of manual testing and verification also became increasingly apparent throughout the project, as AI would occasionally declare a task complete even though the implementation did not actually meet the requirements.
+
+## What About Learning?
+
+AI enabled us to implement features that might otherwise have been beyond our existing skills or the time available to us.
+
+At the same time, this raises the question of how much we actually learn when working with AI.
+
+If you ask AI for a complete implementation without taking the time to understand it, you can end up with a complex piece of software without knowing how it works. On the other hand, AI can serve as an excellent personal tutor, explaining concepts, answering questions, and helping you understand mistakes.
+
+Much therefore depends on whether AI is used to develop one's own skills or to substitute for them. Both perspectives emerged within our group, and some of us developed a desire to learn to write more of our own code in the future.
+
+## Final Thoughts
+
+AI enabled us to achieve a considerably more ambitious result than would otherwise have been possible within two months.
+
+At its best, it dramatically accelerated development, solved complex technical problems, and automated laborious tasks. At its worst, correcting a simple issue took dozens of attempts, and the result could end up being worse than the starting point.
+
+When developing a locally played game, where much of the functionality can be verified visually and through gameplay, AI can take on a substantial role. However, in production systems serving external users, where security, privacy, and operational reliability are particularly important, the degree of responsibility delegated to AI must be considered much more carefully. A seemingly functional result does not necessarily mean that the system is secure or reliable.
+
+Based on our experience, using AI effectively is not simply about writing good prompts. It is also about recognising when to give AI creative freedom, when to impose strict constraints, and when to approach the problem in an entirely different way.
+
+AI can write code, generate graphics, and build complex systems, but the responsibility for ensuring that the result works and lives up to the original vision ultimately remains with the developer.

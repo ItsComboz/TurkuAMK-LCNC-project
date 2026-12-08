@@ -1,6 +1,6 @@
 <img src="./Icons/HorsingAroundTextLogo.png" width="300" />
 
-Horsing Around is a 2D top-down action roguelike game that supports two-player co-op over a local network. The game was developed as a group project during a six-week Low-Code/No-Code course for ICT engineering students at Turku University of Applied Sciences (TUAS).
+Horsing Around is a 2D top-down action roguelike game that supports two-player co-op over a local network. The game was developed as a group project during a two-month Low-Code/No-Code course for ICT engineering students at Turku University of Applied Sciences (TUAS).
 
 
 **It started with the image on the left...**
@@ -58,6 +58,9 @@ Fortunately, you are armed with a massive sledgehammer!
     <td align="center"><a href="https://github.com/features/copilot"><img src="./Icons/Tools/copilot.svg" width="48" height="48" /><br />GitHub Copilot</a></td>
   </tr>
 </table>
+
+
+**[Viewpoint: Using AI in Game Development](./Source/Docs/Viewpoint.md)**
 
 ### Tech stack
 
